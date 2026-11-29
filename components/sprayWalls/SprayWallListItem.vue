@@ -1,9 +1,10 @@
 <template>
   <v-list-item
     three-line
-    :to="admin ? sprayWall.admin_app_path : sprayWall.app_path"
+    :to="callback ? null : sprayWallPath()"
     class="rounded pl-0"
     :class="bordered ? 'border' : null"
+    @click="callback ? callback(sprayWall) : null"
   >
     <v-list-item-avatar
       tile
@@ -51,7 +52,7 @@
         </span>
       </v-list-item-subtitle>
       <v-list-item-subtitle>
-        {{ sprayWall.spray_wall_routes_count }} ouvreurs
+        {{ sprayWall.spray_wall_users_count }} ouvreurs
       </v-list-item-subtitle>
     </v-list-item-content>
   </v-list-item>
@@ -76,6 +77,10 @@ export default {
     bordered: {
       type: Boolean,
       default: false
+    },
+    callback: {
+      type: Function,
+      default: null
     }
   },
 
@@ -88,6 +93,12 @@ export default {
   computed: {
     archived () {
       return this.sprayWall.archived_at !== null
+    }
+  },
+
+  methods: {
+    sprayWallPath () {
+      return this.admin ? this.sprayWall.admin_app_path : this.sprayWall.app_path
     }
   }
 }

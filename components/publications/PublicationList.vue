@@ -246,7 +246,7 @@ export default {
     },
 
     getDrafts () {
-      if (this.publishableType === 'User') {
+      if (this.publishableType === 'User' || !this.$auth.loggedIn) {
         this.loadingDrafts = false
         return false
       }

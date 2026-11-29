@@ -44,6 +44,7 @@
       v-for="(sprayWall, sprayWallIndex) in sprayWalls"
       :key="`spray-wall-index-${sprayWallIndex}`"
       :spray-wall="sprayWall"
+      bordered
     />
   </div>
 </template>

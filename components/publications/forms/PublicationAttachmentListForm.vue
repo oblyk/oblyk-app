@@ -45,6 +45,12 @@
         bordered
         :callback="() => { return false }"
       />
+      <spray-wall-list-item
+        v-if="attachment.attachable_type === 'SprayWall'"
+        :spray-wall="attachment.attachable"
+        bordered
+        :callback="() => { return false }"
+      />
       <gym-space-list-item
         v-if="attachment.attachable_type === 'GymSpace'"
         :gym-space="attachment.attachable"
@@ -76,6 +82,7 @@
 
 <script>
 import { mdiCloseThick } from '@mdi/js'
+import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import CragSmallCard from '~/components/crags/CragSmallCard'
 import CragRouteSmallCard from '~/components/cragRoutes/CragRouteSmallCard'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
@@ -83,11 +90,12 @@ import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import GymSectorCard from '~/components/gymSectors/GymSectorCard'
 import ContestItemList from '~/components/contests/ContestItemList'
 import GymSpaceListItem from '~/components/gymSpaces/GymSpaceListItem'
-import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem'
 
 export default {
   name: 'PublicationAttachmentListForm',
   components: {
+    SprayWallListItem,
     GymSpaceListItem,
     ContestItemList,
     GymSectorCard,

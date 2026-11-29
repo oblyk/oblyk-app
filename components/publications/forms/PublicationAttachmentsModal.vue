@@ -127,6 +127,21 @@
               />
             </div>
           </v-tab-item>
+          <v-tab-item
+            v-if="publishableType === 'Gym'"
+            value="sprayWall"
+          >
+            <v-skeleton-loader v-if="loadingSprayWalls" type="list-item-avatar-two-line" />
+            <div v-else>
+              <spray-wall-list-item
+                v-for="(sprayWall, sprayWallIndex) in sprayWalls"
+                :key="`sprayWall-${sprayWallIndex}`"
+                :spray-wall="sprayWall"
+                bordered
+                :callback="addSprayWall"
+              />
+            </div>
+          </v-tab-item>
           <v-tab-item value="picture">
             Une photo
           </v-tab-item>
@@ -164,17 +179,18 @@ import {
   mdiTable,
   mdiMap
 } from '@mdi/js'
-import { oblykIndoor } from '~/assets/oblyk-icons'
+import { oblykIndoor, oblykSprayWall } from '~/assets/oblyk-icons'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSearchForm from '~/components/crags/forms/CragSearchForm'
 import GymSearchForm from '~/components/gyms/forms/GymSearchForm'
 import ContestItemList from '~/components/contests/ContestItemList'
 import GymSpaceListItem from '~/components/gymSpaces/GymSpaceListItem'
 import CragRouteSearch from '~/components/cragRoutes/partial/CragRouteSearch'
+import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem.vue'
 
 export default {
   name: 'PublicationAttachmentsModal',
-  components: { CragRouteSearch, GymSpaceListItem, ContestItemList, GymSearchForm, CragSearchForm },
+  components: { SprayWallListItem, CragRouteSearch, GymSpaceListItem, ContestItemList, GymSearchForm, CragSearchForm },
 
   props: {
     publishable: {
@@ -203,6 +219,8 @@ export default {
       contests: [],
       loadingGymSpaces: true,
       gymSpaces: [],
+      loadingSprayWalls: true,
+      sprayWalls: [],
 
       mdiSourceBranch,
       mdiArrowLeft,
@@ -219,7 +237,8 @@ export default {
           gymRoutes: { name: 'Des voies / blocs de ma salle', icon: mdiSourceBranch, tab: 'gymRoutes' },
           gymSector: { name: 'Un secteur', icon: mdiTextureBox, tab: 'gymSector' },
           gymSpace: { name: 'Un espace', icon: mdiMap, tab: 'gymSpace' },
-          contest: { name: 'Un contest', icon: mdiTrophy, tab: 'contest' }
+          contest: { name: 'Un contest', icon: mdiTrophy, tab: 'contest' },
+          sprayWall: { name: 'Un spray wall', icon: oblykSprayWall, tab: 'sprayWall' }
         }
       }
       commonItems = {
@@ -237,6 +256,8 @@ export default {
         this.getContests()
       } else if (this.tab === 'gymSpace' && this.gymSpaces.length === 0) {
         this.getGymSpaces()
+      } else if (this.tab === 'sprayWall' && this.sprayWalls.length === 0) {
+        this.getSprayWalls()
       }
     }
   },
@@ -266,6 +287,11 @@ export default {
       this.closeModal()
     },
 
+    addSprayWall (sprayWall) {
+      this.addAttachmentsCallback([{ attachable_type: 'SprayWall', attachable_id: sprayWall.id }])
+      this.closeModal()
+    },
+
     addGymSpace (gymSpace) {
       this.addAttachmentsCallback([{ attachable_type: 'GymSpace', attachable_id: gymSpace.id }])
       this.closeModal()
@@ -290,6 +316,17 @@ export default {
         })
         .finally(() => {
           this.loadingGymSpaces = false
+        })
+    },
+
+    getSprayWalls () {
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.publishable.id}/spray_walls`, { active: 'true' })
+        .then((resp) => {
+          this.sprayWalls = resp.data
+        })
+        .finally(() => {
+          this.loadingSprayWalls = false
         })
     },
 

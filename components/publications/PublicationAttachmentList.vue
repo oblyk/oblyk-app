@@ -39,6 +39,11 @@
         :contest="attachment.attachable"
         bordered
       />
+      <spray-wall-list-item
+        v-if="attachment.attachable_type === 'SprayWall'"
+        :spray-wall="attachment.attachable"
+        bordered
+      />
       <gym-space-list-item
         v-if="attachment.attachable_type === 'GymSpace'"
         :gym-space="attachment.attachable"
@@ -73,10 +78,12 @@ import GymSpaceListItem from '~/components/gymSpaces/GymSpaceListItem'
 import AlertCard from '~/components/alerts/AlertCard'
 import GuideBookWebListItem from '~/components/guideBookWebs/GuideBookWebListItem'
 import GuideBookPdfListItem from '~/components/guideBookPdfs/GuideBookPdfListItem'
+import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem'
 
 export default {
   name: 'PublicationAttachmentList',
   components: {
+    SprayWallListItem,
     GuideBookPdfListItem,
     GuideBookWebListItem,
     AlertCard,
