@@ -9,6 +9,7 @@
     min="0"
     :prepend-icon="mdiChiliMild"
     class="mb-5"
+    :hide-details="hideDetails"
     :max="gymLevels[climbingType].sub_level_max"
     @change="onChange()"
   />
@@ -31,6 +32,10 @@ export default {
     climbingType: {
       type: String,
       required: true
+    },
+    hideDetails: {
+      type: Boolean,
+      default: false
     }
   },
 

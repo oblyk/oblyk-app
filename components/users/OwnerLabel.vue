@@ -1,7 +1,6 @@
 <template>
   <div class="text--disabled d-flex">
     <v-avatar
-      v-if="user.attachments.avatar.attached"
       size="30"
       class="mr-3 align-self-center"
     >

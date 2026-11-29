@@ -141,22 +141,10 @@ export default {
         })
       },
       footAuthorizations: [
-        {
-          text: 'Pieds imposés (les mains ne sont pas des pieds)',
-          value: 'foot_imposed'
-        },
-        {
-          text: 'No foot',
-          value: 'no_foot'
-        },
-        {
-          text: 'Petites prises autorisés (les cachous)',
-          value: 'free_cachou'
-        },
-        {
-          text: 'Pied libre',
-          value: 'free_foot'
-        }
+        { text: this.$t('models.footAuthorizations.foot_imposed'), value: 'foot_imposed' },
+        { text: this.$t('models.footAuthorizations.no_foot'), value: 'no_foot' },
+        { text: this.$t('models.footAuthorizations.free_cachou'), value: 'free_cachou' },
+        { text: this.$t('models.footAuthorizations.free_foot'), value: 'free_foot' }
       ],
 
       mdiFootPrint,

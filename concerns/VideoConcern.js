@@ -1,4 +1,4 @@
-import Video from '@/models/Video'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const VideoConcern = {
   data () {
@@ -15,10 +15,10 @@ export const VideoConcern = {
   methods: {
     getVideo () {
       this.loadingVideo = true
-      new Video({ axios: this.$axios, auth: this.$auth })
-        ._find(this.$route.params.videoId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/videos/${this.$route.params.videoId}`)
         .then((resp) => {
-          this.video = resp
+          this.video = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'video')

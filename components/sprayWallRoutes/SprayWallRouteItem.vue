@@ -1,10 +1,48 @@
 <template>
   <v-list-item
     class="rounded-list-item pl-2"
+    :style="backgroundColor"
     style="position: relative"
     @click="openSprayWallRoute"
   >
-    <v-list-item-avatar size="65" class="my-1">
+    <!-- Background Ascent Icon -->
+    <div
+      v-if="MD_myAscentStatus"
+      style="position: absolute; top: 5px; right: 5px; z-index: 0"
+    >
+      <span
+        v-if="MD_myAscentRepetitionCount && MD_myAscentRepetitionCount > 0 && MD_myAscentStatus.value !== 'repetition'"
+        class="d-inline-block"
+        :style="`color: ${MM_myAscentColorBuilder(0.5)}; position: relative`"
+      >
+        <v-icon
+          size="80"
+          :color="MM_myAscentColorBuilder(0.4)"
+        >
+          {{ mdiSync }}
+        </v-icon>
+        <strong
+          style="position: absolute; top: 45px; left: 54px; font-size: 1.4em"
+        >
+          x{{ MD_myAscentRepetitionCount }}
+        </strong>
+      </span>
+      <v-icon
+        v-if="MD_myAscentRopingStatus"
+        size="62"
+        :color="MM_myAscentColorBuilder(0.4)"
+      >
+        {{ MD_myAscentRopingStatus.icon }}
+      </v-icon>
+      <v-icon
+        size="62"
+        :color="MM_myAscentColorBuilder(0.4)"
+      >
+        {{ MD_myAscentStatus.icon }}
+      </v-icon>
+    </div>
+
+    <v-list-item-avatar size="65" class="my-1 mr-2">
       <v-avatar
         rounded="pill"
         size="65"
@@ -12,14 +50,25 @@
         :style="itemStyle"
       >
         <spray-wall-route-avatar
+          v-if="(sprayWallRoute.spray_wall_route_holds || []).length > 0"
           :spray-wall-route="sprayWallRoute"
           :spray-wall="sprayWall"
         />
+        <v-icon v-else style="opacity: 0.3" size="40">
+          {{ oblykSprayWall }}
+        </v-icon>
       </v-avatar>
     </v-list-item-avatar>
     <v-list-item-content style="position: relative">
       <v-list-item-title class="d-flex">
         <div class="mr-auto text-truncate">
+          <v-icon
+            v-if="sprayWallRoute.inactive_holds_count > 0"
+            color="red"
+            small
+          >
+            {{ mdiCancel }}
+          </v-icon>
           {{ sprayWallRoute.name }}
         </div>
         <div class="pt-1 text-no-wrap">
@@ -99,7 +148,9 @@
 </template>
 
 <script>
-import { mdiHeart, mdiPlayBox, mdiComment, mdiCheckAll } from '@mdi/js'
+import { mdiHeart, mdiPlayBox, mdiComment, mdiCheckAll, mdiSync, mdiCancel } from '@mdi/js'
+import { oblykSprayWall } from '~/assets/oblyk-icons'
+import { MyAscentStatusMixin } from '~/mixins/MyAscentStatusMixin'
 import SprayWallRouteAvatar from '~/components/sprayWallRoutes/SprayWallRouteAvatar'
 import GymRouteGradeAndPoint from '~/components/gymRoutes/partial/GymRouteGradeAndPoint'
 import GymRouteSubLevel from '~/components/gymRoutes/GymRouteSubLevel'
@@ -113,6 +164,7 @@ export default {
     GymRouteGradeAndPoint,
     SprayWallRouteAvatar
   },
+  mixins: [MyAscentStatusMixin],
   props: {
     sprayWall: {
       type: Object,
@@ -125,6 +177,10 @@ export default {
     absolutePath: {
       type: Boolean,
       default: false
+    },
+    clickCallback: {
+      type: Function,
+      default: null
     }
   },
 
@@ -133,7 +189,10 @@ export default {
       mdiHeart,
       mdiPlayBox,
       mdiComment,
-      mdiCheckAll
+      mdiCheckAll,
+      mdiSync,
+      mdiCancel,
+      oblykSprayWall
     }
   },
 
@@ -141,6 +200,15 @@ export default {
     itemStyle () {
       const color = this.sprayWallRoute.level_index ? this.sprayWallRoute.level_color : this.sprayWallRoute.grade_color
       return `border-style: solid; border-width: 5px; border-color: ${color}`
+    },
+
+    backgroundColor () {
+      if (this.MD_myAscentStatus) {
+        const alpha = this.MD_myAscentStatus.value === 'project' ? 0.2 : 0.5
+        return `background: linear-gradient(90deg, rgba(255, 255, 255, 0) 15%, ${this.MM_myAscentColorBuilder(alpha)} 100%);`
+      } else {
+        return null
+      }
     }
   },
 
@@ -149,7 +217,9 @@ export default {
       const query = { ...this.$route.query }
       query.spray_wall_route = this.sprayWallRoute.id
 
-      if (this.absolutePath) {
+      if (this.clickCallback) {
+        this.clickCallback(this.sprayWallRoute)
+      } else if (this.absolutePath) {
         this.$router.replace({ path: this.sprayWallRoute.app_path, query })
       } else {
         this.$router.replace({ path: this.$route.path, query })

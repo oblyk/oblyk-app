@@ -16,8 +16,16 @@
           class="rounded pa-2 mb-4"
         >
           <gym-route-list-item
+            v-if="comment.commentable_type === 'GymRoute' || comment.commentable.gym_route"
             :gym-route="comment.commentable_type === 'GymRoute' ? comment.commentable : comment.commentable.gym_route"
             :click-callback="getGymRoute"
+            class="mb-1 border pl-1"
+          />
+          <spray-wall-route-item
+            v-if="comment.commentable_type === 'SprayWallRoute' || comment.commentable.spray_wall_route"
+            :spray-wall="comment.commentable_type === 'SprayWallRoute' ? comment.commentable.spray_wall : comment.commentable.spray_wall_route.spray_wall"
+            :spray-wall-route="comment.commentable_type === 'SprayWallRoute' ? comment.commentable : comment.commentable.spray_wall_route"
+            :click-callback="getSprayWallRoute"
             class="mb-1 border pl-1"
           />
           <comment-card
@@ -51,8 +59,8 @@
 
       <!-- Popup for gym route -->
       <down-to-close-dialog
-        ref="GymRouteDialog"
-        v-model="gymRouteDialog"
+        ref="RouteDialog"
+        v-model="routeDialog"
         padding-x="px-2"
         :close-callback="closeGymRouteModal"
         wait-signal
@@ -62,6 +70,11 @@
           v-if="!loadingGymRoute && gymRoute"
           :close-callback="closeGymRouteModal"
           :gym-route="gymRoute"
+          :gym="gym"
+        />
+        <spray-wall-route-info
+          v-if="!loadingSprayWallRoute && sprayWallRoute"
+          :spray-wall-route="sprayWallRoute"
           :gym="gym"
         />
       </down-to-close-dialog>
@@ -74,8 +87,6 @@ import { mdiCommentMultipleOutline } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import GymAdministratorApi from '~/services/oblyk-api/GymAdministratorApi'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import GymRoute from '~/models/GymRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
@@ -84,9 +95,13 @@ import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
+import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
+import SprayWallRouteInfo from '~/components/sprayWallRoutes/SprayWallRouteInfo'
 
 export default {
   components: {
+    SprayWallRouteInfo,
+    SprayWallRouteItem,
     GymRouteInfo,
     DownToCloseDialog,
     LoadingMore,
@@ -102,9 +117,11 @@ export default {
     return {
       loadingComments: true,
       comments: [],
-      gymRouteDialog: false,
+      routeDialog: false,
       loadingGymRoute: true,
       gymRoute: null,
+      loadingSprayWallRoute: true,
+      sprayWallRoute: null,
       iMSubscribe: false,
       loadingUpdateSubscribe: false,
 
@@ -178,27 +195,45 @@ export default {
     },
 
     closeGymRouteModal () {
-      this.gymRouteDialog = false
+      this.routeDialog = false
+      this.loadingGymRoute = true
+      this.gymRoute = null
+      this.loadingSprayWallRoute = true
+      this.sprayWallRoute = null
     },
 
     getGymRoute (route) {
       this.loadingGymRoute = true
-      this.gymRouteDialog = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(this.gym.id, route.gym_space.id, route.id)
+      this.routeDialog = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = new GymRoute({ attributes: resp.data })
-          this.$refs.GymRouteDialog?.signal()
+          this.$refs.RouteDialog?.signal()
         })
         .finally(() => {
           this.loadingGymRoute = false
         })
     },
 
+    getSprayWallRoute (route) {
+      this.loadingSprayWallRoute = true
+      this.routeDialog = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/spray_walls/${route.spray_wall.id}/spray_wall_routes/${route.id}`)
+        .then((resp) => {
+          this.sprayWallRoute = resp.data
+          this.$refs.RouteDialog?.signal()
+        })
+        .finally(() => {
+          this.loadingSprayWallRoute = false
+        })
+    },
+
     updateLastReadComment () {
       setTimeout(() => {
-        new GymAdministratorApi(this.$axios, this.$auth)
-          .updateFeedLastRead(this.$route.params.gymId, 'comment')
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_administrators/update_feed_last_read`, { feed_type: 'comment' })
           .then(() => {
             this.$auth.fetchUser()
           })
@@ -215,12 +250,11 @@ export default {
       const gymId = parseInt(this.$route.params.gymId)
       const administeredGym = this.$auth.user.gym_roles.find(administeredGym => administeredGym.gym_id === gymId)
       this.loadingUpdateSubscribe = true
-      new GymAdministratorApi(this.$axios, this.$auth)
-        .update({
-          gym_id: gymId,
-          id: administeredGym.id,
-          subscribe_to_comment_feed: this.iMSubscribe
-        })
+      new OblykApi(this.$axios, this.$auth)
+        .put(
+          `/gyms/${gymId}/gym_administrators/${administeredGym.id}`,
+          { gym_administrator: { subscribe_to_comment_feed: this.iMSubscribe } }
+        )
         .then(() => {
           this.$auth.fetchUser()
         })

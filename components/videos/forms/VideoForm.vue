@@ -80,10 +80,10 @@
 <script>
 import { mdiWeb, mdiUpload } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import SubmitForm from '@/components/forms/SubmitForm'
-import VideoApi from '~/services/oblyk-api/VideoApi'
-import CloseForm from '@/components/forms/CloseForm'
 import { AppConcern } from '~/concerns/AppConcern'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import SubmitForm from '@/components/forms/SubmitForm'
+import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'VideoForm',
@@ -137,8 +137,8 @@ export default {
       this.submitOverlay = true
 
       if (this.isEditingForm()) {
-        new VideoApi(this.$axios, this.$auth)
-          .update(this.data)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/videos/${this.data.id}`, { video: this.data })
           .then(() => {
             this.$router.push(this.redirectTo)
           })

@@ -93,9 +93,9 @@
 <script>
 import { mdiVideo, mdiHeart, mdiAccount, mdiFlag } from '@mdi/js'
 import { VideoConcern } from '~/concerns/VideoConcern'
-import DescriptionLine from '~/components/ui/DescriptionLine.vue'
-import LikeBtn from '~/components/forms/LikeBtn.vue'
-import VideoApi from '~/services/oblyk-api/VideoApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import DescriptionLine from '~/components/ui/DescriptionLine'
+import LikeBtn from '~/components/forms/LikeBtn'
 const MarkdownText = () => import('~/components/ui/MarkdownText')
 
 export default {
@@ -138,8 +138,8 @@ export default {
     deleteVideo () {
       if (confirm(this.$t('actions.areYouSur'))) {
         this.deletingVideo = true
-        new VideoApi(this.$axios, this.$auth)
-          .delete(this.video.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/videos/${this.video.id}`)
           .then(() => {
             this.$router.push('/')
           })

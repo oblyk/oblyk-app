@@ -18,9 +18,9 @@
     </div>
     <div class="d-flex justify-space-between">
       <owner-label
-        :owner="video.creator"
+        :owner="video.user"
         :history="video.history"
-        :edit-path="`${video.path}/edit?redirect_to=${$route.fullPath}`"
+        :edit-path="`${video.app_path}/edit?redirect_to=${$route.fullPath}`"
         :delete-function="deleteVideo"
         :reports="{ type: 'Video', id: video.id }"
       />
@@ -46,9 +46,9 @@
 <script>
 import { DateHelpers } from '~/mixins/DateHelpers'
 import OwnerLabel from '@/components/users/OwnerLabel'
-import VideoApi from '~/services/oblyk-api/VideoApi'
 import LikeBtn from '~/components/forms/LikeBtn'
 import OblykVideo from '~/components/ui/OblykVideo'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'VideoCard',
@@ -90,8 +90,8 @@ export default {
   methods: {
     deleteVideo () {
       if (confirm(this.$t('actions.areYouSur'))) {
-        new VideoApi(this.$axios, this.$auth)
-          .delete(this.video.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/videos/${this.video.id}`)
           .then(() => {
             this.getVideos()
           })

@@ -1,7 +1,8 @@
 // States
 export const state = () => ({
   gymRoutesAscents: {},
-  cragRoutesAscents: {}
+  cragRoutesAscents: {},
+  sprayWallRoutesAscents: {}
 })
 
 // Getters
@@ -12,6 +13,10 @@ export const getters = {
 
   cragRoutesAscents: (state) => {
     return state.cragRoutesAscents
+  },
+
+  sprayWallRoutesAscents: (state) => {
+    return state.sprayWallRoutesAscents
   }
 }
 
@@ -19,6 +24,10 @@ export const getters = {
 export const actions = {
   updateGymAscents ({ commit }, data) {
     commit('gymAscentsMutations', data)
+  },
+
+  updateSprayWallRouteAscents ({ commit }, data) {
+    commit('sprayWallRouteAscentsMutations', data)
   }
 }
 
@@ -28,6 +37,13 @@ export const mutations = {
     state.gymRoutesAscents = {}
     for (const gymRouteId in payload) {
       state.gymRoutesAscents[gymRouteId] = payload[gymRouteId]
+    }
+  },
+
+  sprayWallRouteAscentsMutations (state, payload) {
+    state.sprayWallRoutesAscents = {}
+    for (const sprayWallRouteId in payload) {
+      state.sprayWallRoutesAscents[sprayWallRouteId] = payload[sprayWallRouteId]
     }
   }
 }

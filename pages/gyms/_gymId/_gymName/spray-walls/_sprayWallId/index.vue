@@ -47,6 +47,7 @@
           <div v-if="!loadingSprayWall">
             <div class="pa-1">
               <v-btn
+                v-if="!archived"
                 block
                 outlined
                 color="deep-purple accent-3"
@@ -61,9 +62,18 @@
                 v-if="sprayWall.draft"
                 text
                 color="warning"
-                class="mt-2"
+                class="mt-2 mb-0"
               >
                 {{ $t('components.sprayWall.draft') }}
+              </v-alert>
+              <v-alert
+                v-if="archived"
+                text
+                color="warning"
+                class="mt-2 mb-0"
+                :icon="mdiArchive"
+              >
+                {{ $t('components.sprayWall.archived') }}
               </v-alert>
             </div>
             <spray-wall-routes-list
@@ -97,6 +107,7 @@
 </template>
 
 <script>
+import { mdiArchive } from '@mdi/js'
 import { oblykSprayWall, oblykAddHold } from 'assets/oblyk-icons'
 import OblykApi from '@/services/oblyk-api/OblykApi'
 import SprayWallRoutesList from '~/components/sprayWallRoutes/SprayWallRoutesList'
@@ -133,6 +144,7 @@ export default {
       sprayWallRouteDialog: false,
       loadingSprayWallRoute: true,
 
+      mdiArchive,
       oblykSprayWall,
       oblykAddHold
     }
@@ -151,6 +163,10 @@ export default {
 
     activeSprayWallRouteGymRouteId () {
       return this.$route.query.spray_wall_route
+    },
+
+    archived () {
+      return this.sprayWall.archived_at !== null
     }
   },
 

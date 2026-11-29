@@ -10,16 +10,21 @@
     >
       <v-img
         :src="imageVariant(sprayWall.attachments.picture, { fit: 'scale-down', width: 720, height: 720 })"
-        max-width="150"
+        max-width="200"
         class="rounded mr-3"
       />
-      <div>
+      <div class="d-flex flex-column">
         <div>
           <h3 class="mb-2">
             <v-icon color="primary" left>
               {{ oblykSprayWall }}
             </v-icon>
-            {{ sprayWall.title }}
+            <v-chip :to="`${sprayWall.admin_app_path}/edit`">
+              {{ sprayWall.title }}
+              <v-icon small right>
+                {{ mdiPencil }}
+              </v-icon>
+            </v-chip>
           </h3>
           <p class="mb-1">
             <v-chip
@@ -39,26 +44,37 @@
           <p v-if="sprayWall.gym_sector">
             Secteur :
             <v-chip
-              :to="sprayWall.gym_sector.app_path"
+              :to="`${sprayWall.admin_app_path}/edit`"
               small
             >
               {{ sprayWall.gym_sector.name }}
+              <v-icon x-small right>
+                {{ mdiPencil }}
+              </v-icon>
             </v-chip>
           </p>
-        </div>
-
-        <!-- ACTIONS -->
-        <div class="mt-4">
           <v-btn
-            :to="`${sprayWall.admin_app_path}/edit`"
+            :to="sprayWall.app_path"
             outlined
             text
           >
-            <v-icon left>
-              {{ mdiPencil }}
+            <v-icon left color="deep-purple accent-4">
+              {{ oblykSprayWall }}
             </v-icon>
-            {{ $t('actions.edit') }}
+            Page publique
           </v-btn>
+          <v-alert
+            v-if="sprayWall.archived_at !== null"
+            text
+            class="mt-2"
+            color="warning"
+          >
+            {{ $t('components.sprayWall.archived') }}
+          </v-alert>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-auto border-top pt-2">
           <v-btn
             :to="`${sprayWall.admin_app_path}/studio`"
             outlined
@@ -67,7 +83,7 @@
             <v-icon left>
               {{ oblykAddHold }}
             </v-icon>
-            {{ $t('components.sprayWall.studio') }}
+            {{ $t('actions.drawnHolds') }}
           </v-btn>
           <v-btn
             v-if="sprayWall.draft"
@@ -82,14 +98,15 @@
             {{ $t('actions.publish') }}
           </v-btn>
           <v-btn
-            :to="sprayWall.app_path"
             outlined
             text
+            :loading="loadingToggleArchived"
+            @click="toggleArchived"
           >
             <v-icon left>
-              {{ oblykSprayWall }}
+              {{ sprayWall.archived_at ? mdiArchiveArrowUp : mdiArchiveArrowDown }}
             </v-icon>
-            Page publique
+            {{ $t(sprayWall.archived_at ? 'actions.unArchive' : 'actions.archive') }}
           </v-btn>
         </div>
       </div>
@@ -98,7 +115,7 @@
 </template>
 
 <script>
-import { mdiPencil, mdiPublish } from '@mdi/js'
+import { mdiPencil, mdiPublish, mdiArchiveArrowDown, mdiArchiveArrowUp } from '@mdi/js'
 import { oblykSprayWall, oblykAddHold } from 'assets/oblyk-icons'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -113,11 +130,14 @@ export default {
     return {
       sprayWall: null,
       loadingPublish: false,
+      loadingToggleArchived: false,
 
       mdiPencil,
       mdiPublish,
       oblykSprayWall,
-      oblykAddHold
+      oblykAddHold,
+      mdiArchiveArrowDown,
+      mdiArchiveArrowUp
     }
   },
 
@@ -160,6 +180,7 @@ export default {
         })
         .finally(() => {
           this.loadingPublish = false
+          this.loadingToggleArchived = false
         })
     },
 
@@ -167,6 +188,16 @@ export default {
       this.loadingPublish = true
       new OblykApi(this.$axios, this.$auth)
         .put(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}/publish`)
+        .then(() => {
+          this.getSprayWall()
+        })
+    },
+
+    toggleArchived () {
+      this.loadingToggleArchived = true
+      const endPoint = this.sprayWall.archived_at === null ? 'archived' : 'unarchived'
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}/${endPoint}`)
         .then(() => {
           this.getSprayWall()
         })

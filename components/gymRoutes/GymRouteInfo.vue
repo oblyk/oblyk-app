@@ -352,10 +352,11 @@
       <!-- Vidéos -->
       <v-tab-item class="pb-3" style="min-height: calc(100vh - 65px)">
         <div v-intersect="loadVideosList">
-          <gym-route-video-list
+          <gym-routes-video-list
             v-if="videoList"
-            :gym-route="route"
             :gym="gym"
+            :viewable-id="route.id"
+            viewable-type="GymRoute"
           />
           <p
             v-else
@@ -368,7 +369,7 @@
     </v-tabs-items>
 
     <!-- Gym Route Ascents-->
-    <gym-route-ascents-dialog
+    <ascents-dialog
       ref="gymRouteAscents"
       :gym-route="route"
       :gym="gym"
@@ -394,7 +395,6 @@ import {
 } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { GymRolesHelpers } from '@/mixins/GymRolesHelpers'
-import GymRouteAscentsDialog from '@/components/gymRoutes/GymRouteAscentsDialog'
 import GymRouteGradeAndPoint from '@/components/gymRoutes/partial/GymRouteGradeAndPoint'
 import GymRouteAscent from '@/components/gymRoutes/GymRouteAscent'
 import DescriptionLine from '@/components/ui/DescriptionLine'
@@ -408,18 +408,20 @@ import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import GymRoute from '~/models/GymRoute'
 import GymRouteTagAndHoldV2 from '~/components/gymRoutes/partial/GymRouteTagAndHoldV2'
 import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
+import AscentsDialog from '~/components/gyms/AscentsDialog'
 
-const GymRouteVideoList = () => import('@/components/gymRoutes/GymRouteVideoList')
+const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
 const CommentList = () => import('@/components/comments/CommentList')
 const MarkdownText = () => import('@/components/ui/MarkdownText')
 
 export default {
   name: 'GymRouteInfo',
   components: {
+    AscentsDialog,
+    GymRoutesVideoList,
     GymRouteSubLevelScale,
     GymRouteTagAndHoldV2,
     GymCreateYourAccount,
-    GymRouteVideoList,
     CommentList,
     GymRoutePicture,
     LikeBtn,
@@ -429,8 +431,7 @@ export default {
     DescriptionLine,
     MarkdownText,
     GymRouteAscent,
-    GymRouteGradeAndPoint,
-    GymRouteAscentsDialog
+    GymRouteGradeAndPoint
   },
   mixins: [DateHelpers, GymRolesHelpers],
   props: {

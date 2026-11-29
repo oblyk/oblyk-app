@@ -54,7 +54,7 @@
                 :gym="gym"
               />
               <video-form
-                :video="{ viewable_type: 'GymRoute', viewable_id: gymRoute.id }"
+                :video="{ viewable_type: viewableType, viewable_id: viewableId }"
                 :show-description="currentUserIsGymAdmin()"
                 :enable-oblyk-video="currentUserIsGymAdmin() && gym.plan !== 'free'"
                 :callback="getVideos"
@@ -69,15 +69,14 @@
 
 <script>
 import { mdiPlus } from '@mdi/js'
-import VideoApi from '~/services/oblyk-api/VideoApi'
-import Video from '~/models/Video'
-import VideoCard from '~/components/videos/VideoCard.vue'
-import VideoForm from '~/components/videos/forms/VideoForm.vue'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
-import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import VideoCard from '~/components/videos/VideoCard'
+import VideoForm from '~/components/videos/forms/VideoForm'
+import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert'
 
 export default {
-  name: 'GymRouteVideoList',
+  name: 'GymRoutesVideoList',
   components: { IndoorSubscriptionLockAlert, VideoForm, VideoCard },
   mixins: [GymRolesHelpers],
   props: {
@@ -85,8 +84,12 @@ export default {
       type: Object,
       required: true
     },
-    gymRoute: {
-      type: Object,
+    viewableType: {
+      type: String,
+      required: true
+    },
+    viewableId: {
+      type: Number,
       required: true
     }
   },
@@ -109,13 +112,10 @@ export default {
     getVideos () {
       this.loadingVideos = true
       this.addDialogVideo = false
-      new VideoApi(this.$axios, this.$auth)
-        .all('GymRoute', this.gymRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/videos', { viewable_type: this.viewableType, viewable_id: this.viewableId })
         .then((resp) => {
-          this.videos = []
-          for (const video of resp.data) {
-            this.videos.push(new Video({ attributes: video }))
-          }
+          this.videos = resp.data
         })
         .finally(() => {
           this.loadingVideos = false

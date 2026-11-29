@@ -1,5 +1,5 @@
 <template>
-  <DownToCloseDialog
+  <down-to-close-dialog
     ref="dialog"
     v-model="isOpen"
     wait-signal
@@ -27,7 +27,7 @@
         <p class="d-flex flex-row mb-0">
           <nuxt-link
             class="text-decoration-none"
-            :to="`/climbers/${ascent.user.slug_name}`"
+            :to="ascent.user.app_path"
           >
             {{ ascent.user.full_name }}
           </nuxt-link>
@@ -36,13 +36,30 @@
             {{ $t('common.at') }} {{ humanizeDate(ascent.released_at) }}
           </time>
         </p>
-        <p class="mb-0">
+        <p v-if="gymRoute" class="mb-0">
           <ascent-gym-route-icon
             :gym-route="ascent.gym_route"
             :ascent="ascent"
           />
 
-          <AscentGymRouteHardnessIcon :ascent="ascent" />
+          <ascent-gym-route-hardness-icon :ascent="ascent" />
+        </p>
+        <p v-if="sprayWallRoute" class="mb-0">
+          <ascent-spray-wall-route-icon :spray-wall-route="sprayWallRoute" :ascent="ascent" />
+          <v-chip v-if="ascent.min_grade_text">
+            {{ ascent.min_grade_text }}
+          </v-chip>
+          <v-icon
+            v-if="ascent.gym_grade_level_color"
+            :color="ascent.gym_grade_level_color"
+          >
+            {{ mdiCircle }}
+          </v-icon>
+          <sub-level-scale
+            v-if="ascent.gym_grade_sub_level"
+            :sub-level-max="ascent.gym_grade_sub_level_max"
+            :sub-level="ascent.gym_grade_sub_level"
+          />
         </p>
         <p
           v-if="ascent.ascent_comment"
@@ -53,22 +70,25 @@
       </div>
     </div>
     <gym-create-your-account v-if="!$auth.loggedIn" />
-  </DownToCloseDialog>
+  </down-to-close-dialog>
 </template>
 
 <script>
-import { mdiClose } from '@mdi/js'
+import { mdiClose, mdiCircle } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import AscentGymRouteHardnessIcon from '@/components/ascentGymRoutes/AscentGymRouteHardnessIcon'
 import AscentGymRouteIcon from '@/components/ascentGymRoutes/AscentGymRouteIcon'
 import DownToCloseDialog from '@/components/ui/DownToCloseDialog'
 import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
-import AscentGymRoute from '@/models/AscentGymRoute'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import AscentSprayWallRouteIcon from '~/components/ascentSprayWallRoutes/AscentSprayWallRouteIcon'
+import SubLevelScale from '~/components/ui/SubLevelScale'
 
 export default {
-  name: 'GymRouteAscentsDialog',
+  name: 'AscentsDialog',
   components: {
+    SubLevelScale,
+    AscentSprayWallRouteIcon,
     GymCreateYourAccount,
     DownToCloseDialog,
     AscentGymRouteIcon,
@@ -79,7 +99,11 @@ export default {
   props: {
     gymRoute: {
       type: Object,
-      required: true
+      default: null
+    },
+    sprayWallRoute: {
+      type: Object,
+      default: null
     },
     gym: {
       type: Object,
@@ -87,19 +111,14 @@ export default {
     }
   },
 
-  /**
-   * @returns {{
-   *  isOpen: boolean,
-   *  ascents: AscentGymRoute[],
-   *  isLoading: boolean
-   * }}
-   */
   data () {
     return {
       isOpen: false,
       ascents: [],
       isLoading: true,
-      mdiClose
+
+      mdiClose,
+      mdiCircle
     }
   },
 
@@ -122,11 +141,11 @@ export default {
       this.isLoading = true
       this.ascents = []
       try {
-        const resp = await new GymRouteApi(this.$axios, this.$auth)
-          .routeAscents(this.gym.id, this.gymRoute.id)
-        this.ascents = resp.data.filter(ascent => ascent.ascent_status !== 'project')
-          .map(attributes => new AscentGymRoute({ attributes }))
-          .reverse()
+        const url = this.gymRoute
+          ? `/gyms/${this.gym.id}/gym_routes/${this.gymRoute.id}/ascents`
+          : `/gyms/${this.gym.id}/spray_walls/${this.sprayWallRoute.spray_wall.id}/spray_wall_routes/${this.sprayWallRoute.id}/ascents`
+        const resp = await new OblykApi(this.$axios, this.$auth).get(url)
+        this.ascents = resp.data.filter(ascent => ascent.ascent_status !== 'project').reverse()
       } finally {
         this.isLoading = false
       }

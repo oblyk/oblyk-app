@@ -7,7 +7,7 @@
     @click="onViewportClick"
   >
     <div
-      ref="sprayWallRouteEditorArea"
+      ref="area"
       class="spray-wall-route-editor-area"
       :style="{ aspectRatio: `${W} / ${H}` }"
     >
@@ -221,15 +221,15 @@ import {
   mdiArrowLeft,
   mdiContentSave
 } from '@mdi/js'
-import * as panzoom from 'panzoom'
 import { oblykStartHold } from '~/assets/oblyk-icons'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { SprayWallPanzoomMixin } from '~/mixins/SprayWallPanzoomMixin'
 import SprayWallRouteEditorDialog from '~/components/sprayWallRoutes/SprayWallRouteEditorDialog'
 
 export default {
   name: 'SprayWallRouteEditor',
   components: { SprayWallRouteEditorDialog },
-  mixins: [ImageVariantHelpers],
+  mixins: [ImageVariantHelpers, SprayWallPanzoomMixin],
   props: {
     gym: {
       type: Object,
@@ -248,16 +248,11 @@ export default {
   data () {
     return {
       overlayOpacity: 0.5,
-      panzoom: null,
-      scale: 1,
-      px: 1,
-      start: null,
       selectedHold: null,
       routeHolds: [],
-      gesture: null,
       registrable: false,
-      initialTransform: null,
       sprayWallHolds: this.sprayWall.spray_wall_holds,
+      panzoomMinVisible: 80,
 
       mdiArrowCollapse,
       mdiClose,
@@ -270,47 +265,14 @@ export default {
     }
   },
 
-  computed: {
-    W () {
-      return this.sprayWall.picture_width
-    },
-
-    H () {
-      return this.sprayWall.picture_height
-    },
-
-    strokeWidth () {
-      return 1 / (this.px * this.scale)
-    }
-  },
-
   mounted () {
-    const area = this.$refs.sprayWallRouteEditorArea
-    this.px = area.clientWidth / this.W
-    this.panzoom = panzoom(area, {
-      bounds: true,
-      zoomDoubleClickSpeed: 1,
-      onTouch: () => false
-    })
-    this.panzoom.on('transform', () => {
-      this.scale = this.panzoom.getTransform().scale
-    })
-    this.recenter()
     this.setSprayWallRouteHolds()
     this.setRegistrable()
-  },
-
-  beforeDestroy () {
-    this.panzoom && this.panzoom.dispose()
   },
 
   methods: {
     url () {
       return this.imageVariant(this.sprayWall.attachments.picture, { fit: 'scale-down', height: 4000, width: 4000 })
-    },
-
-    holdPoints (hold) {
-      return hold.points.map(([x, y]) => `${x * this.W},${y * this.H}`).join(' ')
     },
 
     unselectedHold () {
@@ -363,54 +325,10 @@ export default {
       this.setRegistrable()
     },
 
-    holdColor (type) {
-      if (type === 'start') {
-        return '#FFFF00'
-      } else if (type === 'foot') {
-        return '#00E676'
-      } else if (type === 'top') {
-        return '#FF1744'
-      } else {
-        return 'white'
-      }
-    },
-
     setRegistrable () {
       const startsHold = this.routeHolds.findIndex(item => item.hold_type === 'start')
       const topsHold = this.routeHolds.findIndex(item => item.hold_type === 'top')
       this.registrable = startsHold !== -1 && topsHold !== -1
-    },
-
-    recenter () {
-      const pz = this.panzoom
-      if (!pz) { return }
-      const area = this.$refs.sprayWallRouteEditorArea
-      const box = area.parentElement
-      const w = area.offsetWidth
-      const h = area.offsetHeight
-
-      const target = Math.min(box.clientWidth / w, box.clientHeight / h)
-      const { scale } = pz.getTransform()
-
-      pz.zoomTo(0, 0, target / scale)
-      pz.moveTo(
-        (box.clientWidth - w * target) / 2,
-        (box.clientHeight - h * target) / 2
-      )
-    },
-
-    onPointerDown (e) {
-      if (e.isPrimary) {
-        this.gesture = { x: e.clientX, y: e.clientY, multi: false }
-      } else if (this.gesture) {
-        this.gesture.multi = true
-      }
-    },
-
-    isTap (e) {
-      const g = this.gesture
-      if (!g || g.multi) { return false }
-      return Math.hypot(e.clientX - g.x, e.clientY - g.y) < 6
     },
 
     onHoldClick (hold, e) {
@@ -419,45 +337,6 @@ export default {
 
     onViewportClick (e) {
       if (this.isTap(e)) { this.unselectedHold() }
-    },
-
-    holdPath (hold) {
-      const points = this.holdPoints(hold)
-        .trim()
-        .split(/\s+/)
-        .map((p) => {
-          const [x, y] = p.split(',').map(Number)
-          return {
-            x,
-            y
-          }
-        })
-      return this.roundedPolygonPath(points, 10)
-    },
-
-    roundedPolygonPath (points, radius = 8) {
-      const n = points.length
-      let d = ''
-
-      for (let i = 0; i < n; i++) {
-        const p0 = points[(i - 1 + n) % n]
-        const p1 = points[i]
-        const p2 = points[(i + 1) % n]
-
-        const v1 = { x: p0.x - p1.x, y: p0.y - p1.y }
-        const v2 = { x: p2.x - p1.x, y: p2.y - p1.y }
-        const l1 = Math.hypot(v1.x, v1.y) || 1
-        const l2 = Math.hypot(v2.x, v2.y) || 1
-
-        const r = Math.min(radius, l1 / 2, l2 / 2)
-
-        const start = { x: p1.x + (v1.x / l1) * r, y: p1.y + (v1.y / l1) * r }
-        const end = { x: p1.x + (v2.x / l2) * r, y: p1.y + (v2.y / l2) * r }
-
-        d += (i === 0 ? 'M' : 'L') + `${start.x},${start.y} `
-        d += `Q${p1.x},${p1.y} ${end.x},${end.y} `
-      }
-      return d + 'Z'
     }
   }
 }

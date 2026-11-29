@@ -192,7 +192,8 @@ export default {
     followed: 'Followed',
     takeCapture: 'Take thumbnail',
     reset: 'Reset',
-    addToMyPublication: 'Add to my publication'
+    addToMyPublication: 'Add to my publication',
+    drawnHolds: 'Drawn holds'
   },
   colors: {
     noColor: 'All',
@@ -1093,7 +1094,6 @@ export default {
       searchRoute: 'Search route',
       sortRouteLabel: 'Sort routes',
       climberOpinion: "Climbers' opinion",
-      inMyLogbook: 'In my logbook',
       new: 'add a new route',
       gradeExample: 'example: 7a, 6c+, 5.10, B15, etc.',
       pitch: 'Pitch',
@@ -1113,6 +1113,9 @@ export default {
         name: 'By name',
         note: 'By note'
       }
+    },
+    myAscent: {
+      inMyLogBook: 'In my logbook'
     },
     protectionGrade: {
       title: "Can't see the grades?",
@@ -1187,6 +1190,9 @@ export default {
       newAscentsCount: 'One new ascent | %{count} new ascents',
       repetitionAscentsCount: 'One repetition | %{count} repetitions',
       youHaveAddedXAscents: 'You have added %{count} ascents to your logbook!'
+    },
+    ascentSprayWallRoute: {
+      ascentMadeOn: 'Climbed on %{date}'
     },
     ascentGymBulk: {
       addMyAscents: 'Fill in my ascents by:',
@@ -1668,7 +1674,8 @@ export default {
     },
     sprayWall: {
       studio: 'Spray Wall Studio',
-      draft: 'This spray wall is a draft'
+      draft: 'This spray wall is a draft',
+      archived: 'Archived wall spray'
     },
     sprayWallPipeline: {
       detectingHolds: 'Detecting holds...',
@@ -1684,6 +1691,7 @@ export default {
     },
     sprayWallRoute: {
       clickAroundHold: 'Click around a hold',
+      deactiveHolds: 'Some of the holds on this boulder have been removed',
       sorts: {
         opened_at: 'Sort by opening date',
         difficulty: 'Sort by difficulty',
@@ -2535,6 +2543,18 @@ export default {
       released_at: 'Released at',
       hardness_status: 'Difficulty appreciation'
     },
+    sprayWallRoute: {
+      foot_authorization: 'Specific rule for feet'
+    },
+    ascentSprayWallRoute: {
+      ascent_status: 'Ascent status',
+      grade: 'Grade',
+      level: 'Level',
+      comment: 'Public comment',
+      private_comment: 'Private comment',
+      climbing_type: 'Climbing type',
+      released_at: 'Released at'
+    },
     climbingSession: {
       description: 'Comment from my session'
     },
@@ -3100,6 +3120,12 @@ export default {
       u17: 'U17',
       u18: 'U18',
       u19: 'U19'
+    },
+    footAuthorizations: {
+      foot_imposed: 'Prescribed feet (hands are not feet)',
+      no_foot: 'No foot',
+      free_cachou: 'Small catches permitted (cachous)',
+      free_foot: 'Free-standing'
     },
     word: {
       name: 'Word',

@@ -15,14 +15,13 @@
 
 <script>
 import { DateHelpers } from '@/mixins/DateHelpers'
-import AscentGymRoute from '~/models/AscentGymRoute'
 
 export default {
   name: 'AscentGymRouteIcon',
   mixins: [DateHelpers],
   props: {
     ascent: {
-      type: AscentGymRoute,
+      type: Object,
       default: null
     }
   },

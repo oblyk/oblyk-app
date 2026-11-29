@@ -23,6 +23,10 @@
           Une fois la détéction finis, passer en revu les prises générées, corrigez-les, et ajoutez les manquantes.
         </p>
         <div class="text-center">
+          <outline-holds-ai-services-select-input
+            v-model="data.outline_holds_ai_service_id"
+            required
+          />
           <v-btn
             v-if="sprayWallHolds.length === 0"
             :loading="runningPipeline"
@@ -50,9 +54,11 @@
 <script>
 import { mdiCreation, mdiClose } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import OutlineHoldsAiServicesSelectInput from '~/components/forms/OutlineHoldsAiServicesSelectInput.vue'
 
 export default {
   name: 'SprayWallEditorPipelineDialog',
+  components: { OutlineHoldsAiServicesSelectInput },
   props: {
     sprayWall: {
       type: Object,
@@ -68,6 +74,9 @@ export default {
     return {
       pipelinesDialog: false,
       runningPipeline: false,
+      data: {
+        outline_holds_ai_service_id: null
+      },
 
       mdiCreation,
       mdiClose
@@ -83,7 +92,10 @@ export default {
       this.pipelinesDialog = true
       this.runningPipeline = true
       new OblykApi(this.$axios, this.$auth)
-        .post(`/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_pipelines`)
+        .post(
+          `/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_pipelines`,
+          { spray_wall_pipeline: this.data }
+        )
         .then(() => {
           this.pipelinesDialog = false
         })

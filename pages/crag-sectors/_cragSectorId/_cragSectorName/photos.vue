@@ -49,8 +49,7 @@
 
 <script>
 import { mdiImagePlus } from '@mdi/js'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
-import Video from '~/models/Video'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import PhotoGallery from '~/components/photos/PhotoGallery'
 import VideoCard from '~/components/videos/VideoCard'
@@ -151,13 +150,10 @@ export default {
   methods: {
     getVideos () {
       this.loadingVideos = true
-      new CragSectorApi(this.$axios, this.$auth)
-        .videos(this.cragSector.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crag_sectors/${this.cragSector.id}/videos`)
         .then((resp) => {
-          this.videos = []
-          for (const video of resp.data) {
-            this.videos.push(new Video({ attributes: video }))
-          }
+          this.videos = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'video')

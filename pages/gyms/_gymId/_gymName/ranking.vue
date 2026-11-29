@@ -405,22 +405,28 @@ export default {
       return dates
     },
 
+    gymLevels () {
+      const levels = {}
+      for (const level in this.gym?.levels) {
+        if (this.gym.levels[level].enabled && this.gym.levels[level].climbing_type !== 'spray_wall') {
+          levels[level] = this.gym.levels[level]
+        }
+      }
+      return levels
+    },
+
     climbingTypes () {
       const types = [{ text: this.$t('common.allTypes'), value: 'all' }]
-      for (const level in this.gym?.levels) {
-        if (this.gym.levels[level].enabled) {
-          types.push({ text: this.$t(`models.climbs.${this.gym.levels[level].climbing_type}`), value: this.gym.levels[level].climbing_type })
-        }
+      for (const level in this.gymLevels) {
+        types.push({ text: this.$t(`models.climbs.${this.gymLevels[level].climbing_type}`), value: this.gymLevels[level].climbing_type })
       }
       return types
     },
 
     climbingTabs () {
       const types = []
-      for (const level in this.gym?.levels) {
-        if (this.gym.levels[level].enabled) {
-          types.push({ text: this.$t(`models.climbs.${this.gym.levels[level].climbing_type}`), value: this.gym.levels[level].climbing_type })
-        }
+      for (const level in this.gymLevels) {
+        types.push({ text: this.$t(`models.climbs.${this.gymLevels[level].climbing_type}`), value: this.gymLevels[level].climbing_type })
       }
       return types
     }

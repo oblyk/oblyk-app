@@ -51,9 +51,8 @@
 <script>
 import { mdiVideo, mdiVideoPlus } from '@mdi/js'
 import Spinner from '@/components/layouts/Spiner'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
 import VideoCard from '@/components/videos/VideoCard'
-import Video from '@/models/Video'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'CragRouteVideos',
@@ -92,13 +91,10 @@ export default {
   methods: {
     getVideos () {
       this.loadingVideos = true
-      new CragRouteApi(this.$axios, this.$auth)
-        .videos(this.cragRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crag_routes/${this.cragRoute.id}/videos`)
         .then((resp) => {
-          this.videos = []
-          for (const video of resp.data) {
-            this.videos.push(new Video({ attributes: video }))
-          }
+          this.videos = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'cragRoute')

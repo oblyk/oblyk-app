@@ -19,8 +19,16 @@
           class="rounded pa-2 mb-4"
         >
           <gym-route-list-item
+            v-if="video.viewable_type === 'GymRoute'"
             :gym-route="gymRouteToObject(video.viewable)"
             :click-callback="getGymRoute"
+            class="mb-1 border pl-1"
+          />
+          <spray-wall-route-item
+            v-if="video.viewable_type === 'SprayWallRoute'"
+            :spray-wall="video.viewable.spray_wall"
+            :spray-wall-route="video.viewable"
+            :click-callback="getSprayWallRoute"
             class="mb-1 border pl-1"
           />
           <video-card
@@ -65,17 +73,22 @@
 
       <!-- Popup for gym route -->
       <down-to-close-dialog
-        ref="GymRouteDialog"
-        v-model="gymRouteDialog"
+        ref="RouteDialog"
+        v-model="routeDialog"
         padding-x="px-2"
-        :close-callback="closeGymRouteModal"
+        :close-callback="closeRouteModal"
         wait-signal
         environment="indoor"
       >
         <gym-route-info
           v-if="!loadingGymRoute && gymRoute"
-          :close-callback="closeGymRouteModal"
+          :close-callback="closeRouteModal"
           :gym-route="gymRoute"
+          :gym="gym"
+        />
+        <spray-wall-route-info
+          v-if="!loadingSprayWallRoute && sprayWallRoute"
+          :spray-wall-route="sprayWallRoute"
           :gym="gym"
         />
       </down-to-close-dialog>
@@ -88,21 +101,21 @@ import { mdiMovieOpen } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import GymApi from '~/services/oblyk-api/GymApi'
 import GymRoute from '~/models/GymRoute'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
-import GymAdministratorApi from '~/services/oblyk-api/GymAdministratorApi'
-import Video from '~/models/Video'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
 import VideoCard from '~/components/videos/VideoCard'
-import VideoApi from '~/services/oblyk-api/VideoApi'
+import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
+import SprayWallRouteInfo from '~/components/sprayWallRoutes/SprayWallRouteInfo'
 
 export default {
   components: {
+    SprayWallRouteInfo,
+    SprayWallRouteItem,
     VideoCard,
     GymRouteInfo,
     DownToCloseDialog,
@@ -118,9 +131,11 @@ export default {
     return {
       loadingVideos: true,
       videos: [],
-      gymRouteDialog: false,
+      routeDialog: false,
       loadingGymRoute: true,
       gymRoute: null,
+      loadingSprayWallRoute: false,
+      sprayWallRoute: null,
       iMSubscribe: false,
       loadingUpdateSubscribe: false,
 
@@ -175,14 +190,14 @@ export default {
   methods: {
     getVideos () {
       this.moreIsBeingLoaded()
-      new GymApi(this.$axios, this.$auth)
-        .videos(this.$route.params.gymId, this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/videos`, { page: this.page })
         .then((resp) => {
-          this.videos = []
-          for (const video of resp.data) {
-            this.videos.push(new Video({ attributes: video }))
-          }
+          this.videos = resp.data
           this.successLoadingMore(resp)
+        })
+        .catch(() => {
+          this.failureToLoadingMore()
         })
         .finally(() => {
           this.loadingVideos = false
@@ -194,28 +209,46 @@ export default {
       return new GymRoute({ attributes: route })
     },
 
-    closeGymRouteModal () {
-      this.gymRouteDialog = false
+    closeRouteModal () {
+      this.routeDialog = false
+      this.loadingGymRoute = true
+      this.gymRoute = null
+      this.loadingSprayWallRoute = true
+      this.sprayWallRoute = null
     },
 
     getGymRoute (route) {
       this.loadingGymRoute = true
-      this.gymRouteDialog = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(this.gym.id, route.gym_space.id, route.id)
+      this.routeDialog = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = new GymRoute({ attributes: resp.data })
-          this.$refs.GymRouteDialog?.signal()
+          this.$refs.RouteDialog?.signal()
         })
         .finally(() => {
           this.loadingGymRoute = false
         })
     },
 
+    getSprayWallRoute (route) {
+      this.loadingSprayWallRoute = true
+      this.routeDialog = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/spray_walls/${route.spray_wall.id}/spray_wall_routes/${route.id}`)
+        .then((resp) => {
+          this.sprayWallRoute = resp.data
+          this.$refs.RouteDialog?.signal()
+        })
+        .finally(() => {
+          this.loadingSprayWallRoute = false
+        })
+    },
+
     updateLastReadVideo () {
       setTimeout(() => {
-        new GymAdministratorApi(this.$axios, this.$auth)
-          .updateFeedLastRead(this.$route.params.gymId, 'video')
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_administrators/update_feed_last_read`, { feed_type: 'video' })
           .then(() => {
             this.$auth.fetchUser()
           })
@@ -232,12 +265,11 @@ export default {
       const gymId = parseInt(this.$route.params.gymId)
       const administeredGym = this.$auth.user.gym_roles.find(administeredGym => administeredGym.gym_id === gymId)
       this.loadingUpdateSubscribe = true
-      new GymAdministratorApi(this.$axios, this.$auth)
-        .update({
-          gym_id: gymId,
-          id: administeredGym.id,
-          subscribe_to_video_feed: this.iMSubscribe
-        })
+      new OblykApi(this.$axios, this.$auth)
+        .put(
+          `/gyms/${gymId}/gym_administrators/${administeredGym.id}`,
+          { gym_administrator: { subscribe_to_video_feed: this.iMSubscribe } }
+        )
         .then(() => {
           this.$auth.fetchUser()
         })
@@ -249,8 +281,8 @@ export default {
     deleteVideo (video) {
       this.loadingVideos = true
       if (confirm(this.$t('common.areYouSurDeleteVideo'))) {
-        new VideoApi(this.$axios, this.$auth)
-          .moderateByGymAdministrator(video.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/videos/${video.id}/moderate_by_gym_administrator`)
           .then(() => {
             this.page = 1
             this.getVideos()

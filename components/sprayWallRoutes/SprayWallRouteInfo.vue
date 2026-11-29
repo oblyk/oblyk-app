@@ -55,6 +55,16 @@
       </div>
     </div>
 
+    <v-alert
+      v-if="sprayWallRoute.inactive_holds_count > 0"
+      color="red"
+      text
+      :icon="mdiCancel"
+      class="mt-2 mb-0"
+    >
+      {{ $t('components.sprayWallRoute.deactiveHolds') }}
+    </v-alert>
+
     <!-- TABS -->
     <v-tabs
       v-model="tab"
@@ -68,7 +78,7 @@
         <v-badge
           :value="sprayWallRoute.all_comments_count > 0"
           :content="sprayWallRoute.all_comments_count"
-          color="#743ad5"
+          color="deep-purple accent-4"
         >
           {{ $t('common.comments') }}
         </v-badge>
@@ -77,6 +87,7 @@
         <v-badge
           :value="sprayWallRoute.videos_count > 0"
           :content="sprayWallRoute.videos_count"
+          color="deep-purple accent-4"
         >
           {{ $t('common.videos') }}
         </v-badge>
@@ -93,6 +104,28 @@
         >
           <markdown-text :text="sprayWallRoute.comment" />
         </div>
+
+        <!-- ADD TO MY LOGBOOK / IN MY LOGBOOK -->
+        <client-only>
+          <div
+            v-if="$auth.loggedIn"
+            class="border rounded pa-2 mt-2"
+          >
+            <spray-wall-route-ascent :spray-wall-route="sprayWallRoute" />
+            <div class="text-right">
+              <like-btn
+                class="vertical-align-bottom"
+                :likeable-id="sprayWallRoute.id"
+                likeable-type="SprayWallRoute"
+                :small="false"
+              />
+              <add-spray-wall-route-ascent-btn
+                :spray-wall-route="sprayWallRoute"
+              />
+            </div>
+          </div>
+          <gym-create-your-account v-else />
+        </client-only>
 
         <v-row
           v-if="(sprayWallRoute.likes_count && sprayWallRoute.likes_count > 0) || (sprayWallRoute.ascents_count || 0 > 0)"
@@ -127,6 +160,20 @@
           class="mb-2"
           no-gutters
         >
+          <!-- Foot rules -->
+          <v-col
+            v-if="sprayWallRoute.foot_authorization"
+            cols="6"
+            class="my-1"
+          >
+            <description-line
+              :icon="mdiFootPrint"
+              :item-title="$t('models.sprayWallRoute.foot_authorization')"
+              :item-value="$t(`models.footAuthorizations.${sprayWallRoute.foot_authorization}`)"
+              class="rounded-sm py-1"
+            />
+          </v-col>
+
           <v-col
             cols="6"
             class="my-1"
@@ -151,7 +198,7 @@
               class="rounded-sm py-1"
             >
               <template #content>
-                <gym-route-sub-level-scale :gym-route="sprayWallRoute" />
+                <sub-level-scale :sub-level-max="sprayWallRoute.sub_level_max" :sub-level="sprayWallRoute.sub_level" />
               </template>
             </description-line>
           </v-col>
@@ -233,20 +280,51 @@
 
       <!-- Comments -->
       <v-tab-item class="pb-3" style="min-height: 500px">
-        <p class="text-center mt-10 text--disabled">
-          Work in progress
-        </p>
+        <div v-intersect="loadCommentsList">
+          <comment-list
+            v-if="commentList"
+            commentable-type="SprayWallRoute"
+            :commentable-id="sprayWallRoute.id"
+            :spray-wall-route-options="{ gymId: gym.id, sprayWallId: sprayWallRoute.spray_wall.id, sprayWallRouteId: sprayWallRoute.id }"
+            :comments-count="sprayWallRoute.all_comments_count"
+          />
+          <p
+            v-else
+            class="text-center text--disabled my-5"
+          >
+            {{ $t('common.loadingCommentModule') }}
+          </p>
+        </div>
       </v-tab-item>
 
       <!-- Videos -->
       <v-tab-item class="pb-3" style="min-height: 500px">
-        <p class="text-center mt-10 text--disabled">
-          Work in progress
-        </p>
+        <div v-intersect="loadVideosList">
+          <gym-routes-video-list
+            v-if="videoList"
+            :gym="gym"
+            viewable-type="SprayWallRoute"
+            :viewable-id="sprayWallRoute.id"
+          />
+          <p
+            v-else
+            class="text-center text--disabled my-5"
+          >
+            {{ $t('common.loadingVideoModule') }}
+          </p>
+        </div>
       </v-tab-item>
     </v-tabs-items>
+
+    <!-- Gym Route Ascents-->
+    <ascents-dialog
+      ref="sprayWallRouteRouteAscents"
+      :spray-wall-route="sprayWallRoute"
+      :gym="gym"
+    />
   </div>
 </template>
+
 <script>
 import {
   mdiHeart,
@@ -256,7 +334,9 @@ import {
   mdiPound,
   mdiArrowLeft,
   mdiArrowRight,
-  mdiGauge
+  mdiGauge,
+  mdiFootPrint,
+  mdiCancel
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -266,14 +346,29 @@ import GymRouteGradeAndPoint from '~/components/gymRoutes/partial/GymRouteGradeA
 import GymRouteSubLevel from '~/components/gymRoutes/GymRouteSubLevel'
 import MarkdownText from '~/components/ui/MarkdownText'
 import DescriptionLine from '~/components/ui/DescriptionLine'
-import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
 import SprayWallRouteClimbingStyles from '~/components/sprayWallRoutes/SprayWallRouteClimbingStyles'
+import AddSprayWallRouteAscentBtn from '~/components/ascentSprayWallRoutes/AddSprayWallRouteAscentBtn'
+import SprayWallRouteAscent from '~/components/sprayWallRoutes/SprayWallRouteAscents'
+import LikeBtn from '~/components/forms/LikeBtn'
+import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
+import SubLevelScale from '~/components/ui/SubLevelScale'
+import AscentsDialog from '~/components/gyms/AscentsDialog'
+
+const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
+const CommentList = () => import('@/components/comments/CommentList')
 
 export default {
   name: 'SprayWallRouteInfo',
   components: {
+    AscentsDialog,
+    GymRoutesVideoList,
+    CommentList,
+    SubLevelScale,
+    GymCreateYourAccount,
+    LikeBtn,
+    SprayWallRouteAscent,
+    AddSprayWallRouteAscentBtn,
     SprayWallRouteClimbingStyles,
-    GymRouteSubLevelScale,
     DescriptionLine,
     MarkdownText,
     GymRouteSubLevel,
@@ -300,6 +395,8 @@ export default {
   data () {
     return {
       tab: 0,
+      commentList: false,
+      videoList: false,
 
       mdiHeart,
       mdiCheckAll,
@@ -308,7 +405,9 @@ export default {
       mdiPound,
       mdiArrowLeft,
       mdiArrowRight,
-      mdiGauge
+      mdiGauge,
+      mdiFootPrint,
+      mdiCancel
     }
   },
 
@@ -321,7 +420,19 @@ export default {
 
   methods: {
     openSprayWallRouteAscents () {
-      // TODO
+      this.$refs.sprayWallRouteRouteAscents.open()
+    },
+
+    loadCommentsList (entries, observer) {
+      if (entries[0].isIntersecting) {
+        this.commentList = true
+      }
+    },
+
+    loadVideosList (entries, observer) {
+      if (entries[0].isIntersecting) {
+        this.videoList = true
+      }
     },
 
     pushStyleFilter (filter) {

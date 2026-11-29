@@ -104,6 +104,10 @@ export default {
       type: Object,
       default: null
     },
+    sprayWallRouteOptions: {
+      type: Object,
+      default: null
+    },
     commentsCount: {
       type: Number,
       default: null
@@ -133,9 +137,14 @@ export default {
     getComments () {
       this.loadingComments = true
       this.commentFormDialog = false
-      const promise = this.gymRouteOptions
-        ? new OblykApi(this.$axios, this.$auth).get(`/gyms/${this.gymRouteOptions.gymId}/gym_routes/${this.gymRouteOptions.gymRouteId}/comments`)
-        : new OblykApi(this.$axios, this.$auth).get('/comments', { commentable_type: this.commentableType, commentable_id: this.commentableId })
+      let promise = null
+      if (this.gymRouteOptions) {
+        promise = new OblykApi(this.$axios, this.$auth).get(`/gyms/${this.gymRouteOptions.gymId}/gym_routes/${this.gymRouteOptions.gymRouteId}/comments`)
+      } else if (this.sprayWallRouteOptions) {
+        promise = new OblykApi(this.$axios, this.$auth).get(`/gyms/${this.sprayWallRouteOptions.gymId}/spray_walls/${this.sprayWallRouteOptions.sprayWallId}/spray_wall_routes/${this.sprayWallRouteOptions.sprayWallRouteId}/comments`)
+      } else {
+        promise = new OblykApi(this.$axios, this.$auth).get('/comments', { commentable_type: this.commentableType, commentable_id: this.commentableId })
+      }
 
       promise
         .then((resp) => {

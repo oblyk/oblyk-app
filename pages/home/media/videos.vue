@@ -33,11 +33,10 @@
 
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import Video from '~/models/Video'
-import Spinner from '~/components/layouts/Spiner.vue'
-import VideoCard from '~/components/videos/VideoCard.vue'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
-import LoadingMore from '~/components/layouts/LoadingMore.vue'
+import Spinner from '~/components/layouts/Spiner'
+import VideoCard from '~/components/videos/VideoCard'
+import LoadingMore from '~/components/layouts/LoadingMore'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { LoadingMore, VideoCard, Spinner },
@@ -81,11 +80,11 @@ export default {
   methods: {
     getVideos () {
       this.moreIsBeingLoaded()
-      new CurrentUserApi(this.$axios, this.$auth)
-        .videos(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/videos', { page: this.page })
         .then((resp) => {
           for (const video of resp.data) {
-            this.videos.push(new Video({ attributes: video }))
+            this.videos.push(video)
           }
           this.successLoadingMore(resp)
         })

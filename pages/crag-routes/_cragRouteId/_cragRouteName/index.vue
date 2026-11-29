@@ -34,7 +34,7 @@
               <v-icon left>
                 {{ mdiCheckAll }}
               </v-icon>
-              {{ $t('components.cragRoute.inMyLogbook') }}
+              {{ $t('components.myAscent.inMyLogbook') }}
             </p>
             <crag-route-ascent :crag-route="cragRoute" />
           </v-container>

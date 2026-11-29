@@ -27,9 +27,9 @@
           :key="`polygon-hold-${holdIndex}`"
           :ref="`polygon-hold-${hold.id}`"
           :fill-opacity="0.2"
-          :fill-color="hold.id === selectedHold?.id ? '#3388ff' : 'rgb(255, 255, 255)'"
+          :fill-color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           class-name="spray-wall-hold-polygon"
-          :color="hold.id === selectedHold?.id ? '#3388ff' : 'rgb(255, 255, 255)'"
+          :color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           :weight="3"
           :lat-lngs="pointsToLatLngs(hold.points)"
           @click="selectHold(hold)"
@@ -158,12 +158,25 @@
           </v-icon>
         </v-btn>
         <v-btn
+          v-if="selectedHold.active"
           icon
           :loading="deletingHold"
+          :title="selectedHold.spray_wall_route_holds_count === 0 ? 'Supprimer la prise' : 'Désactiver la prise'"
           @click="deleteHold"
         >
           <v-icon size="20" color="red">
-            {{ mdiTrashCan }}
+            {{ selectedHold.spray_wall_route_holds_count === 0 ? mdiTrashCan : mdiCancel }}
+          </v-icon>
+        </v-btn>
+        <v-btn
+          v-if="!selectedHold.active"
+          icon
+          title="Réactiver la prise"
+          :loading="activatingHold"
+          @click="activateHold"
+        >
+          <v-icon size="20" color="red">
+            {{ mdiChevronUpCircleOutline }}
           </v-icon>
         </v-btn>
         <v-btn
@@ -280,7 +293,9 @@ import {
   mdiClose,
   mdiCircleOpacity,
   mdiHandBackRight,
-  mdiHandBackRightOff
+  mdiHandBackRightOff,
+  mdiCancel,
+  mdiChevronUpCircleOutline
 } from '@mdi/js'
 import { CRS, point } from 'leaflet'
 import { LImageOverlay } from 'vue2-leaflet'
@@ -338,6 +353,7 @@ export default {
       savingHold: false,
       selectedHold: null,
       deletingHold: false,
+      activatingHold: false,
       runningPipeline: false,
       holdMasked: false,
       enableMouseDrag: true,
@@ -354,7 +370,9 @@ export default {
       mdiHelp,
       mdiClose,
       oblykAddHold,
-      mdiCircleOpacity
+      mdiCircleOpacity,
+      mdiCancel,
+      mdiChevronUpCircleOutline
     }
   },
 
@@ -464,6 +482,14 @@ export default {
       this.addingMode = false
       this.editingMode = false
       this.enableMouseDrag = true
+    },
+
+    holdColor (hold) {
+      if (hold.active) {
+        return 'rgb(255, 255, 255)'
+      } else {
+        return 'rgb(255, 0, 0)'
+      }
     },
 
     selectHold (hold) {
@@ -621,6 +647,26 @@ export default {
         })
         .finally(() => {
           this.deletingHold = false
+        })
+    },
+
+    activateHold () {
+      if (this.selectedHold === null) {
+        return false
+      }
+      this.activatingHold = true
+      new OblykApi(this.$axios, this.$auth)
+        .put(
+          `/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds/${this.selectedHold.id}`,
+          {
+            active: true
+          }
+        )
+        .then(() => {
+          this.selectedHold = null
+        })
+        .finally(() => {
+          this.activatingHold = false
         })
     },
 

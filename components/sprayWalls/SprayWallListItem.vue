@@ -1,8 +1,9 @@
 <template>
   <v-list-item
     three-line
-    :to="sprayWall.app_path"
-    class="border rounded pl-0"
+    :to="admin ? sprayWall.admin_app_path : sprayWall.app_path"
+    class="rounded pl-0"
+    :class="bordered ? 'border' : null"
   >
     <v-list-item-avatar
       tile
@@ -17,14 +18,37 @@
       />
     </v-list-item-avatar>
     <v-list-item-content class="py-0 align-self-center">
-      <v-list-item-title>
-        <v-icon color="primary" class="mr-1 mb-1">
+      <v-list-item-title :class="archived ? 'text--disabled' : ''">
+        <v-icon
+          :color="archived ? null : 'primary'"
+          class="mr-1 mb-1"
+        >
           {{ oblykSprayWall }}
         </v-icon>
         {{ sprayWall.name || 'Spray Wall' }}
       </v-list-item-title>
       <v-list-item-subtitle>
-        {{ sprayWall.spray_wall_routes_count }} blocs
+        <v-chip
+          v-if="archived"
+          x-small
+          class="font-weight-medium px-2"
+        >
+          Archivé
+        </v-chip>
+        <v-chip
+          v-if="sprayWall.draft"
+          x-small
+          class="font-weight-medium px-2"
+          color="warning"
+        >
+          Brouillon
+        </v-chip>
+        <span v-if="admin">
+          {{ sprayWall.spray_wall_holds_count }} prises,
+        </span>
+        <span>
+          {{ sprayWall.spray_wall_routes_count }} blocs
+        </span>
       </v-list-item-subtitle>
       <v-list-item-subtitle>
         {{ sprayWall.spray_wall_routes_count }} ouvreurs
@@ -44,12 +68,26 @@ export default {
     sprayWall: {
       type: Object,
       required: true
+    },
+    admin: {
+      type: Boolean,
+      default: false
+    },
+    bordered: {
+      type: Boolean,
+      default: false
     }
   },
 
   data () {
     return {
       oblykSprayWall
+    }
+  },
+
+  computed: {
+    archived () {
+      return this.sprayWall.archived_at !== null
     }
   }
 }

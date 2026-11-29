@@ -192,7 +192,8 @@ export default {
     followed: 'Suivie',
     takeCapture: 'Faire la miniature',
     reset: 'Reset',
-    addToMyPublication: 'Ajouter à ma publication'
+    addToMyPublication: 'Ajouter à ma publication',
+    drawnHolds: 'Tracer les prises'
   },
   colors: {
     noColor: 'Toutes',
@@ -1095,7 +1096,6 @@ export default {
       searchRoute: 'Chercher une voie',
       sortRouteLabel: 'Trier les voies',
       climberOpinion: "L'avis des grimpeur·euse·s",
-      inMyLogbook: 'Dans mon carnet',
       new: 'Ajouter une nouvelle ligne',
       gradeExample: 'exemple: 7a, 6c+, 5.10, B15, etc.',
       pitch: 'Longueur',
@@ -1115,6 +1115,9 @@ export default {
         name: 'Par nom',
         note: 'Par note'
       }
+    },
+    myAscent: {
+      inMyLogBook: 'Dans mon carnet'
     },
     protectionGrade: {
       title: 'Vous ne voyez pas les cotations ?',
@@ -1189,6 +1192,9 @@ export default {
       newAscentsCount: 'Une nouvelle croix | %{count} nouvelles croix',
       repetitionAscentsCount: 'Une répétition | %{count} répétitions',
       youHaveAddedXAscents: 'Tu as ajouté %{count} croix à ton carnet !'
+    },
+    ascentSprayWallRoute: {
+      ascentMadeOn: 'Croix faite le %{date}'
     },
     ascentGymBulk: {
       addMyAscents: 'Renseigner mes croix par :',
@@ -1670,7 +1676,8 @@ export default {
     },
     sprayWall: {
       studio: 'Spray Wall Studio',
-      draft: 'Ce spray wall est en brouillon'
+      draft: 'Ce spray wall est en brouillon',
+      archived: 'Spray wall archivé'
     },
     sprayWallPipeline: {
       detectingHolds: 'Détéction des prises...',
@@ -1686,6 +1693,7 @@ export default {
     },
     sprayWallRoute: {
       clickAroundHold: "Cliquez autour d'une prise",
+      deactiveHolds: 'Certaines prises de ce bloc ont été démontées',
       sorts: {
         opened_at: "Trier par date d'ouverture",
         difficulty: 'Trier par difficulté',
@@ -2538,6 +2546,18 @@ export default {
       released_at: 'Réalisé le',
       hardness_status: 'Appréciation de la difficulté'
     },
+    sprayWallRoute: {
+      foot_authorization: 'Règle spécifique pour les pieds'
+    },
+    ascentSprayWallRoute: {
+      ascent_status: "Statut de l'ascension",
+      grade: 'Cotation',
+      level: 'Niveau',
+      comment: 'Commentaire public',
+      private_comment: 'Commentaire privé',
+      climbing_type: "Type d'escalade",
+      released_at: 'Réalisé le'
+    },
     climbingSession: {
       description: 'Commentaire de ma session'
     },
@@ -3116,6 +3136,12 @@ export default {
       u17: 'U17',
       u18: 'U18',
       u19: 'U19'
+    },
+    footAuthorizations: {
+      foot_imposed: 'Pieds imposés (les mains ne sont pas des pieds)',
+      no_foot: 'No foot',
+      free_cachou: 'Petites prises autorisés (les cachous)',
+      free_foot: 'Pied libre'
     },
     word: {
       name: 'Mot',

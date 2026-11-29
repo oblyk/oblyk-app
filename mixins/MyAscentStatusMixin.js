@@ -26,7 +26,6 @@ const MDMyAscentRopingStatusAttributes = {
 export const MyAscentStatusMixin = {
   data () {
     return {
-      MD_myAscents: this.gymRoute?.my_ascents,
       MD_myAscentStatus: null,
       MD_myAscentRopingStatus: null,
       MD_myAscentRepetitionCount: 0,
@@ -42,9 +41,30 @@ export const MyAscentStatusMixin = {
   },
 
   computed: {
-    MC_storeAscents () {
+    MC_route () {
+      return this.gymRoute || this.sprayWallRoute || null
+    },
+
+    MD_myAscents () {
+      if (!this.MC_route) { return null }
+
+      const storeAscents = this.MC_storeAscents
+      return storeAscents?.[this.MC_route.id] ?? this.MC_route.my_ascents
+    },
+
+    MD_ascentsStore () {
       if (this.gymRoute) {
-        return this.$store.getters['ascentsPusher/gymRoutesAscents']
+        return 'ascentsPusher/gymRoutesAscents'
+      } else if (this.sprayWallRoute) {
+        return 'ascentsPusher/sprayWallRoutesAscents'
+      } else {
+        return null
+      }
+    },
+
+    MC_storeAscents () {
+      if (this.gymRoute || this.sprayWallRoute) {
+        return this.$store.getters[this.MD_ascentsStore]
       } else {
         return null
       }
@@ -52,13 +72,9 @@ export const MyAscentStatusMixin = {
   },
 
   watch: {
-    MC_storeAscents: {
+    MD_myAscents: {
       handler () {
-        const storeAscents = this.$store.getters['ascentsPusher/gymRoutesAscents']
-        if (storeAscents && storeAscents[this.gymRoute.id]) {
-          this.MD_myAscents = storeAscents[this.gymRoute.id]
-          this.MM_setAscentAttributes()
-        }
+        this.MM_setAscentAttributes()
       },
       deep: true
     }
