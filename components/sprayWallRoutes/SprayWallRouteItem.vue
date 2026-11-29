@@ -220,7 +220,7 @@ export default {
       if (this.clickCallback) {
         this.clickCallback(this.sprayWallRoute)
       } else if (this.absolutePath) {
-        this.$router.replace({ path: this.sprayWallRoute.app_path, query })
+        this.$router.push({ path: this.sprayWallRoute.spray_wall.app_path, query: { spray_wall_route: this.sprayWallRoute.id } })
       } else {
         this.$router.replace({ path: this.$route.path, query })
       }

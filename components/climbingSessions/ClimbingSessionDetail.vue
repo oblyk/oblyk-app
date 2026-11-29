@@ -87,6 +87,29 @@
           :edit-callback="getClimbingSession"
         />
       </div>
+
+      <!-- Spray Wall route ascents -->
+      <div
+        v-for="(ascent, sprayWallAscentIndex) in sessionDetail.spray_wall_route_ascents"
+        :key="`spray-wall-ascent-route-index-${sprayWallAscentIndex}`"
+        class="mb-1"
+      >
+        <v-sheet
+          rounded
+          class="border"
+        >
+          <spray-wall-route-item
+            :spray-wall="ascent.spray_wall_route.spray_wall"
+            :spray-wall-route="ascent.spray_wall_route"
+            absolute-path
+          />
+          <markdown-text
+            v-if="ascent.comment"
+            :text="ascent.comment"
+            class="px-3 mt-2"
+          />
+        </v-sheet>
+      </div>
     </div>
 
     <!-- Crags and Gyms -->
@@ -151,14 +174,14 @@
 <script>
 import { mdiAccountMultiple, mdiMapMarker, mdiCheckAll, mdiText } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
-import UserSmallCard from '~/components/users/UserSmallCard.vue'
-import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem.vue'
-import CragSmallCard from '~/components/crags/CragSmallCard.vue'
-import MarkdownText from '~/components/ui/MarkdownText.vue'
-import AscentGymRouteLine from '~/components/ascentGymRoutes/AscentGymRouteLine.vue'
-import EditClimbingSessionBtn from '~/components/climbingSessions/EditClimbingSessionBtn.vue'
-import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine.vue'
+import GymSmallCard from '~/components/gyms/GymSmallCard'
+import UserSmallCard from '~/components/users/UserSmallCard'
+import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
+import CragSmallCard from '~/components/crags/CragSmallCard'
+import MarkdownText from '~/components/ui/MarkdownText'
+import AscentGymRouteLine from '~/components/ascentGymRoutes/AscentGymRouteLine'
+import EditClimbingSessionBtn from '~/components/climbingSessions/EditClimbingSessionBtn'
+import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 import Crag from '~/models/Crag'
 import Gym from '~/models/Gym'
 import User from '~/models/User'
@@ -166,11 +189,13 @@ import AscentCragRoute from '~/models/AscentCragRoute'
 import AscentGymRoute from '~/models/AscentGymRoute'
 import ClimbingSessionApi from '~/services/oblyk-api/ClimbingSessionApi'
 import ClimbingSession from '~/models/ClimbingSession'
+import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
 
 export default {
   name: 'ClimbingSessionDetail',
   components: {
+    SprayWallRouteItem,
     CragRouteDrawer,
     CragRouteSmallLine,
     EditClimbingSessionBtn,
