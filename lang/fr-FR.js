@@ -38,6 +38,7 @@ export default {
     addFilters: 'Ajouter des filtres',
     deleteFilters: 'Supprimer les filtres',
     suggestAProblem: 'Proposer un bloc',
+    suggestAVariant: 'Proposer une variante',
     createMyAccount: 'Créer mon compte',
     createFreeAccount: 'Créer mon compte gratuit',
     changeBanner: 'Changer le bandeau',
@@ -193,7 +194,8 @@ export default {
     takeCapture: 'Faire la miniature',
     reset: 'Reset',
     addToMyPublication: 'Ajouter à ma publication',
-    drawnHolds: 'Tracer les prises'
+    drawnHolds: 'Tracer les prises',
+    hideVariants: 'Masquer les variantes'
   },
   colors: {
     noColor: 'Toutes',
@@ -243,6 +245,8 @@ export default {
     moreInformationShort: "Plus d'info",
     comments: 'Commentaires',
     videos: 'vidéos',
+    variants: 'Variantes',
+    hiddenVariants: 'Variantes masquées',
     commentsCount: 'Commentaire | Un commentaire | %{count} commentaires',
     videosCount: 'Vidéo | Une vidéo | %{count} vidéos',
     loading: 'Chargement…',
@@ -257,6 +261,7 @@ export default {
     period: 'Période',
     number: 'nombre',
     advancedOptions: 'Options avancées',
+    options: 'Options',
     documentation: 'Documentation',
     seeDocumentation: 'Consultez la documentation pour en connaître davantage :',
     whatDoYouWantToDo: 'Que voulez-vous faire ?',
@@ -838,7 +843,8 @@ export default {
         new_article: 'Nouvel article ! %{name}',
         new_like: '%{name} aime votre %{type}',
         new_reply: "%{name} a répondu à l'un de vos commentaires",
-        new_publication: 'Nouvelle publication de %{name}'
+        new_publication: 'Nouvelle publication de %{name}',
+        new_spray_wall_route_variant: "%{name} à créé une variante d'un de vos blocs"
       }
     },
     country: {

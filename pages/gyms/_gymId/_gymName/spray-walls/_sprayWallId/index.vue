@@ -101,6 +101,7 @@
         :gym="gym"
         :spray-wall-route="sprayWallRoute"
         :push-filter-callback="pushSprayWallRoutesFilter"
+        :reload-routes-callback="reloadSprayWallRoutes"
       />
     </down-to-close-dialog>
   </div>
@@ -257,6 +258,10 @@ export default {
       if (!filters.some(filter => filter.type === 'spray_wall_hold')) {
         this.$refs.sprayWallRouteViewer.unselectedHold()
       }
+    },
+
+    reloadSprayWallRoutes () {
+      this.$refs.sprayWallRoutesList.reloadRoutes()
     }
   }
 }

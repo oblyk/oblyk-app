@@ -163,7 +163,8 @@
           <!-- Foot rules -->
           <v-col
             v-if="sprayWallRoute.foot_authorization"
-            cols="6"
+            cols="12"
+            md="6"
             class="my-1"
           >
             <description-line
@@ -202,48 +203,33 @@
               </template>
             </description-line>
           </v-col>
-        </v-row>
 
-        <!-- Difficulty appreciation -->
-        <description-line
-          v-if="sprayWallRoute.votes && sprayWallRoute.votes.difficulty_appreciations"
-          :icon="mdiGauge"
-          :item-title="$t('models.gymRoute.difficulty_appreciation')"
-          class="rounded-sm py-1"
-        >
-          <template #content>
-            <v-chip
-              v-if="sprayWallRoute.votes.difficulty_appreciations.easy_for_the_grade"
-              outlined
-              :title="$t('models.hardnessStatus.easy_for_the_grade')"
+          <!-- Variantes count -->
+          <v-col
+            v-if="sprayWallRoute.spray_wall_route_variants_count > 0"
+            cols="6"
+            class="my-1"
+          >
+            <description-line
+              :icon="mdiArrowRightTopBold"
+              :item-title="$t('common.variants')"
+              class="rounded-sm pb-2 pt-1"
             >
-              😎 {{ sprayWallRoute.votes.difficulty_appreciations.easy_for_the_grade.count }}
-            </v-chip>
-            <v-chip
-              v-if="sprayWallRoute.votes.difficulty_appreciations.this_grade_is_accurate"
-              outlined
-              :title="$t('models.hardnessStatus.this_grade_is_accurate')"
-            >
-              👌 {{ sprayWallRoute.votes.difficulty_appreciations.this_grade_is_accurate.count }}
-            </v-chip>
-            <v-chip
-              v-if="sprayWallRoute.votes.difficulty_appreciations.sandbagged"
-              outlined
-              :title="$t('models.hardnessStatus.sandbagged')"
-            >
-              {{ sprayWallRoute.votes.difficulty_appreciations.sandbagged.count }}
-            </v-chip>
-            <v-icon
-              class="vertical-align-sub"
-              left
-              right
-              small
-            >
-              {{ mdiArrowRight }}
-            </v-icon>
-            {{ $t(`components.difficulty.${difficultyAppreciationStatus}`) }}
-          </template>
-        </description-line>
+              <template #content>
+                <v-chip @click="openSprayWallRouteVariantes">
+                  <v-avatar
+                    color="deep-purple accent-4 white--text"
+                    class="font-weight-medium"
+                    left
+                  >
+                    {{ sprayWallRoute.spray_wall_route_variants_count }}
+                  </v-avatar>
+                  {{ $t('common.variants') }}
+                </v-chip>
+              </template>
+            </description-line>
+          </v-col>
+        </v-row>
 
         <!-- Route tags -->
         <description-line
@@ -262,19 +248,70 @@
           </template>
         </description-line>
 
+        <description-line
+          v-if="sprayWallRoute.spray_wall_route_parent_id"
+          :icon="mdiArrowRightTopBold"
+          item-title="Variante de"
+          class="rounded-sm pb-2 pt-1"
+        >
+          <template #content>
+            <v-skeleton-loader
+              v-if="loadingSprayWallRouteParent"
+              type="list-item-avatar"
+            />
+            <spray-wall-route-item
+              v-else
+              :spray-wall-route="sprayWallRouteParent"
+              :spray-wall="sprayWallRoute.spray_wall"
+              bordered
+            />
+          </template>
+        </description-line>
+
         <!-- ACTION -->
         <div
-          v-if="sprayWallRoute.current_user.can_be_edit"
-          class="text-right mt-3"
+          v-if="$auth.loggedIn"
+          class="mt-3"
         >
-          <v-btn
-            :to="`${sprayWallRoute.app_path}/edit`"
-            elevation="0"
-            outlined
-            color="deep-purple accent-4"
+          <div class="text-center">
+            <v-btn
+              :to="`${sprayWallRoute.spray_wall.app_path}/spray-wall-routes/new?spray_wall_route_parent_id=${sprayWallRoute.id}`"
+              elevation="0"
+              text
+              outlined
+              color="deep-purple accent-4"
+            >
+              <v-icon left>
+                {{ mdiArrowRightTopBold }}
+              </v-icon>
+              {{ $t('actions.suggestAVariant') }}
+            </v-btn>
+          </div>
+          <div
+            v-if="sprayWallRoute.current_user.can_be_destroy || sprayWallRoute.current_user.can_be_edit || sprayWallRoute.current_user.can_edit_details"
+            class="text-right border-top mt-4 pt-4"
           >
-            {{ $t('actions.edit') }}
-          </v-btn>
+            <v-btn
+              v-if="sprayWallRoute.current_user.can_be_destroy"
+              elevation="0"
+              text
+              color="red"
+              :loading="loadingDelete"
+              @click="deleteSprayWallRoute()"
+            >
+              {{ $t('actions.delete') }}
+            </v-btn>
+            <v-btn
+              v-if="sprayWallRoute.current_user.can_be_edit || sprayWallRoute.current_user.can_edit_details"
+              :to="`${sprayWallRoute.spray_wall.app_path}/spray-wall-routes/${sprayWallRoute.id}/edit`"
+              elevation="0"
+              outlined
+              text
+              color="deep-purple accent-4"
+            >
+              {{ $t('actions.edit') }}
+            </v-btn>
+          </div>
         </div>
       </v-tab-item>
 
@@ -318,7 +355,13 @@
 
     <!-- Gym Route Ascents-->
     <ascents-dialog
-      ref="sprayWallRouteRouteAscents"
+      ref="sprayWallRouteAscents"
+      :spray-wall-route="sprayWallRoute"
+      :gym="gym"
+    />
+
+    <spray-wall-route-variantes-dialog
+      ref="sprayWallRouteVariantes"
       :spray-wall-route="sprayWallRoute"
       :gym="gym"
     />
@@ -336,7 +379,8 @@ import {
   mdiArrowRight,
   mdiGauge,
   mdiFootPrint,
-  mdiCancel
+  mdiCancel,
+  mdiArrowRightTopBold
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -353,6 +397,9 @@ import LikeBtn from '~/components/forms/LikeBtn'
 import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
 import SubLevelScale from '~/components/ui/SubLevelScale'
 import AscentsDialog from '~/components/gyms/AscentsDialog'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import SprayWallRouteVariantesDialog from '~/components/sprayWallRoutes/SprayWallRouteVariantesDialog.vue'
+import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem.vue'
 
 const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
 const CommentList = () => import('@/components/comments/CommentList')
@@ -360,6 +407,8 @@ const CommentList = () => import('@/components/comments/CommentList')
 export default {
   name: 'SprayWallRouteInfo',
   components: {
+    SprayWallRouteItem,
+    SprayWallRouteVariantesDialog,
     AscentsDialog,
     GymRoutesVideoList,
     CommentList,
@@ -389,6 +438,10 @@ export default {
     pushFilterCallback: {
       type: Function,
       default: null
+    },
+    reloadRoutesCallback: {
+      type: Function,
+      default: null
     }
   },
 
@@ -397,6 +450,9 @@ export default {
       tab: 0,
       commentList: false,
       videoList: false,
+      loadingDelete: false,
+      loadingSprayWallRouteParent: true,
+      sprayWallRouteParent: null,
 
       mdiHeart,
       mdiCheckAll,
@@ -407,7 +463,8 @@ export default {
       mdiArrowRight,
       mdiGauge,
       mdiFootPrint,
-      mdiCancel
+      mdiCancel,
+      mdiArrowRightTopBold
     }
   },
 
@@ -418,9 +475,17 @@ export default {
     }
   },
 
+  mounted () {
+    this.getSprayWallRouteParent()
+  },
+
   methods: {
     openSprayWallRouteAscents () {
-      this.$refs.sprayWallRouteRouteAscents.open()
+      this.$refs.sprayWallRouteAscents.open()
+    },
+
+    openSprayWallRouteVariantes () {
+      this.$refs.sprayWallRouteVariantes.open()
     },
 
     loadCommentsList (entries, observer) {
@@ -450,6 +515,39 @@ export default {
         }
       )
       this.$router.push({ path: this.$route.path })
+    },
+
+    deleteSprayWallRoute () {
+      if (confirm(this.$t('actions.areYouSur'))) {
+        this.loadingDelete = true
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gym.id}/spray_walls/${this.sprayWallRoute.spray_wall.id}/spray_wall_routes/${this.sprayWallRoute.id}`)
+          .then(() => {
+            this.$router.push({ path: this.$route.path })
+            if (this.reloadRoutesCallback) {
+              this.reloadRoutesCallback()
+            }
+          })
+          .finally(() => {
+            this.loadingDelete = true
+          })
+      }
+    },
+
+    getSprayWallRouteParent () {
+      if (this.sprayWallRoute.spray_wall_route_parent_id === null) {
+        return
+      }
+
+      this.loadingSprayWallRouteParent = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/spray_walls/${this.sprayWallRoute.spray_wall.id}/spray_wall_routes/${this.sprayWallRoute.spray_wall_route_parent_id}`)
+        .then((resp) => {
+          this.sprayWallRouteParent = resp.data
+        })
+        .finally(() => {
+          this.loadingSprayWallRouteParent = false
+        })
     }
   }
 }

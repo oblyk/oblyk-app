@@ -1,6 +1,7 @@
 <template>
   <v-list-item
     class="rounded-list-item pl-2"
+    :class="bordered ? 'border' : null"
     :style="backgroundColor"
     style="position: relative"
     @click="openSprayWallRoute"
@@ -85,6 +86,27 @@
       </v-list-item-title>
       <v-list-item-subtitle class="d-flex">
         <div class="mr-auto">
+          <v-chip
+            v-if="sprayWallRoute.spray_wall_route_variants_count > 0"
+            class="px-1"
+            x-small
+          >
+            <v-avatar class="back-app-color" left>
+              {{ sprayWallRoute.spray_wall_route_variants_count }}
+            </v-avatar>
+            <v-icon x-small>
+              {{ mdiArrowRightTopBold }}
+            </v-icon>
+          </v-chip>
+          <v-chip
+            v-if="sprayWallRoute.spray_wall_route_parent_id != null"
+            class="px-0"
+            x-small
+          >
+            <v-icon size="17" style="margin-top: 2px">
+              {{ mdiSourceCommitEnd }}
+            </v-icon>
+          </v-chip>
           <spray-wall-route-climbing-simple-style-icons :spray-wall-route="sprayWallRoute" />
         </div>
         <div>
@@ -148,7 +170,7 @@
 </template>
 
 <script>
-import { mdiHeart, mdiPlayBox, mdiComment, mdiCheckAll, mdiSync, mdiCancel } from '@mdi/js'
+import { mdiHeart, mdiPlayBox, mdiComment, mdiCheckAll, mdiSync, mdiCancel, mdiArrowRightTopBold, mdiSourceCommitEnd } from '@mdi/js'
 import { oblykSprayWall } from '~/assets/oblyk-icons'
 import { MyAscentStatusMixin } from '~/mixins/MyAscentStatusMixin'
 import SprayWallRouteAvatar from '~/components/sprayWallRoutes/SprayWallRouteAvatar'
@@ -181,6 +203,10 @@ export default {
     clickCallback: {
       type: Function,
       default: null
+    },
+    bordered: {
+      type: Boolean,
+      default: false
     }
   },
 
@@ -192,7 +218,9 @@ export default {
       mdiCheckAll,
       mdiSync,
       mdiCancel,
-      oblykSprayWall
+      oblykSprayWall,
+      mdiArrowRightTopBold,
+      mdiSourceCommitEnd
     }
   },
 

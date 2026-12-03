@@ -36,15 +36,15 @@
     </div>
 
     <!-- Grade for me -->
-    <div v-if="data.grade_text">
+    <div v-if="data.min_grade_text">
       <v-text-field
-        v-model="data.grade_text"
+        v-model="data.min_grade_text"
         outlined
         class="required-field"
         required
         persistent-hint
         label="Cotation selon moi"
-        :hint="`Proposé ${sprayWallRoute.grade_text} par ${sprayWallRoute.user.first_name}`"
+        :hint="`Proposé ${sprayWallRoute.min_grade_text} par ${sprayWallRoute.user.first_name}`"
       />
     </div>
     <v-input v-if="data.gym_grade_level">

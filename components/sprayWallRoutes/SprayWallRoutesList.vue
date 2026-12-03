@@ -3,7 +3,9 @@
     <div class="px-2 border-bottom d-flex align-center">
       <spray-wall-route-sort v-model="sort" />
       <spray-wall-routes-filter-btn
+        ref="sprayWallRouteFilterBtn"
         :filter-callback="pushFilter"
+        :remove-filter-callback="removeFilter"
         :active="filters.length > 0"
         :gym="gym"
         :spray-wall="sprayWall"
@@ -25,7 +27,7 @@
           @click:close="removeFilter(filter)"
         >
           <v-icon
-            v-if="filter.icon && filter.type === 'style'"
+            v-if="filter.icon && ['style', 'hide_spray_wall_route_variants'].includes(filter.type)"
             left
           >
             {{ filter.icon }}
@@ -223,6 +225,10 @@ export default {
 
     removeFilter (filter, reload = true) {
       this.filters = this.filters.filter(currentFilter => currentFilter.filterKey !== filter.filterKey)
+
+      if (filter.filterKey === 'hide_spray_wall_route_variants.true') {
+        this.$refs.sprayWallRouteFilterBtn.$data.hideSprayWallVariante = false
+      }
 
       if (reload) {
         this.reloadRoutes()

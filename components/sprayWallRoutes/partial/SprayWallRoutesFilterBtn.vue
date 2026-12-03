@@ -84,6 +84,17 @@
                 {{ climber.spray_wall_routes_count }}
               </v-avatar>
             </v-chip>
+
+            <p class="mb-0 mt-4">
+              {{ $t('common.options') }}
+            </p>
+            <v-switch
+              v-model="hideSprayWallVariante"
+              :label="$t('actions.hideVariants')"
+              color="deep-purple accent-4"
+              class="mt-1"
+              @change="pushHideSprayWallRouteVariantes"
+            />
           </div>
         </v-card-text>
         <v-card-actions>
@@ -108,7 +119,7 @@
 </template>
 
 <script>
-import { mdiFilter, mdiStar } from '@mdi/js'
+import { mdiFilter, mdiStar, mdiEyeOff } from '@mdi/js'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -129,6 +140,10 @@ export default {
       type: Function,
       required: true
     },
+    removeFilterCallback: {
+      type: Function,
+      required: true
+    },
     active: {
       type: Boolean,
       default: false
@@ -141,6 +156,7 @@ export default {
       loadingAvailableFilters: true,
       styles: null,
       climbers: null,
+      hideSprayWallVariante: false,
 
       mdiFilter,
       mdiStar
@@ -195,6 +211,22 @@ export default {
           avatar: this.imageVariant(climber.attachments.avatar, { fit: 'crop', height: 100, width: 100 })
         }
       )
+      this.filterModal = false
+    },
+
+    pushHideSprayWallRouteVariantes () {
+      if (this.hideSprayWallVariante) {
+        this.filterCallback(
+          {
+            type: 'hide_spray_wall_route_variants',
+            value: this.hideSprayWallVariante,
+            text: this.$t('common.hiddenVariants'),
+            icon: mdiEyeOff
+          }
+        )
+      } else {
+        this.removeFilterCallback({ filterKey: 'hide_spray_wall_route_variants.true' })
+      }
       this.filterModal = false
     }
   }

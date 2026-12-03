@@ -35,7 +35,8 @@ import {
   mdiStarCheck,
   mdiStarPlusOutline,
   mdiHeart,
-  mdiReply
+  mdiReply,
+  mdiArrowRightTopBold
 } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import { DateHelpers } from '@/mixins/DateHelpers'
@@ -61,7 +62,8 @@ export default {
         request_for_follow_up: mdiStarPlusOutline,
         new_like: mdiHeart,
         new_reply: mdiReply,
-        new_publication: oblykOutdoorPanel
+        new_publication: oblykOutdoorPanel,
+        new_spray_wall_route_variant: mdiArrowRightTopBold
       }
     }
   },

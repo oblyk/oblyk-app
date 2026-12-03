@@ -84,7 +84,7 @@
         <v-btn
           icon
           exact-path
-          :to="sprayWall.app_path"
+          :to="backPath"
         >
           <v-icon>
             {{ mdiArrowLeft }}
@@ -207,6 +207,7 @@
       :gym="gym"
       :spray-wall-route-holds="routeHolds"
       :spray-wall-route="sprayWallRoute"
+      :spray-wall-route-parent="sprayWallRouteParent"
     />
   </div>
 </template>
@@ -242,6 +243,10 @@ export default {
     sprayWallRoute: {
       type: Object,
       default: null
+    },
+    sprayWallRouteParent: {
+      type: Object,
+      default: null
     }
   },
 
@@ -265,8 +270,21 @@ export default {
     }
   },
 
+  computed: {
+    backPath () {
+      if (this.sprayWallRouteParent) {
+        return this.sprayWallRouteParent.app_path
+      } else if (this.sprayWallRoute) {
+        return this.sprayWallRoute.app_path
+      } else {
+        return this.sprayWall.app_path
+      }
+    }
+  },
+
   mounted () {
     this.setSprayWallRouteHolds()
+    this.setSprayWallRouteFormParent()
     this.setRegistrable()
   },
 
@@ -283,6 +301,17 @@ export default {
       if (this.sprayWallRoute === null) { return }
 
       for (const routeHold of this.sprayWallRoute.spray_wall_route_holds || []) {
+        const index = this.sprayWallHolds.findIndex(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
+        const hold = this.sprayWallHolds[index]
+        hold.hold_type = routeHold.hold_type
+        this.routeHolds.push(hold)
+      }
+    },
+
+    setSprayWallRouteFormParent () {
+      if (this.sprayWallRouteParent === null) { return }
+
+      for (const routeHold of this.sprayWallRouteParent.spray_wall_route_holds || []) {
         const index = this.sprayWallHolds.findIndex(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
         const hold = this.sprayWallHolds[index]
         hold.hold_type = routeHold.hold_type

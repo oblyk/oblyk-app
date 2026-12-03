@@ -9,7 +9,7 @@
   >
     <polygon
       v-for="hold in holds"
-      :key="hold.id"
+      :key="`hold-index-${hold.id}`"
       :points="hold.points"
       fill-opacity="0.55"
       :class="hold.class"

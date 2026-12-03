@@ -107,6 +107,10 @@ export default {
       type: Object,
       default: null
     },
+    sprayWallRouteParent: {
+      type: Object,
+      default: null
+    },
     sprayWallRouteHolds: {
       type: Array,
       default: null
@@ -125,13 +129,14 @@ export default {
       },
       data: {
         id: this.sprayWallRoute?.id,
-        name: this.sprayWallRoute?.name,
-        comment: this.sprayWallRoute?.comment,
-        level_index: this.sprayWallRoute?.level_index,
-        sub_level: this.sprayWallRoute?.sub_level,
-        grade_text: this.sprayWallRoute?.grade_text,
-        foot_authorization: this.sprayWallRoute?.foot_authorization,
-        styles: this.sprayWallRoute?.styles || [],
+        spray_wall_route_parent_id: this.sprayWallRouteParent?.id,
+        name: this.sprayWallRoute?.name || this.sprayWallRouteParent?.name,
+        comment: this.sprayWallRoute?.comment || this.sprayWallRouteParent?.comment,
+        level_index: this.sprayWallRoute?.level_index || this.sprayWallRouteParent?.level_index,
+        sub_level: this.sprayWallRoute?.sub_level || this.sprayWallRouteParent?.sub_level,
+        grade_text: this.sprayWallRoute?.grade_text || this.sprayWallRouteParent?.grade_text,
+        foot_authorization: this.sprayWallRoute?.foot_authorization || this.sprayWallRouteParent?.foot_authorization,
+        styles: this.sprayWallRoute?.styles || this.sprayWallRouteParent?.styles || [],
         spray_wall_route_holds_attributes: this.sprayWallRouteHolds.map((hold) => {
           return {
             spray_wall_hold_id: hold.id,
@@ -200,7 +205,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.$router.push(`${this.sprayWall.app_path}?spray_wall_route=${resp.data.id}`)
+          this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'sprayWallRoute')

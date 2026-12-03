@@ -25,6 +25,7 @@
           :gym="gym"
           :spray-wall-route-holds="sprayWallRouteHolds"
           :spray-wall-route="sprayWallRoute"
+          :spray-wall-route-parent="sprayWallRouteParent"
           :submit-methode="sprayWallRoute?.id ? 'put' : 'post'"
         />
       </v-card-text>
@@ -54,6 +55,10 @@ export default {
       default: null
     },
     sprayWallRoute: {
+      type: Object,
+      default: null
+    },
+    sprayWallRouteParent: {
       type: Object,
       default: null
     }

@@ -38,6 +38,7 @@ export default {
     addFilters: 'Add filters',
     deleteFilters: 'Remove filters',
     suggestAProblem: 'Suggest a problem',
+    suggestAVariant: 'Suggest a variant',
     createMyAccount: 'Create my account',
     createFreeAccount: 'Create my free account',
     changeBanner: 'Change banner',
@@ -193,7 +194,8 @@ export default {
     takeCapture: 'Take thumbnail',
     reset: 'Reset',
     addToMyPublication: 'Add to my publication',
-    drawnHolds: 'Drawn holds'
+    drawnHolds: 'Drawn holds',
+    hideVariants: 'Hide variants'
   },
   colors: {
     noColor: 'All',
@@ -243,6 +245,8 @@ export default {
     moreInformationShort: 'more info',
     comments: 'Comments',
     videos: 'videos',
+    variants: 'Variants',
+    hiddenVariants: 'Hidden variants',
     commentsCount: 'Comment | One comment | %{count} comments',
     videosCount: 'Video | One video | %{count} videos',
     loading: 'Loading…',
@@ -257,6 +261,7 @@ export default {
     period: 'Period',
     number: 'number',
     advancedOptions: 'Advanced options',
+    options: 'Options',
     documentation: 'Documentation',
     seeDocumentation: 'See the documentation for more information:',
     whatDoYouWantToDo: 'What do you want to do?',
@@ -836,7 +841,8 @@ export default {
         new_article: 'New article! %{name}',
         new_like: '%{name} likes your %{type}',
         new_reply: '%{name} has replied to one of your comments',
-        new_publication: 'New publication of %{name}'
+        new_publication: 'New publication of %{name}',
+        new_spray_wall_route_variant: '%{name} has created a variation of one of your problem'
       }
     },
     country: {

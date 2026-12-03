@@ -1,8 +1,9 @@
 <template>
   <div class="app-height">
     <spray-wall-route-editor
-      v-if="sprayWall && gym"
+      v-if="sprayWall && gym && (!needSprayWallRouteParent || sprayWallRouteParent !== null)"
       :spray-wall="sprayWall"
+      :spray-wall-route-parent="sprayWallRouteParent"
       :gym="gym"
     />
     <div
@@ -34,11 +35,22 @@ export default {
   data () {
     return {
       sprayWall: null,
-      loadingSprayWall: true
+      needSprayWallRouteParent: true,
+      loadingSprayWall: true,
+      sprayWallRouteParent: null,
+      sprayWallRouteParentId: null,
+      loadingSprayWallRouteParent: null
     }
   },
 
   mounted () {
+    const urlParams = new URLSearchParams(window.location.search)
+    this.sprayWallRouteParentId = urlParams.get('spray_wall_route_parent_id')
+    if (this.sprayWallRouteParentId) {
+      this.getSprayWallRouteParent()
+    } else {
+      this.needSprayWallRouteParent = false
+    }
     this.getSprayWall()
   },
 
@@ -52,6 +64,18 @@ export default {
         })
         .finally(() => {
           this.loadingSprayWall = false
+        })
+    },
+
+    getSprayWallRouteParent () {
+      this.loadingSprayWallRouteParent = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}/spray_wall_routes/${this.sprayWallRouteParentId}`)
+        .then((resp) => {
+          this.sprayWallRouteParent = resp.data
+        })
+        .finally(() => {
+          this.loadingSprayWallRouteParent = false
         })
     }
   }
