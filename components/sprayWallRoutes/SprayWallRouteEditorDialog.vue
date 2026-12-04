@@ -2,8 +2,9 @@
   <v-dialog
     v-model="dialog"
     max-width="500"
+    :fullscreen="$vuetify.breakpoint.mobile"
   >
-    <v-card>
+    <v-card class="d-flex flex-column">
       <v-card-title class="d-flex">
         <v-icon color="primary" left>
           {{ oblykSprayWall }}
@@ -21,14 +22,38 @@
       </v-card-title>
       <v-card-text>
         <spray-wall-route-form
+          ref="sprayWallRouteForm"
           :spray-wall="sprayWall"
           :gym="gym"
           :spray-wall-route-holds="sprayWallRouteHolds"
           :spray-wall-route="sprayWallRoute"
           :spray-wall-route-parent="sprayWallRouteParent"
+          :saving-callback="savingCallback"
           :submit-methode="sprayWallRoute?.id ? 'put' : 'post'"
         />
       </v-card-text>
+      <v-sheet
+        class="pa-4 mt-auto d-flex"
+        :class="$vuetify.breakpoint.mobile ? 'border-top' : null"
+        style="position: sticky; bottom: 0"
+      >
+        <v-btn
+          text
+          @click.prevent="dialog = false"
+        >
+          {{ $t('actions.close') }}
+        </v-btn>
+        <v-btn
+          :loading="saving"
+          color="deep-purple accent-3"
+          class="ml-auto"
+          elevation="0"
+          dark
+          @click="submit()"
+        >
+          {{ sprayWallRoute?.id ? $t('actions.edit') : $t('actions.add') }}
+        </v-btn>
+      </v-sheet>
     </v-card>
   </v-dialog>
 </template>
@@ -67,6 +92,7 @@ export default {
   data () {
     return {
       dialog: false,
+      saving: false,
 
       oblykSprayWall,
       mdiClose
@@ -76,6 +102,14 @@ export default {
   methods: {
     openDialog () {
       this.dialog = true
+    },
+
+    submit () {
+      this.$refs.sprayWallRouteForm.submit()
+    },
+
+    savingCallback (saving) {
+      this.saving = saving
     }
   }
 }

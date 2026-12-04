@@ -96,11 +96,28 @@
 
     <required-explained class="mt-2" />
 
-    <submit-form
-      :overlay="submitOverlay"
-      :go-back-btn="false"
-      :submit-local-key="isEditingForm() ? 'actions.edit' : 'actions.add'"
-    />
+    <v-sheet
+      style="position: sticky; bottom: 0"
+      class="d-flex py-4"
+      :class="$vuetify.breakpoint.mobile ? 'border-top' : null"
+    >
+      <v-btn
+        text
+        @click.prevent="closeDialogCallback()"
+      >
+        {{ $t('actions.close') }}
+      </v-btn>
+      <v-btn
+        :loading="submitOverlay"
+        color="deep-purple accent-3"
+        class="ml-auto"
+        elevation="0"
+        dark
+        @click="submit()"
+      >
+        {{ isEditingForm() ? $t('actions.edit') : $t('actions.add') }}
+      </v-btn>
+    </v-sheet>
   </v-form>
 </template>
 
@@ -109,7 +126,6 @@ import { mdiCalendar } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import SubmitForm from '@/components/forms/SubmitForm'
 import AscentStatusInput from '@/components/forms/AscentStatusInput'
 import DatePickerInput from '@/components/forms/DatePickerInput'
 import LikeBtn from '~/components/forms/LikeBtn'
@@ -125,8 +141,7 @@ export default {
     RequiredExplained,
     LikeBtn,
     DatePickerInput,
-    AscentStatusInput,
-    SubmitForm
+    AscentStatusInput
   },
   mixins: [
     FormHelpers,
@@ -152,6 +167,10 @@ export default {
     repetition: {
       type: Boolean,
       default: false
+    },
+    closeDialogCallback: {
+      type: Function,
+      default: null
     }
   },
 

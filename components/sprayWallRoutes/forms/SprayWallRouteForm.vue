@@ -68,17 +68,6 @@
       :label="$t('models.sprayWallRoutes.commentaire')"
       outlined
     />
-    <div class="text-center mt-3">
-      <v-btn
-        :loading="savingRoute"
-        color="deep-purple accent-3"
-        elevation="0"
-        dark
-        @click="submit()"
-      >
-        {{ isEditingForm() ? $t('actions.edit') : $t('actions.add') }}
-      </v-btn>
-    </div>
   </v-form>
 </template>
 
@@ -113,6 +102,10 @@ export default {
     },
     sprayWallRouteHolds: {
       type: Array,
+      default: null
+    },
+    savingCallback: {
+      type: Function,
       default: null
     }
   },
@@ -198,6 +191,7 @@ export default {
   methods: {
     submit () {
       this.savingRoute = true
+      this.savingCallback(true)
       const baseUrl = `/gyms/${this.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_routes`
       const promise = this.isEditingForm()
         ? new OblykApi(this.$axios, this.$auth).put(`${baseUrl}/${this.sprayWallRoute.id}`, { spray_wall_route: this.data })
@@ -212,6 +206,7 @@ export default {
         })
         .finally(() => {
           this.savingRoute = false
+          this.savingCallback(false)
         })
     },
 

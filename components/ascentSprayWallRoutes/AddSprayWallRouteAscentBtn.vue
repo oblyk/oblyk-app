@@ -31,6 +31,7 @@
           :spray-wall-route="sprayWallRoute"
           submit-methode="post"
           :callback="successCallback"
+          :close-dialog-callback="closeDialog"
           :default-ascent-status="inMyLogBook ? 'repetition' : 'red_point'"
           :repetition="inMyLogBook"
         />
@@ -90,6 +91,10 @@ export default {
   methods: {
     successCallback () {
       this.ascentSprayWallRouteFormKey += 1
+      this.ascentModal = false
+    },
+
+    closeDialog () {
       this.ascentModal = false
     },
 
