@@ -14,7 +14,7 @@ For front api, go here : [oblyk-app](https://github.com/oblyk/oblyk-api)
 
 ### Without Docker
 
-- Node 18
+- Node 24
 - npm >= 7.11
 
 ## Installation
