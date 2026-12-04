@@ -305,9 +305,8 @@ import {
   mdiCellphoneMarker
 } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import ParkApi from '~/services/oblyk-api/ParkApi'
 import Park from '@/models/Park'
-import VeloGrimpeApi from '~/services/velogrimpe'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GoToCragModal',
@@ -366,8 +365,8 @@ export default {
   methods: {
     getParkings () {
       this.parks = []
-      new ParkApi(this.$axios, this.$auth)
-        .all(this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/parks`)
         .then((resp) => {
           for (const park of resp.data) {
             this.parks.push(new Park({ attributes: park }))
@@ -380,15 +379,10 @@ export default {
 
     getVeloGrimpeLink () {
       this.loadingVeloGrimpeLink = true
-      new VeloGrimpeApi(this.$axios)
-        .oblykGetId(this.crag.id)
+      new OblykApi(this.$auth, this.$axios)
+        .get('/velo_grimpes/oblyk_get_id', { crag_id: this.crag.id })
         .then((resp) => {
-          this.veloGrimpeLinks = []
-          for (const veloGimpeData of resp.data) {
-            const data = veloGimpeData
-            data.link = `https://www.velogrimpe.fr/falaise.php?falaise_id=${data.id}`
-            this.veloGrimpeLinks.push(veloGimpeData)
-          }
+          this.veloGrimpeLinks = resp.data
         })
         .finally(() => {
           this.loadingVeloGrimpeLink = false
