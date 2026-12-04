@@ -349,6 +349,9 @@ export default {
     environments: 'Environnements',
     resultsCount: 'Un résultat | %{count} résultats',
     holdsCount: 'Une prise | %{count} prises',
+    holds: 'Prises',
+    archived: 'Archivé',
+    published: 'Publié',
     figures: {
       countries: '%{count} pays | %{count} pays',
       crags: '%{count} site | %{count} sites',
@@ -1698,8 +1701,11 @@ export default {
       }
     },
     sprayWallRoute: {
+      problems: 'Blocs',
       clickAroundHold: "Cliquez autour d'une prise",
       deactiveHolds: 'Certaines prises de ce bloc ont été démontées',
+      problemsPluralised: 'Bloc | Blocs',
+      settersPluralised: 'Ouvreur | Ouvreurs',
       sorts: {
         opened_at: "Trier par date d'ouverture",
         difficulty: 'Trier par difficulté',
@@ -2551,6 +2557,9 @@ export default {
       climbing_type: "Type d'escalade",
       released_at: 'Réalisé le',
       hardness_status: 'Appréciation de la difficulté'
+    },
+    sprayWall: {
+      sector: 'Secteur'
     },
     sprayWallRoute: {
       foot_authorization: 'Règle spécifique pour les pieds'

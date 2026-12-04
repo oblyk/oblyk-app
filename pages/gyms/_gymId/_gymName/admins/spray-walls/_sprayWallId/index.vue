@@ -1,127 +1,257 @@
 <template>
   <v-container>
-    <v-breadcrumbs :items="breadcrumbs" />
-    <div v-if="!gym || !sprayWall">
-      Chargement ...
-    </div>
-    <div
-      v-else
-      class="d-flex"
-    >
-      <v-img
-        :src="imageVariant(sprayWall.attachments.picture, { fit: 'scale-down', width: 720, height: 720 })"
-        max-width="200"
-        class="rounded mr-3"
-      />
-      <div class="d-flex flex-column">
-        <div>
-          <h3 class="mb-2">
-            <v-icon color="primary" left>
-              {{ oblykSprayWall }}
-            </v-icon>
-            <v-chip :to="`${sprayWall.admin_app_path}/edit`">
-              {{ sprayWall.title }}
-              <v-icon small right>
-                {{ mdiPencil }}
-              </v-icon>
-            </v-chip>
-          </h3>
-          <p class="mb-1">
-            <v-chip
-              v-if="sprayWall.draft"
-              color="amber"
-              small
-            >
-              {{ $t('common.draft') }}
-            </v-chip>
-            <strong>
-              {{ $tc('common.holdsCount', sprayWall.spray_wall_holds_count, { count: sprayWall.spray_wall_holds_count }) }}
-            </strong>,
-            <strong>
-              {{ sprayWall.spray_wall_routes_count }} blocs
-            </strong>
-          </p>
-          <p v-if="sprayWall.gym_sector">
-            Secteur :
-            <v-chip
-              :to="`${sprayWall.admin_app_path}/edit`"
-              small
-            >
-              {{ sprayWall.gym_sector.name }}
-              <v-icon x-small right>
-                {{ mdiPencil }}
-              </v-icon>
-            </v-chip>
-          </p>
-          <v-btn
-            :to="sprayWall.app_path"
-            outlined
-            text
-          >
-            <v-icon left color="deep-purple accent-4">
-              {{ oblykSprayWall }}
-            </v-icon>
-            Page publique
-          </v-btn>
+    <v-breadcrumbs
+      :items="breadcrumbs"
+      class="px-0 pt-0 d-none d-sm-flex"
+    />
+    <spinner v-if="!gym || !sprayWall" />
+    <div v-else>
+      <!-- HEADER -->
+      <div class="mb-4 d-flex flex-nowrap align-center">
+        <v-btn
+          icon
+          class="mr-1 d-sm-none"
+          :to="`${gym.adminPath}/spray-walls`"
+          exact
+        >
+          <v-icon color="primary">
+            {{ mdiArrowLeft }}
+          </v-icon>
+        </v-btn>
+        <v-icon color="primary" class="mr-2">
+          {{ oblykSprayWall }}
+        </v-icon>
+        <h1 class="text-h5 font-weight-bold mb-0 mr-2 text-truncate">
+          {{ sprayWall.title }}
+        </h1>
+      </div>
+
+      <v-row>
+        <!-- PICTURE -->
+        <v-col cols="12" md="5">
+          <!-- STATUS ALERTS -->
           <v-alert
             v-if="sprayWall.archived_at !== null"
             text
-            class="mt-2"
+            dense
             color="warning"
+            :icon="mdiArchive"
           >
             {{ $t('components.sprayWall.archived') }}
           </v-alert>
-        </div>
-
-        <!-- ACTIONS -->
-        <div class="mt-auto border-top pt-2">
-          <v-btn
-            :to="`${sprayWall.admin_app_path}/studio`"
-            outlined
-            text
-          >
-            <v-icon left>
-              {{ oblykAddHold }}
-            </v-icon>
-            {{ $t('actions.drawnHolds') }}
-          </v-btn>
-          <v-btn
+          <v-alert
             v-if="sprayWall.draft"
-            outlined
             text
-            :loading="loadingPublish"
-            @click="publish"
+            color="amber darken-2"
+            :icon="mdiFileEditOutline"
           >
-            <v-icon left>
-              {{ mdiPublish }}
-            </v-icon>
-            {{ $t('actions.publish') }}
-          </v-btn>
-          <v-btn
-            outlined
-            text
-            :loading="loadingToggleArchived"
-            @click="toggleArchived"
+            Ce spray wall est en brouillon
+          </v-alert>
+          <v-card class="overflow-hidden">
+            <v-img
+              :src="imageVariant(sprayWall.attachments.picture, { fit: 'scale-down', width: 720, height: 720 })"
+              :aspect-ratio="4 / 3"
+              contain
+            >
+              <div class="pa-3">
+                <v-chip
+                  v-if="sprayWall.archived_at !== null"
+                  small
+                  class="mr-1"
+                >
+                  <v-icon x-small left>
+                    {{ mdiArchive }}
+                  </v-icon>
+                  {{ $t('common.archived') }}
+                </v-chip>
+                <v-chip
+                  v-else-if="sprayWall.draft"
+                  small
+                  color="amber"
+                  class="mr-1"
+                >
+                  {{ $t('common.draft') }}
+                </v-chip>
+                <v-chip
+                  v-else
+                  small
+                  color="green"
+                  text-color="white"
+                  class="mr-1"
+                >
+                  <v-icon x-small left>
+                    {{ mdiCheckCircle }}
+                  </v-icon>
+                  {{ $t('common.published') }}
+                </v-chip>
+              </div>
+            </v-img>
+          </v-card>
+        </v-col>
+
+        <v-col cols="12" md="7">
+          <!-- FIGURES -->
+          <v-row dense>
+            <v-col
+              v-for="figure in figures"
+              :key="figure.key"
+              cols="4"
+            >
+              <v-sheet
+                rounded
+                class="text-center py-3 px-1 full-height"
+              >
+                <v-icon color="deep-purple accent-2" class="mb-1">
+                  {{ figure.icon }}
+                </v-icon>
+                <div class="text-h5 font-weight-bold">
+                  {{ figure.value }}
+                </div>
+                <div class="text-caption text--secondary text-truncate">
+                  {{ figure.label }}
+                </div>
+              </v-sheet>
+            </v-col>
+          </v-row>
+
+          <!-- SECTOR -->
+          <v-card
+            v-if="sprayWall.gym_sector"
+            :to="sprayWall.gym_sector.app_path"
+            rounded
+            dense
+            class="mt-3 py-0 rounded"
           >
-            <v-icon left>
-              {{ sprayWall.archived_at ? mdiArchiveArrowUp : mdiArchiveArrowDown }}
-            </v-icon>
-            {{ $t(sprayWall.archived_at ? 'actions.unArchive' : 'actions.archive') }}
-          </v-btn>
-        </div>
-      </div>
+            <v-list-item>
+              <v-list-item-icon class="mr-3 pt-1">
+                <v-icon>{{ mdiMapMarkerOutline }}</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-subtitle>{{ $t('models.sprayWall.sector') }}</v-list-item-subtitle>
+                <v-list-item-title>{{ sprayWall.gym_sector.name }}</v-list-item-title>
+              </v-list-item-content>
+              <v-list-item-action>
+                <v-icon small>
+                  {{ mdiChevronRight }}
+                </v-icon>
+              </v-list-item-action>
+            </v-list-item>
+          </v-card>
+
+          <!-- PUBLIC PAGE -->
+          <v-card
+            :to="sprayWall.app_path"
+            rounded
+            dense
+            class="mt-3 py-0 rounded"
+          >
+            <v-list-item>
+              <v-list-item-icon class="mr-3 pt-1">
+                <v-icon>{{ oblykSprayWall }}</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-subtitle>
+                  {{ $t('components.gymAdmin.publicPage') }}
+                </v-list-item-subtitle>
+                <v-list-item-title>{{ sprayWall.name }}</v-list-item-title>
+              </v-list-item-content>
+              <v-list-item-action>
+                <v-icon small>
+                  {{ mdiChevronRight }}
+                </v-icon>
+              </v-list-item-action>
+            </v-list-item>
+          </v-card>
+
+          <!-- MAIN ACTIONS -->
+          <div class="mt-4 d-flex flex-column flex-sm-row">
+            <v-btn
+              color="deep-purple accent-3"
+              class="white--text"
+              elevation="0"
+              large
+              :to="`${sprayWall.admin_app_path}/studio`"
+            >
+              <v-icon left>
+                {{ oblykAddHold }}
+              </v-icon>
+              {{ $t('actions.drawnHolds') }}
+            </v-btn>
+          </div>
+
+          <!-- SECONDARY ACTIONS -->
+          <v-divider class="my-4" />
+          <div class="text-center text-md-left">
+            <v-btn
+              text
+              outlined
+              class="mb-1"
+              :to="`${sprayWall.admin_app_path}/edit`"
+            >
+              <v-icon left>
+                {{ mdiPencil }}
+              </v-icon>
+              {{ $t('actions.edit') }}
+            </v-btn>
+            <v-btn
+              text
+              outlined
+              class="mb-1"
+              :color="sprayWall.archived_at ? null : 'warning'"
+              :loading="loadingToggleArchived"
+              @click="toggleArchived"
+            >
+              <v-icon left>
+                {{ sprayWall.archived_at ? mdiArchiveArrowUp : mdiArchiveArrowDown }}
+              </v-icon>
+              {{ $t(sprayWall.archived_at ? 'actions.unArchive' : 'actions.archive') }}
+            </v-btn>
+            <v-btn
+              v-if="sprayWall.archived_at === null"
+              text
+              outlined
+              class="mb-1"
+              color="warning"
+              :loading="loadingTogglePublish"
+              @click="toggleDraft"
+            >
+              <v-icon left>
+                {{ sprayWall.draft ? mdiPublish : mdiPublishOff }}
+              </v-icon>
+              {{ $t(sprayWall.draft ? 'actions.publish' : 'actions.unPublish') }}
+            </v-btn>
+          </div>
+        </v-col>
+      </v-row>
     </div>
   </v-container>
 </template>
 
 <script>
-import { mdiPencil, mdiPublish, mdiArchiveArrowDown, mdiArchiveArrowUp } from '@mdi/js'
+import {
+  mdiPencil,
+  mdiPublish,
+  mdiPublishOff,
+  mdiArchive,
+  mdiArchiveArrowDown,
+  mdiArchiveArrowUp,
+  mdiArrowLeft,
+  mdiCheckCircle,
+  mdiChevronRight,
+  mdiEyeOutline,
+  mdiFileEditOutline,
+  mdiMapMarkerOutline,
+  mdiSourceBranch,
+  mdiAccountGroupOutline
+} from '@mdi/js'
 import { oblykSprayWall, oblykAddHold } from 'assets/oblyk-icons'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import Spinner from '~/components/layouts/Spiner.vue'
 
 export default {
+  components: { Spinner },
   meta: { orphanRoute: true },
   mixins: [GymFetchConcern, ImageVariantHelpers],
   middleware: ['auth', 'gymAdmin'],
@@ -140,15 +270,23 @@ export default {
   data () {
     return {
       sprayWall: null,
-      loadingPublish: false,
+      loadingTogglePublish: false,
       loadingToggleArchived: false,
 
       mdiPencil,
       mdiPublish,
+      mdiPublishOff,
       oblykSprayWall,
       oblykAddHold,
+      mdiArchive,
       mdiArchiveArrowDown,
-      mdiArchiveArrowUp
+      mdiArchiveArrowUp,
+      mdiArrowLeft,
+      mdiCheckCircle,
+      mdiChevronRight,
+      mdiEyeOutline,
+      mdiFileEditOutline,
+      mdiMapMarkerOutline
     }
   },
 
@@ -159,6 +297,29 @@ export default {
   },
 
   computed: {
+    figures () {
+      return [
+        {
+          key: 'holds',
+          icon: oblykAddHold,
+          value: this.sprayWall.spray_wall_holds_count || 0,
+          label: this.$t('common.holds')
+        },
+        {
+          key: 'routes',
+          icon: mdiSourceBranch,
+          value: this.sprayWall.spray_wall_routes_count || 0,
+          label: this.$tc('components.sprayWallRoute.problemsPluralised', this.sprayWall.spray_wall_routes_count || 0)
+        },
+        {
+          key: 'setters',
+          icon: mdiAccountGroupOutline,
+          value: this.sprayWall.spray_wall_users_count || 0,
+          label: this.$tc('components.sprayWallRoute.settersPluralised', this.sprayWall.spray_wall_users_count || 0)
+        }
+      ]
+    },
+
     breadcrumbs () {
       return [
         {
@@ -196,15 +357,16 @@ export default {
           this.sprayWall = resp.data
         })
         .finally(() => {
-          this.loadingPublish = false
+          this.loadingTogglePublish = false
           this.loadingToggleArchived = false
         })
     },
 
-    publish () {
-      this.loadingPublish = true
+    toggleDraft () {
+      this.loadingTogglePublish = true
+      const endPoint = this.sprayWall.draft ? 'publish' : 'unpublish'
       new OblykApi(this.$axios, this.$auth)
-        .put(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}/publish`)
+        .put(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}/${endPoint}`)
         .then(() => {
           this.getSprayWall()
         })

@@ -348,6 +348,9 @@ export default {
     environments: 'Environments',
     resultsCount: 'One result | %{count} results',
     holdsCount: 'One hold | %{count} holds',
+    holds: 'Holds',
+    archived: 'Archived',
+    published: 'Published',
     figures: {
       countries: '%{count} country | %{count} countries',
       crags: '%{count} crag | %{count} crags',
@@ -1696,8 +1699,11 @@ export default {
       }
     },
     sprayWallRoute: {
+      problems: 'Problèms',
       clickAroundHold: 'Click around a hold',
       deactiveHolds: 'Some of the holds on this boulder have been removed',
+      problemsPluralised: 'Problem | Problems',
+      settersPluralised: 'Setter | Setters',
       sorts: {
         opened_at: 'Sort by opening date',
         difficulty: 'Sort by difficulty',
@@ -2548,6 +2554,9 @@ export default {
       climbing_type: 'Climbing type',
       released_at: 'Released at',
       hardness_status: 'Difficulty appreciation'
+    },
+    sprayWall: {
+      sector: 'Sector'
     },
     sprayWallRoute: {
       foot_authorization: 'Specific rule for feet'
