@@ -419,7 +419,10 @@
         </v-col>
       </v-row>
 
-      <v-row class="my-15">
+      <v-row
+        v-if="false"
+        class="my-15"
+      >
         <v-col
           cols="12"
           md="6"
@@ -600,7 +603,14 @@
                 <v-icon left class="mt-n1" color="primary">
                   {{ mdiCheckBold }}
                 </v-icon>
-                Statistiques avancées
+                Spray Walls
+              </p>
+
+              <p class="mb-1">
+                <v-icon left class="mt-n1" color="primary">
+                  {{ mdiCheckBold }}
+                </v-icon>
+                Contests illimités
               </p>
               <p class="mb-1">
                 <v-icon left class="mt-n1" color="primary">
@@ -612,13 +622,7 @@
                 <v-icon left class="mt-n1" color="primary">
                   {{ mdiCheckBold }}
                 </v-icon>
-                Contests illimités
-              </p>
-              <p class="mb-1">
-                <v-icon left class="mt-n1" color="primary">
-                  {{ mdiCheckBold }}
-                </v-icon>
-                Spray Walls
+                Statistiques avancées
               </p>
               <p class="mb-1">
                 <v-icon left class="mt-n1" color="primary">
@@ -626,7 +630,10 @@
                 </v-icon>
                 Fiches d'ouvertures
               </p>
-              <p class="mb-1">
+              <p
+                v-if="false"
+                class="mb-1"
+              >
                 <v-icon left class="mt-n1" color="primary">
                   {{ mdiCheckBold }}
                 </v-icon>

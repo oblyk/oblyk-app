@@ -36,7 +36,7 @@
       </v-icon>
       Uploader des vidéos directement depuis votre téléphone !
     </p>
-    <p class="my-3 d-none">
+    <p v-if="false" class="my-3 d-none">
       <v-icon left color="deep-purple accent-4">
         {{ mdiCodeTags }}
       </v-icon>
