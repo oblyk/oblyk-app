@@ -51,7 +51,6 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import PhotoApi from '~/services/oblyk-api/PhotoApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
@@ -95,8 +94,8 @@ export default {
       this.submitOverlay = true
 
       if (this.isEditingForm()) {
-        new PhotoApi(this.$axios, this.$auth)
-          .update(this.data)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/photos/${this.data.id}`, { photo: this.data })
           .then(() => {
             this.$router.push(this.redirectTo)
           })

@@ -47,20 +47,6 @@ class CragRouteApi extends BaseApi {
     })
   }
 
-  searchInCrag (cragId, query) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/crag_routes/search.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        query
-      }
-    })
-  }
-
   searchInCragByGrade (cragId, grade) {
     return this.axios.request({
       method: 'GET',
@@ -85,45 +71,6 @@ class CragRouteApi extends BaseApi {
       },
       params: {
         grade
-      }
-    })
-  }
-
-  searchInSector (sectorId, query) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crag_sectors/${sectorId}/crag_routes/search.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        query
-      }
-    })
-  }
-
-  photos (cragRouteId, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crag_routes/${cragRouteId}/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (cragRouteId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crag_routes/${cragRouteId}/videos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
       }
     })
   }

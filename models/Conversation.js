@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
 
 export default class Conversation extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class Conversation extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(ConversationApi, id)
+    return this._apiFind(`/conversations/${id}`)
   }
 
   get className () {

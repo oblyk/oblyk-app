@@ -384,7 +384,6 @@ import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
 import ContestCategory from '~/models/ContestCategory'
 import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import ContestWave from '~/models/ContestWave'
-import ToolApi from '~/services/oblyk-api/ToolApi'
 import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -718,8 +717,8 @@ export default {
     openQrCodeModal (participant) {
       this.selectedParticipantQrCode = participant
       this.qrCodeModal = true
-      new ToolApi(this.$axios, this.$auth)
-        .qrCoder({
+      new OblykApi(this.$axios, this.$auth)
+        .get('/tools/qr_coder', {
           message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.path}?token=${participant.token}`
         })
         .then((resp) => {

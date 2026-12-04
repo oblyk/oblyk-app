@@ -12,17 +12,6 @@ class ConversationApi extends BaseApi {
     })
   }
 
-  find (conversationId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/conversations/${conversationId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   create (data) {
     return this.axios.request({
       method: 'POST',

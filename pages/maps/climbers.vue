@@ -28,7 +28,7 @@
 
 <script>
 import PartnerModal from '@/components/partners/PartnerModal'
-import LocalityApi from '~/services/oblyk-api/LocalityApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AddLocalityUserToMap } from '~/mixins/AddLocalityUserToMap'
 import LocalityUserDrawer from '~/components/localityUsers/LocalityUsersDrawer'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -96,8 +96,8 @@ export default {
 
   methods: {
     getGeoJson () {
-      new LocalityApi(this.$axios, this.$auth)
-        .geoJson()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/localities/geo_json')
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })

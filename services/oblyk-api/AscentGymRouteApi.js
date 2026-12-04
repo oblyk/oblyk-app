@@ -13,17 +13,6 @@ class AscentGymRouteApi extends BaseApi {
     })
   }
 
-  find (ascentGymRouteId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/ascent_gym_routes/${ascentGymRouteId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   gymRoutesInfosInLogbook (routeIds) {
     return this.axios.request({
       method: 'GET',
@@ -100,18 +89,6 @@ class AscentGymRouteApi extends BaseApi {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken
       }
-    })
-  }
-
-  points (params) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/ascent_gym_routes/points.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params
     })
   }
 }

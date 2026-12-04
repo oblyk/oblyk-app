@@ -16,7 +16,7 @@
 
 <script>
 import { mdiCropFree } from '@mdi/js'
-import TickListApi from '~/services/oblyk-api/TickListApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AddInTickListBtn',
@@ -44,8 +44,8 @@ export default {
   methods: {
     addInTickList () {
       this.loadingAdd = true
-      new TickListApi(this.$axios, this.$auth)
-        .create(this.cragRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/tick_lists', { crag_route_id: this.cragRoute.id })
         .then((resp) => {
           this.$auth.fetchUser()
         })

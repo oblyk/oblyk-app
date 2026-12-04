@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import CragApi from '~/services/oblyk-api/CragApi'
 
 export default class Crag extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class Crag extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(CragApi, id)
+    return this._apiFind(`/public/crags/${id}`)
   }
 
   get className () {

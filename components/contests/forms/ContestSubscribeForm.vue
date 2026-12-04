@@ -561,10 +561,9 @@ import {
 import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GenreInput from '~/components/forms/GenreInput'
-import SessionApi from '~/services/oblyk-api/SessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
 import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
-import UserApplicationMyCompetApi from '~/services/oblyk-api/UserApplicationMyCompetApi'
 import SignInForm from '~/components/sessions/SignInForm'
 import DateOfBirthSelectInput from '~/components/forms/DateOfBirthSelectInput'
 import UserApplicationMyCompetForm from '~/components/userApplication/forms/UserApplicationMyCompetForm'
@@ -837,8 +836,8 @@ export default {
         return false
       }
       this.loadingMyCompetApp = true
-      new UserApplicationMyCompetApi(this.$axios, this.$auth)
-        .find()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/user_application_my_compets')
         .then((resp) => {
           this.myCompet = resp.data
         })
@@ -855,8 +854,8 @@ export default {
 
     createAccount () {
       this.loadingCreateAccount = true
-      new SessionApi(this.$axios, this.$auth)
-        .signUp({
+      new OblykApi(this.$axios, this.$auth)
+        .post('/sessions/sign_up', {
           email: this.data.email,
           first_name: this.data.first_name,
           last_name: this.data.last_name,

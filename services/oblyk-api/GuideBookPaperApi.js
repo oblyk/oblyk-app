@@ -62,32 +62,10 @@ class GuideBookPaperApi extends BaseApi {
     })
   }
 
-  crags (id) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/guide_book_papers/${id}/crags.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   cragsFigures (id) {
     return this.axios.request({
       method: 'GET',
       url: `${this.baseUrl}/public/guide_book_papers/${id}/crags_figures.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  articles (id) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/guide_book_papers/${id}/articles.json`,
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken
@@ -113,31 +91,6 @@ class GuideBookPaperApi extends BaseApi {
     return this.axios.request({
       method: 'GET',
       url: `${this.baseUrl}/public/guide_book_papers/geo_index.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  photos (id, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/guide_book_papers/${id}/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  links (id) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/guide_book_papers/${id}/links.json`,
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken

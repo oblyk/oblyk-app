@@ -112,7 +112,7 @@ import { mdiCamera, mdiHeart, mdiFlag, mdiAccount } from '@mdi/js'
 import { PhotoConcern } from '~/concerns/PhotoConcern'
 import DescriptionLine from '~/components/ui/DescriptionLine.vue'
 import LikeBtn from '~/components/forms/LikeBtn.vue'
-import PhotoApi from '~/services/oblyk-api/PhotoApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 const MarkdownText = () => import('~/components/ui/MarkdownText')
 
@@ -152,8 +152,8 @@ export default {
     deletePhoto () {
       if (confirm(this.$t('actions.areYouSur'))) {
         this.deletingPhoto = true
-        new PhotoApi(this.$axios, this.$auth)
-          .delete(this.photo.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/photos/${this.photo.id}`)
           .then(() => {
             this.$router.push('/')
           })

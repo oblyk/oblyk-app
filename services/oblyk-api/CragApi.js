@@ -87,21 +87,6 @@ class CragApi extends BaseApi {
     })
   }
 
-  areasAround (cragId) {
-    const CancelToken = this.axios.CancelToken
-    this.tokenSearchSource = CancelToken.source()
-
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/areas_around.json`,
-      cancelToken: this.tokenSearchSource.token,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   cragsAround (latitude, longitude, distance = 20) {
     const CancelToken = this.axios.CancelToken
     this.tokenSearchSource = CancelToken.source()
@@ -151,53 +136,6 @@ class CragApi extends BaseApi {
     return this.axios.request({
       method: 'GET',
       url: `${this.baseUrl}/public/crags/random.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  guides (cragId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/guides.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  articles (cragId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/articles.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  photos (cragId, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (cragId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crags/${cragId}/videos.json`,
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken

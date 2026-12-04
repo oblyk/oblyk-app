@@ -77,7 +77,7 @@ import {
   mdiTimerSand,
   mdiAlertOctagon
 } from '@mdi/js'
-import UserApplicationApi from '~/services/oblyk-api/UserApplicationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 export default {
   name: 'ApplicationMyCompet',
   props: {
@@ -112,8 +112,8 @@ export default {
     deleteApplication () {
       if (confirm('Êtes-vous sûr de supprimer cette association ?')) {
         this.loading = false
-        new UserApplicationApi(this.$axios, this.$auth)
-          .delete(this.application.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/current_users/user_applications/${this.application.id}`)
           .then(() => {
             this.getApplicationCallback()
           })

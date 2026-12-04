@@ -1,6 +1,5 @@
 import ActiveData from '@/models/ActiveData'
 import Gym from '~/models/Gym'
-import GymAdministratorApi from '~/services/oblyk-api/GymAdministratorApi'
 import User from '~/models/User'
 
 export default class GymAdministrator extends ActiveData {
@@ -9,7 +8,7 @@ export default class GymAdministrator extends ActiveData {
   }
 
   _find (gymId, administratorId) {
-    return this._apiFind(GymAdministratorApi, gymId, administratorId)
+    return this._apiFind(`/gyms/${gymId}/gym_administrators/${administratorId}`)
   }
 
   get className () {

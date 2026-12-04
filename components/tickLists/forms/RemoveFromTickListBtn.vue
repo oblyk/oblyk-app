@@ -15,7 +15,7 @@
 
 <script>
 import { mdiDelete } from '@mdi/js'
-import TickListApi from '~/services/oblyk-api/TickListApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'RemoveFromTickListBtn',
@@ -43,8 +43,8 @@ export default {
   methods: {
     removeFromTickList () {
       this.loadingDelete = true
-      new TickListApi(this.$axios, this.$auth)
-        .delete(this.cragRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete('/tick_lists', { crag_route_id: this.cragRoute.id })
         .then((resp) => {
           this.$auth.fetchUser()
         })

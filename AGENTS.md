@@ -92,6 +92,23 @@ new OblykApi(this.$axios, this.$auth)
 - If the response is JSON:API (`json_type === 'jsonapi.org'`), it is deserialized: `{ data, meta }`.
 - The legacy `XxxApi extends BaseApi` classes (`CragApi`, `GymApi`…) are still widely used: do not extend them, and migrate to `OblykApi` when touching the related code. Do not call `this.$axios` directly from a component.
 
+#### Migrating a legacy `XxxApi` call
+
+Replace the call in place (no intermediate wrapper); delete the legacy class once it has no consumer left.
+
+| Legacy `axios.request({...})` | `OblykApi` |
+|---|---|
+| `url: \`${this.baseUrl}/public/crags/${id}.json\`` | first argument: `` `/public/crags/${id}` `` (no `.json`) |
+| `method: 'GET', params: {...}` | `.get(url, params)` |
+| query string inlined in the URL (`.json?query=${q}`) | move it to `params` (`.get(url, { query: q })`), it is then properly encoded |
+| `method: 'POST' / 'PUT' / 'DELETE', data: {...}` | `.post / .put / .delete(url, data)` (keep the same envelope, e.g. `{ crag: data }`) |
+| URL ending in `.csv` (or any non-JSON format) | `options.format: '.csv'` |
+| `responseType: 'blob'` | `options.responseType: 'blob'` |
+| `CancelToken` + `cancelSearch()` | `options.cancelable: true` + `cancelApiRequest()` on the same instance |
+| `onUploadProgress` / `FormData` | `options.onUploadProgress` / `options.multipart: true` |
+
+⚠️ Response shape: `OblykApi` deserializes JSON:API responses (`{ data, meta }`) whereas legacy classes returned the raw payload. Check the endpoint's format and adapt the caller if it read `resp.data.data`.
+
 ### Models
 
 A migration is in progress; models are meant to be phased out.

@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import GymChainApi from '~/services/oblyk-api/GymChainApi'
 
 export default class GymChain extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class GymChain extends ActiveData {
   }
 
   _find (slugName) {
-    return this._apiFind(GymChainApi, slugName)
+    return this._apiFind(`/gym_chains/${slugName}`)
   }
 
   get className () {

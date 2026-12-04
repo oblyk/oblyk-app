@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import OrganizationApi from '~/services/oblyk-api/OrganizationApi'
 
 export default class Organization extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class Organization extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(OrganizationApi, id)
+    return this._apiFind(`/organizations/${id}`)
   }
 
   get className () {

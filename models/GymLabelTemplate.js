@@ -1,6 +1,5 @@
 import ActiveData from '@/models/ActiveData'
 import Gym from '~/models/Gym'
-import GymLabelTemplateApi from '~/services/oblyk-api/GymLabelTemplateApi'
 
 export default class GymLabelTemplate extends ActiveData {
   toJSON () {
@@ -8,7 +7,7 @@ export default class GymLabelTemplate extends ActiveData {
   }
 
   _find (gymId, labelTemplateId) {
-    return this._apiFind(GymLabelTemplateApi, gymId, labelTemplateId)
+    return this._apiFind(`/gyms/${gymId}/gym_label_templates/${labelTemplateId}`)
   }
 
   get className () {

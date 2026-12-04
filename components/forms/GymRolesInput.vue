@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import GymRoleApi from '~/services/oblyk-api/GymRoleApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymRolesInput',
@@ -56,8 +56,8 @@ export default {
     getGymRoles () {
       this.loadingRoles = true
       this.rolesList = []
-      new GymRoleApi(this.$axios, this.$auth)
-        .list()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gym_roles')
         .then((resp) => {
           for (const role of resp.data) {
             this.rolesList.push(role)

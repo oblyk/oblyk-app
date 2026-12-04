@@ -94,7 +94,7 @@
 import { mdiMagnify, mdiHomeSearchOutline, mdiMap, mdiFormatListText } from '@mdi/js'
 import { LocalizationHelpers } from '~/mixins/LocalizationHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
-import DepartmentApi from '~/services/oblyk-api/DepartmentApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AppFooter from '~/components/layouts/AppFooter'
 import TownSearchForm from '~/components/towns/forms/TownSearchForm'
 import FraneSvg from '~/components/Countries/FranceSvg'
@@ -118,12 +118,11 @@ export default {
   },
 
   async fetch () {
-    await new DepartmentApi(
-      this.$axios,
-      this.$store
-    ).all('fr').then((resp) => {
-      this.departments = resp.data
-    })
+    await new OblykApi(this.$axios, this.$auth)
+      .get('/public/countries/fr/departments')
+      .then((resp) => {
+        this.departments = resp.data
+      })
   },
 
   i18n: {

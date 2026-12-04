@@ -31,7 +31,7 @@
 
 <script>
 import { FormHelpers } from '~/mixins/FormHelpers'
-import UserApplicationMyCompetApi from '~/services/oblyk-api/UserApplicationMyCompetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'UserApplicationMyCompetForm',
@@ -61,7 +61,7 @@ export default {
   methods: {
     submit () {
       this.submitForm = true
-      const promise = (this.isEditingForm()) ? new UserApplicationMyCompetApi(this.$axios, this.$auth).update(this.data) : new UserApplicationMyCompetApi(this.$axios, this.$auth).create(this.data)
+      const promise = new OblykApi(this.$axios, this.$auth).post('/current_users/user_application_my_compets', { application: this.data })
       promise
         .then((resp) => {
           if (this.callback) {

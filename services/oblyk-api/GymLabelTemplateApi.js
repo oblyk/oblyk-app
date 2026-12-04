@@ -13,17 +13,6 @@ class GymLabelTemplateApi extends BaseApi {
     })
   }
 
-  find (gymId, gymLabelTemplate) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_label_templates/${gymLabelTemplate}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   copy (gymId, gymLabelTemplate) {
     return this.axios.request({
       method: 'POST',

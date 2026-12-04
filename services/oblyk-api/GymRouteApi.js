@@ -65,17 +65,6 @@ class GymRouteApi extends BaseApi {
     })
   }
 
-  comments (gymId, routeId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_routes/${routeId}/comments.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   similarSectors (gymId, routeId) {
     return this.axios.request({
       method: 'GET',

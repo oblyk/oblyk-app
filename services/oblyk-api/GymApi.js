@@ -20,17 +20,6 @@ class GymApi extends BaseApi {
     })
   }
 
-  routesCount (gymId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/routes_count.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   routes (gymId, gymSpaceId = null, dismounted = false) {
     return this.axios.request({
       method: 'GET',
@@ -172,34 +161,6 @@ class GymApi extends BaseApi {
       },
       params: {
         figures: figureType
-      }
-    })
-  }
-
-  comments (gymId, page) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/comments.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (gymId, page) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/videos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
       }
     })
   }

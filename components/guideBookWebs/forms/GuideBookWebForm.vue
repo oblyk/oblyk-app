@@ -25,7 +25,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GuideBookWebApi from '~/services/oblyk-api/GuideBookWebApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 
 export default {
@@ -63,7 +63,7 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GuideBookWebApi(this.$axios, this.$auth).update(this.data) : new GuideBookWebApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/public/guide_book_webs/${this.data.id}`, { guide_book_web: this.data }) : new OblykApi(this.$axios, this.$auth).post('/public/guide_book_webs', { guide_book_web: this.data })
 
       promise
         .then(() => {

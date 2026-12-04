@@ -50,7 +50,7 @@
 <script>
 import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
-import SessionApi from '~/services/oblyk-api/SessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 
@@ -81,8 +81,9 @@ export default {
   methods: {
     newPassword () {
       this.overlay = true
-      new SessionApi(this.$axios, this.$auth)
-        .newPassword(
+      new OblykApi(this.$axios, this.$auth)
+        .put(
+          '/sessions/new_password',
           {
             token: this.token,
             password: this.password,

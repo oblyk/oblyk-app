@@ -34,7 +34,7 @@
 <script>
 import { mdiLink, mdiFormatAlignJustify, mdiMapMarker } from '@mdi/js'
 import OwnerLabel from '@/components/users/OwnerLabel'
-import PlaceOfSaleApi from '~/services/oblyk-api/PlaceOfSaleApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'PlaceOfSaleCard',
@@ -61,11 +61,8 @@ export default {
   methods: {
     deletePlaceOfSale () {
       if (confirm(this.$t('actions.areYouSur'))) {
-        new PlaceOfSaleApi(this.$axios, this.$auth)
-          .delete(
-            this.placeOfSale.guide_book_paper_id,
-            this.placeOfSale.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/public/guide_book_papers/${this.placeOfSale.guide_book_paper_id}/place_of_sales/${this.placeOfSale.id}`)
           .then(() => {
             this.getPlaceOfSales()
           })

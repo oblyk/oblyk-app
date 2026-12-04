@@ -17,7 +17,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import ReportApi from '~/services/oblyk-api/ReportApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 
 export default {
@@ -47,8 +47,8 @@ export default {
       this.submitOverlay = true
       this.data.report_from_url = this.redirectTo
 
-      new ReportApi(this.$axios, this.$auth)
-        .create(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/reports', { report: this.data })
         .then(() => {
           this.$root.$emit('alertSimpleSuccess', this.$t('components.report.success'))
           this.$router.push(this.redirectTo)

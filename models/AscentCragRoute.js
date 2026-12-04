@@ -1,15 +1,10 @@
 import ActiveData from '@/models/ActiveData'
-import AscentCragRouteApi from '~/services/oblyk-api/AscentCragRouteApi'
 import Crag from '@/models/Crag'
 import CragRoute from '@/models/CragRoute'
 
 export default class AscentCragRoute extends ActiveData {
   toJSON () {
     return this._buildJsonObject(AscentCragRoute)
-  }
-
-  _find (id) {
-    return this._apiFind(AscentCragRouteApi, id)
   }
 
   get className () {

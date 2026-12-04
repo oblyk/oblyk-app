@@ -87,7 +87,7 @@
 
 <script>
 import { mdiCircle } from '@mdi/js'
-import ColorSystemApi from '~/services/oblyk-api/ColorSystemApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ColorSystem from '~/models/ColorSystem'
 import ColorSystemForm from '~/components/colorSystems/forms/ColorSystemForm.vue'
 
@@ -141,8 +141,8 @@ export default {
   methods: {
     getColorsSystems (colorSystem = null) {
       this.loadingColorsSystem = true
-      new ColorSystemApi(this.$axios, this.$auth)
-        .all(this.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(this.gymId !== null ? `/gyms/${this.gymId}/color_systems` : '/color_systems')
         .then((resp) => {
           for (const colorSystem of resp.data) {
             this.colorsSystems.push(new ColorSystem({ attributes: colorSystem }))

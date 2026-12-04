@@ -1,15 +1,10 @@
 import ActiveData from '@/models/ActiveData'
-import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import Gym from '~/models/Gym'
 import Contest from '~/models/Contest'
 
 export default class ContestWave extends ActiveData {
   toJSON () {
     return this._buildJsonObject(ContestWave)
-  }
-
-  _find (gymId, contestId, id) {
-    return this._apiFind(ContestWaveApi, gymId, contestId, id)
   }
 
   get className () {

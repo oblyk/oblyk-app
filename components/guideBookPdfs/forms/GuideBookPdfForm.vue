@@ -49,7 +49,6 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
-import GuideBookPdfApi from '~/services/oblyk-api/GuideBookPdfApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -93,8 +92,8 @@ export default {
       this.submitOverlay = true
 
       if (this.isEditingForm()) {
-        new GuideBookPdfApi(this.$axios, this.$auth)
-          .update(this.data)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/public/guide_book_pdfs/${this.data.id}`, { guide_book_pdf: this.data })
           .then(() => {
             this.$router.push(this.redirectTo)
           })

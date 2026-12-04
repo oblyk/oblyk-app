@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import ClimbingSessionApi from '~/services/oblyk-api/ClimbingSessionApi'
 
 export default class ClimbingSession extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class ClimbingSession extends ActiveData {
   }
 
   _find (sessionDate) {
-    return this._apiFind(ClimbingSessionApi, sessionDate)
+    return this._apiFind(`/current_users/climbing_sessions/${sessionDate}`)
   }
 
   get className () {

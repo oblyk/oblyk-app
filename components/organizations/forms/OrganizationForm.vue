@@ -79,7 +79,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import OrganizationApi from '~/services/oblyk-api/OrganizationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 import Organization from '@/models/Organization'
 import UsageTypeInput from '@/components/forms/UsageTypeInput'
@@ -115,7 +115,7 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new OrganizationApi(this.$axios, this.$auth).update(this.data) : new OrganizationApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/organizations/${this.data.id}`, { organization: this.data }) : new OblykApi(this.$axios, this.$auth).post('/organizations', { organization: this.data })
 
       promise
         .then((resp) => {

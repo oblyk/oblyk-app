@@ -1,13 +1,8 @@
 import ActiveData from '@/models/ActiveData'
-import GymOpeningSheetApi from '~/services/oblyk-api/GymOpeningSheetApi'
 
 export default class GymOpeningSheet extends ActiveData {
   toJSON () {
     return this._buildJsonObject(GymOpeningSheet)
-  }
-
-  _find (gymId, sheetId) {
-    return this._apiFind(GymOpeningSheetApi, gymId, sheetId)
   }
 
   get className () {

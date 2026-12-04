@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import GuideBookWebApi from '~/services/oblyk-api/GuideBookWebApi'
 
 export default class GuideBookWeb extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class GuideBookWeb extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(GuideBookWebApi, id)
+    return this._apiFind(`/public/guide_book_webs/${id}`)
   }
 
   get className () {

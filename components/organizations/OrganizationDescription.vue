@@ -188,7 +188,7 @@ import {
   mdiDomain,
   mdiMapMarker
 } from '@mdi/js'
-import OrganizationApi from '~/services/oblyk-api/OrganizationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'OrganizationDescription',
@@ -222,8 +222,8 @@ export default {
     getAccessKey () {
       if (this.keyIsVisible === true) { return }
 
-      new OrganizationApi(this.$axios, this.$auth)
-        .accessKey(this.organization.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/organizations/${this.organization.id}/api_access_token`)
         .then((resp) => {
           this.keyIsVisible = true
           this.apiAccessKey = resp.data.api_access_token
@@ -232,8 +232,8 @@ export default {
 
     refreshApiKey () {
       if (confirm(this.$t('components.organization.surToRefresh'))) {
-        new OrganizationApi(this.$axios, this.$auth)
-          .refreshApiAccessToken(this.organization.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/organizations/${this.organization.id}/refresh_api_access_token`)
           .then((resp) => {
             this.apiAccessKey = resp.data.api_access_token
           })
@@ -242,8 +242,8 @@ export default {
 
     deleteOrganization () {
       if (confirm(this.$t('components.organization.surToDelete'))) {
-        new OrganizationApi(this.$axios, this.$auth)
-          .delete(this.organization.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/organizations/${this.organization.id}`)
           .then(() => {
             this.$auth.fetchUser()
             this.$router.push('/')

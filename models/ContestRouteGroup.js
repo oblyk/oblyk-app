@@ -1,21 +1,9 @@
 import ActiveData from '@/models/ActiveData'
-import ContestRouteGroupApi from '~/services/oblyk-api/ContestRouteGroupApi'
 import Gym from '~/models/Gym'
 
 export default class ContestRouteGroup extends ActiveData {
   toJSON () {
     return this._buildJsonObject(ContestRouteGroup)
-  }
-
-  _find (gymId, contestId, stageId, stepId, id) {
-    return this._apiFind(
-      ContestRouteGroupApi,
-      gymId,
-      contestId,
-      stageId,
-      stepId,
-      id
-    )
   }
 
   get className () {

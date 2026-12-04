@@ -12,17 +12,6 @@ class ContestApi extends BaseApi {
     })
   }
 
-  opens () {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/contests/opens.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   find (gymId, contestId) {
     return this.axios.request({
       method: 'GET',

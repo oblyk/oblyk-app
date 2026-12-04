@@ -27,31 +27,6 @@ class CragSectorApi extends BaseApi {
     })
   }
 
-  photos (cragSectorId, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crag_sectors/${cragSectorId}/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (cragSectorId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/public/crag_sectors/${cragSectorId}/videos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   find (cragSectorId) {
     return this.axios.request({
       method: 'GET',

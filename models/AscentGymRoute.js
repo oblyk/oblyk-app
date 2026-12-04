@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
 import Gym from '@/models/Gym'
 import GymRoute from '@/models/GymRoute'
 import User from '@/models/User'
@@ -7,10 +6,6 @@ import User from '@/models/User'
 export default class AscentGymRoute extends ActiveData {
   toJSON () {
     return this._buildJsonObject(AscentGymRoute)
-  }
-
-  _find (id) {
-    return this._apiFind(AscentGymRouteApi, id)
   }
 
   get className () {

@@ -52,7 +52,7 @@
 <script>
 import { mdiLinkVariantPlus } from '@mdi/js'
 import LinkCard from '@/components/links/LinkCard'
-import LinkApi from '~/services/oblyk-api/LinkApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Link from '@/models/Link'
 
 export default {
@@ -86,8 +86,8 @@ export default {
   methods: {
     getLinks () {
       this.loadingLinks = true
-      new LinkApi(this.$axios, this.$auth)
-        .allInLinkable(this.linkableType, this.linkableId)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/links', { linkable_type: this.linkableType, linkable_id: this.linkableId })
         .then((resp) => {
           this.links = []
           for (const link of resp.data) {

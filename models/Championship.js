@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
 import Gym from '~/models/Gym'
 
 export default class Championship extends ActiveData {
@@ -8,7 +7,7 @@ export default class Championship extends ActiveData {
   }
 
   _find (gymId, id) {
-    return this._apiFind(ChampionshipApi, gymId, id)
+    return this._apiFind(`/gyms/${gymId}/championships/${id}`)
   }
 
   get className () {

@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import ParkApi from '~/services/oblyk-api/ParkApi'
 import Crag from '@/models/Crag'
 
 export default class Park extends ActiveData {
@@ -8,7 +7,7 @@ export default class Park extends ActiveData {
   }
 
   _find (cragId, parkId) {
-    return this._apiFind(ParkApi, cragId, parkId)
+    return this._apiFind(`/public/crags/${cragId}/parks/${parkId}`)
   }
 
   get className () {

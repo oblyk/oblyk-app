@@ -1,36 +1,6 @@
 import BaseApi from '~/services/oblyk-api/BaseApi'
 
 class CurrentUserApi extends BaseApi {
-  current () {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  feed (page = 1, data = {}) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/feed.json?page=${page}`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        articles: data.articles,
-        guide_books: data.guideBooks,
-        subscribes: data.subscribes,
-        local_news: data.localNews,
-        latitude: data.latitude,
-        longitude: data.longitude
-      }
-    })
-  }
-
   favoriteGyms (page = 1, perPage = 25) {
     return this.axios.request({
       method: 'GET',
@@ -94,18 +64,6 @@ class CurrentUserApi extends BaseApi {
     })
   }
 
-  subscribesAscents (page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/subscribes_ascents.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: { page }
-    })
-  }
-
   followers (page = 1) {
     return this.axios.request({
       method: 'GET',
@@ -122,17 +80,6 @@ class CurrentUserApi extends BaseApi {
     return this.axios.request({
       method: 'GET',
       url: `${this.baseUrl}/current_users/waiting_followers.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  ascentCragRoutes () {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/ascent_crag_routes.json`,
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken
@@ -169,17 +116,6 @@ class CurrentUserApi extends BaseApi {
     return this.axios.request({
       method: 'GET',
       url: `${this.baseUrl}/current_users/projects.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  organizations () {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/organizations.json`,
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken
@@ -227,34 +163,6 @@ class CurrentUserApi extends BaseApi {
       headers: {
         Authorization: this.authToken(),
         HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
-  photos (id = null, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/current_users/videos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
       }
     })
   }

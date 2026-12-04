@@ -38,34 +38,6 @@ class UserApi extends BaseApi {
     })
   }
 
-  photos (userName, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/users/${userName}/photos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
-  videos (userName, page = 1) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/users/${userName}/videos.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        page
-      }
-    })
-  }
-
   subscribes (userName, page = 1) {
     return this.axios.request({
       method: 'GET',

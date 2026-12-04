@@ -241,7 +241,7 @@ import {
 } from '@mdi/js'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import DepartmentApi from '~/services/oblyk-api/DepartmentApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AppFooter from '~/components/layouts/AppFooter'
 import LocalityGradeChart from '~/components/localities/charts/LocalityGradeChart'
 import Spinner from '~/components/layouts/Spiner'
@@ -325,14 +325,8 @@ export default {
   },
 
   async fetch () {
-    await new DepartmentApi(
-      this.$axios,
-      this.$store
-    )
-      .find(
-        'fr',
-        this.$route.params.departmentNumber
-      )
+    await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/countries/fr/departments/${this.$route.params.departmentNumber}`)
       .then((resp) => {
         this.department = resp.data
       })
@@ -409,14 +403,8 @@ export default {
 
     getRouteFigures () {
       this.loadingGradeData = true
-      new DepartmentApi(
-        this.$axios,
-        this.$store
-      )
-        .routeFigures(
-          'fr',
-          this.$route.params.departmentNumber
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/countries/fr/departments/${this.$route.params.departmentNumber}/route_figures`)
         .then((resp) => {
           this.gradeData = resp.data
         })
@@ -427,19 +415,13 @@ export default {
 
     getGeoJson (fit = false) {
       this.loadingGeoJson = true
-      new DepartmentApi(
-        this.$axios,
-        this.$store
-      )
-        .geoJson(
-          'fr',
-          this.$route.params.departmentNumber,
-          {
-            gyms: this.showMapGym,
-            crags: this.showMapCrag,
-            climbing_type: this.mapClimbingType
-          }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/countries/fr/departments/${this.$route.params.departmentNumber}/geo_json`, {
+          gyms: this.showMapGym,
+          crags: this.showMapCrag,
+          climbing_type: this.mapClimbingType,
+          minimalistic: true
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           if (fit) {

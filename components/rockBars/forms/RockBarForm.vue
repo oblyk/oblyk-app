@@ -25,7 +25,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import RockBarApi from '~/services/oblyk-api/RockBarApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'RockBarFrom',
@@ -73,7 +73,7 @@ export default {
     submit () {
       this.submitOverlay = true
 
-      const promise = (this.isEditingForm()) ? new RockBarApi(this.$axios, this.$auth).update(this.data) : new RockBarApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/public/crags/${this.data.crag_id}/rock_bars/${this.data.id}`, { rock_bar: this.data }) : new OblykApi(this.$axios, this.$auth).post(`/public/crags/${this.data.crag_id}/rock_bars`, { rock_bar: this.data })
       promise
         .then((resp) => {
           if (this.callback) {

@@ -12,17 +12,6 @@ class GymSpaceApi extends BaseApi {
     })
   }
 
-  assets (gymId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_spaces/assets.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   groups (gymId) {
     return this.axios.request({
       method: 'GET',

@@ -1,17 +1,6 @@
 import BaseApi from '~/services/oblyk-api/BaseApi'
 
 class GymChainApi extends BaseApi {
-  find (gymChainSlug) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gym_chains/${gymChainSlug}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   geoJson (gymChainSlug) {
     return this.axios.request({
       method: 'GET',

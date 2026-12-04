@@ -32,7 +32,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import LinkApi from '~/services/oblyk-api/LinkApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 
 export default {
@@ -68,7 +68,7 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new LinkApi(this.$axios, this.$auth).update(this.data) : new LinkApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/links/${this.data.id}`, { link: this.data }) : new OblykApi(this.$axios, this.$auth).post('/links', { link: this.data })
 
       promise
         .then(() => {

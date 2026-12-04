@@ -23,7 +23,7 @@
 
 <script>
 import { mdiHeart, mdiHeartOutline } from '@mdi/js'
-import LikeApi from '~/services/oblyk-api/LikeApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 
 export default {
@@ -84,7 +84,7 @@ export default {
         likeable_type: this.likeableType
       }
 
-      const promise = (this.iLikeIt) ? new LikeApi(this.$axios, this.$auth).delete(data) : new LikeApi(this.$axios, this.$auth).create(data)
+      const promise = (this.iLikeIt) ? new OblykApi(this.$axios, this.$auth).delete(`/likes/${data.likeable_type}/${data.likeable_id}`) : new OblykApi(this.$axios, this.$auth).post('/likes', { like: data })
 
       promise
         .then((resp) => {

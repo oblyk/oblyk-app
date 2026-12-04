@@ -1,17 +1,6 @@
 import BaseApi from '~/services/oblyk-api/BaseApi'
 
 class GymAdministratorApi extends BaseApi {
-  find (gymId, gymAdministratorId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_administrators/${gymAdministratorId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   all (gymId) {
     return this.axios.request({
       method: 'GET',
@@ -47,20 +36,6 @@ class GymAdministratorApi extends BaseApi {
       },
       data: {
         gym_administrator: data
-      }
-    })
-  }
-
-  updateFeedLastRead (gymId, feedType) {
-    return this.axios.request({
-      method: 'PUT',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_administrators/update_feed_last_read.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      data: {
-        feed_type: feedType
       }
     })
   }

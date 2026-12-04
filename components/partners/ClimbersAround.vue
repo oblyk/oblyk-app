@@ -87,7 +87,7 @@
 
 <script>
 import { mdiAccountGroup, mdiMap } from '@mdi/js'
-import PartnerApi from '~/services/oblyk-api/PartnerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '@/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -138,12 +138,12 @@ export default {
   methods: {
     getPartnersAround () {
       this.loadingClimber = true
-      new PartnerApi(this.$axios, this.$auth)
-        .partnersAround(
-          this.latitude,
-          this.longitude,
-          this.distance
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/partners/partners_around', {
+          latitude: this.latitude,
+          longitude: this.longitude,
+          distance: this.distance
+        })
         .then((resp) => {
           this.climbers = []
           for (const user of resp.data) {

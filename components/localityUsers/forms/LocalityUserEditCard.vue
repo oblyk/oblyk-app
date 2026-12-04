@@ -169,7 +169,7 @@ import {
   mdiTextBoxRemoveOutline
 } from '@mdi/js'
 import MarkdownText from '~/components/ui/MarkdownText.vue'
-import LocalityUserApi from '~/services/oblyk-api/LocalityUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LocalityUser from '~/models/LocalityUser'
 
 export default {
@@ -221,8 +221,8 @@ export default {
   methods: {
     reloadLocality () {
       this.loading = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .find(this.localityUser.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/locality_users/${this.localityUser.id}`)
         .then((resp) => {
           this.locality = new LocalityUser({ attributes: resp.data })
         })
@@ -237,8 +237,8 @@ export default {
     deleteLocalityUser () {
       if (confirm('êtes vous sûr de supprimer ce lieu ?')) {
         this.loading = true
-        new LocalityUserApi(this.$axios, this.$auth)
-          .delete(this.localityUser.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/locality_users/${this.localityUser.id}`)
           .then(() => {
             this.reloadLocalities()
           })
@@ -250,8 +250,8 @@ export default {
 
     deactivateLocalityUser () {
       this.loading = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .deactivate(this.localityUser.id)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.localityUser.id}/deactivate`)
         .then(() => {
           this.reloadLocality()
         })
@@ -259,8 +259,8 @@ export default {
 
     activateLocalityUser () {
       this.loading = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .activate(this.localityUser.id)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.localityUser.id}/activate`)
         .then(() => {
           this.reloadLocality()
         })
@@ -269,8 +269,8 @@ export default {
     saveLocalityUserDescription () {
       this.loading = true
       this.dialog = false
-      new LocalityUserApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.data.id}`, { locality_user: this.data })
         .then(() => {
           this.reloadLocality()
         })
@@ -278,10 +278,12 @@ export default {
 
     deleteDescription () {
       this.loading = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .update({
-          id: this.data.id,
-          description: null
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.data.id}`, {
+          locality_user: {
+            id: this.data.id,
+            description: null
+          }
         })
         .then(() => {
           this.reloadLocality()
@@ -290,10 +292,12 @@ export default {
 
     updatePartnerSearch () {
       this.updatingPartnerSearch = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .update({
-          id: this.data.id,
-          partner_search: this.data.partner_search
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.data.id}`, {
+          locality_user: {
+            id: this.data.id,
+            partner_search: this.data.partner_search
+          }
         })
         .then(() => {
           this.reloadLocality()
@@ -302,10 +306,12 @@ export default {
 
     updateLocalSharing () {
       this.updatingLocalSharing = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .update({
-          id: this.data.id,
-          local_sharing: this.data.local_sharing
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.data.id}`, {
+          locality_user: {
+            id: this.data.id,
+            local_sharing: this.data.local_sharing
+          }
         })
         .then(() => {
           this.reloadLocality()
@@ -314,10 +320,12 @@ export default {
 
     updateRadius () {
       this.updatingRadius = true
-      new LocalityUserApi(this.$axios, this.$auth)
-        .update({
-          id: this.data.id,
-          radius: this.data.radius
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/locality_users/${this.data.id}`, {
+          locality_user: {
+            id: this.data.id,
+            radius: this.data.radius
+          }
         })
         .then(() => {
           this.reloadLocality()

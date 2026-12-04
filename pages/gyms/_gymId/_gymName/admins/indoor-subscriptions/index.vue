@@ -97,7 +97,7 @@ import {
   mdiRefresh
 } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import IndoorSubscriptionApi from '~/services/oblyk-api/IndoorSubscriptionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import IndoorSubscription from '~/models/IndoorSubscription'
 import IndoorSubscriptionCard from '~/components/indoorSubscription/IndoorSubscriptionCard.vue'
@@ -177,8 +177,8 @@ export default {
 
   methods: {
     getFigures () {
-      new IndoorSubscriptionApi(this.$axios, this.$auth)
-        .figures(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/indoor_subscriptions/figures`)
         .then((resp) => {
           this.freeTrialIsAvailable = resp.data.free_trial_is_available
         })
@@ -186,8 +186,8 @@ export default {
 
     getSubscriptions () {
       this.loadingSubscription = true
-      new IndoorSubscriptionApi(this.$axios, this.$auth)
-        .list(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/indoor_subscriptions`)
         .then((resp) => {
           this.subscriptions = []
           for (const subscription of resp.data) {

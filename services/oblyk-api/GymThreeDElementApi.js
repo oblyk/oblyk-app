@@ -12,17 +12,6 @@ class GymThreeDElementApi extends BaseApi {
     })
   }
 
-  find (gymId, id) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_three_d_elements/${id}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   update (data) {
     return this.axios.request({
       method: 'PUT',

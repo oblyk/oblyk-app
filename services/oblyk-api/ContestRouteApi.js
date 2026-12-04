@@ -12,17 +12,6 @@ class ContestRouteApi extends BaseApi {
     })
   }
 
-  tables (gymId, contestId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/contests/${contestId}/contest_routes/tables.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   find (gymId, contestId, contestRouteId) {
     return this.axios.request({
       method: 'GET',

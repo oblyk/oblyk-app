@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import LinkApi from '~/services/oblyk-api/LinkApi'
 
 export default class Link extends ActiveData {
   toJSON () {
@@ -7,7 +6,7 @@ export default class Link extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(LinkApi, id)
+    return this._apiFind(`/links/${id}`)
   }
 
   get className () {

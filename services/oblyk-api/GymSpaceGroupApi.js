@@ -12,17 +12,6 @@ class GymSpaceGroupApi extends BaseApi {
     })
   }
 
-  find (gymId, spaceGroupId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_space_groups/${spaceGroupId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   update (data) {
     return this.axios.request({
       method: 'PUT',

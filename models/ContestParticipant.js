@@ -1,13 +1,8 @@
 import ActiveData from '@/models/ActiveData'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 
 export default class ContestParticipant extends ActiveData {
   toJSON () {
     return this._buildJsonObject(ContestParticipant)
-  }
-
-  _find (gymId, contestId, id) {
-    return this._apiFind(ContestParticipantApi, gymId, contestId, id)
   }
 
   get className () {

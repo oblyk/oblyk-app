@@ -268,7 +268,7 @@
 <script>
 import { mdiEyeOff, mdiEye, mdiArrowRight, mdiArrowLeft } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import SessionApi from '~/services/oblyk-api/SessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 
 export default {
@@ -355,8 +355,8 @@ export default {
       }
 
       this.loading = true
-      new SessionApi(this.$axios, this.$auth)
-        .signUp(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/sessions/sign_up', this.data)
         .then(() => {
           this.$auth
             .loginWith('local', {

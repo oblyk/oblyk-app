@@ -15,31 +15,6 @@ class ConversationMessageApi extends BaseApi {
     })
   }
 
-  lastMessages (conversationId, date) {
-    return this.axios.request({
-      url: `${this.baseUrl}/conversations/${conversationId}/conversation_messages/last_messages.json`,
-      method: 'GET',
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      params: {
-        posted_after_at: date
-      }
-    })
-  }
-
-  find (conversationId, messageId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/conversations/${conversationId}/conversation_messages/${messageId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   create (data) {
     return this.axios.request({
       method: 'POST',

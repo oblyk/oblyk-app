@@ -25,7 +25,7 @@
 </template>
 
 <script>
-import UserApplicationApi from '~/services/oblyk-api/UserApplicationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserApplication from '~/models/UserApplication'
 import ApplicationMyCompet from '~/components/userApplication/ApplicationMyCompet'
 
@@ -53,8 +53,8 @@ export default {
   methods: {
     getApplications () {
       this.loadApplication = true
-      new UserApplicationApi(this.$axios, this.$auth)
-        .all()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/user_applications')
         .then((resp) => {
           this.applications = []
           for (const application of resp.data) {

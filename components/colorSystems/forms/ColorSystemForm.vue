@@ -48,7 +48,7 @@
 <script>
 import { mdiCircle, mdiPlus, mdiMinus } from '@mdi/js'
 import ColorInput from '~/components/forms/ColorInput.vue'
-import ColorSystemApi from '~/services/oblyk-api/ColorSystemApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ColorSystemForm',
@@ -101,8 +101,8 @@ export default {
       for (const color of this.data.color_system_lines) {
         colors.push(color.hex_color)
       }
-      new ColorSystemApi(this.$axios, this.$auth)
-        .create({ colors })
+      new OblykApi(this.$axios, this.$auth)
+        .post('/color_systems', { color_system: { colors } })
         .then((resp) => {
           this.createCallback(resp.data)
         })

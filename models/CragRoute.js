@@ -1,7 +1,6 @@
 import ActiveData from '@/models/ActiveData'
 import CragSector from '@/models/CragSector'
 import Crag from '@/models/Crag'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
 
 export default class CragRoute extends ActiveData {
   toJSON () {
@@ -9,7 +8,7 @@ export default class CragRoute extends ActiveData {
   }
 
   _find (CragId, id) {
-    return this._apiFind(CragRouteApi, CragId, id)
+    return this._apiFind(`/public/crags/${CragId}/crag_routes/${id}`)
   }
 
   get className () {

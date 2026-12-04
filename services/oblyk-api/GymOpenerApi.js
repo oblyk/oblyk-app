@@ -13,17 +13,6 @@ class GymOpenerApi extends BaseApi {
     })
   }
 
-  find (gymId, openerId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/gym_openers/${openerId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   update (data) {
     return this.axios.request({
       method: 'PUT',

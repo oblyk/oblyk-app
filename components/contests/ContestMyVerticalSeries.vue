@@ -177,7 +177,7 @@
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
 import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 import SignInForm from '~/components/sessions/SignInForm.vue'
-import UserApplicationMyCompetApi from '~/services/oblyk-api/UserApplicationMyCompetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserApplicationMyCompetForm from '~/components/userApplication/forms/UserApplicationMyCompetForm'
 
 export default {
@@ -293,8 +293,8 @@ export default {
         return false
       }
       this.loadingMyCompetApp = true
-      new UserApplicationMyCompetApi(this.$axios, this.$auth)
-        .find()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/user_application_my_compets')
         .then((resp) => {
           this.myCompet = resp.data
         })

@@ -1,13 +1,8 @@
 import ActiveData from '@/models/ActiveData'
-import IndoorSubscriptionApi from '~/services/oblyk-api/IndoorSubscriptionApi'
 
 export default class IndoorSubscription extends ActiveData {
   toJSON () {
     return this._buildJsonObject(IndoorSubscription)
-  }
-
-  _find (id) {
-    return this._apiFind(IndoorSubscriptionApi, id)
   }
 
   get className () {

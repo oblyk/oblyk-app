@@ -58,7 +58,7 @@
   </v-form>
 </template>
 <script>
-import PlaceOfSaleApi from '~/services/oblyk-api/PlaceOfSaleApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import { FormHelpers } from '@/mixins/FormHelpers'
@@ -128,7 +128,7 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new PlaceOfSaleApi(this.$axios, this.$auth).update(this.data) : new PlaceOfSaleApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/public/guide_book_papers/${this.data.guide_book_paper_id}/place_of_sales/${this.data.id}`, { place_of_sale: this.data }) : new OblykApi(this.$axios, this.$auth).post(`/public/guide_book_papers/${this.data.guide_book_paper_id}/place_of_sales`, { place_of_sale: this.data })
 
       promise
         .then(() => {

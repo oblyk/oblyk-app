@@ -1,4 +1,4 @@
-import LocalityUserApi from '~/services/oblyk-api/LocalityUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const AddLocalityUserToMap = {
   data () {
@@ -15,8 +15,8 @@ export const AddLocalityUserToMap = {
 
   methods: {
     getLocalityUsers () {
-      new LocalityUserApi(this.$axios, this.$auth)
-        .all(true)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/locality_users', { only_active: true })
         .then((resp) => {
           this.localityUsers = resp.data
         })

@@ -164,7 +164,7 @@ import { mdiClose, mdiTrashCan, mdiArrowLeft } from '@mdi/js'
 import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
 import CopyBtn from '~/components/ui/CopyBtn'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
-import ToolApi from '~/services/oblyk-api/ToolApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestJudgeCard',
@@ -316,8 +316,8 @@ export default {
 
     getJudgeQrCode () {
       this.loadingQrCode = false
-      new ToolApi(this.$axios, this.$auth)
-        .qrCoder({
+      new OblykApi(this.$axios, this.$auth)
+        .get('/tools/qr_coder', {
           message: this.judgePath
         })
         .then((resp) => {

@@ -30,7 +30,7 @@
 
 <script>
 import { mdiStar, mdiStarOutline } from '@mdi/js'
-import FollowApi from '~/services/oblyk-api/FollowApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'SubscribeBtn',
@@ -121,7 +121,7 @@ export default {
   mounted () {
     if (this.$auth.loggedIn) {
       if (this.subscribed() && this.incrementable) {
-        new FollowApi(this.$axios, this.$auth).increment(this.subscribeType, this.subscribeId)
+        new OblykApi(this.$axios, this.$auth).put('/follows/increment', { followable_type: this.subscribeType, followable_id: this.subscribeId })
       }
     }
   },
@@ -171,7 +171,7 @@ export default {
         followable_type: this.subscribeType
       }
 
-      const promise = (this.subscribed()) ? new FollowApi(this.$axios, this.$auth).delete(data) : new FollowApi(this.$axios, this.$auth).create(data)
+      const promise = (this.subscribed()) ? new OblykApi(this.$axios, this.$auth).delete('/follows', data) : new OblykApi(this.$axios, this.$auth).post('/follows', data)
 
       promise
         .then(() => {

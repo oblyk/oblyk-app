@@ -62,7 +62,7 @@ import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import LoadingMore from '~/components/layouts/LoadingMore'
-import FollowApi from '~/services/oblyk-api/FollowApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '~/models/User'
 
 export default {
@@ -122,8 +122,8 @@ export default {
         return false
       }
       this.moreIsBeingLoaded()
-      new FollowApi(this.$axios, this.$auth)
-        .followers('Gym', this.gym.id, this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/follows/followers', { followable_type: 'Gym', followable_id: this.gym.id, page: this.page })
         .then((resp) => {
           for (const follower of resp.data) {
             this.followers.push(new User({ attributes: follower }))

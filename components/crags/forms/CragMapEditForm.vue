@@ -359,10 +359,8 @@ import { MapDrawingHelpers } from '~/mixins/MapDrawingHelpers'
 import LeafletLayerSelector from '~/components/maps/leafletControls/LeafletLayerSelector'
 import CragApi from '~/services/oblyk-api/CragApi'
 import ParkForm from '~/components/parks/forms/ParkForm'
-import ParkApi from '~/services/oblyk-api/ParkApi'
 import ApproachFrom from '~/components/approaches/forms/ApproachForm'
 import RockBarFrom from '~/components/rockBars/forms/RockBarForm'
-import RockBarApi from '~/services/oblyk-api/RockBarApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -717,8 +715,8 @@ export default {
     // GETTERS
     getPark (id) {
       this.parkLoading = true
-      new ParkApi(this.$axios, this.$auth)
-        .find(this.crag.id, id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/parks/${id}`)
         .then((resp) => {
           this.parkDataRecovered ||= {}
           this.parkDataRecovered.id = resp.data.id
@@ -750,8 +748,8 @@ export default {
 
     getRockBar (id) {
       this.rockBarLoading = true
-      new RockBarApi(this.$axios, this.$auth)
-        .find(this.crag.id, id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/rock_bars/${id}`)
         .then((resp) => {
           this.rockBarDataRecovered ||= {}
           this.rockBarDataRecovered.id = resp.data.id

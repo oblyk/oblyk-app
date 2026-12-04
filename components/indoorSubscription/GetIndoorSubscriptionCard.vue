@@ -282,10 +282,9 @@ import {
   mdiArrowUpBoldHexagonOutline
 } from '@mdi/js'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
-import IndoorSubscriptionProductApi from '~/services/oblyk-api/IndoorSubscriptionProductApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymBillingAccountApi from '~/services/oblyk-api/GymBillingAccountApi'
 import GymBillingAccount from '~/models/GymBillingAccount'
-import IndoorSubscriptionApi from '~/services/oblyk-api/IndoorSubscriptionApi'
 
 export default {
   name: 'GetIndoorSubscriptionCard',
@@ -358,8 +357,8 @@ export default {
   methods: {
     getIndoorSubscriptionProduct () {
       this.loadingSubscriptionProduct = true
-      new IndoorSubscriptionProductApi(this.$axios, this.$auth)
-        .list(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/indoor_subscription_products`)
         .then((resp) => {
           this.indoorSubscriptionProducts = []
           for (const indoorSubscriptionProduct of resp.data) {
@@ -394,8 +393,8 @@ export default {
 
     createIndoorSubscription () {
       this.loadingCreateIndoorSubscription = true
-      new IndoorSubscriptionApi(this.$axios, this.$auth)
-        .create(this.gym.id, this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/indoor_subscriptions`, { indoor_subscription: this.data })
         .then((resp) => {
           window.open(resp.data.payment_link, '_blank').focus()
           this.reloadSubscriptionsCallback()

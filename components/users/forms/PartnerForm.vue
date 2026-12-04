@@ -115,7 +115,7 @@ import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import MarkdownInput from '@/components/forms/MarkdownInput'
-import LocalityUserApi from '~/services/oblyk-api/LocalityUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LocalityUser from '~/models/LocalityUser'
 import LocalityUserEditCard from '~/components/localityUsers/forms/LocalityUserEditCard.vue'
 import DateOfBirthInput from '~/components/forms/DateOfBirthInput.vue'
@@ -254,8 +254,8 @@ export default {
     getLocalityUsers () {
       this.loadingLocalityUsers = true
       this.localityUsers = []
-      new LocalityUserApi(this.$axios, this.$auth)
-        .all()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/locality_users', { only_active: false })
         .then((resp) => {
           for (const localityUser of resp.data) {
             this.localityUsers.push(new LocalityUser({ attributes: localityUser }))
@@ -264,8 +264,8 @@ export default {
     },
 
     addLocalityUser (latitude, longitude) {
-      new LocalityUserApi(this.$axios, this.$auth)
-        .create({ latitude, longitude })
+      new OblykApi(this.$axios, this.$auth)
+        .post('/locality_users', { locality_user: { latitude, longitude } })
         .then(() => {
           this.getLocalityUsers()
         })

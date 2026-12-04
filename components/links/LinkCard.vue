@@ -31,7 +31,7 @@
 <script>
 import { mdiLink, mdiFormatAlignJustify } from '@mdi/js'
 import OwnerLabel from '@/components/users/OwnerLabel'
-import LinkApi from '~/services/oblyk-api/LinkApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'LinkCard',
@@ -59,8 +59,8 @@ export default {
   methods: {
     deleteLink () {
       if (confirm(this.$t('actions.areYouSur'))) {
-        new LinkApi(this.$axios, this.$auth)
-          .delete(this.link.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/links/${this.link.id}`)
           .then(() => {
             this.getLinks()
           })

@@ -720,11 +720,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragApi from '~/services/oblyk-api/CragApi'
 import GymApi from '~/services/oblyk-api/GymApi'
 import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
-import PlaceOfSaleApi from '~/services/oblyk-api/PlaceOfSaleApi'
-import ParkApi from '~/services/oblyk-api/ParkApi'
 import UserApi from '~/services/oblyk-api/UserApi'
 import OsmNominatim from '~/services/osm-nominatim'
-import RockBarApi from '~/services/oblyk-api/RockBarApi'
 import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
@@ -1439,13 +1436,13 @@ export default {
       } else if (properties.type === 'CragSector') {
         promise = new CragSectorApi(this.$axios, this.$auth).find(properties.id)
       } else if (properties.type === 'RockBar') {
-        promise = new RockBarApi(this.$axios, this.$auth).find(properties.crag_id, properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.crag_id}/rock_bars/${properties.id}`)
       } else if (properties.type === 'GuideBookPaper') {
         promise = new GuideBookPaperApi(this.$axios, this.$auth).find(properties.id)
       } else if (properties.type === 'PlaceOfSale') {
-        promise = new PlaceOfSaleApi(this.$axios, this.$auth).find(properties.guide_book_paper_id, properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/guide_book_papers/${properties.guide_book_paper_id}/place_of_sales/${properties.id}`)
       } else if (properties.type === 'Park') {
-        promise = new ParkApi(this.$axios, this.$auth).find(properties.crag_id, properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.crag_id}/parks/${properties.id}`)
       } else if (properties.type === 'Approach') {
         promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.crag_id}/approaches/${properties.id}`)
       } else if (properties.type === 'PartnerUser') {

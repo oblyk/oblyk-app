@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import PartnerApi from '~/services/oblyk-api/PartnerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'PartnerFigures',
@@ -32,8 +32,8 @@ export default {
   methods: {
     getPartnerFigures () {
       this.loadingPartnerFigures = true
-      new PartnerApi(this.$axios, this.$auth)
-        .figures()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/partners/figures')
         .then((resp) => {
           this.globalCount = resp.data.count_global
           this.newWeekly = resp.data.count_last_week

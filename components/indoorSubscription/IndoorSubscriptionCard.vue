@@ -181,7 +181,7 @@ import {
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
-import IndoorSubscriptionApi from '~/services/oblyk-api/IndoorSubscriptionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscription from '~/models/IndoorSubscription'
 import GymApi from '~/services/oblyk-api/GymApi'
 
@@ -225,8 +225,8 @@ export default {
   methods: {
     getSubscription () {
       this.loading = true
-      new IndoorSubscriptionApi(this.$axios, this.$auth)
-        .find(this.gym.id, this.indoorSubscription.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/indoor_subscriptions/${this.indoorSubscription.id}`)
         .then((resp) => {
           this.subscription = new IndoorSubscription({ attributes: resp.data })
         })

@@ -37,20 +37,6 @@ class GymThreeDAssetApi extends BaseApi {
     })
   }
 
-  addPicture (data) {
-    return this.axios.request({
-      method: 'PUT',
-      url: `${this.baseUrl}/gyms/${data.gym_id}/gym_three_d_assets/${data.id}/add_picture.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      },
-      data: {
-        gym_three_d_asset: data
-      }
-    })
-  }
-
   create (data) {
     return this.axios.request({
       method: 'POST',

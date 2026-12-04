@@ -599,7 +599,7 @@ import MarkdownText from '~/components/ui/MarkdownText'
 import ContestForm from '~/components/contests/forms/ContestForm'
 import ContestBannerForm from '~/components/contests/forms/ContestBannerForm'
 import ContestApi from '~/services/oblyk-api/ContestApi'
-import ToolApi from '~/services/oblyk-api/ToolApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestTombola from '~/components/contests/ContestTombola'
 import FfmeContestCard from '~/components/ffmeContests/FfmeContestCard'
 
@@ -741,8 +741,8 @@ export default {
     },
 
     contestQrCode () {
-      new ToolApi(this.$axios, this.$auth)
-        .qrCoder({ message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.path}` })
+      new OblykApi(this.$axios, this.$auth)
+        .get('/tools/qr_coder', { message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.path}` })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')

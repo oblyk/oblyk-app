@@ -46,7 +46,7 @@
 
 <script>
 import SubmitForm from '@/components/forms/SubmitForm'
-import SessionApi from '~/services/oblyk-api/SessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 
 export default {
@@ -65,8 +65,8 @@ export default {
   methods: {
     resetPassword () {
       this.overlay = true
-      new SessionApi(this.$axios, this.$auth)
-        .resetPassword({
+      new OblykApi(this.$axios, this.$auth)
+        .post('/sessions/reset_password', {
           email: this.email,
           oblyk_full_name: this.oblyk_full_name
         })

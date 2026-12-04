@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
 import GymSector from '@/models/GymSector'
 import GymRoute from '@/models/GymRoute'
 import Gym from '@/models/Gym'
@@ -10,7 +9,7 @@ export default class GymSpace extends ActiveData {
   }
 
   _find (gymId, spaceId) {
-    return this._apiFind(GymSpaceApi, gymId, spaceId)
+    return this._apiFind(`/gyms/${gymId}/gym_spaces/${spaceId}`)
   }
 
   get className () {

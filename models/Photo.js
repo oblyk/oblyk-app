@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import PhotoApi from '~/services/oblyk-api/PhotoApi'
 import User from '@/models/User'
 
 export default class Photo extends ActiveData {
@@ -8,7 +7,7 @@ export default class Photo extends ActiveData {
   }
 
   _find (id) {
-    return this._apiFind(PhotoApi, id)
+    return this._apiFind(`/photos/${id}`)
   }
 
   get className () {

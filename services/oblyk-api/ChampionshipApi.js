@@ -12,17 +12,6 @@ class ChampionshipApi extends BaseApi {
     })
   }
 
-  find (gymId, championshipId) {
-    return this.axios.request({
-      method: 'GET',
-      url: `${this.baseUrl}/gyms/${gymId}/championships/${championshipId}.json`,
-      headers: {
-        Authorization: this.authToken(),
-        HttpApiAccessToken: this.apiAccessToken
-      }
-    })
-  }
-
   contests (gymId, championshipId) {
     return this.axios.request({
       method: 'GET',

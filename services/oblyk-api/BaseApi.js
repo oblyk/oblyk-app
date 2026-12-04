@@ -11,10 +11,6 @@ export default class BaseApi {
     if (this.tokenSearchSource) { this.tokenSearchSource.cancel() }
   }
 
-  authUuid () {
-    return this.auth.user.uuid
-  }
-
   authToken () {
     if (this.auth.loggedIn) {
       return this.auth.$storage.getUniversal('_token.local')

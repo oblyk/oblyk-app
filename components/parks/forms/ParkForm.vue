@@ -43,7 +43,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import ParkApi from '~/services/oblyk-api/ParkApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
 import Crag from '~/models/Crag'
 import Park from '~/models/Park'
@@ -121,7 +121,7 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ParkApi(this.$axios, this.$auth).update(this.data) : new ParkApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm()) ? new OblykApi(this.$axios, this.$auth).put(`/public/crags/${this.data.crag_id}/parks/${this.data.id}`, { park: this.data }) : new OblykApi(this.$axios, this.$auth).post(`/public/crags/${this.data.crag_id}/parks`, { park: this.data })
 
       promise
         .then((resp) => {
@@ -144,11 +144,11 @@ export default {
     getGeoJsonAround () {
       this.loadingGeoJson = true
       const parkId = (this.isEditingForm() ? this.park.id : null)
-      new ParkApi(this.$axios, this.$auth)
-        .geoJsonAround(
-          this.data.crag_id,
-          parkId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.data.crag_id}/parks/geo_json_around`, {
+          exclude_id: parkId,
+          minimalistic: true
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })

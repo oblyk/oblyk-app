@@ -110,7 +110,7 @@
 <script>
 import { mdiClose, mdiMagnify, mdiFilterOff } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import LocalityApi from '~/services/oblyk-api/LocalityApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Locality from '~/models/Locality'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 import LocalityUserCard from '~/components/localityUsers/LocalityUserCard.vue'
@@ -185,8 +185,8 @@ export default {
       this.loadingClimbers = true
       this.climbers = []
       this.resetLoadMorePageNumber()
-      new LocalityApi(this.$axios, this.$auth)
-        .find(this.localityId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/localities/${this.localityId}`)
         .then((resp) => {
           this.locality = new Locality({ attributes: resp.data })
           if (this.$auth.loggedIn) {
@@ -205,8 +205,8 @@ export default {
         this.loadingClimbers = true
         this.climbers = []
       }
-      new LocalityApi(this.$axios, this.$auth)
-        .climbers(this.localityId, this.filters, this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/localities/${this.localityId}/climbers`, { level: this.filters.level, climbing_type: this.filters.climbingType, partner_search: true, page: this.page })
         .then((resp) => {
           for (const climberLocality of resp.data) {
             const localityUser = new LocalityUser({ attributes: climberLocality })

@@ -1,5 +1,4 @@
 import ActiveData from '@/models/ActiveData'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
 import Crag from '@/models/Crag'
 
 export default class CragSector extends ActiveData {
@@ -8,7 +7,7 @@ export default class CragSector extends ActiveData {
   }
 
   _find (cragSectorId) {
-    return this._apiFind(CragSectorApi, cragSectorId)
+    return this._apiFind(`/public/crag_sectors/${cragSectorId}`)
   }
 
   get className () {

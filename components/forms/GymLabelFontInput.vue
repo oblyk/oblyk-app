@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import GymLabelFontApi from '~/services/oblyk-api/GymLabelFontApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymLabelFontInput',
@@ -77,8 +77,8 @@ export default {
   methods: {
     getGymLabelFont () {
       this.loadingGymLabelFont = true
-      new GymLabelFontApi(this.$axios, this.$auth)
-        .all()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gym_label_fonts')
         .then((resp) => {
           this.gymLabelFonts = []
           for (const font in resp.data) {
