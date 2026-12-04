@@ -142,8 +142,8 @@ export default {
     continueToAdd: 'Continue to add',
     addArea: 'Add new crags group',
     createGroup: 'Create group',
-    addRepetition: 'Add repetition',
     importAsset: 'Import asset',
+    addRepetition: 'Add repetition',
     addInMyLogbook: 'Add to my logbook',
     addInMyTickList: 'Add to my tick list',
     removeFromMyTickList: 'Remove from my tick list',
@@ -297,9 +297,9 @@ export default {
     close: 'Close',
     field: 'Field',
     practice: 'practice',
+    between: 'between',
     level: 'level',
     example: 'example',
-    between: 'between',
     me: 'Me',
     posted: 'Posted',
     crosses: 'crosses',
@@ -329,6 +329,7 @@ export default {
     inBrief: 'In brief',
     createdOn: 'Created on %{date}',
     archivedOn: 'Archived on %{date}',
+    remainingPlaces: 'Complet | One remaining place | %{count} remaining places',
     findAnotherWay: 'Find another way',
     community: 'Community',
     congratulations: 'Congratulations!',
@@ -382,6 +383,7 @@ export default {
     climbers: {
       long: '%{count} climber | %{count} climbers',
       longWithoutCount: 'climber | climbers',
+      coma: 'climber | climbers',
       short: '%{count} climber | %{count} climbers',
       shortWithoutCount: 'climber | climbers'
     },
@@ -1396,7 +1398,7 @@ export default {
       seeEmail: 'See email',
       gymAround: '%{count} gym around | %{count} gyms around',
       gymCount: '<strong>%{count}</strong> gym | <strong>%{count}</strong> gyms',
-      cragAroundInCreate: 'There is one gym within 1km: | There are %{count} gyms within 1km:',
+      gymAroundInCreate: 'There is one gym within 1km: | There are %{count} gyms within 1km:',
       doNotCreateADuplicate: 'Do not create a new one if another climber has already referenced this gym!',
       spaces: 'Spaces',
       guidebook: 'Routes list',
@@ -1428,16 +1430,16 @@ export default {
       table: 'Table',
       searchInXRoutes: 'Search in %{count} routes',
       selectedCount: 'One selected | %{count} selected',
-      team: 'Team',
       statistic: 'Stats',
       structure: 'Structure',
       various: 'Various',
+      team: 'Team',
       openers: 'Route setters',
-      home: 'Dashboard',
       contests: 'Contests',
       championships: 'Championships',
       sprayWalls: 'Spray Walls',
       subscriptions: 'Subscriptions',
+      home: 'Dashboard',
       parameters: 'Parameters',
       rakingSystem: 'Ranking system',
       rakingExplain: 'Parameter for monthly ranking by climbing style',
@@ -1578,8 +1580,8 @@ export default {
       opened: 'Opened'
     },
     gymSpace: {
-      list: 'Spaces',
       name: 'Space',
+      list: 'Spaces',
       create: 'New space',
       addNew: 'Add a new space',
       chooseSpace: 'Choose a space',
@@ -1717,6 +1719,7 @@ export default {
       title: 'Session of %{date}',
       ascentsAt: 'My ascents of %{date}',
       climbingPlaces: 'Places where I climbed',
+      climbingPlacesGuest: 'Climbing spots',
       climbingPartners: 'The people I climbed with',
       ascentsByColorsAndGrade: 'My ascents by grade and color',
       editComment: 'Edit my comment',
@@ -1827,8 +1830,8 @@ export default {
       privacyParameters: 'Privacy parameters',
       partnerSearch: 'Partner search',
       upcomingContests: 'My contests',
-      otherSetting: 'Other settings',
       notificationSetting: 'Notifications parameters',
+      otherSetting: 'Other settings',
       successfulEditMessage: 'Your profile has been updated',
       whatClimbingType: 'What type of climbing do you practice?',
       whichLevel: 'In which level do you like to climb?',
@@ -2788,8 +2791,8 @@ export default {
       name: 'Space name',
       description: 'Description',
       order: 'Order of importance',
-      climbing_type: 'Majority climbing type',
       sectors_color: 'Sectors color',
+      climbing_type: 'Majority climbing type',
       gym_grade_id: 'Difficulty system',
       gym_grade: 'Difficulty system',
       gym_space_group_id: 'Group',
@@ -2893,6 +2896,8 @@ export default {
       ranking_type: 'Ranking type',
       categorization_type: 'Categorization type',
       authorise_public_subscription: 'Allow entries from the public page',
+      team_contest: 'Team contest',
+      participant_per_team: 'Number of participants per team',
       private: 'Private contest',
       hide_results: "Hide the \"Results\" page on contest's public page",
       optional_gender: 'Make "gender" optional when registering'
@@ -2969,7 +2974,9 @@ export default {
       maxAge: 'Maximum age',
       auto_distribute: 'Self-distribution of participants in waves',
       waveable: 'Divide this category into several waves',
-      order: 'Display order'
+      order: 'Display order',
+      contest_participants_female_count: 'No female | One female | %{count} females',
+      contest_participants_male_count: 'No male | One male | %{count} males'
     },
     contestStage: {
       name: 'Name',
@@ -2995,7 +3002,7 @@ export default {
     contestRouteGroup: {
       genre_type: 'These lines are for?',
       waveable: 'Divide this step into waves',
-      step_date: 'Step date',
+      route_group_date: 'Step date',
       start_time: 'Step start time',
       end_time: 'Step end time',
       additional_time: 'Additional minutes',
@@ -3022,6 +3029,15 @@ export default {
       name: 'Name',
       capacity: 'Max capacity',
       capacityExplain: 'Leave blank if you do not wish to apply a limit'
+    },
+    ffmeContest: {
+      status: 'Status',
+      statusSteps: {
+        draft: 'Draft',
+        create_on_my_compet: 'Contest created on MyCompet',
+        result_sent: 'Result sent',
+        result_resent: 'Result resent'
+      }
     },
     ages: {
       all: 'All ages',
@@ -3382,6 +3398,7 @@ export default {
       sandbagged: '🥵 Sandbagged!'
     },
     note: {
+      no_note: 'No note',
       terrible: 'Terrible!',
       ugly: 'Ugly',
       not_outstanding: 'Not outstanding',
