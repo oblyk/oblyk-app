@@ -22,13 +22,13 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'UserImageForm',
   components: { SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     user: {
       type: Object,
@@ -50,30 +50,19 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
-      let url
+      const imageType = this.uploadType === 'avatar' ? 'avatar' : 'banner'
 
-      if (this.uploadType === 'avatar') {
-        formData.append('user[avatar]', this.file)
-        url = `${this.baseUrl}/current_users/avatar.json`
-      } else {
-        formData.append('user[banner]', this.file)
-        url = `${this.baseUrl}/current_users/banner.json`
-      }
-
-      this.$axios.$request({
-        method: 'POST',
-        url,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/current_users/${imageType}`,
+          { user: { [imageType]: this.file } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then(() => {
           this.$auth
             .fetchUser()

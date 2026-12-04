@@ -40,11 +40,17 @@ class OblykApi {
       if (method === 'GET') {
         request.params = data
       } else {
-        request.data = data
+        request.data = requestOptions.multipart && !(data instanceof FormData)
+          ? this.toFormData(data)
+          : data
       }
 
       if (requestOptions.responseType) {
         request.responseType = requestOptions.responseType
+      }
+
+      if (requestOptions.onUploadProgress) {
+        request.onUploadProgress = requestOptions.onUploadProgress
       }
 
       // If request is cancelable, we include cancel token to request options
@@ -78,9 +84,34 @@ class OblykApi {
     }
   }
 
+  // Convert nested object to FormData with Rails bracket notation
+  // ex: { user: { avatar: file } } => user[avatar]=file
+  toFormData (data, formData = new FormData(), parentKey = null) {
+    if (data === null || data === undefined) {
+      return formData
+    }
+
+    if (data instanceof Blob) {
+      formData.append(parentKey, data)
+    } else if (Array.isArray(data)) {
+      data.forEach((value) => {
+        this.toFormData(value, formData, `${parentKey}[]`)
+      })
+    } else if (typeof data === 'object' && !(data instanceof Date)) {
+      Object.keys(data).forEach((key) => {
+        this.toFormData(data[key], formData, parentKey ? `${parentKey}[${key}]` : key)
+      })
+    } else {
+      formData.append(parentKey, data instanceof Date ? data.toISOString() : String(data))
+    }
+
+    return formData
+  }
+
   mergeOptions (options) {
     const defaultOptions = {
       cancelable: false,
+      multipart: false,
       format: '.json'
     }
     return { ...defaultOptions, ...options }
