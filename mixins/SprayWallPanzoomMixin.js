@@ -37,8 +37,10 @@ export const SprayWallPanzoomMixin = {
     this.panzoom.on('zoom', this.clampTransform)
     this.panzoom.on('transform', () => {
       this.scale = this.panzoom.getTransform().scale
+      this.updateTouchAction()
     })
     this.updateMinZoom()
+    this.updateTouchAction()
 
     let lastWidth = this.$refs.viewport.clientWidth
     this.resizeObserver = new ResizeObserver(() => {
@@ -70,6 +72,16 @@ export const SprayWallPanzoomMixin = {
     updateMinZoom () {
       if (!this.panzoom) { return }
       this.panzoom.setMinZoom(this.fitScale())
+    },
+
+    updateTouchAction () {
+      const viewport = this.$refs.viewport
+      if (!viewport || !this.panzoom) { return }
+      const isAtMinZoom = this.panzoom.getTransform().scale <= this.fitScale() * 1.01
+      const touchAction = this.panzoomMinVisible === null && isAtMinZoom ? 'pan-y' : 'none'
+      if (viewport.style.touchAction !== touchAction) {
+        viewport.style.touchAction = touchAction
+      }
     },
 
     clampTransform () {
