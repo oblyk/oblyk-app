@@ -5,6 +5,7 @@
         {{ oblykSprayWall }}
       </v-icon>
       Spray Walls
+      <beta-chip class="ml-1" />
       <indoor-subscription-up-btn
         v-if="gym.plan !== 'full_package'"
         :gym="gym"
@@ -34,10 +35,11 @@
 import { oblykSprayWall } from '~/assets/oblyk-icons'
 import IndoorSubscriptionUpBtn from '~/components/indoorSubscription/IndoorSubscriptionUpBtn.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import BetaChip from '~/components/ui/BetaChip.vue'
 
 export default {
   name: 'GymAdminSprayWallsFigures',
-  components: { IndoorSubscriptionUpBtn },
+  components: { BetaChip, IndoorSubscriptionUpBtn },
   props: {
     gym: {
       type: Object,

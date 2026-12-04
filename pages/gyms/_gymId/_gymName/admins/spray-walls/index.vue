@@ -13,6 +13,7 @@
             {{ oblykSprayWall }}
           </v-icon>
           Spray Wall
+          <beta-chip class="ml-1" />
         </h1>
         <v-btn
           class="ml-auto"
@@ -105,9 +106,10 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem.vue'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
+import BetaChip from '~/components/ui/BetaChip.vue'
 
 export default {
-  components: { IndoorSubscriptionLockAlert, SprayWallListItem, Spinner },
+  components: { BetaChip, IndoorSubscriptionLockAlert, SprayWallListItem, Spinner },
   meta: { orphanRoute: true },
   mixins: [GymFetchConcern, ImageVariantHelpers],
   middleware: ['auth', 'gymAdmin'],
