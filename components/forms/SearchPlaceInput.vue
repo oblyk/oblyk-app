@@ -89,7 +89,7 @@ export default {
       }
       if (this.previousQuery === query) { return }
 
-      this.osmApi = new OsmNominatim(this.$axios) || this.osmApi
+      this.osmApi = this.osmApi || new OsmNominatim()
       // Cancel old request
       this.osmApi.cancelSearch()
 
@@ -118,16 +118,20 @@ export default {
                 country: result.address.country
               })
             }
+            this.searching = false
           })
-          .finally(() => {
+          .catch((error) => {
+            if (error.name === 'AbortError') { return }
             this.searching = false
           })
       }, 500)
     },
 
     clearSearch () {
+      this.osmApi?.cancelSearch()
       this.results = []
       clearTimeout(this.searchTimeOut)
+      this.previousQuery = null
       this.searching = false
     },
 

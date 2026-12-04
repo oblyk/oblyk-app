@@ -1,43 +1,46 @@
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org'
+const CONTACT_EMAIL = 'ekip@oblyk.org'
+
 class OsmNominatim {
-  constructor (axios) {
-    this.axios = axios
-    this.tokenSearchSource = null
+  constructor () {
+    this.searchAbortController = null
   }
 
   cancelSearch () {
-    if (this.tokenSearchSource) { this.tokenSearchSource.cancel() }
+    if (this.searchAbortController) { this.searchAbortController.abort() }
+  }
+
+  async request (path, params, signal = undefined) {
+    const query = new URLSearchParams({ ...params, email: CONTACT_EMAIL })
+    const response = await fetch(`${NOMINATIM_URL}${path}?${query}`, { method: 'GET', signal })
+    if (!response.ok) {
+      throw new Error(`Nominatim error ${response.status} on ${path}`)
+    }
+    return { data: await response.json() }
   }
 
   reverseGeocoding (latitude, longitude) {
-    return this.axios.request({
-      url: 'https://nominatim.openstreetmap.org/reverse',
-      params: {
-        format: 'json',
-        lat: latitude,
-        lon: longitude,
-        zoom: '18',
-        addressdetails: '18',
-        email: 'ekip@oblyk.org'
-      },
-      method: 'GET'
+    return this.request('/reverse', {
+      format: 'json',
+      lat: latitude,
+      lon: longitude,
+      zoom: '18',
+      addressdetails: '18'
     })
   }
 
   search (query) {
-    const CancelToken = this.axios.CancelToken
-    this.tokenSearchSource = CancelToken.source()
+    this.searchAbortController = new AbortController()
 
-    return this.axios.request({
-      url: 'https://nominatim.openstreetmap.org/search',
-      cancelToken: this.tokenSearchSource.token,
-      params: {
+    return this.request(
+      '/search',
+      {
         city: query,
         format: 'json',
-        addressdetails: 1,
-        email: 'ekip@oblky.org'
+        addressdetails: 1
       },
-      method: 'GET'
-    })
+      this.searchAbortController.signal
+    )
   }
 }
 export default OsmNominatim

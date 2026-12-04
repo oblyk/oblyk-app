@@ -18,7 +18,6 @@
   </v-form>
 </template>
 <script>
-import axios from 'axios'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
@@ -56,7 +55,7 @@ export default {
 
       formData.append('author[cover]', this.file)
 
-      axios({
+      this.$axios({
         method: 'POST',
         url: `${this.baseUrl}/authors/${this.author.id}/add_cover.json`,
         headers: {

@@ -205,7 +205,7 @@ export default {
     },
 
     addressDetail () {
-      new OsmNominatim(this.$axios)
+      new OsmNominatim()
         .reverseGeocoding(this.mapValue.latitude, this.mapValue.longitude)
         .then((resp) => {
           const address = resp.data.address

@@ -1528,7 +1528,7 @@ export default {
       if (this.sunController) { return false }
 
       this.loadingMagicPlace = true
-      new OsmNominatim(this.$axios)
+      new OsmNominatim()
         .reverseGeocoding(this.magicPlace.lat, this.magicPlace.lng)
         .then((resp) => {
           const address = resp.data.address
