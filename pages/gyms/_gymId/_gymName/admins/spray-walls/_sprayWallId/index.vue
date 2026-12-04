@@ -126,6 +126,17 @@ export default {
   mixins: [GymFetchConcern, ImageVariantHelpers],
   middleware: ['auth', 'gymAdmin'],
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Spray Wall %{name}'
+      },
+      en: {
+        metaTitle: 'Spray Wall %{name}'
+      }
+    }
+  },
+
   data () {
     return {
       sprayWall: null,
@@ -138,6 +149,12 @@ export default {
       oblykAddHold,
       mdiArchiveArrowDown,
       mdiArchiveArrowUp
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('metaTitle', { name: this.sprayWall?.title })
     }
   },
 

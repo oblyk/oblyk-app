@@ -32,12 +32,29 @@ export default {
   mixins: [GymFetchConcern],
   middleware: ['auth'],
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Éditer le bloc %{name}'
+      },
+      en: {
+        metaTitle: 'Edit problem %{name}'
+      }
+    }
+  },
+
   data () {
     return {
       sprayWall: null,
       sprayWallRoute: null,
       loadingSprayWall: true,
       loadingSprayWallRoute: true
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('metaTitle', { name: this.sprayWallRoute?.name })
     }
   },
 

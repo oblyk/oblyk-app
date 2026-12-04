@@ -34,6 +34,17 @@ export default {
   mixins: [GymFetchConcern, ImageVariantHelpers],
   middleware: ['auth', 'gymAdmin'],
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Studio du Spray Wall %{name}'
+      },
+      en: {
+        metaTitle: '%{name} Spray Wall studio'
+      }
+    }
+  },
+
   data () {
     return {
       sprayWall: null,
@@ -45,6 +56,12 @@ export default {
 
       mdiArrowLeft,
       mdiCreation
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('metaTitle', { name: this.sprayWall?.title })
     }
   },
 

@@ -32,6 +32,17 @@ export default {
   mixins: [GymFetchConcern],
   middleware: ['auth'],
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Créer un bloc sur %{name}'
+      },
+      en: {
+        metaTitle: 'Create a problem on %{name}'
+      }
+    }
+  },
+
   data () {
     return {
       sprayWall: null,
@@ -40,6 +51,12 @@ export default {
       sprayWallRouteParent: null,
       sprayWallRouteParentId: null,
       loadingSprayWallRouteParent: null
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('metaTitle', { name: this.sprayWall?.title })
     }
   },
 

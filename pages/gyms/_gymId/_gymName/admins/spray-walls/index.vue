@@ -128,6 +128,17 @@ export default {
     }
   },
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Les Spray Walls'
+      },
+      en: {
+        metaTitle: 'Spray Walls'
+      }
+    }
+  },
+
   head () {
     return {
       title: this.$t('metaTitle')

@@ -27,9 +27,26 @@ export default {
   mixins: [GymFetchConcern],
   middleware: ['auth', 'gymAdmin'],
 
+  i18n: {
+    messages: {
+      fr: {
+        metaTitle: 'Éditer le Spray Wall %{name}'
+      },
+      en: {
+        metaTitle: 'Edit Spray Wall %{name}'
+      }
+    }
+  },
+
   data () {
     return {
       sprayWall: null
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('metaTitle', { name: this.sprayWall?.title })
     }
   },
 
