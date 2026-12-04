@@ -42,6 +42,7 @@ export default {
   data () {
     return {
       textes: {
+        sprayWall: 'Passez à la version supérieur pour débloquer les spray walls !',
         contest: 'Passez à la version supérieur pour débloquer les contests !',
         video: 'Passez à la version supérieur pour télécharger des videos depuis votre téléphones !',
         statistics: 'Passez à la version supérieur pour débloquer les statistiques !',

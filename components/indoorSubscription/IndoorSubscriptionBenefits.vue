@@ -2,6 +2,12 @@
   <div class="rounded border px-3">
     <p class="my-3">
       <v-icon left color="deep-purple accent-4">
+        {{ oblykSprayWall }}
+      </v-icon>
+      Créer des Spray Wall !
+    </p>
+    <p class="my-3">
+      <v-icon left color="deep-purple accent-4">
         {{ mdiPrinter }}
       </v-icon>
       Imprimer les étiquettes de pied de voie en un clic !
@@ -48,6 +54,7 @@ import {
   mdiFileRefreshOutline,
   mdiCodeTags
 } from '@mdi/js'
+import { oblykSprayWall } from '~/assets/oblyk-icons'
 
 export default {
   name: 'IndoorSubscriptionBenefits',
@@ -59,7 +66,8 @@ export default {
       mdiFilm,
       mdiPodium,
       mdiFileRefreshOutline,
-      mdiCodeTags
+      mdiCodeTags,
+      oblykSprayWall
     }
   }
 }

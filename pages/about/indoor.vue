@@ -236,25 +236,62 @@
         >
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              Vous <span class="deep-purple--text text--accent-4">imprimez des étiquettes</span> pour vos pieds de voie&nbsp;? On vous mâche le travail
+              Vous avez un pan&nbsp;? <span class="deep-purple--text text--accent-4">Transformez-le en Spray Wall</span>
             </h3>
             <p>
-              Sélectionnez un secteur, une journée d'ouverture ou des voies en particulier, cliquez sur <strong>"imprimer"</strong>&nbsp;! Vos étiquettes sont prêtes à être posées au pied de leurs voies.
+              Prenez votre pan en photo, notre <strong>Spray Wall Studio</strong> détecte et détoure automatiquement les prises. Il ne vous reste plus qu'à ajuster ou compléter quelques prises et votre Spray Wall est prêt&nbsp;!
             </p>
+            <p class="font-weight-bold">
+              Vos grimpeurs et grimpeuses peuvent ensuite&nbsp;:
+            </p>
+            <div class="pl-4">
+              <p>
+                <v-icon color="purple darken-2" left>
+                  {{ mdiGestureTap }}
+                </v-icon>
+                Créer leurs propres blocs en quelques clics en choisissant les prises de départ, de main, de pied et le top
+              </p>
+              <p>
+                <v-icon color="purple darken-2" left>
+                  {{ mdiSourceBranch }}
+                </v-icon>
+                Imaginer des variantes des blocs existants
+              </p>
+              <p>
+                <v-icon color="purple darken-2" left>
+                  {{ mdiFilterVariant }}
+                </v-icon>
+                Trouver facilement un bloc à faire grâce aux filtres et tris (difficulté, nombre de réalisations, likes, etc.)
+              </p>
+              <p>
+                <v-icon color="purple darken-2" left>
+                  {{ mdiBookCheck }}
+                </v-icon>
+                Ajouter leurs croix à leur carnet et les retrouver dans leurs sessions d'escalade
+              </p>
+              <p>
+                <v-icon color="purple darken-2" left>
+                  {{ mdiCommentTextMultiple }}
+                </v-icon>
+                Liker, commenter et partager les blocs de la communauté
+              </p>
+            </div>
           </div>
         </v-col>
         <v-col
           order-lg="first"
           cols="12"
           md="6"
-          class="d-flex justify-center"
+          class="d-flex justify-center align-center"
         >
-          <v-img
-            max-width="330"
-            class="align-self-center"
-            src="/svg/indoor/print-route-sheet.svg"
-            alt="Imprimer les fiches pour vos voies"
-          />
+          <div class="text-center">
+            <v-icon style="opacity: 0.5" size="170">
+              {{ oblykSprayWall }}
+            </v-icon>
+            <p class="text--disabled font-italic">
+              l'Illustration en cours
+            </p>
+          </div>
         </v-col>
       </v-row>
 
@@ -358,6 +395,36 @@
           md="6"
           class="d-flex"
         >
+          <div class="px-5 align-self-center">
+            <h3 class="mb-3 presentation-box-title">
+              Vous <span class="deep-purple--text text--accent-4">imprimez des étiquettes</span> pour vos pieds de voie&nbsp;? On vous mâche le travail
+            </h3>
+            <p>
+              Sélectionnez un secteur, une journée d'ouverture ou des voies en particulier, cliquez sur <strong>"imprimer"</strong>&nbsp;! Vos étiquettes sont prêtes à être posées au pied de leurs voies.
+            </p>
+          </div>
+        </v-col>
+        <v-col
+          order-lg="first"
+          cols="12"
+          md="6"
+          class="d-flex justify-center"
+        >
+          <v-img
+            max-width="330"
+            class="align-self-center"
+            src="/svg/indoor/print-route-sheet.svg"
+            alt="Imprimer les fiches pour vos voies"
+          />
+        </v-col>
+      </v-row>
+
+      <v-row class="my-15">
+        <v-col
+          cols="12"
+          md="6"
+          class="d-flex"
+        >
           <div class="px-5">
             <h3 class="mb-3 presentation-box-title">
               Nos reportings ne vous suffisent pas&nbsp;? <span class="deep-purple--text text--accent-4">Utilisez notre API en toute liberté</span>
@@ -384,7 +451,6 @@
           </div>
         </v-col>
         <v-col
-          order-lg="first"
           cols="12"
           md="6"
           class="d-flex justify-center"
@@ -521,7 +587,7 @@
               Full Package&nbsp;!
             </v-card-title>
             <div class="pa-4 text-justify">
-              Débloquez tous les outils que peut vous proposer Oblyk&nbsp;: statistiques, impression d'étiquette, contest, et bien plus&nbsp;!
+              Débloquez tous les outils que peut vous proposer Oblyk&nbsp;: statistiques, impression d'étiquette, contest, spray wall, et bien plus&nbsp;!
             </div>
             <div class="px-4 pb-4">
               <p class="mb-4">
@@ -547,6 +613,12 @@
                   {{ mdiCheckBold }}
                 </v-icon>
                 Contests illimités
+              </p>
+              <p class="mb-1">
+                <v-icon left class="mt-n1" color="primary">
+                  {{ mdiCheckBold }}
+                </v-icon>
+                Spray Walls
               </p>
               <p class="mb-1">
                 <v-icon left class="mt-n1" color="primary">
@@ -632,8 +704,14 @@ import {
   mdiTrophy,
   mdiCircleBoxOutline,
   mdiDice5,
-  mdiAccountMultiple
+  mdiAccountMultiple,
+  mdiGestureTap,
+  mdiSourceBranch,
+  mdiFilterVariant,
+  mdiBookCheck,
+  mdiCommentTextMultiple
 } from '@mdi/js'
+import { oblykSprayWall } from '~/assets/oblyk-icons'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
 import AppFooter from '~/components/layouts/AppFooter'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -667,7 +745,13 @@ export default {
       mdiTrophy,
       mdiCircleBoxOutline,
       mdiDice5,
-      mdiAccountMultiple
+      mdiAccountMultiple,
+      mdiGestureTap,
+      mdiSourceBranch,
+      mdiFilterVariant,
+      mdiBookCheck,
+      mdiCommentTextMultiple,
+      oblykSprayWall
     }
   },
 

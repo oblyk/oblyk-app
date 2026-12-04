@@ -3,6 +3,10 @@
     <spinner v-if="!gym" />
     <div v-else>
       <v-breadcrumbs :items="breadcrumbs" />
+      <indoor-subscription-lock-alert
+        feature="sprayWall"
+        :gym="gym"
+      />
       <div class="d-md-flex mb-2">
         <h1>
           <v-icon left large color="primary">
@@ -12,9 +16,9 @@
         </h1>
         <v-btn
           class="ml-auto"
-          color="deep-purple accent-3"
-          dark
+          color="deep-purple accent-3 white--text"
           elevation="0"
+          :disabled="gym.plan === 'free'"
           :to="`${gym.adminPath}/spray-walls/new`"
         >
           <v-icon left>
@@ -100,9 +104,10 @@ import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem.vue'
+import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
 export default {
-  components: { SprayWallListItem, Spinner },
+  components: { IndoorSubscriptionLockAlert, SprayWallListItem, Spinner },
   meta: { orphanRoute: true },
   mixins: [GymFetchConcern, ImageVariantHelpers],
   middleware: ['auth', 'gymAdmin'],

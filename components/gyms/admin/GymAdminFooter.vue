@@ -40,14 +40,6 @@
             {{ mdiRemoteDesktop }}
           </v-icon>
           {{ $t('components.gymAdminFooter.integration.title') }}
-          <v-chip
-            x-small
-            dark
-            color="blue"
-            class="px-2"
-          >
-            NEW!
-          </v-chip>
         </p>
         <p class="subtitle-2 font-weight-regular">
           {{ $t('components.gymAdminFooter.integration.body') }}

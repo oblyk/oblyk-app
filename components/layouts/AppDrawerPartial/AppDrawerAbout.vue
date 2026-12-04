@@ -28,6 +28,21 @@
         </v-list-item-title>
       </v-list-item>
 
+      <!-- Indoor guidebook -->
+      <v-list-item to="/about/indoor">
+        <v-list-item-icon>
+          <v-icon>
+            {{ mdiSourceBranch }}
+          </v-icon>
+        </v-list-item-icon>
+        <v-list-item-title>
+          {{ $t('components.layout.appDrawer.indoor') }}
+          <v-chip dark color="deep-purple accent-4" class="ml-1 font-weight px-2" small>
+            Pro
+          </v-chip>
+        </v-list-item-title>
+      </v-list-item>
+
       <!-- About -->
       <v-list-item
         exact-path
@@ -61,18 +76,6 @@
           >
             {{ mdiOpenInNew }}
           </v-icon>
-        </v-list-item-title>
-      </v-list-item>
-
-      <!-- Indoor guidebook -->
-      <v-list-item to="/about/indoor">
-        <v-list-item-icon>
-          <v-icon>
-            {{ mdiSourceBranch }}
-          </v-icon>
-        </v-list-item-icon>
-        <v-list-item-title>
-          {{ $t('components.layout.appDrawer.indoor') }}
         </v-list-item-title>
       </v-list-item>
 
