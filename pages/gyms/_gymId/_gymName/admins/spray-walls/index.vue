@@ -7,27 +7,13 @@
         feature="sprayWall"
         :gym="gym"
       />
-      <div class="d-md-flex mb-2">
-        <h1>
-          <v-icon left large color="primary">
-            {{ oblykSprayWall }}
-          </v-icon>
-          Spray Wall
-          <beta-chip class="ml-1" />
-        </h1>
-        <v-btn
-          class="ml-auto"
-          color="deep-purple accent-3 white--text"
-          elevation="0"
-          :disabled="gym.plan === 'free'"
-          :to="`${gym.adminPath}/spray-walls/new`"
-        >
-          <v-icon left>
-            {{ mdiPlus }}
-          </v-icon>
-          Créer un SprayWall
-        </v-btn>
-      </div>
+      <h1 class="mb-2">
+        <v-icon left large color="primary">
+          {{ oblykSprayWall }}
+        </v-icon>
+        Spray Wall
+        <beta-chip class="ml-1" />
+      </h1>
       <v-btn
         text
         rounded
@@ -70,6 +56,19 @@
           >
             Vous n'avez pas encore de Spray Wall
           </p>
+          <div class="text-center mt-4">
+            <v-btn
+              color="deep-purple accent-3 white--text"
+              elevation="0"
+              :disabled="gym.plan === 'free'"
+              :to="`${gym.adminPath}/spray-walls/new`"
+            >
+              <v-icon left>
+                {{ mdiPlus }}
+              </v-icon>
+              Créer un SprayWall
+            </v-btn>
+          </div>
         </v-tab-item>
         <v-tab-item class="back-app-color">
           <v-skeleton-loader
