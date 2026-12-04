@@ -150,14 +150,12 @@ import {
   mdiMagnify,
   mdiClose
 } from '@mdi/js'
-import { AppConcern } from '~/concerns/AppConcern'
 import ContestTeamForm from '~/components/contests/forms/ContestTeamForm'
 import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
 import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 
 export default {
   components: { ContestTeamForm },
-  mixins: [AppConcern],
   middleware: ['auth', 'gymAdmin'],
 
   props: {

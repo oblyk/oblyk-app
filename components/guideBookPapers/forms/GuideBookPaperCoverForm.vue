@@ -19,14 +19,14 @@
 </template>
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GuideBookPaperCoverForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
 
   props: {
     guideBookPaper: {
@@ -45,24 +45,17 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
-
-      formData.append('guide_book_paper[cover]', this.file)
-
-      const url = `${this.baseUrl}/public/guide_book_papers/${this.guideBookPaper.id}/add_cover.json`
-      this.$axios.$request({
-        method: 'POST',
-        url,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/public/guide_book_papers/${this.guideBookPaper.id}/add_cover`,
+          { guide_book_paper: { cover: this.file } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then(() => {
           this.$router.push(this.guideBookPaper.path)
         })

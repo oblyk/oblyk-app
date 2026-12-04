@@ -384,13 +384,12 @@ import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
 import ContestCategory from '~/models/ContestCategory'
 import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import ContestWave from '~/models/ContestWave'
-import { AppConcern } from '~/concerns/AppConcern'
 import ToolApi from '~/services/oblyk-api/ToolApi'
 import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { ContestParticipantCard, ContestParticipantForm },
-  mixins: [AppConcern],
   middleware: ['auth', 'gymAdmin'],
 
   props: {
@@ -691,23 +690,14 @@ export default {
     submitImport () {
       this.loadingImport = true
       this.importResults = null
-      const formData = new FormData()
-
-      formData.append('contest_participant[file]', this.importFile)
-      formData.append('contest_participant[send_email]', this.sendEmail)
-
-      this.$axios.$request({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.contest.gym.id}/contests/${this.contest.id}/contest_participants/import.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.contest.gym.id}/contests/${this.contest.id}/contest_participants/import`,
+          { contest_participant: { file: this.importFile, send_email: this.sendEmail } },
+          { multipart: true }
+        )
         .then((resp) => {
-          this.importResults = resp
+          this.importResults = resp.data
           this.getParticipants()
         })
         .catch((err) => {

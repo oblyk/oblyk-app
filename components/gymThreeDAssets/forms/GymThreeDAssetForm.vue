@@ -140,15 +140,15 @@
 <script>
 import { mdiMenuRight, mdiMenuDown, mdiTrashCan } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import GymThreeDAssetApi from '~/services/oblyk-api/GymThreeDAssetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymThreeDAssetForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     gym: {
       type: Object,
@@ -195,44 +195,40 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
-      if (this.importTypeIndex !== null) {
-        const importType = this.importTypes[this.importTypeIndex]
-        formData.append('gym_three_d_asset[import_type]', importType)
-        if (importType === 'obj_zip') {
-          formData.append('gym_three_d_asset[three_d_file]', this.data.objZipFile)
-        } else if (importType === 'gltf') {
-          formData.append('gym_three_d_asset[three_d_file]', this.data.gltfFile)
-        } else if (importType === 'obj_mtl') {
-          formData.append('gym_three_d_asset[three_d_file_obj]', this.data.objFile)
-          formData.append('gym_three_d_asset[three_d_file_mtl]', this.data.mtlFile)
+      const gymThreeDAsset = {
+        name: this.data.name,
+        description: this.data.description || '',
+        three_d_parameters: {
+          color_correction_sketchup_exports: this.data.three_d_parameters.color_correction_sketchup_exports,
+          highlight_edges: this.data.three_d_parameters.highlight_edges
         }
       }
-      formData.append('gym_three_d_asset[name]', this.data.name)
-      if (this.data.description) {
-        formData.append('gym_three_d_asset[description]', this.data.description)
-      } else {
-        formData.append('gym_three_d_asset[description]', '')
+      if (this.importTypeIndex !== null) {
+        const importType = this.importTypes[this.importTypeIndex]
+        gymThreeDAsset.import_type = importType
+        if (importType === 'obj_zip') {
+          gymThreeDAsset.three_d_file = this.data.objZipFile
+        } else if (importType === 'gltf') {
+          gymThreeDAsset.three_d_file = this.data.gltfFile
+        } else if (importType === 'obj_mtl') {
+          gymThreeDAsset.three_d_file_obj = this.data.objFile
+          gymThreeDAsset.three_d_file_mtl = this.data.mtlFile
+        }
       }
-      formData.append('gym_three_d_asset[three_d_parameters][color_correction_sketchup_exports]', this.data.three_d_parameters.color_correction_sketchup_exports)
-      formData.append('gym_three_d_asset[three_d_parameters][highlight_edges]', this.data.three_d_parameters.highlight_edges)
 
-      const submitMethod = this.submitMethode
-      const submitUrl = this.submitMethode === 'post' ? `${this.baseUrl}/gyms/${this.gym.id}/gym_three_d_assets.json` : `${this.baseUrl}/gyms/${this.gym.id}/gym_three_d_assets/${this.gymThreeDAsset.id}.json`
-
-      this.$axios({
-        method: submitMethod,
-        url: submitUrl,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
+      const api = new OblykApi(this.$axios, this.$auth)
+      const data = { gym_three_d_asset: gymThreeDAsset }
+      const options = {
+        multipart: true,
         onUploadProgress: (progressEvent) => {
           this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+        }
+      }
+      const request = this.submitMethode === 'post'
+        ? api.post(`/gyms/${this.gym.id}/gym_three_d_assets`, data, options)
+        : api.put(`/gyms/${this.gym.id}/gym_three_d_assets/${this.gymThreeDAsset.id}`, data, options)
+
+      request
         .then((resp) => {
           if (this.redirectTo) {
             this.$router.push(this.redirectTo)

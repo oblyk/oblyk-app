@@ -70,14 +70,12 @@
 
 <script>
 import { mdiMagnify } from '@mdi/js'
-import { AppConcern } from '~/concerns/AppConcern'
 import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
 import ContestJudgeCard from '~/components/contests/ContestJudgeCard'
 
 export default {
   components: { ContestJudgeCard, ContestJudgeForm },
-  mixins: [AppConcern],
   middleware: ['auth', 'gymAdmin'],
 
   props: {

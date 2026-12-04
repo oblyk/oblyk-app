@@ -45,13 +45,13 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
-import { AppConcern } from '~/concerns/AppConcern'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo.vue'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymAssetThreeD',
   components: { AnimateOblykLogo },
-  mixins: [ThreeJsMixin, AppConcern],
+  mixins: [ThreeJsMixin],
   props: {
     gymThreeDAsset: {
       type: Object,
@@ -175,21 +175,14 @@ export default {
 
     async takeCapture () {
       this.loadingCapture = true
-      const formData = new FormData()
       const file = await this.canvasToFile(this.gymThreeDAsset.name)
 
-      formData.append('gym_three_d_asset[picture]', file)
-
-      this.$axios({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.$route.params.gymId}/gym_three_d_assets/${this.gymThreeDAsset.id}/add_picture.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.$route.params.gymId}/gym_three_d_assets/${this.gymThreeDAsset.id}/add_picture`,
+          { gym_three_d_asset: { picture: file } },
+          { multipart: true }
+        )
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymRoute')
         })

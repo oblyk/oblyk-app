@@ -19,14 +19,14 @@
 </template>
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ArticleCoverForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
 
   props: {
     article: {
@@ -46,23 +46,17 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
-
-      formData.append('article[cover]', this.file)
-
-      this.$axios.$request({
-        method: 'POST',
-        url: `${this.baseUrl}/articles/${this.article.id}/add_cover.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/articles/${this.article.id}/add_cover`,
+          { article: { cover: this.file } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then(() => {
           this.$router.push(this.article.app_path)
         })

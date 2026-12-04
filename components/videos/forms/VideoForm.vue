@@ -80,7 +80,6 @@
 <script>
 import { mdiWeb, mdiUpload } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '~/concerns/AppConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
@@ -88,7 +87,7 @@ import CloseForm from '@/components/forms/CloseForm'
 export default {
   name: 'VideoForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     video: {
       type: Object,
@@ -148,30 +147,28 @@ export default {
             this.submitOverlay = false
           })
       } else {
-        const formData = new FormData()
-        formData.append('video[viewable_id]', this.data.viewable_id)
-        formData.append('video[viewable_type]', this.data.viewable_type)
-        formData.append('video[description]', this.data.description || '')
+        const video = {
+          viewable_id: this.data.viewable_id,
+          viewable_type: this.data.viewable_type,
+          description: this.data.description || ''
+        }
         if (this.data.url) {
-          formData.append('video[url]', this.data.url || '')
+          video.url = this.data.url
         } else {
-          formData.append('video[video_file]', this.file)
+          video.video_file = this.file
         }
 
-        const url = `${this.baseUrl}/videos.json`
-        this.$axios.$request({
-          method: 'POST',
-          url,
-          headers: {
-            Authorization: this.$auth.$storage.getUniversal('_token.local'),
-            HttpApiAccessToken: this.apiAccessToken,
-            'Content-Type': 'multipart/form-data'
-          },
-          onUploadProgress: (progressEvent) => {
-            this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-          },
-          data: formData
-        })
+        new OblykApi(this.$axios, this.$auth)
+          .post(
+            '/videos',
+            { video },
+            {
+              multipart: true,
+              onUploadProgress: (progressEvent) => {
+                this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+              }
+            }
+          )
           .then(() => {
             if (this.callback) {
               this.callback()

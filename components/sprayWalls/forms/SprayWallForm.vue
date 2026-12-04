@@ -33,9 +33,7 @@
 </template>
 
 <script>
-import Jsona from 'jsona'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSectorSelectInput from '~/components/forms/GymSectorSelectInput.vue'
@@ -43,7 +41,7 @@ import GymSectorSelectInput from '~/components/forms/GymSectorSelectInput.vue'
 export default {
   name: 'SprayWallForm',
   components: { GymSectorSelectInput, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
 
   props: {
     gym: {
@@ -87,28 +85,19 @@ export default {
             this.submitOverlay = false
           })
       } else {
-        const formData = new FormData()
-        formData.append('spray_wall[picture]', this.file)
-        formData.append('spray_wall[name]', this.data.name)
-        formData.append('spray_wall[gym_sector_id]', this.data.gym_sector_id)
-
-        const url = `${this.baseUrl}/gyms/${this.$route.params.gymId}/spray_walls.json`
-        this.$axios.$request({
-          method: 'POST',
-          url,
-          headers: {
-            Authorization: this.$auth.$storage.getUniversal('_token.local'),
-            HttpApiAccessToken: this.apiAccessToken,
-            'Content-Type': 'multipart/form-data'
-          },
-          onUploadProgress: (progressEvent) => {
-            this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-          },
-          data: formData
-        })
+        new OblykApi(this.$axios, this.$auth)
+          .post(
+            `/gyms/${this.$route.params.gymId}/spray_walls`,
+            { spray_wall: { picture: this.file, name: this.data.name, gym_sector_id: this.data.gym_sector_id } },
+            {
+              multipart: true,
+              onUploadProgress: (progressEvent) => {
+                this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+              }
+            }
+          )
           .then((resp) => {
-            const sprayWall = new Jsona().deserialize(resp)
-            this.$router.push(sprayWall.admin_app_path)
+            this.$router.push(resp.data.admin_app_path)
           })
           .catch((err) => {
             this.$root.$emit('alertFromApiError', err, 'sprayWall')

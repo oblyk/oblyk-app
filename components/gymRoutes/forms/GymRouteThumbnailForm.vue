@@ -32,14 +32,14 @@
 <script>
 import { VueCropper } from 'vue-cropper'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import GymRoute from '@/models/GymRoute'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymRouteThumbnailForm',
   components: { SubmitForm, VueCropper },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     gymRoute: {
       type: Object,
@@ -65,7 +65,6 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
       const imgPosition = this.$refs.cropper.getImgAxis()
       const thbPosition = this.$refs.cropper.getCropAxis()
       const cropData = {
@@ -78,22 +77,17 @@ export default {
       }
 
       this.$refs.cropper.getCropBlob((data) => {
-        formData.append('gym_route[thumbnail]', data)
-        formData.append('gym_route[thumbnail_position]', JSON.stringify(cropData))
-
-        this.$axios({
-          method: 'POST',
-          url: `${this.baseUrl}/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/add_thumbnail.json`,
-          headers: {
-            Authorization: this.$auth.$storage.getUniversal('_token.local'),
-            HttpApiAccessToken: this.apiAccessToken,
-            'Content-Type': 'multipart/form-data'
-          },
-          onUploadProgress: (progressEvent) => {
-            this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-          },
-          data: formData
-        })
+        new OblykApi(this.$axios, this.$auth)
+          .post(
+            `/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/add_thumbnail`,
+            { gym_route: { thumbnail: data, thumbnail_position: JSON.stringify(cropData) } },
+            {
+              multipart: true,
+              onUploadProgress: (progressEvent) => {
+                this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+              }
+            }
+          )
           .then((resp) => {
             const gymRoute = new GymRoute({ attributes: resp.data })
             this.$localforage.gymRoutes.removeItem(this.gymRoute.id)

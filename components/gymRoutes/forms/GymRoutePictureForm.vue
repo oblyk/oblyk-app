@@ -57,17 +57,17 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import GymRoute from '@/models/GymRoute'
 import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymRoutePictureForm',
   components: { SubmitForm },
-  mixins: [FormHelpers, AppConcern, DateHelpers, ImageVariantHelpers],
+  mixins: [FormHelpers, DateHelpers, ImageVariantHelpers],
   props: {
     gymRoute: {
       type: Object,
@@ -106,27 +106,21 @@ export default {
       }
 
       this.submitOverlay = true
-      const formData = new FormData()
+      const gymRouteData = this.routeCoverSelected !== null
+        ? { gym_route_cover_id: this.lastGymRoutes[parseInt(this.routeCoverSelected)].id }
+        : { gym_route_cover: { picture: this.file } }
 
-      if (this.routeCoverSelected !== null) {
-        formData.append('gym_route[gym_route_cover_id]', this.lastGymRoutes[parseInt(this.routeCoverSelected)].id)
-      } else {
-        formData.append('gym_route[gym_route_cover][picture]', this.file)
-      }
-
-      this.$axios({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/add_picture.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/add_picture`,
+          { gym_route: gymRouteData },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then((resp) => {
           const gymRoute = new GymRoute({ attributes: resp.data })
           this.$localforage.gymRoutes.removeItem(this.gymRoute.id)

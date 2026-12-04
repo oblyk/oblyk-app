@@ -28,12 +28,12 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
-import { AppConcern } from '~/concerns/AppConcern'
 import GymSpace from '~/models/GymSpace'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSpaceThreeDPicture',
-  mixins: [ThreeJsMixin, AppConcern],
+  mixins: [ThreeJsMixin],
   props: {
     gymSpace: {
       type: Object,
@@ -163,24 +163,23 @@ export default {
 
     async takeCapture () {
       this.loadingCapture = true
-      const formData = new FormData()
       const file = await this.canvasToFile(this.gymSpace.name)
 
-      formData.append('gym_space[three_d_picture]', file)
-      formData.append('gym_space[three_d_camera_position][x]', this.camera.position.x)
-      formData.append('gym_space[three_d_camera_position][y]', this.camera.position.y)
-      formData.append('gym_space[three_d_camera_position][z]', this.camera.position.z)
-
-      this.$axios({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.$route.params.gymId}/gym_spaces/${this.gymSpace.id}/add_three_d_capture.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.$route.params.gymId}/gym_spaces/${this.gymSpace.id}/add_three_d_capture`,
+          {
+            gym_space: {
+              three_d_picture: file,
+              three_d_camera_position: {
+                x: this.camera.position.x,
+                y: this.camera.position.y,
+                z: this.camera.position.z
+              }
+            }
+          },
+          { multipart: true }
+        )
         .then((resp) => {
           this.captureCallback(new GymSpace({ attributes: resp.data }))
         })

@@ -20,15 +20,14 @@
 </template>
 
 <script>
-import { AppConcern } from '@/concerns/AppConcern'
 import Gym from '@/models/Gym'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymImageForm',
   components: { CloseForm, SubmitForm },
-  mixins: [AppConcern],
   props: {
     gym: {
       type: Object,
@@ -51,30 +50,19 @@ export default {
   methods: {
     submit () {
       this.overlay = true
-      const formData = new FormData()
-      let url
+      const imageType = this.uploadType === 'logo' ? 'logo' : 'banner'
 
-      if (this.uploadType === 'logo') {
-        formData.append('gym[logo]', this.file)
-        url = `${this.baseUrl}/gyms/${this.gym.id}/add_logo.json`
-      } else {
-        formData.append('gym[banner]', this.file)
-        url = `${this.baseUrl}/gyms/${this.gym.id}/add_banner.json`
-      }
-
-      this.$axios.$request({
-        method: 'POST',
-        url,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.gym.id}/add_${imageType}`,
+          { gym: { [imageType]: this.file } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then((resp) => {
           const gym = new Gym({ attributes: this.gym })
           this.$router.push(gym.path)

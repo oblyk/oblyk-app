@@ -47,15 +47,15 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import GuideBookPdfApi from '~/services/oblyk-api/GuideBookPdfApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GuideBookPdfForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     guideBookPdf: {
       type: Object,
@@ -105,27 +105,26 @@ export default {
             this.submitOverlay = false
           })
       } else {
-        const formData = new FormData()
-        formData.append('guide_book_pdf[description]', this.data.description ?? '')
-        formData.append('guide_book_pdf[name]', this.data.name ?? '')
-        formData.append('guide_book_pdf[author]', this.data.author ?? '')
-        formData.append('guide_book_pdf[publication_year]', this.data.publication_year ?? '')
-        formData.append('guide_book_pdf[crag_id]', this.data.crag_id)
-        formData.append('guide_book_pdf[pdf_file]', this.file)
-        const url = `${this.baseUrl}/public/guide_book_pdfs.json`
-        this.$axios.$request({
-          method: 'POST',
-          url,
-          headers: {
-            Authorization: this.$auth.$storage.getUniversal('_token.local'),
-            HttpApiAccessToken: this.apiAccessToken,
-            'Content-Type': 'multipart/form-data'
-          },
-          onUploadProgress: (progressEvent) => {
-            this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-          },
-          data: formData
-        })
+        new OblykApi(this.$axios, this.$auth)
+          .post(
+            '/public/guide_book_pdfs',
+            {
+              guide_book_pdf: {
+                description: this.data.description ?? '',
+                name: this.data.name ?? '',
+                author: this.data.author ?? '',
+                publication_year: this.data.publication_year ?? '',
+                crag_id: this.data.crag_id,
+                pdf_file: this.file
+              }
+            },
+            {
+              multipart: true,
+              onUploadProgress: (progressEvent) => {
+                this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+              }
+            }
+          )
           .then(() => {
             this.$router.push(this.redirectTo)
           })

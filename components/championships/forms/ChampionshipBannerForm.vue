@@ -21,14 +21,13 @@
 </template>
 
 <script>
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ChampionshipBannerForm',
   components: { CloseForm, SubmitForm },
-  mixins: [AppConcern],
   props: {
     championship: {
       type: Object,
@@ -51,24 +50,17 @@ export default {
   methods: {
     submit () {
       this.overlay = true
-      const formData = new FormData()
-
-      formData.append('championship[banner]', this.file)
-      const url = `${this.baseUrl}/gyms/${this.championship.gym_id}/championships/${this.championship.id}/add_banner.json`
-
-      this.$axios.$request({
-        method: 'POST',
-        url,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.championship.gym_id}/championships/${this.championship.id}/add_banner`,
+          { championship: { banner: this.file } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then(() => {
           if (this.callback) {
             this.callback()

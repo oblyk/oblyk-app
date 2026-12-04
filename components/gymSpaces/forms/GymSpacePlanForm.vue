@@ -21,15 +21,15 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import GymSpace from '@/models/GymSpace'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSpacePlanForm',
   components: { CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     gymSpace: {
       type: Object,
@@ -47,22 +47,17 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const formData = new FormData()
-      formData.append('gym_space[plan]', this.plan)
-
-      this.$axios({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/add_plan.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/add_plan`,
+          { gym_space: { plan: this.plan } },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then((resp) => {
           const gymSpace = new GymSpace({ attributes: resp.data })
           this.$router.push(gymSpace.path)

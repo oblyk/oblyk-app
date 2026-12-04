@@ -51,16 +51,16 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import PhotoApi from '~/services/oblyk-api/PhotoApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'PhotoForm',
   components: { MarkdownInput, CloseForm, SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
 
   props: {
     photo: {
@@ -106,30 +106,28 @@ export default {
             this.submitOverlay = false
           })
       } else {
-        const formData = new FormData()
-        formData.append('photo[illustrable_id]', this.$route.params.illustrableId)
-        formData.append('photo[illustrable_type]', this.$route.params.illustrableType)
-        formData.append('photo[description]', this.data.description || '')
-        formData.append('photo[source]', this.data.source || '')
-        formData.append('photo[copyright_by]', this.data.copyright_by)
-        formData.append('photo[copyright_nc]', this.data.copyright_nc)
-        formData.append('photo[copyright_nd]', this.data.copyright_nd)
-        formData.append('photo[picture]', this.file)
-
-        const url = `${this.baseUrl}/photos.json`
-        this.$axios.$request({
-          method: 'POST',
-          url,
-          headers: {
-            Authorization: this.$auth.$storage.getUniversal('_token.local'),
-            HttpApiAccessToken: this.apiAccessToken,
-            'Content-Type': 'multipart/form-data'
-          },
-          onUploadProgress: (progressEvent) => {
-            this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-          },
-          data: formData
-        })
+        new OblykApi(this.$axios, this.$auth)
+          .post(
+            '/photos',
+            {
+              photo: {
+                illustrable_id: this.$route.params.illustrableId,
+                illustrable_type: this.$route.params.illustrableType,
+                description: this.data.description || '',
+                source: this.data.source || '',
+                copyright_by: this.data.copyright_by,
+                copyright_nc: this.data.copyright_nc,
+                copyright_nd: this.data.copyright_nd,
+                picture: this.file
+              }
+            },
+            {
+              multipart: true,
+              onUploadProgress: (progressEvent) => {
+                this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+              }
+            }
+          )
           .then(() => {
             this.$router.push(this.redirectTo)
           })

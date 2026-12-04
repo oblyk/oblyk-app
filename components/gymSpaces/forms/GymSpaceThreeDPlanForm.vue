@@ -109,13 +109,13 @@
 <script>
 import { mdiMenuDown, mdiMenuRight } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import { AppConcern } from '@/concerns/AppConcern'
 import SubmitForm from '@/components/forms/SubmitForm'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSpaceThreeDPlanForm',
   components: { SubmitForm },
-  mixins: [FormHelpers, AppConcern],
+  mixins: [FormHelpers],
   props: {
     gymSpace: {
       type: Object,
@@ -144,30 +144,26 @@ export default {
   methods: {
     submit (fileType) {
       this.submitOverlay = true
-      const formData = new FormData()
+      const gymSpace = { import_type: fileType }
       if (this.file && (fileType === 'obj_zip' || fileType === 'gltf')) {
-        formData.append('gym_space[three_d_file]', this.file)
+        gymSpace.three_d_file = this.file
       }
       if (this.fileObj && this.fileMtl && fileType === 'obj_mtl') {
-        formData.append('gym_space[three_d_file_obj]', this.fileObj)
-        formData.append('gym_space[three_d_file_mtl]', this.fileMtl)
+        gymSpace.three_d_file_obj = this.fileObj
+        gymSpace.three_d_file_mtl = this.fileMtl
       }
 
-      formData.append('gym_space[import_type]', fileType)
-
-      this.$axios({
-        method: 'POST',
-        url: `${this.baseUrl}/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/add_three_d_file.json`,
-        headers: {
-          Authorization: this.$auth.$storage.getUniversal('_token.local'),
-          HttpApiAccessToken: this.apiAccessToken,
-          'Content-Type': 'multipart/form-data'
-        },
-        onUploadProgress: (progressEvent) => {
-          this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
-        },
-        data: formData
-      })
+      new OblykApi(this.$axios, this.$auth)
+        .post(
+          `/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/add_three_d_file`,
+          { gym_space: gymSpace },
+          {
+            multipart: true,
+            onUploadProgress: (progressEvent) => {
+              this.uploadPercentage = parseInt(Math.round((progressEvent.loaded / progressEvent.total) * 100))
+            }
+          }
+        )
         .then(() => {
           if (this.redirectTo) {
             this.$router.push(this.redirectTo)
