@@ -62,6 +62,7 @@
           :stroke="holdColor(hold.hold_usage)"
           :class="selectedHold?.id === hold.id ? 'selected-hold' : 'unselected-hold'"
           :stroke-width="strokeWidth * (selectedHold?.id === hold.id ? 6 : 4)"
+          :stroke-dasharray="hold.hidden_hold && selectedHold?.id !== hold.id ? `${strokeWidth * 4} ${strokeWidth * 8}` : null"
           stroke-linecap="round"
           :pathLength="dashPathLengths[hold.id]"
           pointer-events="none"

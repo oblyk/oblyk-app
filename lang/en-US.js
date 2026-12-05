@@ -1686,7 +1686,13 @@ export default {
     sprayWall: {
       studio: 'Spray Wall Studio',
       draft: 'This spray wall is a draft',
-      archived: 'Archived wall spray'
+      archived: 'Archived wall spray',
+      markAsHiddenHold: 'Mark as hidden hold',
+      unmarkAsHiddenHold: 'Mark as visible hold',
+      editHold: 'Edit hold',
+      deleteHold: 'Delete hold',
+      deactivateHold: 'Deactivate hold',
+      reactivateHold: 'Reactivate hold'
     },
     sprayWallPipeline: {
       detectingHolds: 'Detecting holds...',

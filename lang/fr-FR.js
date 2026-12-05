@@ -1686,7 +1686,13 @@ export default {
     sprayWall: {
       studio: 'Spray Wall Studio',
       draft: 'Ce spray wall est en brouillon',
-      archived: 'Spray wall archivé'
+      archived: 'Spray wall archivé',
+      markAsHiddenHold: 'Marquer comme prise cachée',
+      unmarkAsHiddenHold: 'Marquer comme prise visible',
+      editHold: 'Modifier la prise',
+      deleteHold: 'Supprimer la prise',
+      deactivateHold: 'Désactiver la prise',
+      reactivateHold: 'Réactiver la prise'
     },
     sprayWallPipeline: {
       detectingHolds: 'Détéction des prises...',

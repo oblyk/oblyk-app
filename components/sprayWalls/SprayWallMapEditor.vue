@@ -31,6 +31,7 @@
           class-name="spray-wall-hold-polygon"
           :color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           :weight="3"
+          :dash-array="hold.hidden_hold ? '6, 6' : null"
           :lat-lngs="hold.id === editingHoldId ? editingLatLngs : pointsToLatLngs(hold.points)"
           @click="selectHold(hold)"
         />
@@ -147,21 +148,33 @@
         </div>
         <v-spacer />
         <v-btn
+          icon
+          :color="selectedHold.hidden_hold ? 'deep-purple accent-3' : null"
+          :loading="togglingHiddenHold"
+          :title="$t(selectedHold.hidden_hold ? 'components.sprayWall.unmarkAsHiddenHold' : 'components.sprayWall.markAsHiddenHold')"
+          @click="toggleHiddenHold"
+        >
+          <v-icon size="20">
+            {{ oblykHiddenHold }}
+          </v-icon>
+        </v-btn>
+        <v-btn
           v-model="editingMode"
           :color="editingMode ? 'deep-purple accent-3' : null"
           class="ml-2"
           icon
+          :title="$t('components.sprayWall.editHold')"
           @click="editHold"
         >
           <v-icon size="20">
-            {{ mdiPencil }}
+            {{ mdiVectorPolygon }}
           </v-icon>
         </v-btn>
         <v-btn
           v-if="selectedHold.active"
           icon
           :loading="deletingHold"
-          :title="selectedHold.spray_wall_route_holds_count === 0 ? 'Supprimer la prise' : 'Désactiver la prise'"
+          :title="$t(selectedHold.spray_wall_route_holds_count === 0 ? 'components.sprayWall.deleteHold' : 'components.sprayWall.deactivateHold')"
           @click="deleteHold"
         >
           <v-icon size="20" color="red">
@@ -171,7 +184,7 @@
         <v-btn
           v-if="!selectedHold.active"
           icon
-          title="Réactiver la prise"
+          :title="$t('components.sprayWall.reactivateHold')"
           :loading="activatingHold"
           @click="activateHold"
         >
@@ -181,6 +194,7 @@
         </v-btn>
         <v-btn
           icon
+          :title="$t('actions.cancel')"
           @click="escape"
         >
           <v-icon size="20">
@@ -212,6 +226,7 @@
             style="min-width: 36px"
             class="px-0"
             text
+            :title="$t('actions.cancel')"
             @click="escape"
           >
             <v-icon>
@@ -286,7 +301,7 @@ import {
   mdiPlus,
   mdiContentSave,
   mdiTrashCan,
-  mdiPencil,
+  mdiVectorPolygon,
   mdiArrowLeft,
   mdiCreation,
   mdiHelp,
@@ -300,7 +315,7 @@ import {
 import { CRS, point } from 'leaflet'
 import { LImageOverlay } from 'vue2-leaflet'
 import { EditableMap, EditablePolygon } from 'vue2-leaflet-editable'
-import { oblykAddHold } from '~/assets/oblyk-icons'
+import { oblykAddHold, oblykHiddenHold } from '~/assets/oblyk-icons'
 import 'leaflet/dist/leaflet.css'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -356,6 +371,7 @@ export default {
       editingLatLngs: null,
       deletingHold: false,
       activatingHold: false,
+      togglingHiddenHold: false,
       runningPipeline: false,
       holdMasked: false,
       enableMouseDrag: true,
@@ -366,12 +382,13 @@ export default {
       mdiPlus,
       mdiContentSave,
       mdiTrashCan,
-      mdiPencil,
+      mdiVectorPolygon,
       mdiArrowLeft,
       mdiCreation,
       mdiHelp,
       mdiClose,
       oblykAddHold,
+      oblykHiddenHold,
       mdiCircleOpacity,
       mdiCancel,
       mdiChevronUpCircleOutline
@@ -703,6 +720,24 @@ export default {
         })
         .finally(() => {
           this.activatingHold = false
+        })
+    },
+
+    toggleHiddenHold () {
+      if (this.selectedHold === null || this.togglingHiddenHold) {
+        return false
+      }
+      this.togglingHiddenHold = true
+      new OblykApi(this.$axios, this.$auth)
+        .put(
+          `/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds/${this.selectedHold.id}`,
+          { spray_wall_hold: { hidden_hold: !this.selectedHold.hidden_hold } }
+        )
+        .catch((err) => {
+          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+        })
+        .finally(() => {
+          this.togglingHiddenHold = false
         })
     },
 

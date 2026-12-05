@@ -51,6 +51,20 @@
           pointer-events="none"
         />
 
+        <!-- prises cachées hors du bloc : toujours visibles -->
+        <path
+          v-for="hold in hiddenHolds"
+          :key="`hidden-hold-${hold.id}`"
+          :d="holdPath(hold)"
+          class="hidden-hold"
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.5)"
+          :stroke-width="strokeWidth * 1"
+          :stroke-dasharray="`${strokeWidth * 3} ${strokeWidth * 3}`"
+          stroke-linecap="round"
+          pointer-events="none"
+        />
+
         <path
           v-for="(hold, routeHoldIndex) in routeHolds"
           :key="`selected-hold-index-${routeHoldIndex}`"
@@ -58,6 +72,7 @@
           :stroke="holdColor(hold.hold_usage)"
           :class="selectedHold?.id === hold.id ? 'selected-hold' : 'unselected-hold'"
           :stroke-width="strokeWidth * (selectedHold?.id === hold.id ? 6 : 4)"
+          :stroke-dasharray="hold.hidden_hold && selectedHold?.id !== hold.id ? `${strokeWidth * 4} ${strokeWidth * 8}` : null"
           stroke-linecap="round"
           pointer-events="none"
         />
@@ -325,6 +340,11 @@ export default {
       } else {
         return this.sprayWall.app_path
       }
+    },
+
+    hiddenHolds () {
+      const routeHoldIds = new Set(this.routeHolds.map(routeHold => routeHold.id))
+      return this.sprayWallHolds.filter(hold => hold.hidden_hold && hold.active !== false && !routeHoldIds.has(hold.id))
     }
   },
 

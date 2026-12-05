@@ -10,6 +10,7 @@
       :fill="fill"
       :stroke="stroke"
       :stroke-width="strokeWidth"
+      :stroke-dasharray="hold.hidden_hold ? `${strokeWidth * 2} ${strokeWidth * 1.5}` : null"
       stroke-linejoin="round"
       vector-effect="non-scaling-stroke"
     />
