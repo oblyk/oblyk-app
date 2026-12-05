@@ -30,6 +30,7 @@
         </div>
       </div>
       <div
+        ref="leftSide"
         class="spray-wall-left-side"
         :class="leftSideClass"
       >
@@ -83,6 +84,7 @@
               :on-mouse-enter-callback="sprayWallRouteOnMouseEnter"
               :on-mouse-leave-callback="sprayWallRouteOnMouseLeave"
               :change-filters-callback="onChangeFilters"
+              :change-sort-callback="scrollToRoutesList"
             />
           </div>
         </v-sheet>
@@ -282,6 +284,23 @@ export default {
       if (!filters.some(filter => filter.type === 'spray_wall_hold')) {
         this.$refs.sprayWallRouteViewer.unselectedHold()
       }
+      this.scrollToRoutesList()
+    },
+
+    scrollToRoutesList () {
+      this.$nextTick(() => {
+        const list = this.$refs.sprayWallRoutesList?.$el
+        const leftSide = this.$refs.leftSide
+        if (!list || !leftSide) { return }
+
+        if (this.$vuetify.breakpoint.mobile) {
+          const top = list.getBoundingClientRect().top + window.scrollY - this.$vuetify.application.top
+          window.scrollTo({ top, behavior: 'smooth' })
+        } else {
+          const top = list.getBoundingClientRect().top - leftSide.getBoundingClientRect().top + leftSide.scrollTop
+          leftSide.scrollTo({ top, behavior: 'smooth' })
+        }
+      })
     },
 
     reloadSprayWallRoutes () {

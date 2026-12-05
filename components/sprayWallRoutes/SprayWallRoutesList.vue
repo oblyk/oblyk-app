@@ -125,6 +125,10 @@ export default {
     changeFiltersCallback: {
       type: Function,
       default: null
+    },
+    changeSortCallback: {
+      type: Function,
+      default: null
     }
   },
 
@@ -151,10 +155,15 @@ export default {
   watch: {
     sort () {
       this.reloadRoutes()
+      if (this.changeSortCallback) {
+        this.changeSortCallback(this.sort)
+      }
     },
 
     filters () {
-      this.changeFiltersCallback(this.filters)
+      if (this.changeFiltersCallback) {
+        this.changeFiltersCallback(this.filters)
+      }
     }
   },
 
