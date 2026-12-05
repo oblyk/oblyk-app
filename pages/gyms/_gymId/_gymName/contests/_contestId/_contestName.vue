@@ -109,7 +109,7 @@ import { ContestConcern } from '~/concerns/ContestConcern'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import AppFooter from '~/components/layouts/AppFooter'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { AppFooter },
@@ -165,12 +165,8 @@ export default {
       if (!this.token) {
         return false
       }
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .participant(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          this.token
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_participants/${this.token.replace('.', '-')}/participant`)
         .catch(() => {
           this.$store.dispatch('contestToken/resetToken', this.$route.params.contestId)
         })

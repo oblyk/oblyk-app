@@ -59,9 +59,7 @@
 
 <script>
 import { mdiFilter } from '@mdi/js'
-import CragApi from '~/services/oblyk-api/CragApi'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRoute from '~/models/CragRoute'
 
 export default {
@@ -100,11 +98,12 @@ export default {
 
   methods: {
     getRouteFigures () {
-      const promise = this.cragSector ? new CragSectorApi(this.$axios, this.$auth) : new CragApi(this.$axios, this.$auth)
-      const objectId = this.cragSector ? this.cragSector.id : this.crag.id
+      const url = this.cragSector
+        ? `/public/crag_sectors/${this.cragSector.id}/route_figures`
+        : `/public/crags/${this.crag.id}/route_figures`
 
-      promise
-        .routeFigures(objectId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(url)
         .then((resp) => {
           const figures = {}
           figures.section_count = resp.data.section_count
@@ -140,9 +139,13 @@ export default {
 
       let promise = null
       if (this.crag) {
-        promise = new CragRouteApi(this.$axios, this.$auth).searchInCragByGrade(this.crag.id, `${level} ${level}+`)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${this.crag.id}/crag_routes/search_by_grades`, {
+          grade: `${level} ${level}+`
+        })
       } else {
-        promise = new CragRouteApi(this.$axios, this.$auth).searchInCragSectorByGrade(this.cragSector.crag.id, this.cragSector.id, `${level} ${level}+`)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${this.cragSector.crag.id}/crag_sectors/${this.cragSector.id}/crag_routes/search_by_grades`, {
+          grade: `${level} ${level}+`
+        })
       }
       promise
         .then((resp) => {

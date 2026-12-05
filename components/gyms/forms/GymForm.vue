@@ -109,7 +109,7 @@
 <script>
 import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Gym from '@/models/Gym'
 import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
@@ -227,12 +227,12 @@ export default {
     getGymAround () {
       if (this.isEditingForm()) { return }
 
-      new GymApi(this.$axios, this.$auth)
-        .gymsAround(
-          this.data.latitude,
-          this.data.longitude,
-          1
-        ).then((resp) => {
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gyms/gyms_around', {
+          latitude: this.data.latitude,
+          longitude: this.data.longitude,
+          distance: 1
+        }).then((resp) => {
           this.gymsAround = []
           for (const gym of resp.data) {
             this.gymsAround.push(new Gym({ attributes: gym }))
@@ -242,7 +242,13 @@ export default {
 
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GymApi(this.$axios, this.$auth).update(this.data) : new GymApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.id}`, {
+          gym: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post('/gyms', {
+          gym: this.data
+        })
 
       promise
         .then((resp) => {

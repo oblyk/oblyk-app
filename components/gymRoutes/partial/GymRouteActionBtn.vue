@@ -106,7 +106,7 @@
 <script>
 import { mdiPencil, mdiCamera, mdiCrop, mdiBackburger, mdiCameraOff, mdiForwardburger } from '@mdi/js'
 import { oblykArdoisePlus } from '~/assets/oblyk-icons'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AddGymRoutesToPublicationModal from '~/components/gymRoutes/AddGymRoutesToPublicationModal'
 
 export default {
@@ -138,11 +138,8 @@ export default {
   methods: {
     dismount () {
       if (confirm(this.$t('common.areYouSurDismountedRoute'))) {
-        new GymRouteApi(this.$axios, this.$auth)
-          .dismount(
-            this.gymRoute.gym.id,
-            this.gymRoute.id
-          ).then(() => {
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/dismount`).then(() => {
             this.reloadRouteCallback()
             this.$root.$emit('reloadSpaceRoutes')
           }).catch((err) => {
@@ -152,11 +149,8 @@ export default {
     },
 
     mount () {
-      new GymRouteApi(this.$axios, this.$auth)
-        .mount(
-          this.gymRoute.gym.id,
-          this.gymRoute.id
-        ).then(() => {
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/mount`).then(() => {
           this.reloadRouteCallback()
           this.$root.$emit('reloadSpaceRoutes')
         }).catch((err) => {
@@ -166,11 +160,8 @@ export default {
 
     deletePicture () {
       if (confirm(this.$t('common.areYouSurDeletePicture'))) {
-        new GymRouteApi(this.$axios, this.$auth)
-          .deletePicture(
-            this.gymRoute.gym.id,
-            this.gymRoute.id
-          ).then(() => {
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/delete_picture`).then(() => {
             this.reloadRouteCallback()
             this.$root.$emit('reloadSpaceRoutes')
           }).catch((err) => {

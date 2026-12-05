@@ -95,7 +95,7 @@ import { mdiMagnify, mdiClose, mdiCheckboxMarked, mdiCheckboxBlank } from '@mdi/
 import { DateHelpers } from '~/mixins/DateHelpers'
 import ContestRouteAvatar from '~/components/contests/ContestRouteAvatar'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem'
-import ContestParticipantAscentApi from '~/services/oblyk-api/ContestParticipantAscentApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestRouteCard',
@@ -260,8 +260,10 @@ export default {
   methods: {
     getAscents () {
       this.loadingAscents = true
-      new ContestParticipantAscentApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id, this.contestRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participant_ascents`, {
+          contest_route_id: this.contestRoute.id
+        })
         .then((resp) => {
           this.ascents = resp.data
         })

@@ -26,7 +26,7 @@
 </template>
 
 <script>
-import GymApi from '@/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
 import Gym from '~/models/Gym'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
@@ -88,8 +88,8 @@ export default {
 
   methods: {
     getGeoJson (params = null) {
-      new GymApi(this.$axios, this.$auth)
-        .geoJson(params)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gyms/geo_json', params)
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })
@@ -97,8 +97,8 @@ export default {
     },
 
     getGym () {
-      new GymApi(this.$axios, this.$auth)
-        .find(this.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymId}`)
         .then((resp) => {
           this.gym = new Gym({ attributes: resp.data })
         })

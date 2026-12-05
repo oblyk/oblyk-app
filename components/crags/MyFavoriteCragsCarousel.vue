@@ -33,7 +33,7 @@
 </template>
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '~/models/Crag'
 import CragCarousel from '~/components/crags/CragCarousel'
 
@@ -56,8 +56,10 @@ export default {
   methods: {
     getFavoriteCrags () {
       this.loadingMoreData = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteCrags(this.page, 5)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_crags', {
+          page: this.page
+        })
         .then((resp) => {
           for (const follow of resp.data) {
             this.favoriteCrags.push(new Crag({ attributes: follow.followable_object }))

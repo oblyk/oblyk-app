@@ -114,13 +114,11 @@
 <script>
 import ContestRouteAscentForm from '~/components/contests/forms/ContestRouteAscentForm.vue'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem.vue'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import GymRoute from '~/models/GymRoute'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo.vue'
 import Gym from '~/models/Gym'
-import GymApi from '~/services/oblyk-api/GymApi'
 import ContestRoute from '~/models/ContestRoute'
-import ContestParticipantAscentApi from '~/services/oblyk-api/ContestParticipantAscentApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -207,8 +205,8 @@ export default {
       if (this.gym === null) {
         await this.getGym(route.gym_id)
       }
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(route.gym_id, route.gym_space_id, route.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${route.gym_id}/gym_spaces/${route.gym_space_id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = new GymRoute({ attributes: resp.data })
           this.routeModal = true
@@ -229,8 +227,8 @@ export default {
 
     getGym (gymId) {
       return new Promise((resolve) => {
-        new GymApi(this.$axios, this.$auth)
-          .find(gymId)
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${gymId}`)
           .then((resp) => {
             this.gym = new Gym({ attributes: resp.data })
           })
@@ -257,8 +255,10 @@ export default {
         contest_participant_token: this.participantToken,
         ascents
       }
-      new ContestParticipantAscentApi(this.$axios, this.$auth)
-        .bulk(data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${data.gym_id}/contests/${data.contest_id}/contest_participants/${data.contest_participant_token.replace('.', '-')}/contest_participant_ascents/bulk`, {
+          contest_participant_ascent: data
+        })
         .then(() => {
           this.ascents = {}
           this.changed = false

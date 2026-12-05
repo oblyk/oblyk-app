@@ -143,7 +143,7 @@ import {
 } from '@mdi/js'
 import { oblykArdoisePlus } from '~/assets/oblyk-icons'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import PrintLabelDialog from '~/components/gymLabelTemplates/PrintLabelDialog'
 
 export default {
@@ -203,12 +203,14 @@ export default {
 
     removeSectorPolygon () {
       if (confirm(this.$t('components.gymSector.removeSectorPolygonConfirm'))) {
-        new GymSectorApi(this.$axios, this.$auth)
-          .update({
-            gym_id: this.gym.id,
-            gym_space_id: this.gymSector.gym_space.id,
-            id: this.gymSector.id,
-            polygon: null
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gym.id}/gym_spaces/${this.gymSector.gym_space.id}/gym_sectors/${this.gymSector.id}`, {
+            gym_sector: {
+              gym_id: this.gym.id,
+              gym_space_id: this.gymSector.gym_space.id,
+              id: this.gymSector.id,
+              polygon: null
+            }
           })
           .then(() => {
             window.location.reload()

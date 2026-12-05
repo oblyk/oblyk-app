@@ -57,7 +57,7 @@
 </template>
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymAdministratorRequestApi from '~/services/oblyk-api/GymAdministratorRequestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 
@@ -93,8 +93,10 @@ export default {
     submit () {
       this.submitOverlay = true
 
-      new GymAdministratorRequestApi(this.$axios, this.$auth)
-        .create(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.data.gym_id}/gym_administration_requests`, {
+          gym_administration_request: this.data
+        })
         .then(() => {
           this.submitted = true
           if (this.callback) {

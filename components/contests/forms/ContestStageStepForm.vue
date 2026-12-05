@@ -89,7 +89,7 @@
 import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import ContestRankingInput from '~/components/forms/ContestRankingInput'
-import ContestStageStepApi from '~/services/oblyk-api/ContestStageStepApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestStageStep from '~/models/ContestStageStep'
 import { DateHelpers } from '~/mixins/DateHelpers'
 
@@ -148,7 +148,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestStageStepApi(this.$axios, this.$auth).update(this.data) : new ContestStageStepApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages/${this.data.contest_stage_id}/contest_stage_steps/${this.data.id}`, {
+          contest_stage_step: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages/${this.data.contest_stage_id}/contest_stage_steps`, {
+          contest_stage_step: this.data
+        })
       promise
         .then((resp) => {
           const contestStageStep = new ContestStageStep({ attributes: resp.data })

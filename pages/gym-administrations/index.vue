@@ -193,7 +193,7 @@ import {
   mdiPlus,
   mdiMagnify
 } from '@mdi/js'
-import GymAdministrationApi from '~/services/oblyk-api/GymAdministrationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Gym from '~/models/Gym'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -251,8 +251,8 @@ export default {
   methods: {
     getAssigned () {
       this.loadingAssigned = true
-      new GymAdministrationApi(this.$axios, this.$auth)
-        .assigned()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gym_administrations/assigned')
         .then((resp) => {
           this.assignedGyms = []
           for (const gym of resp.data) {
@@ -266,8 +266,8 @@ export default {
 
     getRequested () {
       this.loadingRequested = true
-      new GymAdministrationApi(this.$axios, this.$auth)
-        .requested()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gym_administrations/requested')
         .then((resp) => {
           this.requestedGyms = []
           for (const request of resp.data) {
@@ -288,8 +288,11 @@ export default {
     acceptRequest (request, gymType) {
       if (confirm("Sûr d'accepter ?")) {
         this.loadingRequested = true
-        new GymAdministrationApi(this.$axios, this.$auth)
-          .acceptRequested(request.id, gymType)
+        new OblykApi(this.$axios, this.$auth)
+          .put('/gym_administrations/accept_request', {
+            id: request.id,
+            gym_type: gymType
+          })
           .finally(() => {
             this.getAssigned()
             this.getRequested()
@@ -300,8 +303,10 @@ export default {
     deleteRequest (request) {
       if (confirm('Sûr de supprimer ?')) {
         this.loadingRequested = true
-        new GymAdministrationApi(this.$axios, this.$auth)
-          .deleteRequested(request.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete('/gym_administrations/delete_request', {
+            id: request.id
+          })
           .finally(() => {
             this.getRequested()
           })
@@ -311,8 +316,11 @@ export default {
     addOption (gym, optionType) {
       if (confirm('Sûr de supprimer ajouter cette option ?')) {
         this.loadingRequested = true
-        new GymAdministrationApi(this.$axios, this.$auth)
-          .addOption(gym.id, optionType)
+        new OblykApi(this.$axios, this.$auth)
+          .post('/gym_administrations/add_option', {
+            gym_id: gym.id,
+            option_type: optionType
+          })
           .finally(() => {
             this.getAssigned()
           })
@@ -322,8 +330,11 @@ export default {
     deleteOption (gym, option) {
       if (confirm('Sûr de supprimer cette option ?')) {
         this.loadingRequested = true
-        new GymAdministrationApi(this.$axios, this.$auth)
-          .deleteOption(gym.id, option.option_type)
+        new OblykApi(this.$axios, this.$auth)
+          .delete('/gym_administrations/delete_option', {
+            gym_id: gym.id,
+            option_type: option.option_type
+          })
           .finally(() => {
             this.getAssigned()
           })

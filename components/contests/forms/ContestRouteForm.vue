@@ -79,7 +79,7 @@
 import { mdiShimmer } from '@mdi/js'
 import SubmitForm from '~/components/forms/SubmitForm'
 import { FormHelpers } from '~/mixins/FormHelpers'
-import ContestRouteApi from '~/services/oblyk-api/ContestRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRoute from '~/models/ContestRoute'
 
 export default {
@@ -137,7 +137,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestRouteApi(this.$axios, this.$auth).update(this.data) : new ContestRouteApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_routes/${this.data.id}`, {
+          contest_route: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_routes`, {
+          contest_route: this.data
+        })
 
       promise
         .then((resp) => {

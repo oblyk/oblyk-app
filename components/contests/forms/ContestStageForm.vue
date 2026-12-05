@@ -34,7 +34,7 @@
 <script>
 import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
-import ContestStageApi from '~/services/oblyk-api/ContestStageApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestStage from '~/models/ContestStage'
 
 export default {
@@ -83,7 +83,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestStageApi(this.$axios, this.$auth).update(this.data) : new ContestStageApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages/${this.data.id}`, {
+          contest_stage: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages`, {
+          contest_stage: this.data
+        })
 
       promise
         .then((resp) => {

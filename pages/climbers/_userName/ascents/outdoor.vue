@@ -93,7 +93,7 @@
 import { mdiLock } from '@mdi/js'
 import { SubscribeConcern } from '~/concerns/SubscribeConcern'
 import LogBookFigures from '~/components/logBooks/outdoors/LogBookFigures'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClimbingTypeChart'
 import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart'
@@ -205,12 +205,13 @@ export default {
 
     getStats () {
       this.loadingStats = true
-      new UserApi(this.$axios, this.$auth)
-        .stats(
-          this.user.uuid,
-          this.statsList,
-          this.filters
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/stats`, {
+          roping_filter: this.filters.ropingStatusList,
+          ascent_filter: this.filters.ascentStatusList,
+          climbing_type_filter: this.filters.climbingTypeList,
+          stats_list: this.statsList
+        })
         .then((resp) => {
           this.stats = resp.data
           if (this.stats.figures.ascents > 0) {

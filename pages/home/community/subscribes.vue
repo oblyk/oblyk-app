@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '~/models/User'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
@@ -87,8 +87,8 @@ export default {
   methods: {
     getSubscribes () {
       this.moreIsBeingLoaded()
-      new CurrentUserApi(this.$axios, this.$auth)
-        .subscribes(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/subscribes', { page: this.page })
         .then((resp) => {
           for (const subscribe of resp.data) {
             this.subscribes.push(subscribe)

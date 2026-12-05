@@ -123,7 +123,7 @@ import {
   mdiArrowUpBoldHexagonOutline,
   mdiTablePivot
 } from '@mdi/js'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymAdminRouteFigures',
@@ -154,8 +154,10 @@ export default {
 
   methods: {
     getFigures () {
-      new GymApi(this.$axios, this.$auth)
-        .figures(this.gym.id, ['mounted_gym_routes_count'])
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/figures`, {
+          figures: ['mounted_gym_routes_count']
+        })
         .then((resp) => { this.figures = resp.data })
     }
   }

@@ -34,7 +34,7 @@
 <script>
 import UserBio from '~/components/users/UserBio'
 import UserContribution from '~/components/users/UserContribution'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ClimberLocalities from '~/components/users/ClimberLocalities'
 import UserHead from '~/components/users/layouts/UserHead'
 
@@ -72,8 +72,8 @@ export default {
   methods: {
     getContribution () {
       this.loadingContribution = true
-      new UserApi(this.$axios, this.$auth)
-        .contribution(this.user.uuid)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/contribution`)
         .then((resp) => {
           this.contribution = resp.data
         }).finally(() => {

@@ -31,7 +31,7 @@
 <script>
 import { mdiCheck, mdiClose } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestMyStep from '~/components/contests/ContestMyStep.vue'
 
 export default {
@@ -65,8 +65,8 @@ export default {
   methods: {
     getParticipant () {
       this.loadingParticipant = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .participant(this.contest.gym_id, this.contest.id, this.token)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.token.replace('.', '-')}/participant`)
         .then((resp) => {
           this.participant = resp.data
         })

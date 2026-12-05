@@ -50,12 +50,11 @@ import { mdiArrowExpandAll } from '@mdi/js'
 import { CRS } from 'leaflet'
 import { LImageOverlay, LControlZoom, LControl } from 'vue2-leaflet'
 import { EditableMap, EditablePolygon } from 'vue2-leaflet-editable'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import 'leaflet/dist/leaflet.css'
 import { MapDrawingHelpers } from '@/mixins/MapDrawingHelpers'
 import Spinner from '@/components/layouts/Spiner'
 import GymSpace from '@/models/GymSpace'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -261,8 +260,10 @@ export default {
         polygon: JSON.stringify(this.latLgnToArray(polygon))
       }
       if (this.isNewPolygon) { this.reloadingData = true }
-      new GymSectorApi(this.$axios, this.$auth)
-        .update(data)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${data.gym_id}/gym_spaces/${data.gym_space_id}/gym_sectors/${data.id}`, {
+          gym_sector: data
+        })
         .then(() => {
           if (this.isNewPolygon) { this.reloadGymSpaceData() }
         })
@@ -276,11 +277,8 @@ export default {
 
     reloadGymSpaceData () {
       this.reloadingData = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .find(
-          this.gymSpaceData.gym.id,
-          this.gymSpaceData.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymSpaceData.gym.id}/gym_spaces/${this.gymSpaceData.id}`)
         .then((resp) => {
           const gymSpace = new GymSpace({ attributes: resp.data })
           this.gymSpaceData = gymSpace

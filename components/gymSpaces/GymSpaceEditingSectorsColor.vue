@@ -47,7 +47,7 @@
 
 <script>
 import { mdiFormatColorFill } from '@mdi/js'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '~/models/GymSpace'
 const defaultColor = 'rgb(0,0,0)'
 
@@ -99,11 +99,13 @@ export default {
     valid () {
       if (this.newColor !== (this.gymSpace.sectors_color || defaultColor)) {
         this.updatingColor = true
-        new GymSpaceApi(this.$axios, this.$auth)
-          .update({
-            id: this.gymSpace.id,
-            gym_id: this.gymSpace.gym.id,
-            sectors_color: this.newColor
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}`, {
+            gym_space: {
+              id: this.gymSpace.id,
+              gym_id: this.gymSpace.gym.id,
+              sectors_color: this.newColor
+            }
           })
           .then((resp) => {
             this.$root.$emit('ReFetchGymSpace', new GymSpace({ attributes: resp.data }))

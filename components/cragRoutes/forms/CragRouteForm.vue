@@ -331,7 +331,7 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import { InputHelpers } from '@/mixins/InputHelpers'
 import { CragRouteHelpers } from '~/mixins/CragRouteHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 import CragRoute from '@/models/CragRoute'
 import AnchorInput from '@/components/forms/AnchorInput'
@@ -472,7 +472,13 @@ export default {
 
     submit (continueToCreate = true) {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new CragRouteApi(this.$axios, this.$auth).update(this.data) : new CragRouteApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/public/crags/${this.data.crag_id}/crag_routes/${this.data.id}`, {
+          crag_route: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/public/crags/${this.data.crag_id}/crag_routes`, {
+          crag_route: this.data
+        })
 
       promise
         .then((resp) => {

@@ -302,7 +302,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import ChampionshipBannerForm from '~/components/championships/forms/ChampionshipBannerForm'
 import ChampionshipForm from '~/components/championships/forms/ChampionshipForm'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 const MarkdownText = () => import('~/components/ui/MarkdownText')
 
 export default {
@@ -374,8 +374,8 @@ export default {
         } else {
           this.loadingArchive = true
         }
-        new ChampionshipApi(this.$axios, this.$auth)
-          .archived(this.championship.gym_id, this.championship.id, archived)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/${archived ? 'archived' : 'unarchived'}`)
           .then(() => {
             if (archived) {
               this.$router.push(`${this.championship.Gym.adminPath}/championships`)
@@ -396,8 +396,8 @@ export default {
     deleteChampionship () {
       this.loadingAction = true
       this.deleteModal = false
-      new ChampionshipApi(this.$axios, this.$auth)
-        .delete(this.championship.gym_id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}`)
         .then(() => {
           this.$router.push(`${this.championship.Gym.adminPath}/championships`)
         })

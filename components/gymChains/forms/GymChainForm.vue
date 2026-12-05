@@ -19,7 +19,7 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
-import GymChainApi from '~/services/oblyk-api/GymChainApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymChain from '~/models/GymChain'
 
 export default {
@@ -53,7 +53,9 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GymChainApi(this.$axios, this.$auth).update(this.data) : new GymChainApi(this.$axios, this.$auth).create(this.data)
+      const promise = new OblykApi(this.$axios, this.$auth).put(`/gym_chains/${this.data.slug_name}`, {
+        gym_chain: this.data
+      })
 
       promise
         .then((resp) => {

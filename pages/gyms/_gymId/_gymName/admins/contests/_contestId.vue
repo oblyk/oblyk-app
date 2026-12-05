@@ -598,7 +598,6 @@ import DescriptionLine from '~/components/ui/DescriptionLine'
 import MarkdownText from '~/components/ui/MarkdownText'
 import ContestForm from '~/components/contests/forms/ContestForm'
 import ContestBannerForm from '~/components/contests/forms/ContestBannerForm'
-import ContestApi from '~/services/oblyk-api/ContestApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestTombola from '~/components/contests/ContestTombola'
 import FfmeContestCard from '~/components/ffmeContests/FfmeContestCard'
@@ -691,8 +690,10 @@ export default {
 
     draft (draft) {
       this.loadingPublish = true
-      new ContestApi(this.$axios, this.$auth)
-        .draft(this.contest.gym_id, this.contest.id, draft)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/draft`, {
+          contest: { draft }
+        })
         .then(() => {
           window.location.reload()
         })
@@ -708,8 +709,8 @@ export default {
         } else {
           this.loadingArchive = true
         }
-        new ContestApi(this.$axios, this.$auth)
-          .archived(this.contest.gym_id, this.contest.id, archived)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/${archived ? 'archived' : 'unarchived'}`)
           .then(() => {
             if (archived) {
               this.$router.push(`${this.contest.Gym.adminPath}/contests`)
@@ -730,8 +731,8 @@ export default {
     deleteContest () {
       this.loadingAction = true
       this.deleteModal = false
-      new ContestApi(this.$axios, this.$auth)
-        .delete(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}`)
         .then(() => {
           this.$router.push(`${this.contest.Gym.adminPath}/contests`)
         })

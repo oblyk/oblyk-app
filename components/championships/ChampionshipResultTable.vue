@@ -109,7 +109,7 @@
 
 <script>
 import { mdiRefresh } from '@mdi/js'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -152,8 +152,8 @@ export default {
   methods: {
     getResults () {
       this.loadingResult = true
-      new ChampionshipApi(this.$axios, this.$auth)
-        .results(this.championship.gym_id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/results`)
         .then((resp) => {
           this.results = resp.data
         })

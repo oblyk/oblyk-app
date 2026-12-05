@@ -75,7 +75,7 @@
 import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import DatePickerInput from '~/components/forms/DatePickerInput'
-import FfmeContestApi from '~/services/oblyk-api/FfmeContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'FfmeContestForm',
@@ -132,7 +132,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new FfmeContestApi(this.$axios, this.$auth).update(this.data) : new FfmeContestApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/ffme_contests/${this.data.id}`, {
+          ffme_contest: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/ffme_contests`, {
+          ffme_contest: this.data
+        })
 
       promise
         .then((resp) => {

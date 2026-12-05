@@ -68,7 +68,7 @@
 import { mdiSourceBranch, mdiHandshake } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '~/models/User'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
 
@@ -93,8 +93,11 @@ export default {
 
   methods: {
     getSuggestedFriends () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .suggestedFriends(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/suggested_friends', {
+          page: this.page,
+          per_page: 25
+        })
         .then((resp) => {
           for (const user of resp.data) {
             this.users.push(new User({ attributes: user }))

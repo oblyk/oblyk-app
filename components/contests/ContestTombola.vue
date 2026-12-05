@@ -183,7 +183,7 @@ import {
   mdiCloseBoxOutline,
   mdiClose
 } from '@mdi/js'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestTombola',
@@ -232,8 +232,11 @@ export default {
         this.tombolaWinner = null
         this.tombolaLaunchLoading = true
       }
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .tombola(this.contest.gym_id, this.contest.id, type, this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/tombola`, {
+          type,
+          filters: this.data
+        })
         .then((resp) => {
           if (type === 'launch') {
             setTimeout(() => {
@@ -264,8 +267,8 @@ export default {
 
     getTombolaWinners () {
       this.tombolaWinnersLoading = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .tombolaWinners(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/tombola_winners`)
         .then((resp) => {
           this.tombolaWinners = []
           for (const participant of resp.data) {
@@ -280,12 +283,14 @@ export default {
 
     deleteWinner (participant) {
       this.tombolaDeleting = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .update({
-          gym_id: this.contest.gym_id,
-          contest_id: this.contest.id,
-          id: participant.id,
-          tombola_winner: false
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${participant.id}`, {
+          contest_participant: {
+            gym_id: this.contest.gym_id,
+            contest_id: this.contest.id,
+            id: participant.id,
+            tombola_winner: false
+          }
         })
         .finally(() => {
           this.getTombolaWinners()

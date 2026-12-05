@@ -57,7 +57,7 @@
 
 <script>
 import { mdiMap, mdiCircle } from '@mdi/js'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LocalityUser from '~/models/LocalityUser'
 import { ClimbingTypeMixin } from '~/mixins/ClimbingTypeMixin'
 import { GradeMixin } from '~/mixins/GradeMixin'
@@ -100,8 +100,8 @@ export default {
   methods: {
     getUserLocalities () {
       this.loadingLocalities = true
-      new UserApi(this.$axios, this.$auth)
-        .localities(this.user.slug_name)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.slug_name}/localities`)
         .then((resp) => {
           for (const locality of resp.data) {
             this.localities.push(new LocalityUser({ attributes: locality }))

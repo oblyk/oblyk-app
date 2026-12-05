@@ -109,9 +109,8 @@
 
 <script>
 import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
-import ContestStageApi from '~/services/oblyk-api/ContestStageApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestStageForm from '~/components/contests/forms/ContestStageForm'
-import ContestStageStepApi from '~/services/oblyk-api/ContestStageStepApi'
 import ContestStageStep from '~/models/ContestStageStep'
 import AddContestStageStepBtn from '~/components/contests/btns/AddContestStageStepBtn'
 import ContestStageStepCard from '~/components/contests/ContestStageStepCard'
@@ -160,8 +159,8 @@ export default {
     deleteStage () {
       if (confirm('ếtes vous sûr de supprimer cette épreuve ?')) {
         this.loadingAction = true
-        new ContestStageApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, this.contestStage.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}`)
           .then(() => {
             this.getStages()
           })
@@ -173,13 +172,8 @@ export default {
 
     getSteps () {
       this.loadingSteps = true
-      new ContestStageStepApi(this.$axios, this.$auth)
-        .all(
-          this.contest.gym_id,
-          this.contest.id,
-          this.contestStage.id,
-          { with_routes: true }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps`, { with_routes: true })
         .then((resp) => {
           this.steps = []
           for (const step of resp.data) {

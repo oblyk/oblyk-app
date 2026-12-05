@@ -57,7 +57,7 @@
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import User from '~/models/User'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
@@ -115,8 +115,8 @@ export default {
   methods: {
     getSubscribes () {
       this.moreIsBeingLoaded()
-      new CurrentUserApi(this.$axios, this.$auth)
-        .followers(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/followers', { page: this.page })
         .then((resp) => {
           for (const follower of resp.data) {
             this.followers.push(follower)
@@ -135,8 +135,8 @@ export default {
 
     getWaitingSubscribes () {
       this.loadingWaitingFollowers = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .waitingFollowers()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/waiting_followers')
         .then((resp) => {
           this.waitingFollowers = resp.data
         })

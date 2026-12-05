@@ -47,7 +47,7 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 import CragSector from '@/models/CragSector'
 import RainInput from '@/components/forms/RainInput'
@@ -139,7 +139,9 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new CragSectorApi(this.$axios, this.$auth).update(this.data) : new CragSectorApi(this.$axios, this.$auth).create(this.data)
+      const promise = this.isEditingForm()
+        ? new OblykApi(this.$axios, this.$auth).put(`/public/crags/${this.data.crag_id}/crag_sectors/${this.data.id}`, { crag_sector: this.data })
+        : new OblykApi(this.$axios, this.$auth).post(`/public/crags/${this.data.crag_id}/crag_sectors`, { crag_sector: this.data })
 
       if (!this.setLocalization) {
         this.data.latitude = null
@@ -161,11 +163,11 @@ export default {
     getGeoJsonAround () {
       this.loadingGeoJson = true
       const cragSectorId = (this.isEditingForm() ? this.cragSector.id : null)
-      new CragSectorApi(this.$axios, this.$auth)
-        .geoJsonAround(
-          this.data.crag_id,
-          cragSectorId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.data.crag_id}/crag_sectors/geo_json_around`, {
+          exclude_id: cragSectorId,
+          minimalistic: true
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })

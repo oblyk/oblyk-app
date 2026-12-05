@@ -142,7 +142,6 @@ import { mdiMenuRight, mdiMenuDown, mdiTrashCan } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
-import GymThreeDAssetApi from '~/services/oblyk-api/GymThreeDAssetApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -248,11 +247,8 @@ export default {
     deleteAsset () {
       if (confirm('Êtes-vous sûr de vouloir supprimer cette décoration ?')) {
         this.loadingDelete = true
-        new GymThreeDAssetApi(this.$axios, this.$auth)
-          .delete(
-            this.gym.id,
-            this.gymThreeDAsset.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gym.id}/gym_three_d_assets/${this.gymThreeDAsset.id}`)
           .then(() => {
             if (this.redirectTo) {
               this.$router.push(this.redirectTo)

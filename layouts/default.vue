@@ -109,7 +109,6 @@ import { ThemeColorMixin } from '~/mixins/ThemeColorMixin'
 import AppBar from '~/components/layouts/AppBar'
 import AppAlert from '~/components/layouts/AppAlert'
 import AppBottomNavigation from '~/components/layouts/AppBottomNavigation'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 const AppDrawer = () => import('@/components/layouts/AppDrawer')
 const LocalizationPopup = () => import('~/components/maps/LocalizationPopup')
@@ -238,8 +237,8 @@ export default {
     },
 
     getLikes () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .likes()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/likes')
         .then((resp) => {
           if (resp?.data) {
             this.$store.dispatch('likes/storeLikes', resp.data)

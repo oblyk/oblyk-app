@@ -73,7 +73,7 @@
 
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   meta: {
@@ -117,8 +117,8 @@ export default {
   methods: {
     deleteMyAccount () {
       this.deletingAccount = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .delete()
+      new OblykApi(this.$axios, this.$auth)
+        .delete('/current_users')
         .then(() => {
           this.$auth.logout('local').then(() => {
             this.$router.push('/success-account-deleting')

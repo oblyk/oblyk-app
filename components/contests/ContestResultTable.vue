@@ -222,8 +222,7 @@
 
 <script>
 import { mdiRefresh } from '@mdi/js'
-import ContestApi from '~/services/oblyk-api/ContestApi'
-import ContestParticipantStepApi from '~/services/oblyk-api/ContestParticipantStepApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 const ContestParticipantCard = () => import('~/components/contests/ContestParticipantCard')
 
 export default {
@@ -287,13 +286,11 @@ export default {
   methods: {
     getResults () {
       this.loadingResult = true
-      new ContestApi(this.$axios, this.$auth)
-        .results(
-          this.contest.gym_id,
-          this.contest.id,
-          this.byTeam,
-          this.unisex
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/results`, {
+          by_team: this.byTeam,
+          unisex: this.unisex
+        })
         .then((resp) => {
           this.results = resp.data
           this.buildParticipantsStep()
@@ -351,13 +348,13 @@ export default {
       const participantId = participant.participant_id
       const stepId = step.step_id
       this.loadingSubscribe = true
-      new ContestParticipantStepApi(this.$axios, this.$auth)
-        .subscribe({
-          gymId: this.contest.gym_id,
-          contestId: this.contest.id,
-          participantId,
-          stepId,
-          subscribe: this.participantsStep[participantId][stepId]
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participant_steps/subscribe`, {
+          contest_participant_step: {
+            contest_participant_id: participantId,
+            contest_stage_step_id: stepId,
+            subscribe: this.participantsStep[participantId][stepId]
+          }
         })
         .finally(() => {
           this.loadingSubscribe = false

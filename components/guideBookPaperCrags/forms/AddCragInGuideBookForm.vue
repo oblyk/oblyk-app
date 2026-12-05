@@ -14,7 +14,7 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import CragSearchForm from '@/components/crags/forms/CragSearchForm'
 import CloseForm from '@/components/forms/CloseForm'
 import OverlayForm from '@/components/forms/OverlayForm'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AddCragInGuideBookForm',
@@ -32,8 +32,12 @@ export default {
     addCrag (crag) {
       this.submitOverlay = true
 
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .addCrag(this.guideBookPaper.id, crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/public/guide_book_papers/${this.guideBookPaper.id}/add_crag`, {
+          guide_book_paper: {
+            crag_id: crag.id
+          }
+        })
         .then(() => {
           this.$router.push(`${this.guideBookPaper.path}/crags`)
         })

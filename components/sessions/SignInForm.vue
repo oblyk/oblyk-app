@@ -61,7 +61,6 @@
 import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
 import RequiredExplained from '~/components/forms/RequiredExplained'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -128,8 +127,8 @@ export default {
           })
 
         // Get likes
-        await new CurrentUserApi(this.$axios, this.$auth)
-          .likes()
+        await new OblykApi(this.$axios, this.$auth)
+          .get('/current_users/likes')
           .then((resp) => {
             this.$store.dispatch('likes/storeLikes', resp.data)
           })

@@ -70,8 +70,7 @@
 
 <script>
 import { mdiMessageVideo, mdiMovieOpen, mdiComment } from '@mdi/js'
-import GymApi from '~/services/oblyk-api/GymApi'
-import GymAdministratorApi from '~/services/oblyk-api/GymAdministratorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymAdminCommentAndVideoFigures',
@@ -100,8 +99,10 @@ export default {
 
   methods: {
     getFigures () {
-      new GymApi(this.$axios, this.$auth)
-        .figures(this.gym.id, ['comments_count', 'videos_count'])
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/figures`, {
+          figures: ['comments_count', 'videos_count']
+        })
         .then((resp) => { this.figures = resp.data })
     },
 
@@ -110,8 +111,8 @@ export default {
       const feeds = []
       if (administeredGym.subscribe_to_comment_feed) { feeds.push('comment') }
       if (administeredGym.subscribe_to_video_feed) { feeds.push('video') }
-      new GymAdministratorApi(this.$axios, this.$auth)
-        .newFeedsCount(this.gym.id, feeds)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_administrators/new_in_feeds`, { feeds })
         .then((resp) => { this.newCount = resp.data })
     }
   }

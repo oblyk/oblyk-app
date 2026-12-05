@@ -74,7 +74,7 @@ Configuration: copy `.env.example` to `.env`. All variables are prefixed with `V
 
 ### API calls
 
-A migration is **in progress**: prefer the generic `OblykApi` service for all new code.
+All API calls go through the generic `OblykApi` service.
 
 ```js
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -87,27 +87,11 @@ new OblykApi(this.$axios, this.$auth)
 ```
 
 - `get / post / put / delete (url, data, options)`; the URL is relative to `/api/v1` and automatically suffixed with `.json` (use `options.format` to change it).
-- Options: `multipart: true` (converts the object to `FormData` using Rails `a[b][c]` notation), `onUploadProgress`, `responseType`, `cancelable: true` (then `cancelApiRequest()`).
+- Options: `multipart: true` (converts the object to `FormData` using Rails `a[b][c]` notation), `onUploadProgress`, `responseType`, `cancelable: true` (then `cancelApiRequest()`), `headers` (extra headers merged with the default ones).
 - The `Authorization` and `HttpApiAccessToken` headers are added automatically.
-- If the response is JSON:API (`json_type === 'jsonapi.org'`), it is deserialized: `{ data, meta }`.
-- The legacy `XxxApi extends BaseApi` classes (`CragApi`, `GymApi`…) are still widely used: do not extend them, and migrate to `OblykApi` when touching the related code. Do not call `this.$axios` directly from a component.
-
-#### Migrating a legacy `XxxApi` call
-
-Replace the call in place (no intermediate wrapper); delete the legacy class once it has no consumer left.
-
-| Legacy `axios.request({...})` | `OblykApi` |
-|---|---|
-| `url: \`${this.baseUrl}/public/crags/${id}.json\`` | first argument: `` `/public/crags/${id}` `` (no `.json`) |
-| `method: 'GET', params: {...}` | `.get(url, params)` |
-| query string inlined in the URL (`.json?query=${q}`) | move it to `params` (`.get(url, { query: q })`), it is then properly encoded |
-| `method: 'POST' / 'PUT' / 'DELETE', data: {...}` | `.post / .put / .delete(url, data)` (keep the same envelope, e.g. `{ crag: data }`) |
-| URL ending in `.csv` (or any non-JSON format) | `options.format: '.csv'` |
-| `responseType: 'blob'` | `options.responseType: 'blob'` |
-| `CancelToken` + `cancelSearch()` | `options.cancelable: true` + `cancelApiRequest()` on the same instance |
-| `onUploadProgress` / `FormData` | `options.onUploadProgress` / `options.multipart: true` |
-
-⚠️ Response shape: `OblykApi` deserializes JSON:API responses (`{ data, meta }`) whereas legacy classes returned the raw payload. Check the endpoint's format and adapt the caller if it read `resp.data.data`.
+- If the response is JSON:API (`json_type === 'jsonapi.org'`), it is deserialized: `{ data, meta }`; otherwise the raw axios response is returned (`resp.data`). Check the endpoint's format in oblyk-api (`serializer(` in the controller action) before reading the response.
+- Query parameters go in the `data` argument of `.get` (never inline them in the URL: they would not be encoded).
+- Call `OblykApi` in place: do not create per-resource API classes or wrappers, and do not call `this.$axios` directly from a component.
 
 ### Models
 

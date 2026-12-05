@@ -717,12 +717,7 @@ import LeafletLayerSelector from '@/components/maps/leafletControls/LeafletLayer
 import LeafletLegend from '@/components/maps/leafletControls/LeafletLegend'
 import LeafletLocalizationCenter from '~/components/maps/leafletControls/LeafletLocalizationCenter'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CragApi from '~/services/oblyk-api/CragApi'
-import GymApi from '~/services/oblyk-api/GymApi'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
-import UserApi from '~/services/oblyk-api/UserApi'
 import OsmNominatim from '~/services/osm-nominatim'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
 
@@ -1381,8 +1376,10 @@ export default {
 
     buildGuideBookCragsGeoJson (data, marker) {
       this.additionalGeoJson = { features: [] }
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .geoJson(data.id, true)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/guide_book_papers/${data.id}/geo_json`, {
+          minimalistic: true
+        })
         .then((resp) => {
           const features = structuredClone(resp.data.features)
           for (const feature of resp.data.features) {
@@ -1430,15 +1427,15 @@ export default {
 
       // Select right api service
       if (properties.type === 'Crag') {
-        promise = new CragApi(this.$axios, this.$auth).find(properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.id}`)
       } else if (properties.type === 'Gym') {
-        promise = new GymApi(this.$axios, this.$auth).find(properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/gyms/${properties.id}`)
       } else if (properties.type === 'CragSector') {
-        promise = new CragSectorApi(this.$axios, this.$auth).find(properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/crag_sectors/${properties.id}`)
       } else if (properties.type === 'RockBar') {
         promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.crag_id}/rock_bars/${properties.id}`)
       } else if (properties.type === 'GuideBookPaper') {
-        promise = new GuideBookPaperApi(this.$axios, this.$auth).find(properties.id)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/public/guide_book_papers/${properties.id}`)
       } else if (properties.type === 'PlaceOfSale') {
         promise = new OblykApi(this.$axios, this.$auth).get(`/public/guide_book_papers/${properties.guide_book_paper_id}/place_of_sales/${properties.id}`)
       } else if (properties.type === 'Park') {
@@ -1446,7 +1443,7 @@ export default {
       } else if (properties.type === 'Approach') {
         promise = new OblykApi(this.$axios, this.$auth).get(`/public/crags/${properties.crag_id}/approaches/${properties.id}`)
       } else if (properties.type === 'PartnerUser') {
-        promise = new UserApi(this.$axios, this.$auth).find(properties.uuid)
+        promise = new OblykApi(this.$axios, this.$auth).get(`/users/${properties.uuid}`)
       } else {
         return false
       }
@@ -1468,8 +1465,10 @@ export default {
       this.fetchCragIds = this.fetchCragIds.concat(unFetchCragIds)
       if (unFetchCragIds.length === 0) { return false }
 
-      new CragApi(this.$axios, this.$auth)
-        .additionalGeoJsonFeatures(unFetchCragIds)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/additional_geo_json_features', {
+          ids: unFetchCragIds
+        })
         .then((resp) => {
           this.additionalGeoJson.features = this.additionalGeoJson.features.concat(resp.data.features)
           this.createSunnyRockPart()

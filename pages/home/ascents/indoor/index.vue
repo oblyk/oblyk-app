@@ -159,7 +159,7 @@
 <script>
 import { mdiCircle, mdiPlusBoxOutline } from '@mdi/js'
 import LogBookIndoorFigures from '~/components/logBooks/indoors/LogBookIndoorFigures'
-import LogBookIndoorApi from '~/services/oblyk-api/LogBookIndoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClimbingTypeChart'
 import LogBookMonthChart from '~/components/logBooks/outdoors/LogBookMonthChart'
@@ -233,8 +233,8 @@ export default {
   methods: {
     getFigures () {
       this.loadingFigures = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .figures()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/figures')
         .then((resp) => {
           this.figures = resp.data
           if (this.figures.ascents > 0) {
@@ -257,8 +257,8 @@ export default {
 
     getClimbingTypeChart () {
       this.loadingFigures = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .climbingTypeChart()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/climb_types_chart')
         .then((resp) => {
           this.climbingTypeData = resp.data
         })
@@ -269,8 +269,8 @@ export default {
 
     getGradeChart () {
       this.loadingGradeChart = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .gradeChart()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/grades_chart')
         .then((resp) => {
           this.gradeData = resp.data
         })
@@ -281,8 +281,8 @@ export default {
 
     getLevelChart () {
       this.loadingLevelChart = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .byLevelsChart()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/by_levels_chart')
         .then((resp) => {
           this.levelData = resp.data
         })
@@ -293,8 +293,8 @@ export default {
 
     getYearChart () {
       this.loadingYearChart = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .yearChart()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/years_chart')
         .then((resp) => {
           this.yearData = resp.data
         })
@@ -305,8 +305,8 @@ export default {
 
     getMonthChart () {
       this.loadingMonthChart = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .monthChart()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/months_chart')
         .then((resp) => {
           this.monthData = resp.data
         })

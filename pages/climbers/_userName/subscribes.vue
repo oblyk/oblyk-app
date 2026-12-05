@@ -46,7 +46,7 @@
 
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import CragSmallCard from '~/components/crags/CragSmallCard.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
@@ -134,8 +134,10 @@ export default {
   methods: {
     getSubscribes () {
       this.moreIsBeingLoaded()
-      new UserApi(this.$axios, this.$auth)
-        .subscribes(this.user.uuid, this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/subscribes`, {
+          page: this.page
+        })
         .then((resp) => {
           for (const subscribe of resp.data) {
             this.subscribes.push(subscribe)

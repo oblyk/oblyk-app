@@ -53,7 +53,7 @@
 import { mdiTextureBox, mdiImageFilterCenterFocusStrong, mdiSourceBranchPlus } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import GymSector from '~/models/GymSector'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSectorAdminMenu from '~/components/gymSectors/GymSectorAdminMenu'
 import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem'
 
@@ -112,8 +112,8 @@ export default {
   methods: {
     getGymSector () {
       this.loadingGymSector = true
-      new GymSectorApi(this.$axios, this.$auth)
-        .find(this.gym.id, this.gymSpace.id, this.gymSector.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${this.gymSector.id}`)
         .then((resp) => {
           this.sector = new GymSector({ attributes: resp.data })
         })

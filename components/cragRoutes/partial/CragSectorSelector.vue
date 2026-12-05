@@ -22,7 +22,7 @@
 
 <script>
 import { mdiTextureBox } from '@mdi/js'
-import CragSectorApi from '~/services/oblyk-api/CragSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSector from '@/models/CragSector'
 
 export default {
@@ -69,8 +69,8 @@ export default {
           nameAndGap: this.$t('components.cragSector.allSectors'), id: 0
         }
       ]
-      new CragSectorApi(this.$axios, this.$auth)
-        .all(cragId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${cragId}/crag_sectors`)
         .then((resp) => {
           for (const sector of resp.data) {
             this.cragSectors.push(new CragSector({ attributes: sector }))

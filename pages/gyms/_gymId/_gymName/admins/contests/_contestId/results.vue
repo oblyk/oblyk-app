@@ -96,7 +96,7 @@
 <script>
 import { mdiPrinterOutline, mdiCheckboxMultipleOutline, mdiExport } from '@mdi/js'
 import ContestResultTable from '~/components/contests/ContestResultTable'
-import ContestApi from '~/services/oblyk-api/ContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { ContestResultTable },
@@ -146,8 +146,10 @@ export default {
 
     exportResult () {
       this.loadingExport = true
-      new ContestApi(this.$axios, this.$auth)
-        .exportResults(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/export_results`, {
+          by_team: false
+        }, { responseType: 'blob' })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')

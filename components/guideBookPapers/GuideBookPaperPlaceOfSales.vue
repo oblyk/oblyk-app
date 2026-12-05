@@ -49,7 +49,7 @@
 
 <script>
 import { mdiStore, mdiStorePlus } from '@mdi/js'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import PlaceOfSale from '@/models/PlaceOfSale'
 import PlaceOfSaleCard from '@/components/placeOfSales/PlaceOfSaleCard'
 import Spinner from '@/components/layouts/Spiner'
@@ -80,8 +80,8 @@ export default {
   methods: {
     getPlaceOfSales () {
       this.loadingPlaceOfSales = true
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .placeOfSales(this.guideBookPaper.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/guide_book_papers/${this.guideBookPaper.id}/place_of_sales`)
         .then((resp) => {
           this.placeOfSales = []
           for (const placeOfSale of resp.data) {

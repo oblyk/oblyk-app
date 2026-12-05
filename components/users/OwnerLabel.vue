@@ -1,6 +1,7 @@
 <template>
   <div class="text--disabled d-flex">
     <v-avatar
+      v-if="user?.attachments"
       size="30"
       class="mr-3 align-self-center"
     >
@@ -10,7 +11,7 @@
       <nuxt-link
         class="owner-label-link text-decoration-none font-weight-bold"
         :to="user.userPath"
-        v-text="owner.full_name"
+        v-text="user.full_name"
       />
       <p class="mt-n3 mb-0">
         <small>

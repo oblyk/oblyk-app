@@ -70,7 +70,7 @@
 
 <script>
 import { mdiMagnify } from '@mdi/js'
-import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
 import ContestJudgeCard from '~/components/contests/ContestJudgeCard'
 
@@ -147,11 +147,8 @@ export default {
   methods: {
     getJudges () {
       this.loadingJudges = true
-      new ContestJudgeApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_judges`)
         .then((resp) => {
           this.judges = []
           for (const judge of resp.data) {

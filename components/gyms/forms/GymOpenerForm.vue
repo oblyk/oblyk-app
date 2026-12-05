@@ -31,7 +31,7 @@
 <script>
 import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymOpenerApi from '~/services/oblyk-api/GymOpenerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 
 export default {
@@ -73,7 +73,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GymOpenerApi(this.$axios, this.$auth).update(this.data) : new GymOpenerApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_openers/${this.data.id}`, {
+          gym_opener: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_openers`, {
+          gym_opener: this.data
+        })
 
       promise
         .then((resp) => {

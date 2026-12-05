@@ -661,13 +661,10 @@ import {
   mdiTune
 } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '~/models/GymSpace'
-import GymThreeDElementApi from '~/services/oblyk-api/GymThreeDElementApi'
 import GymThreeDElement from '~/models/GymThreeDElement'
-import GymThreeDAssetApi from '~/services/oblyk-api/GymThreeDAssetApi'
 import GymThreeDAsset from '~/models/GymThreeDAsset'
-import GymApi from '~/services/oblyk-api/GymApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 const GymThreeDEditor = () => import('~/components/gyms/GymThreeDEditor')
 
@@ -759,10 +756,8 @@ export default {
   methods: {
     getSpaces () {
       this.loadingSpaces = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_spaces`)
         .then((resp) => {
           this.gymSpaces = []
           for (const space of resp.data) {
@@ -776,8 +771,8 @@ export default {
 
     getThreeDElements () {
       this.loadingThreeDElement = true
-      new GymThreeDElementApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_three_d_elements`)
         .then((resp) => {
           this.threeDElements = []
           for (const space of resp.data) {
@@ -856,13 +851,15 @@ export default {
         z: parseInt(this.labelZ)
       }
       this.$refs.gymThreeDEditor.endEditingSpace()
-      new GymSpaceApi(this.$axios, this.$auth)
-        .update({
-          gym_id: this.gym.id,
-          id: this.editSpace.id,
-          three_d_position: xyz,
-          three_d_rotation: rotation,
-          three_d_label_options: threeDLabelOptions
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_spaces/${this.editSpace.id}`, {
+          gym_space: {
+            gym_id: this.gym.id,
+            id: this.editSpace.id,
+            three_d_position: xyz,
+            three_d_rotation: rotation,
+            three_d_label_options: threeDLabelOptions
+          }
         })
         .finally(() => {
           this.editSpaceLoading = false
@@ -889,8 +886,8 @@ export default {
     // ASSETS
     getThreeDAssets () {
       this.loadingThreeDAsset = true
-      new GymThreeDAssetApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_three_d_assets`)
         .then((resp) => {
           this.threeDAssets = []
           for (const space of resp.data) {
@@ -911,9 +908,9 @@ export default {
 
     addAsset (asset) {
       this.loadingAddAsset = true
-      new GymThreeDElementApi(this.$axios, this.$auth)
-        .create(
-          {
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/gym_three_d_elements`, {
+          gym_three_d_element: {
             gym_id: this.gym.id,
             gym_three_d_asset_id: asset.id,
             three_d_position: {
@@ -922,7 +919,7 @@ export default {
               z: 0
             }
           }
-        ).then(() => {
+        }).then(() => {
           location.reload()
         })
         .finally(() => {
@@ -950,8 +947,8 @@ export default {
 
     deleteThreeDElement (asset) {
       this.editAssetLoading = true
-      new GymThreeDElementApi(this.$axios, this.$auth)
-        .delete(this.gym.id, asset.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.gym.id}/gym_three_d_elements/${asset.id}`)
         .finally(() => {
           location.reload()
         })
@@ -971,12 +968,14 @@ export default {
         z: this.assetRotation.z
       }
       this.$refs.gymThreeDEditor.endEditingAsset()
-      new GymThreeDElementApi(this.$axios, this.$auth)
-        .update({
-          gym_id: this.gym.id,
-          id: this.editAsset.id,
-          three_d_position: xyz,
-          three_d_rotation: rotation
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_three_d_elements/${this.editAsset.id}`, {
+          gym_three_d_element: {
+            gym_id: this.gym.id,
+            id: this.editAsset.id,
+            three_d_position: xyz,
+            three_d_rotation: rotation
+          }
         })
         .finally(() => {
           this.editAssetLoading = false
@@ -1001,8 +1000,10 @@ export default {
 
     switchRepresentationTo (representationType) {
       this.loadingSwitch = true
-      new GymApi(this.$axios, this.$auth)
-        .update({ id: this.gym.id, representation_type: representationType })
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}`, {
+          gym: { id: this.gym.id, representation_type: representationType }
+        })
         .finally(() => {
           location.reload()
         })
@@ -1019,11 +1020,13 @@ export default {
 
     saveAdvancedOptions () {
       this.editSpaceLoading = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .update({
-          gym_id: this.gym.id,
-          id: this.editAdvancedOptionSpace.id,
-          three_d_parameters: this.three_d_parameters
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_spaces/${this.editAdvancedOptionSpace.id}`, {
+          gym_space: {
+            gym_id: this.gym.id,
+            id: this.editAdvancedOptionSpace.id,
+            three_d_parameters: this.three_d_parameters
+          }
         })
         .finally(() => {
           location.reload()

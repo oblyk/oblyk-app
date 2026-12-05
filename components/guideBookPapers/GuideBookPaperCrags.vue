@@ -32,7 +32,7 @@
 
 <script>
 import { mdiDelete, mdiTerrain } from '@mdi/js'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragsTable from '~/components/crags/CragsTable'
 
 export default {
@@ -59,8 +59,12 @@ export default {
   methods: {
     removeCrag (crag) {
       if (confirm(this.$t('actions.areYouSur'))) {
-        new GuideBookPaperApi(this.$axios, this.$auth)
-          .removeCrag(this.guideBookPaper.id, crag.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/public/guide_book_papers/${this.guideBookPaper.id}/remove_crag`, {
+            guide_book_paper: {
+              crag_id: crag.id
+            }
+          })
           .then(() => {
             this.$router.go()
           })

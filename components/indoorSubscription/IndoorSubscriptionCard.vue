@@ -183,7 +183,6 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscription from '~/models/IndoorSubscription'
-import GymApi from '~/services/oblyk-api/GymApi'
 
 export default {
   name: 'IndoorSubscriptionCard',
@@ -237,8 +236,8 @@ export default {
 
     goToStipeSession () {
       this.loadingStripeSession = true
-      new GymApi(this.$axios, this.$auth)
-        .stripeCustomerPortal(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/stripe_customer_portal`)
         .then((resp) => {
           window.open(resp.data.url, '_blank').focus()
         })

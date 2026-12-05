@@ -196,11 +196,9 @@ import { mdiWaves } from '@mdi/js'
 import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
-import ContestRouteGroupApi from '~/services/oblyk-api/ContestRouteGroupApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRouteGroup from '~/models/ContestRouteGroup'
-import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import ContestWave from '~/models/ContestWave'
-import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
 import ContestCategory from '~/models/ContestCategory'
 import DatePickerMenuInput from '~/components/forms/DatePickerMenuInput.vue'
 
@@ -317,7 +315,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestRouteGroupApi(this.$axios, this.$auth).update(this.data) : new ContestRouteGroupApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages/${this.data.contest_stage_id}/contest_stage_steps/${this.data.contest_stage_step_id}/contest_route_groups/${this.data.id}`, {
+          contest_route_group: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_stages/${this.data.contest_stage_id}/contest_stage_steps/${this.data.contest_stage_step_id}/contest_route_groups`, {
+          contest_route_group: this.data
+        })
       promise
         .then((resp) => {
           const contestRouteGroup = new ContestRouteGroup({ attributes: resp.data })
@@ -335,8 +339,8 @@ export default {
     },
 
     async getWaves () {
-      await new ContestWaveApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      await new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_waves`)
         .then((resp) => {
           this.waves = []
           for (const wave of resp.data) {
@@ -346,8 +350,8 @@ export default {
     },
 
     async getCategories () {
-      await new ContestCategoryApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      await new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_categories`)
         .then((resp) => {
           this.categories = []
           for (const category of resp.data) {

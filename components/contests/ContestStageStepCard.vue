@@ -138,7 +138,7 @@
 
 <script>
 import { mdiDotsVertical, mdiPencil, mdiTrashCan, mdiRefresh } from '@mdi/js'
-import ContestStageStepApi from '~/services/oblyk-api/ContestStageStepApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestStageStepForm from '~/components/contests/forms/ContestStageStepForm'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import AddContestRouteGroupBtn from '~/components/contests/btns/AddContestRouteGroupBtn.vue'
@@ -185,8 +185,8 @@ export default {
     deleteStageStep () {
       if (confirm('ếtes vous sûr de supprimer cette étape ?')) {
         this.loadingAction = true
-        new ContestStageStepApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, this.contestStage.id, this.stageStep.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.stageStep.id}`)
           .then(() => {
             this.getStageSteps()
           })
@@ -198,13 +198,8 @@ export default {
 
     getStageStep () {
       this.loadingAction = true
-      new ContestStageStepApi(this.$axios, this.$auth)
-        .find(
-          this.contest.gym_id,
-          this.contest.id,
-          this.contestStage.id,
-          this.stageStep.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.stageStep.id}`)
         .then((resp) => {
           this.stageStep = new ContestStageStep({ attributes: resp.data })
         })

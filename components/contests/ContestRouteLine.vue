@@ -289,7 +289,7 @@ import {
   mdiAlphaZBoxOutline,
   mdiGavel
 } from '@mdi/js'
-import ContestRouteApi from '~/services/oblyk-api/ContestRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRouteForm from '~/components/contests/forms/ContestRouteForm'
 import ContestRoute from '~/models/ContestRoute'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem'
@@ -397,8 +397,8 @@ export default {
       this.loadingAction = true
       this.editModal = false
       this.addPictureModal = false
-      new ContestRouteApi(this.$axios, this.$auth)
-        .find(this.contest.gym_id, this.contest.id, this.route.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}`)
         .then((resp) => {
           this.route = new ContestRoute({ attributes: resp.data })
         })
@@ -410,12 +410,8 @@ export default {
     deleteRoute () {
       if (confirm('Êtes-vous sûr de supprimer cette ligne ?')) {
         this.loadingAction = true
-        new ContestRouteApi(this.$axios, this.$auth)
-          .delete(
-            this.contest.gym_id,
-            this.contest.id,
-            this.route.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}`)
           .then(() => {
             this.getRouteGroup()
           })
@@ -428,12 +424,8 @@ export default {
     deletePicture () {
       if (confirm('Êtes-vous sûr de supprimer la photo ?')) {
         this.loadingAction = true
-        new ContestRouteApi(this.$axios, this.$auth)
-          .deletePicture(
-            this.contest.gym_id,
-            this.contest.id,
-            this.route.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}/delete_picture`)
           .then(() => {
             this.getRouteGroup()
           })
@@ -445,12 +437,8 @@ export default {
 
     deactivateRoute () {
       this.loadingAction = true
-      new ContestRouteApi(this.$axios, this.$auth)
-        .deactivate(
-          this.contest.gym_id,
-          this.contest.id,
-          this.route.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}/disable`)
         .then(() => {
           this.getRoute()
         })
@@ -458,12 +446,8 @@ export default {
 
     activateRoute () {
       this.loadingAction = true
-      new ContestRouteApi(this.$axios, this.$auth)
-        .activate(
-          this.contest.gym_id,
-          this.contest.id,
-          this.route.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}/enable`)
         .then(() => {
           this.getRoute()
         })
@@ -471,12 +455,8 @@ export default {
 
     unliked () {
       this.loadingAction = true
-      new ContestRouteApi(this.$axios, this.$auth)
-        .unlinked(
-          this.contest.gym_id,
-          this.contest.id,
-          this.route.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}/unlinked`)
         .then(() => {
           this.getRoute()
         })

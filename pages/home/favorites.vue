@@ -19,7 +19,7 @@
 import { mdiTerrain, mdiOfficeBuildingMarker } from '@mdi/js'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import Spinner from '~/components/layouts/Spiner'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Gym from '~/models/Gym'
 import Crag from '~/models/Crag'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -78,8 +78,11 @@ export default {
   methods: {
     getFavoriteGyms () {
       this.loadingGyms = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteGyms()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_gyms', {
+          page: 1,
+          per_page: 25
+        })
         .then((resp) => {
           for (const gym of resp.data) {
             this.gyms = new Gym({ attributes: gym })
@@ -95,8 +98,10 @@ export default {
 
     getFavoriteCrags () {
       this.loadingCrags = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteCrags()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_crags', {
+          page: 1
+        })
         .then((resp) => {
           for (const crag of resp.data) {
             this.crags = new Crag({ attributes: crag })

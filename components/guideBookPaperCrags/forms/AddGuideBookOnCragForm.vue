@@ -60,13 +60,12 @@
 <script>
 import { mdiPlus } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaper from '@/models/GuideBookPaper'
 import GuideBookPaperSmallCard from '@/components/guideBookPapers/GuideBookPaperSmallCard'
 import Spinner from '@/components/layouts/Spiner'
 import CloseForm from '@/components/forms/CloseForm'
 import OverlayForm from '@/components/forms/OverlayForm'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
 import GuideBookPaperSearchForm from '@/components/guideBookPapers/forms/GuideBookPaperSearchForm'
 
 export default {
@@ -95,8 +94,8 @@ export default {
   methods: {
     getGuideBookAround () {
       this.loadingAroundGuideBooks = true
-      new CragApi(this.$axios, this.$auth)
-        .guideBooksAround(this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/guide_books_around`)
         .then((resp) => {
           for (const guideBook of resp.data) {
             this.aroundGuideBooks.push(new GuideBookPaper({ attributes: guideBook }))
@@ -111,8 +110,12 @@ export default {
     },
 
     addGuideBookPaper (guideBookPaper) {
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .addCrag(guideBookPaper.id, this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/public/guide_book_papers/${guideBookPaper.id}/add_crag`, {
+          guide_book_paper: {
+            crag_id: this.crag.id
+          }
+        })
         .then(() => {
           this.$router.push(`${this.crag.path}/guide-books`)
         })

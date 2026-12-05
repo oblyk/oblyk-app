@@ -187,7 +187,7 @@ import Gym from '~/models/Gym'
 import User from '~/models/User'
 import AscentCragRoute from '~/models/AscentCragRoute'
 import AscentGymRoute from '~/models/AscentGymRoute'
-import ClimbingSessionApi from '~/services/oblyk-api/ClimbingSessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ClimbingSession from '~/models/ClimbingSession'
 import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
@@ -271,8 +271,8 @@ export default {
   methods: {
     getClimbingSession () {
       const sessionDate = this.sessionDetail.session_date
-      new ClimbingSessionApi(this.$axios, this.$auth)
-        .find(sessionDate)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/current_users/climbing_sessions/${sessionDate}`)
         .then((resp) => {
           this.sessionDetail = new ClimbingSession({ attributes: resp.data })
         })

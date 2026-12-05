@@ -161,7 +161,6 @@
 
 <script>
 import { mdiClose, mdiTrashCan, mdiArrowLeft } from '@mdi/js'
-import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
 import CopyBtn from '~/components/ui/CopyBtn'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -276,8 +275,8 @@ export default {
   methods: {
     getContestJudge () {
       this.loading = true
-      new ContestJudgeApi(this.$axios, this.$auth)
-        .find(this.contest.gym_id, this.contest.id, this.contestJudgeId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_judges/${this.contestJudgeId}`)
         .then((resp) => {
           this.judge = resp.data
           this.getJudgeQrCode()
@@ -290,8 +289,8 @@ export default {
     deleteJudge () {
       if (confirm("Êtes-vous sûr de vouloir supprimer ce juge ? Il n'y a aucun retour possible")) {
         this.loadingJudges = true
-        new ContestJudgeApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, this.contestJudgeId)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_judges/${this.contestJudgeId}`)
           .finally(() => {
             this.closeCallback()
             this.indexCallback()
@@ -306,8 +305,10 @@ export default {
 
     deleteRoute (routeId) {
       this.deleting = true
-      new ContestJudgeApi(this.$axios, this.$auth)
-        .deleteRoute(this.contest.gym_id, this.contest.id, this.judge.id, routeId)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_judges/${this.judge.id}/delete_route`, {
+          contest_route_id: routeId
+        })
         .finally(() => {
           this.getContestJudge()
           this.deleting = false

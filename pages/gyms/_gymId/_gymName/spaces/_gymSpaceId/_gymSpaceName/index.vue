@@ -94,11 +94,10 @@
 <script>
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import GymSpaceInfoAndRoutes from '~/components/gymSpaces/GymSpaceInfoAndRoutes'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import GymRoute from '~/models/GymRoute'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymSpace from '~/models/GymSpace'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 const GymSpaceThreeDMissing = () => import('~/components/gymSpaces/GymSpaceThreeDMissing')
 const GymSpaceThreeD = () => import('~/components/gymSpaces/GymSpaceThreeD')
 const GymRouteInfo = () => import('~/components/gymRoutes/GymRouteInfo')
@@ -240,8 +239,8 @@ export default {
   methods: {
     getGymSpace () {
       this.loadingGymSpace = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .find(this.$route.params.gymId, this.$route.params.gymSpaceId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}`)
         .then((resp) => {
           this.gymSpace = new GymSpace({ attributes: resp.data })
         })
@@ -263,12 +262,9 @@ export default {
         this.$refs.GymRouteDialog?.signal()
         this.loadingGymRoute = false
       } else {
-        new GymRouteApi(this.$axios, this.$auth)
-          .find(
-            this.$route.params.gymId,
-            this.$route.params.gymSpaceId,
-            routeId
-          ).then((resp) => {
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_routes/${routeId}`)
+          .then((resp) => {
             this.gymRoute = new GymRoute({ attributes: resp.data })
             this.$refs.GymRouteDialog?.signal()
           }).finally(() => {

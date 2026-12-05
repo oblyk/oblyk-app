@@ -104,7 +104,7 @@
 import { mdiChevronUp, mdiChevronDown, mdiAccountMultiple } from '@mdi/js'
 import GenderIcon from '~/components/ui/GenderIcon'
 import ContestRouteCard from '~/components/contests/ContestRouteCard'
-import ContestRouteApi from '~/services/oblyk-api/ContestRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRoute from '~/models/ContestRoute'
 const DivisionRoutesTable = () => import('~/components/contests/statistics/routeTables/DivisionRoutesTable')
 const DivisionAndZoneRoutesTable = () => import('~/components/contests/statistics/routeTables/DivisionAndZoneRoutesTable')
@@ -150,8 +150,8 @@ export default {
       this.route = null
       this.loadingRoute = true
       this.routeModal = true
-      new ContestRouteApi(this.$axios, this.$auth)
-        .find(this.contest.gym_id, this.contest.id, routeId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${routeId}`)
         .then((resp) => {
           this.route = new ContestRoute({ attributes: resp.data })
         })

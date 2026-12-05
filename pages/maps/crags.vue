@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import CragApi from '@/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '~/models/Crag'
 import PageHeader from '~/components/layouts/PageHeader'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
@@ -92,8 +92,11 @@ export default {
 
   methods: {
     getGeoJson (params = null) {
-      new CragApi(this.$axios, this.$auth)
-        .geoJson(true, params)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/geo_json', {
+          minimalistic: true,
+          ...params
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           setTimeout(() => { this.loadAddFeatures = true }, 1000)
@@ -103,8 +106,8 @@ export default {
 
     getCrag () {
       this.loadingCrag = true
-      new CragApi(this.$axios, this.$auth)
-        .find(this.cragId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.cragId}`)
         .then((resp) => {
           this.crag = new Crag({ attributes: resp.data })
         })

@@ -18,7 +18,7 @@
 <script>
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
 import { CragSectorConcern } from '~/concerns/CragSectorConcern'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '~/models/Crag'
 
 export default {
@@ -56,8 +56,8 @@ export default {
 
   methods: {
     getCrag () {
-      new CragApi(this.$axios, this.$auth)
-        .find(this.$route.params.cragId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.$route.params.cragId}`)
         .then((resp) => {
           this.crag = new Crag({ attributes: resp.data })
         })

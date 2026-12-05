@@ -76,7 +76,7 @@
 <script>
 import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
 import ContestWaveForm from '~/components/contests/forms/ContestWaveForm'
-import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestWaveCard',
@@ -114,8 +114,8 @@ export default {
     deleteWave () {
       if (confirm('Ếtes vous sûr de supprimer cette vague ?')) {
         this.loadingAction = true
-        new ContestWaveApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, this.contestWave.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_waves/${this.contestWave.id}`)
           .then(() => {
             this.getWaves()
           })

@@ -87,7 +87,7 @@
 <script>
 import { mdiFilter, mdiChevronDown, mdiChevronUp } from '@mdi/js'
 import GenreInput from '~/components/forms/GenreInput'
-import ContestApi from '~/services/oblyk-api/ContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestParticipantsStatistics from '~/components/contests/statistics/ContestParticipantsStatistics'
 import ContestAscentsStatistics from '~/components/contests/statistics/ContestAscentsStatistics'
 
@@ -126,8 +126,12 @@ export default {
   methods: {
     getStatistics () {
       this.loadingStatistique = true
-      new ContestApi(this.$axios, this.$auth)
-        .statistics(this.contest.gym_id, this.contest.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/statistics`, {
+          genre: this.filters.genre,
+          category_id: this.filters.category_id,
+          exclude_without_ascents: this.filters.exclude_without_ascents
+        })
         .then((resp) => {
           this.statistics = resp.data
         })

@@ -33,7 +33,7 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import UserSearchForm from '@/components/users/forms/UserSearchForm'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ConversationForm',
@@ -88,8 +88,10 @@ export default {
         })
       }
 
-      new ConversationApi(this.$axios, this.$auth)
-        .create(userData)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/conversations', {
+          conversation: userData
+        })
         .then((resp) => {
           this.$router.push(`/home/messenger/${resp.data.id}`)
         })

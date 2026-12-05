@@ -357,7 +357,6 @@ import { MapMarkerHelpers } from '~/mixins/MapMarkerHelpers'
 import { MapPopupHelpers } from '~/mixins/MapPopupHelpers'
 import { MapDrawingHelpers } from '~/mixins/MapDrawingHelpers'
 import LeafletLayerSelector from '~/components/maps/leafletControls/LeafletLayerSelector'
-import CragApi from '~/services/oblyk-api/CragApi'
 import ParkForm from '~/components/parks/forms/ParkForm'
 import ApproachFrom from '~/components/approaches/forms/ApproachForm'
 import RockBarFrom from '~/components/rockBars/forms/RockBarForm'
@@ -498,8 +497,10 @@ export default {
   methods: {
     getCragGeoJson () {
       this.loadingGeoJson = true
-      new CragApi(this.$axios, this.$auth)
-        .geoJsonAround(this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/geo_json_around`, {
+          minimalistic: true
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })
@@ -698,11 +699,13 @@ export default {
     // UPDATE CRAG LOCATION
     editCragLocation () {
       this.updateCrag = true
-      new CragApi(this.$axios, this.$auth)
-        .update({
-          id: this.crag.id,
-          latitude: this.newLatLng.lat,
-          longitude: this.newLatLng.lng
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/public/crags/${this.crag.id}`, {
+          crag: {
+            id: this.crag.id,
+            latitude: this.newLatLng.lat,
+            longitude: this.newLatLng.lng
+          }
         })
         .then(() => {
           this.reloadData()

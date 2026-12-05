@@ -111,7 +111,6 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import MarkdownInput from '@/components/forms/MarkdownInput'
@@ -237,8 +236,10 @@ export default {
         return false
       }
 
-      new CurrentUserApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users', {
+          user: this.data
+        })
         .then(() => {
           this.$auth.fetchUser().then(() => {
             this.$router.push(this.data.partner_search ? '/maps/climbers' : '/home')

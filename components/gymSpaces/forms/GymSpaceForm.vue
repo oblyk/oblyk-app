@@ -87,10 +87,9 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import CloseForm from '@/components/forms/CloseForm'
 import SubmitForm from '@/components/forms/SubmitForm'
 import Spinner from '@/components/layouts/Spiner'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '@/models/GymSpace'
 import MarkdownInput from '@/components/forms/MarkdownInput'
-import GymApi from '~/services/oblyk-api/GymApi'
 
 export default {
   name: 'GymSpaceForm',
@@ -147,7 +146,13 @@ export default {
   methods: {
     submit () {
       this.overlay = true
-      const promise = (this.isEditingForm()) ? new GymSpaceApi(this.$axios, this.$auth).update(this.data) : new GymSpaceApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_spaces/${this.data.id}`, {
+          gym_space: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_spaces`, {
+          gym_space: this.data
+        })
 
       promise
         .then((resp) => {
@@ -167,8 +172,8 @@ export default {
 
     getGym () {
       this.loadingGym = true
-      new GymApi(this.$axios, this.$auth)
-        .find(this.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymId}`)
         .then((resp) => {
           this.gym = resp.data
         })

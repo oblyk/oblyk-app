@@ -19,7 +19,7 @@
 
 <script>
 import { mdiMessageReplyText } from '@mdi/js'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'StartConversationBtn',
@@ -56,8 +56,10 @@ export default {
           }
         ]
       }
-      new ConversationApi(this.$axios, this.$auth)
-        .create(data)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/conversations', {
+          conversation: data
+        })
         .then((resp) => {
           this.$router.push(
             `/home/messenger/${resp.data.id}`

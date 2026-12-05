@@ -145,7 +145,7 @@
 
 <script>
 import { mdiAccountMultipleCheckOutline, mdiArrowRight, mdiMap, mdiCogOutline } from '@mdi/js'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '~/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -176,8 +176,8 @@ export default {
   methods: {
     getFigures () {
       this.loadingFigures = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .partnerFigures()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/partner_figures')
         .then((resp) => {
           const figures = resp.data
           const climbers = []

@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
 import CragRoute from '~/models/CragRoute'
 import CragRouteByCragList from '~/components/cragRoutes/CragRouteByCragList.vue'
@@ -80,8 +80,8 @@ export default {
   methods: {
     getProjects () {
       this.loadingProjects = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .projects()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/projects')
         .then((resp) => {
           const routes = []
           for (const route of resp.data) {

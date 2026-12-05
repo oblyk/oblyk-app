@@ -115,7 +115,7 @@
 
 <script>
 import { mdiAccountPlus } from '@mdi/js'
-import GymOpenerApi from '~/services/oblyk-api/GymOpenerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymOpenerForm from '~/components/gyms/forms/GymOpenerForm.vue'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import OpenerBtn from '~/components/forms/OpenerBtn.vue'
@@ -187,8 +187,8 @@ export default {
       this.openersList = []
       this.addOpenerModal = false
       const activate = this.withDeactivatedOpener ? null : true
-      new GymOpenerApi(this.$axios, this.$auth)
-        .all(this.gym.id, activate)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_openers`, { activate })
         .then((resp) => {
           for (const opener of resp.data) {
             this.openersList.push(

@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import EmailNotifiableListInput from '@/components/forms/EmailNotifiableListInput'
 
 export default {
@@ -24,8 +24,10 @@ export default {
 
   methods: {
     updateUser () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .update({ email_notifiable_list: this.notificationsList })
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users', {
+          user: { email_notifiable_list: this.notificationsList }
+        })
         .then(() => {
           this.$auth.fetchUser()
         })

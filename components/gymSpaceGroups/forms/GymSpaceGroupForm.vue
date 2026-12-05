@@ -42,7 +42,7 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymSpaceGroupApi from '~/services/oblyk-api/GymSpaceGroupApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 
@@ -83,7 +83,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GymSpaceGroupApi(this.$axios, this.$auth).update(this.data) : new GymSpaceGroupApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_space_groups/${this.data.id}`, {
+          gym_space_group: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_space_groups`, {
+          gym_space_group: this.data
+        })
 
       promise
         .then((resp) => {

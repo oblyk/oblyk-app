@@ -41,7 +41,7 @@
 
 <script>
 import { mdiTerrain } from '@mdi/js'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import CragSmallCard from '~/components/crags/CragSmallCard'
@@ -75,8 +75,10 @@ export default {
   methods: {
     getCrags () {
       this.loadingCrags = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteCrags(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_crags', {
+          page: this.page
+        })
         .then((resp) => {
           for (const follow of resp.data) {
             this.crags.push(new Crag({ attributes: follow.followable_object }))

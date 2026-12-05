@@ -70,7 +70,7 @@
 <script>
 import { mdiDelete, mdiLock, mdiLockOpen } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import EditGymAscentBtn from '@/components/ascentGymRoutes/EditGymAscentBtn'
 import AscentGymRouteIcon from '~/components/ascentGymRoutes/AscentGymRouteIcon'
 
@@ -104,8 +104,8 @@ export default {
   methods: {
     deleteAscent () {
       if (confirm(this.$t('actions.areYouSur'))) {
-        new AscentGymRouteApi(this.$axios, this.$auth)
-          .delete(this.ascentGymRoute.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/ascent_gym_routes/${this.ascentGymRoute.id}`)
           .then((resp) => {
             this.$localforage.gymRoutes.removeItem(this.gymRoute.id)
             this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)

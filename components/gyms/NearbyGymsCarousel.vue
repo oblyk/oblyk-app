@@ -69,7 +69,7 @@ import { mdiMapMarkerCheck, mdiMapMarkerRadius, mdiCog } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import Gym from '~/models/Gym'
 import GymCarousel from '~/components/gyms/GymCarousel'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'NearbyGymsCarousel',
@@ -118,13 +118,14 @@ export default {
         latitude = this.$store.state.geolocation.latitude
         longitude = this.$store.state.geolocation.longitude
       }
-      new GymApi(this.$axios, this.$auth)
-        .all(
-          null,
-          this.page,
-          5,
-          { latitude, longitude }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gyms', {
+          ids: null,
+          page: this.page,
+          per_page: 5,
+          latitude,
+          longitude
+        })
         .then((resp) => {
           for (const gym of resp.data) {
             this.gyms.push(new Gym({ attributes: gym }))

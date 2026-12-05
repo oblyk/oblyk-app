@@ -41,7 +41,7 @@ import { mdiCreation } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import CragRouteSmallCard from '~/components/cragRoutes/CragRouteSmallCard'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRoute from '~/models/CragRoute'
 
 export default {
@@ -73,8 +73,11 @@ export default {
 
   methods: {
     getSuggestedCragRoutes () {
-      new CragRouteApi(this.$axios, this.$auth)
-        .suggestedRoutes(this.page, 25)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crag_routes/suggested_routes', {
+          page: this.page,
+          per_page: 25
+        })
         .then((resp) => {
           for (const cragRoute of resp.data) {
             this.cragRoutes.push(new CragRoute({ attributes: cragRoute }))

@@ -119,7 +119,7 @@
 import { mdiLock, mdiCircle } from '@mdi/js'
 import LogBookIndoorFigures from '~/components/logBooks/indoors/LogBookIndoorFigures.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClimbingTypeChart.vue'
 import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart.vue'
 import IndoorLevelChart from '~/components/logBooks/indoors/IndoorLevelChart.vue'
@@ -217,8 +217,8 @@ export default {
 
     getFigures () {
       this.loadingFigures = true
-      new UserApi(this.$axios, this.$auth)
-        .indoorFigures(this.user.uuid)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/indoor_figures`)
         .then((resp) => {
           this.figures = resp.data
           if (this.figures.ascents > 0) {
@@ -239,8 +239,8 @@ export default {
 
     getClimbingTypeChart () {
       this.loadingFigures = true
-      new UserApi(this.$axios, this.$auth)
-        .indoorClimbingTypeChart(this.user.uuid)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/indoor_climb_types_chart`)
         .then((resp) => {
           this.climbingTypeData = resp.data
         })
@@ -251,8 +251,8 @@ export default {
 
     getGradeChart () {
       this.loadingGradeChart = true
-      new UserApi(this.$axios, this.$auth)
-        .indoorGradeChart(this.user.uuid)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/indoor_grade_chart`)
         .then((resp) => {
           this.gradeData = resp.data
         })
@@ -263,8 +263,8 @@ export default {
 
     getLevelChart () {
       this.loadingLevelChart = true
-      new UserApi(this.$axios, this.$auth)
-        .indoorByLevelsChart(this.user.uuid)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/indoor_by_level_chart`)
         .then((resp) => {
           this.levelData = resp.data
         })

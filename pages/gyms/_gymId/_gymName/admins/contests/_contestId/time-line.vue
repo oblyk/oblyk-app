@@ -213,7 +213,7 @@ import {
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import Spinner from '~/components/layouts/Spiner'
-import ContestApi from '~/services/oblyk-api/ContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GenderIcon from '~/components/ui/GenderIcon'
 import ShareBtn from '~/components/ui/ShareBtn'
 
@@ -258,11 +258,8 @@ export default {
   methods: {
     getTimeLine () {
       this.loadingTimeLine = true
-      new ContestApi(this.$axios, this.$auth)
-        .timeLine(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/time_line`)
         .then((resp) => {
           this.timeLine = resp.data
         })

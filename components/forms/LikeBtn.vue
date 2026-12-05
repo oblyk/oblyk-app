@@ -24,7 +24,6 @@
 <script>
 import { mdiHeart, mdiHeartOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 
 export default {
   name: 'LikeBtn',
@@ -97,8 +96,8 @@ export default {
     },
 
     syncLikes () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .likes()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/likes')
         .then((resp) => {
           this.$store.dispatch('likes/storeLikes', resp.data)
         })

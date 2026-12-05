@@ -30,7 +30,7 @@
 import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
-import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestJudgeForm',
@@ -68,7 +68,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestJudgeApi(this.$axios, this.$auth).update(this.data) : new ContestJudgeApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_judges/${this.data.id}`, {
+          contest_judge: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_judges`, {
+          contest_judge: this.data
+        })
 
       promise
         .then((resp) => {

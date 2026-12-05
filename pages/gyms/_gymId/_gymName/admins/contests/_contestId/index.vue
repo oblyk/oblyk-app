@@ -224,19 +224,16 @@
 <script>
 import { mdiRefresh, mdiRadioboxBlank, mdiRadioboxMarked } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestCategory from '~/models/ContestCategory'
 import AddContestCategoryBtn from '~/components/contests/btns/AddContestCategoryBtn'
 import ContestCategoryCard from '~/components/contests/ContestCategoryCard'
-import ContestStageApi from '~/services/oblyk-api/ContestStageApi'
 import ContestStage from '~/models/ContestStage'
 import AddContestStageBtn from '~/components/contests/btns/AddContestStageBtn'
 import ContestStageCard from '~/components/contests/ContestStageCard'
-import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import ContestWave from '~/models/ContestWave'
 import ContestWaveCard from '~/components/contests/ContestWaveCard'
 import AddContestWaveBtn from '~/components/contests/btns/AddContestWaveBtn'
-import ContestApi from '~/services/oblyk-api/ContestApi'
 
 export default {
   components: {
@@ -314,11 +311,8 @@ export default {
   methods: {
     getStages (latest = false) {
       this.loadingStages = true
-      new ContestStageApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_stages`)
         .then((resp) => {
           this.stages = []
           this.stage = null
@@ -341,12 +335,8 @@ export default {
 
     getStage (stageId) {
       this.loadingStage = true
-      new ContestStageApi(this.$axios, this.$auth)
-        .find(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          stageId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_stages/${stageId}`)
         .then((resp) => {
           this.stage = new ContestStage({ attributes: resp.data })
         })
@@ -364,11 +354,8 @@ export default {
 
     getCategories () {
       this.loadingCategories = true
-      new ContestCategoryApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_categories`)
         .then((resp) => {
           this.categories = []
           for (const category of resp.data) {
@@ -382,11 +369,8 @@ export default {
 
     getWaves () {
       this.loadingWaves = true
-      new ContestWaveApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_waves`)
         .then((resp) => {
           this.waves = []
           for (const category of resp.data) {
@@ -400,11 +384,13 @@ export default {
 
     updateCombinedRankingType (combinedRankingType) {
       this.loadingRankingType = true
-      new ContestApi(this.$axios, this.$auth)
-        .update({
-          id: this.contest.id,
-          gym_id: this.contest.gym_id,
-          combined_ranking_type: combinedRankingType
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}`, {
+          contest: {
+            id: this.contest.id,
+            gym_id: this.contest.gym_id,
+            combined_ranking_type: combinedRankingType
+          }
         })
         .finally(() => {
           location.reload()

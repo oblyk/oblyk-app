@@ -92,7 +92,7 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import CloseForm from '@/components/forms/CloseForm'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 
 export default {
@@ -144,7 +144,13 @@ export default {
   methods: {
     submit () {
       this.overlay = true
-      const promise = (this.isEditingForm()) ? new GymSectorApi(this.$axios, this.$auth).update(this.data) : new GymSectorApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_spaces/${this.data.gym_space_id}/gym_sectors/${this.data.id}`, {
+          gym_sector: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_spaces/${this.data.gym_space_id}/gym_sectors`, {
+          gym_sector: this.data
+        })
 
       promise
         .then((resp) => {

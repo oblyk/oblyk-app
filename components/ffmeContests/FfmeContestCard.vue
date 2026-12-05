@@ -183,7 +183,7 @@
 import { mdiPencil, mdiSend, mdiChevronUp, mdiChevronDown, mdiOpenInNew } from '@mdi/js'
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import FfmeContestApi from '~/services/oblyk-api/FfmeContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import FfmeContestForm from '~/components/ffmeContests/forms/FfmeContestForm'
 
 export default {
@@ -229,8 +229,8 @@ export default {
     getFfmeContest () {
       if (this.contest.ffme_contest?.id) {
         this.loadingFfmeContest = true
-        new FfmeContestApi(this.$axios, this.$auth)
-          .find(this.contest, this.contest.ffme_contest.id)
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/ffme_contests/${this.contest.ffme_contest.id}`)
           .then((resp) => {
             this.ffmeContest = resp.data
           })
@@ -242,8 +242,8 @@ export default {
 
     sendResults () {
       this.loadingSendResults = true
-      new FfmeContestApi(this.$axios, this.$auth)
-        .sendResults(this.contest.gym_id, this.contest.id, this.ffmeContest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/ffme_contests/${this.ffmeContest.id}/send_results`)
         .then((resp) => {
           this.ffmeContest = resp.data
           this.sendModal = false
@@ -263,8 +263,8 @@ export default {
 
     getLink () {
       this.loadingGetLink = true
-      new FfmeContestApi(this.$axios, this.$auth)
-        .getLink(this.contest.gym_id, this.contest.id, this.ffmeContest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/ffme_contests/${this.ffmeContest.id}/link`)
         .then((resp) => {
           window.open(resp.data.link, '_blank').focus()
         })

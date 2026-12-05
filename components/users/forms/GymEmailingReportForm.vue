@@ -29,7 +29,7 @@
   </div>
 </template>
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymAdministrator from '~/models/GymAdministrator'
 
 export default {
@@ -59,8 +59,8 @@ export default {
     getGymAdministrators () {
       this.gymAdministrators = []
       this.loadingGymAdministrators = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .gymAdministrators()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/gym_administrators')
         .then((resp) => {
           for (const gymAdministrator of resp.data) {
             this.gymAdministrators.push(new GymAdministrator({ attributes: gymAdministrator }))
@@ -73,8 +73,12 @@ export default {
 
     switchGymAdministrator (id) {
       this.updateAdministrator.push(id)
-      new CurrentUserApi(this.$axios, this.$auth)
-        .switchEmailReport(id)
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users/switch_email_report', {
+          gym_administrator: {
+            id
+          }
+        })
         .finally(() => {
           const index = this.updateAdministrator.indexOf(id)
           if (index !== -1) {

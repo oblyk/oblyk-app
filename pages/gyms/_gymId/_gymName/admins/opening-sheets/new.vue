@@ -33,7 +33,7 @@
 <script>
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymOpeningSheetForm from '~/components/gymOpeningSheets/forms/GymOpeningSheetForm'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
 export default {
@@ -98,8 +98,8 @@ export default {
   methods: {
     getTreeRoutes () {
       this.loadingTreeRoutes = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .treeSectors(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_spaces/tree_sectors`)
         .then((resp) => {
           this.treeRoutes = resp.data
         })

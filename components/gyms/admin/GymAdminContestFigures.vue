@@ -51,7 +51,7 @@
 
 <script>
 import { mdiTrophy } from '@mdi/js'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscriptionUpBtn from '~/components/indoorSubscription/IndoorSubscriptionUpBtn.vue'
 
 export default {
@@ -78,8 +78,10 @@ export default {
 
   methods: {
     getFigures () {
-      new GymApi(this.$axios, this.$auth)
-        .figures(this.gym.id, ['contests_count', 'championships_count'])
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/figures`, {
+          figures: ['contests_count', 'championships_count']
+        })
         .then((resp) => { this.figures = resp.data })
     }
   }

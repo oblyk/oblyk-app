@@ -52,7 +52,6 @@ import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import RequiredExplained from '~/components/forms/RequiredExplained'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 
 export default {
   name: 'NewPasswordForm',
@@ -99,8 +98,8 @@ export default {
               }
             }).then(() => {
               // get likes
-              new CurrentUserApi(this.$axios, this.$auth)
-                .likes()
+              new OblykApi(this.$axios, this.$auth)
+                .get('/current_users/likes')
                 .then((resp) => {
                   this.$store.dispatch('likes/storeLikes', resp.data)
                 })

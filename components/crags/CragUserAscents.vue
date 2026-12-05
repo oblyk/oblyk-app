@@ -59,7 +59,7 @@
 
 <script>
 import { mdiFormatListChecks, mdiPlusBoxOutline } from '@mdi/js'
-import LogBookOutdoorApi from '~/services/oblyk-api/LogBookOutdoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentCragRoute from '~/models/AscentCragRoute'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer')
@@ -92,8 +92,10 @@ export default {
   methods: {
     getUserAscents () {
       this.loadingAscent = true
-      new LogBookOutdoorApi(this.$axios, this.$auth)
-        .ascentsOfCrag(this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/outdoors/ascents_of_crag', {
+          crag_id: this.crag.id
+        })
         .then((resp) => {
           this.ascents = []
           for (const ascent of resp.data) {

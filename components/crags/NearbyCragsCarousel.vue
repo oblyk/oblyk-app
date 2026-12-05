@@ -67,7 +67,7 @@
 import { mdiMapMarkerCheck, mdiMapMarkerRadius, mdiCog } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import CragCarousel from '~/components/crags/CragCarousel.vue'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '~/models/Crag'
 
 export default {
@@ -117,13 +117,14 @@ export default {
         latitude = this.$store.state.geolocation.latitude
         longitude = this.$store.state.geolocation.longitude
       }
-      new CragApi(this.$axios, this.$auth)
-        .all(
-          null,
-          this.page,
-          5,
-          { latitude, longitude }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags', {
+          ids: null,
+          page: this.page,
+          per_page: 5,
+          latitude,
+          longitude
+        })
         .then((resp) => {
           for (const crag of resp.data) {
             this.crags.push(new Crag({ attributes: crag }))

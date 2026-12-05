@@ -53,7 +53,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import OverlayForm from '@/components/forms/OverlayForm'
 
 export default {
@@ -76,8 +76,10 @@ export default {
   methods: {
     no () {
       this.answerSending = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .update({ partner_search: false })
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users', {
+          user: { partner_search: false }
+        })
         .then(() => {
           this.IHaveAnAnswer = true
         })
@@ -91,8 +93,10 @@ export default {
 
     yes () {
       this.answerSending = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .update({ partner_search: true })
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users', {
+          user: { partner_search: true }
+        })
         .then(() => {
           this.$auth.fetchUser().then(() => {
             this.$router.push(`${this.user.currentUserPath}/settings/partner`)

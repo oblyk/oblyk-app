@@ -18,7 +18,7 @@
         {{ link.description }}
       </p>
       <owner-label
-        :owner="link.creator"
+        :owner="link.user"
         :history="link.history"
         :edit-path="`${link.path}/edit?redirect_to=${redirectTo}`"
         :delete-function="deleteLink"

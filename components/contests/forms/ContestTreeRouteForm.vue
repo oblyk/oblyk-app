@@ -36,7 +36,7 @@
 
 <script>
 import { mdiFolder, mdiFolderOpen } from '@mdi/js'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem'
 
 export default {
@@ -70,8 +70,8 @@ export default {
   methods: {
     getTreeRoutes () {
       this.loadingTreeRoutes = true
-      new GymApi(this.$axios, this.$auth)
-        .treeRoutes(this.contest.gym_id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/tree_routes`)
         .then((resp) => {
           this.treeRoutes = resp.data
         })

@@ -58,7 +58,7 @@
 
 <script>
 import { mdiStar } from '@mdi/js'
-import GymRouteStatisticApi from '~/services/oblyk-api/GymRouteStatisticApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Note from '~/components/notes/Note.vue'
 
 export default {
@@ -123,8 +123,8 @@ export default {
 
     getGrades () {
       this.loading = true
-      new GymRouteStatisticApi(this.$axios, this.$auth)
-        .notes(this.gym.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/statistics/gym_route_statistics/notes`, { filters: this.filters })
         .then((resp) => {
           this.notes = resp.data
         })

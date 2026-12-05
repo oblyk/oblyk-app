@@ -283,7 +283,6 @@ import {
 } from '@mdi/js'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymBillingAccountApi from '~/services/oblyk-api/GymBillingAccountApi'
 import GymBillingAccount from '~/models/GymBillingAccount'
 
 export default {
@@ -380,8 +379,8 @@ export default {
 
     getBillingAccount () {
       this.loadingGymBillingAccount = true
-      new GymBillingAccountApi(this.$axios, this.$auth)
-        .find(this.gym.id, this.gym.gym_billing_account_id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_billing_accounts/${this.gym.gym_billing_account_id}`)
         .then((resp) => {
           this.gymBillingAccount = new GymBillingAccount({ attributes: resp.data })
           this.data.billing_account_email = this.gymBillingAccount.email || this.gym.email

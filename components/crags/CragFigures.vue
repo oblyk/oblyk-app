@@ -54,7 +54,7 @@
 
 <script>
 import { mdiChartBar } from '@mdi/js'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LocalityGradeChart from '~/components/localities/charts/LocalityGradeChart'
 import { GradeMixin } from '~/mixins/GradeMixin'
 
@@ -85,8 +85,8 @@ export default {
   methods: {
     getFigures () {
       this.loadingFigures = true
-      new CragApi(this.$axios, this.$auth)
-        .routeFigures(this.crag.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.crag.id}/route_figures`)
         .then((resp) => {
           this.figures = resp.data
         })

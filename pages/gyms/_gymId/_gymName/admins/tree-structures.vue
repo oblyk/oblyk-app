@@ -148,12 +148,11 @@
 <script>
 import { mdiCardPlusOutline, mdiGroup, mdiDotsVertical, mdiPencil, mdiDelete } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymApi from '~/services/oblyk-api/GymApi'
 import GymSector from '~/models/GymSector'
 import GymSpace from '~/models/GymSpace'
 import GymSpaceGroup from '~/models/GymSpaceGroup'
 import GymSpaceTreeDetail from '~/components/gymSpaces/GymSpaceTreeDetail.vue'
-import GymSpaceGroupApi from '~/services/oblyk-api/GymSpaceGroupApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { GymSpaceTreeDetail },
@@ -219,8 +218,8 @@ export default {
   methods: {
     getStructures () {
       this.loadingStructure = true
-      new GymApi(this.$axios, this.$auth)
-        .treeStructures(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/tree_structures`)
         .then((resp) => {
           this.spaces = []
           this.spaceGroups = []
@@ -276,8 +275,8 @@ export default {
 
     deleteSpaceGroup (spaceGroupId) {
       this.loadingStructure = true
-      new GymSpaceGroupApi(this.$axios, this.$auth)
-        .delete(this.gym.id, spaceGroupId)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.gym.id}/gym_space_groups/${spaceGroupId}`)
         .finally(() => {
           this.getStructures()
         })

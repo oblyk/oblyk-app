@@ -221,7 +221,7 @@
 import { mdiCalendar, mdiMinus, mdiPlus } from '@mdi/js'
 import AscentStatusIconInput from '~/components/forms/AscentStatusIconInput.vue'
 import DatePickerInput from '~/components/forms/DatePickerInput.vue'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ColorSystemInput from '~/components/forms/ColorSystemInput.vue'
 import ColorSystemLineInput from '~/components/forms/ColorSystemLineInput.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -322,14 +322,16 @@ export default {
 
     submit () {
       this.adding = true
-      new AscentGymRouteApi(this.$axios, this.$auth)
-        .createBulk({
-          ascents_by: this.data.ascentsBy,
-          climbing_type: this.data.climbingType,
-          gym_id: this.gym.id,
-          description: this.data.description,
-          released_at: this.data.released_at,
-          ascents: this.data.ascents
+      new OblykApi(this.$axios, this.$auth)
+        .post('/ascent_gym_routes/create_bulk', {
+          gym_ascents: {
+            ascents_by: this.data.ascentsBy,
+            climbing_type: this.data.climbingType,
+            gym_id: this.gym.id,
+            description: this.data.description,
+            released_at: this.data.released_at,
+            ascents: this.data.ascents
+          }
         })
         .then(() => {
           this.ascentsModal = false

@@ -361,8 +361,7 @@
 <script>
 import { mdiCircle } from '@mdi/js'
 import RankingSystemInput from '~/components/forms/RankingSystemInput'
-import GymApi from '~/services/oblyk-api/GymApi'
-import GymLevelApi from '~/services/oblyk-api/GymLevelApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLevel from '~/models/GymLevel'
 
 export default {
@@ -401,18 +400,20 @@ export default {
   methods: {
     submit () {
       this.saving = true
-      new GymApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.data.id}`, {
+          gym: this.data
+        })
         .then(() => {
-          new GymLevelApi(this.$axios, this.$auth)
-            .updateAll(
-              {
+          new OblykApi(this.$axios, this.$auth)
+            .put(`/gyms/${this.gym.id}/gym_levels/update_all`, {
+              gym_levels: {
                 gym_id: this.gym.id,
                 sport_climbing: this.levels.sport_climbing,
                 bouldering: this.levels.bouldering,
                 pan: this.levels.pan
               }
-            )
+            })
             .finally(() => {
               this.saving = false
               this.changes = false
@@ -425,8 +426,10 @@ export default {
       this.data.pan_ranking = null
       this.data.sport_climbing_ranking = null
       this.saving = true
-      new GymApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.data.id}`, {
+          gym: this.data
+        })
         .finally(() => {
           this.saving = false
           this.changes = false
@@ -435,8 +438,8 @@ export default {
 
     getLevels () {
       this.loadingLevel = false
-      new GymLevelApi(this.$axios, this.$auth)
-        .all(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_levels`)
         .then((resp) => {
           this.levels = {
             bouldering: null,

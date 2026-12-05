@@ -66,7 +66,7 @@
 
 <script>
 import SearchPlaceInput from '@/components/forms/SearchPlaceInput'
-import GuideBookPaperApi from '@/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
 import GuideBookPaperAroundCard from '@/components/guideBookPapers/GuideBookPaperAroundCard'
 import AppFooter from '@/components/layouts/AppFooter'
@@ -156,8 +156,13 @@ export default {
   methods: {
     getGuideBookAround () {
       this.loadGuidesAround = true
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .around(this.place.lat, this.place.lng, this.dist)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/guide_book_papers/around', {
+          lat: this.place.lat,
+          lng: this.place.lng,
+          dist: this.dist,
+          minimalistic_geo_json: true
+        })
         .then((resp) => {
           this.guidesAndCrags = resp.data
         })

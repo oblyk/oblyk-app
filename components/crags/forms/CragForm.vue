@@ -76,7 +76,7 @@
 import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '@/models/Crag'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import RockInput from '@/components/forms/RockInput'
@@ -235,12 +235,12 @@ export default {
     getCragAround () {
       if (this.isEditingForm()) { return }
 
-      new CragApi(this.$axios, this.$auth)
-        .cragsAround(
-          this.data.latitude,
-          this.data.longitude,
-          1
-        ).then((resp) => {
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/crags_around', {
+          latitude: this.data.latitude,
+          longitude: this.data.longitude,
+          distance: 1
+        }).then((resp) => {
           this.cragsAround = []
           for (const crag of resp.data) {
             this.cragsAround.push(new Crag({ attributes: crag }))
@@ -250,7 +250,13 @@ export default {
 
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new CragApi(this.$axios, this.$auth).update(this.data) : new CragApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/public/crags/${this.data.id}`, {
+          crag: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post('/public/crags', {
+          crag: this.data
+        })
 
       promise
         .then((resp) => {

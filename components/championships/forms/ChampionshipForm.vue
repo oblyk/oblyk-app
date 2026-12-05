@@ -30,7 +30,7 @@ import { FormHelpers } from '~/mixins/FormHelpers'
 import CloseForm from '~/components/forms/CloseForm'
 import MarkdownInput from '~/components/forms/MarkdownInput'
 import SubmitForm from '~/components/forms/SubmitForm'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Championship from '~/models/Championship'
 import CombinedRankingTypeInput from '~/components/forms/CombinedRakingTypeInput.vue'
 
@@ -73,7 +73,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ChampionshipApi(this.$axios, this.$auth).update(this.data) : new ChampionshipApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/championships/${this.data.id}`, {
+          championship: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/championships`, {
+          championship: this.data
+        })
 
       promise
         .then((resp) => {

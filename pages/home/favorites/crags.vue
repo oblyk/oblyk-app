@@ -32,7 +32,7 @@
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import Spinner from '~/components/layouts/Spiner.vue'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '~/models/Crag'
 import CragSmallCard from '~/components/crags/CragSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
@@ -79,8 +79,10 @@ export default {
   methods: {
     getFavoriteCrags () {
       this.moreIsBeingLoaded()
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteCrags(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_crags', {
+          page: this.page
+        })
         .then((resp) => {
           for (const follow of resp.data) {
             this.crags.push(new Crag({ attributes: follow.followable_object }))

@@ -175,7 +175,6 @@
 
 <script>
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 import SignInForm from '~/components/sessions/SignInForm.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserApplicationMyCompetForm from '~/components/userApplication/forms/UserApplicationMyCompetForm'
@@ -251,8 +250,8 @@ export default {
 
     linkToAuthUser () {
       this.loadingLinkToAuthUser = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .linkToAuthUser(this.contest.gym_id, this.contest.id, this.contestParticipant.id)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipant.id}/link_to_current_user`)
         .then(() => {
           this.getMyParticipant()
         })
@@ -260,20 +259,16 @@ export default {
 
     synchroniseParticipantWithFfmeContest () {
       this.loadingSynchroniseAuthUser = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .synchroniseParticipantWithFfmeContest(this.contest.gym_id, this.contest.id, this.contestParticipant.id)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipant.id}/synchronise_participant_with_ffme_contest`)
         .then(() => {
           this.getMyParticipant()
         })
     },
 
     getMyParticipant () {
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .participant(
-          this.contest.gym_id,
-          this.contest.id,
-          this.contestParticipant.token
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipant.token.replace('.', '-')}/participant`)
         .then((resp) => {
           this.updateParticipantCallback(resp.data)
         })

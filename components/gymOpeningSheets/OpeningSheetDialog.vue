@@ -59,7 +59,7 @@
 
 <script>
 import { mdiFileRefreshOutline, mdiClose } from '@mdi/js'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymOpeningSheet from '~/models/GymOpeningSheet'
 
 export default {
@@ -97,8 +97,10 @@ export default {
 
     createOpeningSheet () {
       this.loadingSheet = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .openingSheetCollection(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.data.gym_id}/gym_routes/opening_sheet_collection`, {
+          gym_opening_sheet: this.data
+        })
         .then((resp) => {
           const openingSheet = new GymOpeningSheet({ attributes: resp.data })
           this.$router.push(openingSheet.path)

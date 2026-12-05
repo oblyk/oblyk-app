@@ -89,7 +89,7 @@ import {
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { GradeMixin } from '~/mixins/GradeMixin'
-import GymRouteStatisticApi from '~/services/oblyk-api/GymRouteStatisticApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import DescriptionLine from '~/components/ui/DescriptionLine.vue'
 
 export default {
@@ -138,8 +138,8 @@ export default {
   methods: {
     getFigures () {
       this.loading = true
-      new GymRouteStatisticApi(this.$axios, this.$auth)
-        .figures(this.gym.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/statistics/gym_route_statistics/figures`, { filters: this.filters })
         .then((resp) => {
           this.figures = resp.data
         })

@@ -36,7 +36,7 @@
 <script>
 import User from '@/models/User'
 import { DateHelpers } from '@/mixins/DateHelpers'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -122,8 +122,8 @@ export default {
 
     showConversation () {
       this.$root.$emit('showMessengerMessageList')
-      new ConversationApi(this.$axios, this.$auth)
-        .read(this.conversation.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/conversations/${this.conversation.id}/read`)
         .then(() => {
           this.newMessage = false
         })

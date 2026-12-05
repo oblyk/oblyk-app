@@ -106,7 +106,7 @@
 <script>
 import { mdiCircle, mdiTrashCan, mdiPencil, mdiDotsVertical } from '@mdi/js'
 import { GradeMixin } from '~/mixins/GradeMixin'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentGymEditForm from '~/components/ascentGymRoutes/forms/AscentGymEditForm'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 import AscentGymRouteIcon from '~/components/ascentGymRoutes/AscentGymRouteIcon'
@@ -144,8 +144,8 @@ export default {
   methods: {
     deleteAscent () {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
-        new AscentGymRouteApi(this.$axios, this.$auth)
-          .delete(this.ascentGymRoute.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/ascent_gym_routes/${this.ascentGymRoute.id}`)
           .then(() => {
             this.deleteCallback()
           })

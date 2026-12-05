@@ -27,7 +27,7 @@
   </client-only>
 </template>
 <script>
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 const LeafletMap = () => import('~/components/maps/LeafletMap')
 
@@ -56,8 +56,11 @@ export default {
 
   methods: {
     getGeoJson (params = null) {
-      new CragApi(this.$axios, this.$auth)
-        .geoJson(true, params)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/geo_json', {
+          minimalistic: true,
+          ...params
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           setTimeout(() => {

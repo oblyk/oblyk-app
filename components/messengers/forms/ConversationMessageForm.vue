@@ -38,7 +38,7 @@
 <script>
 import { mdiSend } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import ConversationMessageApi from '~/services/oblyk-api/ConversationMessageApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ConversationMessageForm',
@@ -92,7 +92,13 @@ export default {
       }
 
       this.messageSending = true
-      const promise = (this.isEditingForm()) ? new ConversationMessageApi(this.$axios, this.$auth).update(this.data) : new ConversationMessageApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/conversations/${this.data.conversation_id}/conversation_messages/${this.data.id}`, {
+          conversation_message: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/conversations/${this.data.conversation_id}/conversation_messages`, {
+          conversation_message: this.data
+        })
 
       promise
         .then((resp) => {

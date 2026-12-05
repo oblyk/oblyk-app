@@ -102,7 +102,7 @@
 <script>
 import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
 import ContestCategoryForm from '~/components/contests/forms/ContestCategoryForm.vue'
-import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestCategoryCard',
@@ -164,8 +164,8 @@ export default {
     deleteCategory () {
       if (confirm('ếtes vous sûr de supprimer cette catégorie ?')) {
         this.loadingAction = true
-        new ContestCategoryApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, this.contestCategory.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_categories/${this.contestCategory.id}`)
           .then(() => {
             this.getCategories()
           })

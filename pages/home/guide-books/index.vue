@@ -56,7 +56,7 @@
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import Spinner from '~/components/layouts/Spiner'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaper from '~/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
 import GuideBookStoreHeader from '~/components/guideBookPapers/GuideBookStoreHeader'
@@ -117,8 +117,8 @@ export default {
   methods: {
     getSubscribes () {
       this.loadingSubscribes = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .library()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/library')
         .then((resp) => {
           this.subscribes = resp.data
         })
@@ -131,8 +131,8 @@ export default {
     },
 
     getLibraryFigures () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .libraryFigures()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/library_figures')
         .then((resp) => {
           this.figures = resp.data
         })

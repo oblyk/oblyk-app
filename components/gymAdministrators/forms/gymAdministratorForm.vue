@@ -76,7 +76,7 @@
 import { mdiClose } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GymAdministratorApi from '~/services/oblyk-api/GymAdministratorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 import GymRolesInput from '~/components/forms/GymRolesInput'
 import UserSearchForm from '~/components/users/forms/UserSearchForm'
@@ -132,7 +132,13 @@ export default {
       if (!this.isEditingForm() && this.selectedUser !== null) {
         this.data.user_uuid = this.selectedUser.uuid
       }
-      const promise = (this.isEditingForm()) ? new GymAdministratorApi(this.$axios, this.$auth).update(this.data) : new GymAdministratorApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_administrators/${this.data.id}`, {
+          gym_administrator: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_administrators`, {
+          gym_administrator: this.data
+        })
 
       promise
         .then(() => {

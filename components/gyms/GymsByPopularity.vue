@@ -27,7 +27,7 @@ import { mdiTrendingUp } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import GymCoverCard from '~/components/gyms/GymCoverCard'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Gym from '~/models/Gym'
 
 export default {
@@ -50,8 +50,13 @@ export default {
 
   methods: {
     getGyms () {
-      new GymApi(this.$axios, this.$auth)
-        .all(null, this.page, null, { order: 'popularity' })
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gyms', {
+          ids: null,
+          page: this.page,
+          per_page: null,
+          order: 'popularity'
+        })
         .then((resp) => {
           for (const gym of resp.data) {
             this.gyms.push(new Gym({ attributes: gym }))

@@ -117,7 +117,7 @@ import { mdiClose } from '@mdi/js'
 import DatePickerInput from '~/components/forms/DatePickerInput'
 import AscentStatusInput from '~/components/forms/AscentStatusInput'
 import RopingStatusInput from '~/components/forms/RopingStatusInput'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentGymMultiCheckItem from '~/components/ascentGymRoutes/AscentGymMultiCheckItem'
 
 export default {
@@ -229,8 +229,8 @@ export default {
     getAscentsForGymRoutes () {
       this.loadingAscentForGymRoutes = true
       this.data.ascents = []
-      new AscentGymRouteApi(this.$axios, this.$auth)
-        .gymRoutesInfosInLogbook(this.selectedRoutes)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/ascent_gym_routes/gym_routes_infos_in_logbook', { route_ids: this.selectedRoutes })
         .then((resp) => {
           this.newRouteIds = resp.data.new
           this.repetitionRouteIds = resp.data.made
@@ -258,8 +258,10 @@ export default {
 
     submit () {
       this.loadingSubmitData = true
-      new AscentGymRouteApi(this.$axios, this.$auth)
-        .addBulk(this.data.ascents)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/ascent_gym_routes/add_bulk', {
+          gym_ascents: this.data.ascents
+        })
         .then((resp) => {
           this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
           this.multiCheckModal = false

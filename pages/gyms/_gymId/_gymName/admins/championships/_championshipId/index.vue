@@ -172,11 +172,9 @@
 import { mdiTrashCan, mdiPlus, mdiLinkPlus, mdiPencil } from '@mdi/js'
 import ChampionshipAddContestForm from '~/components/championships/forms/ChampionshipAddContestForm.vue'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
-import ChampionshipContestApi from '~/services/oblyk-api/ChampionshipContestApi'
 import ChampionshipCategoryForm from '~/components/championships/forms/ChampionshipCategoryForm.vue'
-import ChampionshipCategoryApi from '~/services/oblyk-api/ChampionshipCategoryApi'
 import ChampionshipCategory from '~/models/ChampionshipCategory'
 
 export default {
@@ -232,8 +230,8 @@ export default {
 
     getContests () {
       this.loadingContests = true
-      new ChampionshipApi(this.$axios, this.$auth)
-        .contests(this.championship.gym_id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/contests`)
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
@@ -249,8 +247,8 @@ export default {
 
     getChampionshipCategories () {
       this.loadingChampionshipCategories = true
-      new ChampionshipCategoryApi(this.$axios, this.$auth)
-        .all(this.championship.gym_id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/championship_categories`)
         .then((resp) => {
           this.championshipCategories = []
           for (const category of resp.data) {
@@ -266,12 +264,12 @@ export default {
     deleteContest (contest) {
       if (confirm(`Êtes-vous sûr de vouloir supprimer ${contest.name} du championnat ?`)) {
         this.loadingContests = true
-        new ChampionshipContestApi(this.$axios, this.$auth)
-          .delete(
-            this.championship.gym_id,
-            this.championship.id,
-            contest.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/championship_contests/delete`, {
+            championship: {
+              contest_id: contest.id
+            }
+          })
           .then(() => {
             this.getContests()
           })
@@ -281,12 +279,8 @@ export default {
     deleteCategory (category) {
       if (confirm(`Êtes-vous sûr de vouloir supprimer ${category.name} du championnat ?`)) {
         this.loadingChampionshipCategories = true
-        new ChampionshipCategoryApi(this.$axios, this.$auth)
-          .delete(
-            this.championship.gym_id,
-            this.championship.id,
-            category.id
-          )
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/championship_categories/${category.id}`)
           .then(() => {
             this.getChampionshipCategories()
           })

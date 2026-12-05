@@ -145,7 +145,7 @@ import {
 import GymSearchForm from '~/components/gyms/forms/GymSearchForm'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
 import AscentGymBulkForm from '~/components/ascentGymRoutes/forms/AscentGymBulkForm'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Gym from '~/models/Gym'
 import MyFollowedGyms from '~/components/users/MyFollowedGyms'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -180,8 +180,8 @@ export default {
   methods: {
     getGym () {
       this.loadingGymFromQuery = true
-      new GymApi(this.$axios, this.$auth)
-        .find(this.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymId}`)
         .then((resp) => {
           this.selectedGym = new Gym({ attributes: resp.data })
         })

@@ -207,8 +207,6 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GymSpaceRouteSort from '@/components/gymRoutes/partial/GymSpaceRouteSort'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
 import GymRoute from '@/models/GymRoute'
 import GymSector from '@/models/GymSector'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
@@ -333,35 +331,20 @@ export default {
 
   methods: {
     getRoutes () {
-      const gymRouteApi = new GymRouteApi(this.$axios, this.$auth)
-      let promise
       this.moreIsBeingLoaded()
       const filters = this.filters.map((filter) => { return { type: filter.type, value: filter.value } })
+      const url = this.gymSpace
+        ? `/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_routes/paginated`
+        : `/gyms/${this.gym.id}/gym_routes/paginated`
 
-      if (this.gymSpace) {
-        promise = gymRouteApi
-          .paginatedRoutesInSpace(
-            this.gymSpace.gym.id,
-            this.gymSpace.id,
-            this.sort.column,
-            this.sort.direction,
-            this.page,
-            this.sort.dismounted,
-            filters
-          )
-      } else {
-        promise = gymRouteApi
-          .paginatedRoutesInGym(
-            this.gym.id,
-            this.sort.column,
-            this.sort.direction,
-            this.page,
-            this.sort.dismounted,
-            filters
-          )
-      }
-
-      promise
+      new OblykApi(this.$axios, this.$auth)
+        .get(url, {
+          order_by: this.sort.column,
+          direction: this.sort.direction,
+          page: this.page,
+          dismounted: this.sort.dismounted,
+          filters
+        })
         .then((resp) => {
           for (const route of resp.data) {
             this.$localforage.gymRoutes.setItem(route.id, route)
@@ -411,12 +394,8 @@ export default {
 
     dismountRoutes (gymId, spaceId, sectorId) {
       this.loadingRoutes = true
-      new GymSectorApi(this.$axios, this.$auth)
-        .dismountRoutes(
-          gymId,
-          spaceId,
-          sectorId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${gymId}/gym_spaces/${spaceId}/gym_sectors/${sectorId}/dismount_routes`)
         .then(() => {
           this.getRoutes()
         })

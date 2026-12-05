@@ -35,7 +35,7 @@
 
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import UserApi from '~/services/oblyk-api/UserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import Spinner from '~/components/layouts/Spiner'
 import LoadingMore from '~/components/layouts/LoadingMore'
@@ -110,8 +110,10 @@ export default {
   methods: {
     getSubscribes () {
       this.moreIsBeingLoaded()
-      new UserApi(this.$axios, this.$auth)
-        .followers(this.user.uuid, this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/users/${this.user.uuid}/followers`, {
+          page: this.page
+        })
         .then((resp) => {
           for (const follower of resp.data) {
             this.followers.push(follower)

@@ -68,7 +68,7 @@ import { mdiBookshelf, mdiArrowUpBoldHexagonOutline, mdiLock } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import Spinner from '~/components/layouts/Spiner'
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ChampionshipItemList from '~/components/championships/ChampionshipItemList.vue'
 import Championship from '~/models/Championship'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
@@ -135,8 +135,8 @@ export default {
   methods: {
     getChampionships () {
       this.loadingChampionships = true
-      new ChampionshipApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/championships`)
         .then((resp) => {
           this.championships = []
           for (const championship of resp.data) {

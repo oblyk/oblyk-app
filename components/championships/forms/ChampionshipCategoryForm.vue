@@ -54,7 +54,7 @@
 
 <script>
 import Contest from '~/models/Contest'
-import ChampionshipCategoryApi from '~/services/oblyk-api/ChampionshipCategoryApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ChampionshipCategoryForm',
@@ -88,8 +88,8 @@ export default {
   methods: {
     getContestCategories () {
       this.loadingContestCategories = true
-      new ChampionshipCategoryApi(this.$axios, this.$auth)
-        .contestCategories(this.gym.id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/championships/${this.championship.id}/championship_categories/contest_categories`)
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
@@ -107,15 +107,13 @@ export default {
 
     createCategory () {
       this.creating = true
-      new ChampionshipCategoryApi(this.$axios, this.$auth)
-        .create(
-          this.championship.gym_id,
-          this.championship.id,
-          {
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/championship_categories`, {
+          championship_category: {
             name: this.name,
             contest_categories: this.categories
           }
-        )
+        })
         .finally(() => {
           this.creating = false
           this.categories = []

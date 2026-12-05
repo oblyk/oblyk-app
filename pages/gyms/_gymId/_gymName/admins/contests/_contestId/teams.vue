@@ -151,8 +151,7 @@ import {
   mdiClose
 } from '@mdi/js'
 import ContestTeamForm from '~/components/contests/forms/ContestTeamForm'
-import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   components: { ContestTeamForm },
@@ -222,11 +221,8 @@ export default {
   methods: {
     getTeams () {
       this.loadingTeams = true
-      new ContestTeamApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_teams`)
         .then((resp) => {
           this.teams = []
           for (const team of resp.data) {
@@ -246,8 +242,8 @@ export default {
     getTeam (teamId) {
       return new Promise((resolve) => {
         this.loadingTeam = true
-        new ContestTeamApi(this.$axios, this.$auth)
-          .find(this.contest.gym_id, this.contest.id, teamId)
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_teams/${teamId}`)
           .then((resp) => {
             this.team = resp.data
             this.formMethode = 'put'
@@ -279,8 +275,8 @@ export default {
     deleteTeam (teamId) {
       if (confirm("Êtes-vous sûr de vouloir supprimer cette équipe ? Il n'y a aucun retour possible")) {
         this.loadingTeams = true
-        new ContestTeamApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, teamId)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_teams/${teamId}`)
           .finally(() => {
             this.showModal = false
             this.getTeams()
@@ -302,12 +298,14 @@ export default {
     removeFromTeam (participantId, teamId) {
       if (confirm('Êtes-vous sûr de vouloir supprimer ce compétiteur de cette équipe ?')) {
         this.loadingTeam = true
-        new ContestParticipantApi(this.$axios, this.$auth)
-          .update({
-            gym_id: this.contest.gym_id,
-            contest_id: this.contest.id,
-            id: participantId,
-            contest_team_id: null
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${participantId}`, {
+            contest_participant: {
+              gym_id: this.contest.gym_id,
+              contest_id: this.contest.id,
+              id: participantId,
+              contest_team_id: null
+            }
           })
           .then(() => {
             this.getTeam(teamId)

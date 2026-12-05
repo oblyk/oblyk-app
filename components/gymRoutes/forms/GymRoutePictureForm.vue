@@ -59,7 +59,6 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import GymRoute from '@/models/GymRoute'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -139,8 +138,8 @@ export default {
 
     getLastPicture () {
       this.loadingLastRoutes = true
-      new GymSectorApi(this.$axios, this.$auth)
-        .lastRoutesWithPictures(this.gymRoute.gym.id, this.gymRoute.gym_space.id, this.gymRoute.gym_sector.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymRoute.gym.id}/gym_spaces/${this.gymRoute.gym_space.id}/gym_sectors/${this.gymRoute.gym_sector.id}/last_routes_with_pictures`)
         .then((resp) => {
           this.lastGymRoutes = []
           for (const gymRoute of resp.data) {

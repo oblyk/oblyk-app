@@ -273,7 +273,7 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 import MarkdownText from '~/components/ui/MarkdownText'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
 import ContestSubscribeForm from '~/components/contests/forms/ContestSubscribeForm'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CopyBtn from '~/components/ui/CopyBtn'
 import ContestMyVerticalSeries from '~/components/contests/ContestMyVerticalSeries'
 
@@ -342,12 +342,8 @@ export default {
 
     authenticate () {
       this.loadingAuthenticate = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .participant(
-          this.contest.gym_id,
-          this.contest.id,
-          this.authentificationToken
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.authentificationToken.replace('.', '-')}/participant`)
         .then((resp) => {
           this.successCallback(resp.data.token, false)
           this.haveCodeDialog = false
@@ -370,12 +366,8 @@ export default {
     },
 
     getMyParticipant () {
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .participant(
-          this.contest.gym_id,
-          this.contest.id,
-          this.token
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.token.replace('.', '-')}/participant`)
         .then((resp) => {
           this.contestParticipant = resp.data
         })

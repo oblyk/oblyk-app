@@ -21,7 +21,7 @@
 
 <script>
 import { mdiTrophy } from '@mdi/js'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
 
@@ -43,8 +43,8 @@ export default {
 
   methods: {
     getContests () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .upcomingContests()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/upcoming_contests')
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {

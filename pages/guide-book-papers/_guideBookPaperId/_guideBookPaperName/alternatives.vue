@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import GuideBookPaperApi from '@/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSmallCard from '~/components/crags/CragSmallCard'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
 import GuideBookPaper from '~/models/GuideBookPaper'
@@ -79,14 +79,11 @@ export default {
   },
 
   async fetch () {
-    await new GuideBookPaperApi(
-      this.$axios,
-      this.$store
-    ).alternatives(
-      this.$route.params.guideBookPaperId
-    ).then((resp) => {
-      this.crags = resp.data
-    })
+    await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/guide_book_papers/${this.$route.params.guideBookPaperId}/alternatives`)
+      .then((resp) => {
+        this.crags = resp.data
+      })
   },
 
   i18n: {

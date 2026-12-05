@@ -42,7 +42,7 @@
 
 <script>
 import { mdiOfficeBuilding } from '@mdi/js'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import Gym from '~/models/Gym'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
@@ -76,8 +76,11 @@ export default {
   methods: {
     getGyms () {
       this.loadingGyms = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .favoriteGyms(this.page)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/favorite_gyms', {
+          page: this.page,
+          per_page: 25
+        })
         .then((resp) => {
           for (const follow of resp.data) {
             this.gyms.push(new Gym({ attributes: follow.followable_object }))

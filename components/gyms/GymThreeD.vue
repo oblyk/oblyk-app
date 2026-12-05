@@ -105,7 +105,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '~/models/GymSpace'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
@@ -143,8 +143,8 @@ export default {
 
   methods: {
     getThreeD () {
-      new GymApi(this.$axios, this.$auth)
-        .threeD(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/three_d`)
         .then((resp) => {
           this.threeDs = resp.data
           this.initThreeJs()

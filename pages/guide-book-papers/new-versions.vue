@@ -42,7 +42,7 @@
 
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
-import CurrentUserApi from '@/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaper from '@/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '@/components/guideBookPapers/GuideBookPaperCoverCard'
 import Spinner from '@/components/layouts/Spiner'
@@ -92,8 +92,8 @@ export default {
   methods: {
     getGuides () {
       this.loadingGuide = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .newGuideBooksVersion()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/new_guide_books_version')
         .then((resp) => {
           this.guides = []
           for (const version of resp.data) {

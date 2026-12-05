@@ -200,8 +200,7 @@
 <script>
 import { mdiClose, mdiTrophy, mdiMagnify } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import ContestJudgeInterfaceApi from '~/services/oblyk-api/ContestJudgeInterfaceApi'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestParticipant from '~/models/ContestParticipant'
 import ContestJudgeStep from '~/components/contests/ContestJudgeStep'
 
@@ -287,15 +286,10 @@ export default {
     unlock () {
       this.unLocking = true
       const localStorageKey = `judge-code-${this.$route.params.contestJudgeUuid}`
-      new ContestJudgeInterfaceApi(this.$axios, this.$auth)
-        .unlock(
-          {
-            gym_id: this.$route.params.gymId,
-            contest_id: this.$route.params.contestId,
-            uuid: this.$route.params.contestJudgeUuid,
-            code: this.code
-          }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_judge_interfaces/${this.$route.params.contestJudgeUuid}/unlock`, {
+          contest_judge: { code: this.code }
+        })
         .then((resp) => {
           if (resp.data.unlocked === true) {
             localStorage.setItem(localStorageKey, this.code)
@@ -319,12 +313,8 @@ export default {
 
     getJudge () {
       this.loading = true
-      new ContestJudgeInterfaceApi(this.$axios, this.$auth)
-        .find(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          this.$route.params.contestJudgeUuid
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_judge_interfaces/${this.$route.params.contestJudgeUuid}`)
         .then((resp) => {
           this.contestJudge = resp.data.contest_judge
           this.contest = resp.data.contest
@@ -336,13 +326,8 @@ export default {
 
     getParticipants () {
       this.loadingParticipants = true
-      new ContestJudgeInterfaceApi(this.$axios, this.$auth)
-        .participants(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          this.$route.params.contestJudgeUuid,
-          this.token
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_judge_interfaces/${this.$route.params.contestJudgeUuid}/participants`, {}, { headers: { HttpContestJudgeToken: this.token } })
         .then((resp) => {
           this.participants = resp.data
         })
@@ -356,8 +341,8 @@ export default {
       this.participant = null
       this.resultsChanged = false
       this.routesRealisedKey += 1
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .find(this.$route.params.gymId, this.$route.params.contestId, participantId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_participants/${participantId}`)
         .then((resp) => {
           this.participant = new ContestParticipant({ attributes: resp.data })
         })

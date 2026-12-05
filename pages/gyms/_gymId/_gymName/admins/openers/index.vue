@@ -117,7 +117,7 @@
 <script>
 import { mdiArrowLeft, mdiDotsVertical, mdiPencil, mdiPower } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymOpenerApi from '~/services/oblyk-api/GymOpenerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
 import GymOpener from '~/models/GymOpener'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
@@ -186,8 +186,8 @@ export default {
   methods: {
     getGymOpeners () {
       this.loadingOpeners = true
-      new GymOpenerApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_openers`, { activate: null })
         .then((resp) => {
           this.openers = []
           for (const opener of resp.data) {
@@ -204,14 +204,10 @@ export default {
 
     changeActivationStatus (opener) {
       this.loadingOpeners = true
-      let promise = new GymOpenerApi(this.$axios, this.$auth)
-      if (opener.deactivated_at === null) {
-        promise = promise.deactivate(this.gym.id, opener.id)
-      } else {
-        promise = promise.activate(this.gym.id, opener.id)
-      }
-
-      promise.finally(() => { this.getGymOpeners() })
+      const action = opener.deactivated_at === null ? 'deactivate' : 'activate'
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_openers/${opener.id}/${action}`)
+        .finally(() => { this.getGymOpeners() })
     }
   }
 }

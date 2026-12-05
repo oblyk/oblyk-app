@@ -83,7 +83,7 @@
 
 <script>
 import { mdiBookOutline, mdiPlusBoxOutline } from '@mdi/js'
-import LogBookIndoorApi from '~/services/oblyk-api/LogBookIndoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'LogBookIndoorSmallFigures',
@@ -105,8 +105,8 @@ export default {
   methods: {
     getFigures () {
       this.loadingFigures = true
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .figures()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/figures')
         .then((resp) => {
           this.figures = resp.data
         })

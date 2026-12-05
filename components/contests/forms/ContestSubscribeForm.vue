@@ -562,8 +562,6 @@ import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GenreInput from '~/components/forms/GenreInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 import SignInForm from '~/components/sessions/SignInForm'
 import DateOfBirthSelectInput from '~/components/forms/DateOfBirthSelectInput'
 import UserApplicationMyCompetForm from '~/components/userApplication/forms/UserApplicationMyCompetForm'
@@ -751,8 +749,10 @@ export default {
 
     submit () {
       this.subscribing = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .subscribe(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_participants/subscribe`, {
+          contest_participant: this.data
+        })
         .then((resp) => {
           this.callback(resp.data.token)
         })
@@ -818,8 +818,8 @@ export default {
 
     getTeams () {
       this.loadingTeams = true
-      new ContestTeamApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_teams`)
         .then((resp) => {
           this.teams = []
           for (const team of resp.data) {
@@ -888,11 +888,13 @@ export default {
 
     addTeam () {
       this.loadingCreateTeam = true
-      new ContestTeamApi(this.$axios, this.$auth)
-        .create({
-          gym_id: this.contest.gym_id,
-          contest_id: this.contest.id,
-          name: this.newTeamName
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_teams`, {
+          contest_team: {
+            gym_id: this.contest.gym_id,
+            contest_id: this.contest.id,
+            name: this.newTeamName
+          }
         })
         .then((resp) => {
           this.data.contest_team_id = resp.data.id

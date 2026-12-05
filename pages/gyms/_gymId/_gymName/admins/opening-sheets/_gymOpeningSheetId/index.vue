@@ -260,7 +260,7 @@ import {
 } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '~/components/layouts/Spiner'
-import GymOpeningSheetApi from '~/services/oblyk-api/GymOpeningSheetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymOpeningSheet from '~/models/GymOpeningSheet'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -383,8 +383,8 @@ export default {
     deleteSheet () {
       if (confirm('Êtes-vous sûr de vouloir supprimer cette fiche ?')) {
         this.loadingAction = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .delete(this.$route.params.gymId, this.sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}`)
           .finally(() => {
             this.$router.push(`${this.gym.adminPath}/opening-sheets`)
           })
@@ -394,15 +394,15 @@ export default {
     archiveSheet () {
       if (this.sheet.archived_at && confirm('Êtes-vous sûr de vouloir dés-archiver cette fiche ?')) {
         this.loadingAction = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .unArchived(this.$route.params.gymId, this.sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}/unarchived`)
           .finally(() => {
             this.$router.push(`${this.gym.adminPath}/opening-sheets`)
           })
       } else if (confirm('Êtes-vous sûr de vouloir archiver cette fiche ?')) {
         this.loadingAction = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .archived(this.$route.params.gymId, this.sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}/archived`)
           .finally(() => {
             this.$router.push(`${this.gym.adminPath}/opening-sheets`)
           })
@@ -411,11 +411,8 @@ export default {
 
     getSheet () {
       this.loadingSheet = true
-      new GymOpeningSheetApi(this.$axios, this.$auth)
-        .find(
-          this.$route.params.gymId,
-          this.$route.params.gymOpeningSheetId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.$route.params.gymOpeningSheetId}`)
         .then((resp) => {
           this.sheet = new GymOpeningSheet({ attributes: resp.data })
           this.data.title = this.sheet.title
@@ -428,8 +425,10 @@ export default {
 
     updateMain () {
       this.updatingMainInfo = true
-      new GymOpeningSheetApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.data.gym_id}/gym_opening_sheets/${this.data.id}`, {
+          gym_opening_sheet: this.data
+        })
         .finally(() => {
           this.editTitle = false
           this.editDescription = false
@@ -452,11 +451,13 @@ export default {
 
     updateCells () {
       this.updatingRoutesInfo = true
-      new GymOpeningSheetApi(this.$axios, this.$auth)
-        .updateCells({
-          gym_id: this.$route.params.gymId,
-          id: this.$route.params.gymOpeningSheetId,
-          cells: Object.values(this.cellsToUpdate)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.$route.params.gymOpeningSheetId}/update_cells`, {
+          gym_opening_sheet: {
+            gym_id: this.$route.params.gymId,
+            id: this.$route.params.gymOpeningSheetId,
+            cells: Object.values(this.cellsToUpdate)
+          }
         })
         .then(() => {
           this.cellsToUpdate = null

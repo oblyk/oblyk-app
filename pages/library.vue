@@ -87,7 +87,7 @@
 
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaper from '~/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -112,11 +112,8 @@ export default {
   },
 
   async fetch () {
-    await new GuideBookPaperApi(
-      this.$axios,
-      this.$auth
-    )
-      .grouped()
+    await new OblykApi(this.$axios, this.$auth)
+      .get('/public/guide_book_papers/grouped', { group: 'publication_year', direction: 'desc' })
       .then((resp) => {
         this.groupGuides = resp.data
       })
@@ -161,11 +158,8 @@ export default {
     getGuideBook () {
       const direction = this.orderBy === 'publication_year' ? 'desc' : 'asc'
       this.loading = true
-      new GuideBookPaperApi(
-        this.$axios,
-        this.$auth
-      )
-        .grouped(this.orderBy, direction)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/guide_book_papers/grouped', { group: this.orderBy, direction })
         .then((resp) => {
           this.groupGuides = resp.data
         })

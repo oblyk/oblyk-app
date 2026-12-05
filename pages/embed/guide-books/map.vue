@@ -23,7 +23,7 @@
   </client-only>
 </template>
 <script>
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 const LeafletMap = () => import('~/components/maps/LeafletMap')
 
@@ -51,8 +51,8 @@ export default {
 
   methods: {
     getGeoJson () {
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .geoIndex()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/guide_book_papers/geo_index')
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
         })

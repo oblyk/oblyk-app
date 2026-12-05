@@ -194,7 +194,7 @@ import {
 } from '@mdi/js'
 import { ClimbingTypeMixin } from '~/mixins/ClimbingTypeMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import GymSectorsEditTable from '~/components/gymSectors/GymSectorsEditTable'
 const MarkdownText = () => import('~/components/ui/MarkdownText')
@@ -240,8 +240,8 @@ export default {
     deleteSpace () {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
         this.startLoadingStructures()
-        new GymSpaceApi(this.$axios, this.$auth)
-          .delete(this.gymSpace.gym.id, this.gymSpace.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}`)
           .then(() => {
             this.getStructures()
           })
@@ -251,8 +251,8 @@ export default {
     archivedSpace () {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
         this.startLoadingStructures()
-        new GymSpaceApi(this.$axios, this.$auth)
-          .archived(this.gymSpace.gym.id, this.gymSpace.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/archived`)
           .then(() => {
             this.getStructures()
           })
@@ -262,8 +262,8 @@ export default {
     unarchivedSpace () {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
         this.startLoadingStructures()
-        new GymSpaceApi(this.$axios, this.$auth)
-          .unarchived(this.gymSpace.gym.id, this.gymSpace.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/unarchived`)
           .then(() => {
             this.getStructures()
           })

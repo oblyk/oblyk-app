@@ -156,7 +156,7 @@ import { FormHelpers } from '~/mixins/FormHelpers'
 import CloseForm from '~/components/forms/CloseForm'
 import MarkdownInput from '~/components/forms/MarkdownInput'
 import SubmitForm from '~/components/forms/SubmitForm'
-import ContestApi from '~/services/oblyk-api/ContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
 import DatePickerInput from '~/components/forms/DatePickerInput'
 import ContestCategoriesInput from '~/components/forms/ContestCategoriesInput'
@@ -217,7 +217,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestApi(this.$axios, this.$auth).update(this.data) : new ContestApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.id}`, {
+          contest: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests`, {
+          contest: this.data
+        })
 
       promise
         .then((resp) => {

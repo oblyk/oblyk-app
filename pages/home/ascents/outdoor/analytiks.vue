@@ -77,7 +77,7 @@
 <script>
 import Spinner from '~/components/layouts/Spiner.vue'
 import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClimbingTypeChart.vue'
-import LogBookOutdoorApi from '~/services/oblyk-api/LogBookOutdoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart.vue'
 import LogBookYearChart from '~/components/logBooks/outdoors/LogBookYearChart.vue'
 import LogBookMonthChart from '~/components/logBooks/outdoors/LogBookMonthChart.vue'
@@ -137,8 +137,13 @@ export default {
   methods: {
     getAllCharts () {
       this.loadingStats = true
-      new LogBookOutdoorApi(this.$axios, this.$auth)
-        .stats(this.statsList, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/outdoors/stats', {
+          roping_filter: this.filters.ropingStatusList,
+          ascent_filter: this.filters.ascentStatusList,
+          climbing_type_filter: this.filters.climbingTypeList,
+          stats_list: this.statsList
+        })
         .then((resp) => {
           this.stats = resp.data
         })

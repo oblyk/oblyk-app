@@ -13,7 +13,6 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -46,8 +45,8 @@ export default {
 
   methods: {
     getSubscribeToNewsletter () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .subscribeToNewsletter()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/subscribe_to_newsletter')
         .then((resp) => {
           this.subscribeToNewsletter = resp.data
         })

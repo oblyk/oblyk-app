@@ -319,7 +319,7 @@ import { mdiMedal } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import User from '~/models/User'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import ContestUpComing from '~/components/gyms/ContestUpComing'
@@ -463,8 +463,8 @@ export default {
         params.start_date = this.toDateTime(this.query.date).startOf('month')
         params.end_date = this.toDateTime(this.query.date).endOf('month')
       }
-      new GymApi(this.$axios, this.$auth)
-        .rank(this.$route.params.gymId, params)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/ascent_scores`, params)
         .then((resp) => {
           for (const score of resp.data) {
             const scoreDate = {

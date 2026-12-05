@@ -107,7 +107,7 @@
 
 <script>
 import { mdiArrowRight, mdiPlusBoxOutline, mdiBookOutline, mdiMap } from '@mdi/js'
-import LogBookOutdoorApi from '~/services/oblyk-api/LogBookOutdoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import DailyAscentsPart from '~/components/logBooks/outdoors/DailyAscentsPart'
 
 export default {
@@ -141,8 +141,8 @@ export default {
 
     getDailyAscents () {
       this.loadingDailyAscents = true
-      new LogBookOutdoorApi(this.$axios, this.$auth)
-        .dailyAscents()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/outdoors/daily_ascents')
         .then((resp) => {
           this.days = resp.data
         })

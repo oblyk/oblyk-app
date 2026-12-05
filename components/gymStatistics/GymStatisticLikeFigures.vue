@@ -111,7 +111,7 @@
 
 <script>
 import { mdiHeart, mdiHeartMultipleOutline, mdiGauge, mdiArrowRightThin, mdiArrowRight } from '@mdi/js'
-import GymRouteStatisticApi from '~/services/oblyk-api/GymRouteStatisticApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymStatisticLikeFigures',
@@ -159,8 +159,8 @@ export default {
 
     getLikeFigures () {
       this.loading = true
-      new GymRouteStatisticApi(this.$axios, this.$auth)
-        .appreciationFigures(this.gym.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/statistics/gym_route_statistics/appreciation_figures`, { filters: this.filters })
         .then((resp) => {
           this.appreciationFigures = resp.data
         })

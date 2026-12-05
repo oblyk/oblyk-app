@@ -53,7 +53,7 @@
 <script>
 import { mdiNoteText, mdiGreasePencil } from '@mdi/js'
 import { oblykArdoise } from '~/assets/oblyk-icons'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymAdminPublicationsFigures',
@@ -81,8 +81,10 @@ export default {
 
   methods: {
     getFigures () {
-      new GymApi(this.$axios, this.$auth)
-        .figures(this.gym.id, ['publications_count', 'publication_drafts_count'])
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/figures`, {
+          figures: ['publications_count', 'publication_drafts_count']
+        })
         .then((resp) => { this.figures = resp.data })
     }
   }

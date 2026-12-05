@@ -105,7 +105,7 @@ import { mdiCalendar } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import AscentGymRouteApi from '~/services/oblyk-api/AscentGymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentStatusInput from '@/components/forms/AscentStatusInput'
 import DatePickerInput from '@/components/forms/DatePickerInput'
 import LikeBtn from '~/components/forms/LikeBtn'
@@ -180,7 +180,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new AscentGymRouteApi(this.$axios, this.$auth).update(this.data) : new AscentGymRouteApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/ascent_gym_routes/${this.data.id}`, {
+          ascent_gym_route: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post('/ascent_gym_routes', {
+          ascent_gym_route: this.data
+        })
       this.$localforage.gymRoutes.removeItem(this.data.gym_route_id)
       promise
         .then((resp) => {

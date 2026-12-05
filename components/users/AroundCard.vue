@@ -153,8 +153,7 @@
 
 <script>
 import { mdiTerrain, mdiHomeRoof } from '@mdi/js'
-import CragApi from '~/services/oblyk-api/CragApi'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Crag from '@/models/Crag'
 import Gym from '@/models/Gym'
 import CragSmallCard from '@/components/crags/CragSmallCard'
@@ -222,12 +221,12 @@ export default {
 
     getCragsAround () {
       this.loadingCrags = true
-      new CragApi(this.$axios, this.$auth)
-        .cragsAround(
-          this.latitude,
-          this.longitude,
-          this.distance
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/crags_around', {
+          latitude: this.latitude,
+          longitude: this.longitude,
+          distance: this.distance
+        })
         .then((resp) => {
           this.crags = []
           for (const crag of resp.data) {
@@ -241,12 +240,12 @@ export default {
 
     getGymsAround () {
       this.loadingGyms = true
-      new GymApi(this.$axios, this.$auth)
-        .gymsAround(
-          this.latitude,
-          this.longitude,
-          this.distance
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/gyms/gyms_around', {
+          latitude: this.latitude,
+          longitude: this.longitude,
+          distance: this.distance
+        })
         .then((resp) => {
           this.gyms = []
           for (const gym of resp.data) {

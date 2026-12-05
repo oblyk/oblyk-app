@@ -149,7 +149,7 @@ import {
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '@/components/layouts/Spiner'
-import GymAdministratorApi from '@/services/oblyk-api/GymAdministratorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymAdministrator from '~/models/GymAdministrator'
 import GymAdministratorRightsCard from '~/components/gymAdministrators/GymAdministratorRightsCard'
 
@@ -226,8 +226,8 @@ export default {
   methods: {
     getGymAdministrators () {
       this.gymAdministrators = []
-      new GymAdministratorApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_administrators`)
         .then((resp) => {
           for (const member of resp.data) {
             this.gymAdministrators.push(new GymAdministrator({ attributes: member }))
@@ -244,8 +244,8 @@ export default {
     deleteAdministrator (administratorId) {
       if (confirm(this.$t('actions.areYouSur'))) {
         this.loadingGymAdministrators = true
-        new GymAdministratorApi(this.$axios, this.$auth)
-          .delete(this.$route.params.gymId, administratorId)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.$route.params.gymId}/gym_administrators/${administratorId}`)
           .then(() => {
             this.getGymAdministrators()
           })

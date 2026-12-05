@@ -22,7 +22,7 @@
 
 <script>
 import { mdiRecycle } from '@mdi/js'
-import GymRouteStatisticApi from '~/services/oblyk-api/GymRouteStatisticApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorOpeningFrequenciesChart from '~/components/logBooks/indoors/IndoorOpeningFrequenciesChart.vue'
 
 export default {
@@ -64,8 +64,8 @@ export default {
   methods: {
     getGrades () {
       this.loading = true
-      new GymRouteStatisticApi(this.$axios, this.$auth)
-        .openingFrequencies(this.gym.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/statistics/gym_route_statistics/opening_frequencies`, { filters: this.filters })
         .then((resp) => {
           this.routes = resp.data
         })

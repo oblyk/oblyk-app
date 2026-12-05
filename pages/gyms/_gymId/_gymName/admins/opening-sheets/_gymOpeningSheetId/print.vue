@@ -98,7 +98,7 @@
 </template>
 
 <script>
-import GymOpeningSheetApi from '~/services/oblyk-api/GymOpeningSheetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymOpeningSheet from '~/models/GymOpeningSheet'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -211,11 +211,8 @@ export default {
   methods: {
     getSheet () {
       this.loadingSheet = true
-      new GymOpeningSheetApi(this.$axios, this.$auth)
-        .find(
-          this.$route.params.gymId,
-          this.$route.params.gymOpeningSheetId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.$route.params.gymOpeningSheetId}`)
         .then((resp) => {
           this.sheet = new GymOpeningSheet({ attributes: resp.data })
           setTimeout(() => {

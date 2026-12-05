@@ -16,7 +16,7 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
-import ClimbingSessionApi from '~/services/oblyk-api/ClimbingSessionApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ClimbingSessionForm',
@@ -46,7 +46,9 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ClimbingSessionApi(this.$axios, this.$auth).update(this.data) : new ClimbingSessionApi(this.$axios, this.$auth).create(this.data)
+      const promise = new OblykApi(this.$axios, this.$auth).put(`/current_users/climbing_sessions/${this.data.session_date}`, {
+        climbing_session: this.data
+      })
 
       promise
         .then(() => {

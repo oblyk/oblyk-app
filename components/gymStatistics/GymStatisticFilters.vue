@@ -64,7 +64,7 @@
 <script>
 import { mdiFilter } from '@mdi/js'
 import DatePickerInput from '~/components/forms/DatePickerInput.vue'
-import GymOpenerApi from '~/services/oblyk-api/GymOpenerApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { DateHelpers } from '~/mixins/DateHelpers'
 
 export default {
@@ -103,8 +103,8 @@ export default {
   methods: {
     getOpeners () {
       this.loadingOpeners = true
-      new GymOpenerApi(this.$axios, this.$auth)
-        .all(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_openers`, { activate: null })
         .then((resp) => {
           this.openers = resp.data
         })

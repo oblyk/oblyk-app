@@ -32,7 +32,8 @@ class OblykApi {
         url: `${process.env.VUE_APP_OBLYK_API_URL}/api/v1${url}${requestOptions.format}`,
         headers: {
           Authorization: this.auth.loggedIn ? this.auth.$storage.getUniversal('_token.local') : null,
-          HttpApiAccessToken: this.apiAccessToken
+          HttpApiAccessToken: this.apiAccessToken,
+          ...requestOptions.headers
         },
         method
       }

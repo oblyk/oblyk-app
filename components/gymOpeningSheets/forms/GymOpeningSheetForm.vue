@@ -74,7 +74,7 @@
 <script>
 import { mdiSortCalendarAscending, mdiSortAlphabeticalAscending } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymOpeningSheetApi from '~/services/oblyk-api/GymOpeningSheetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -141,7 +141,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GymOpeningSheetApi(this.$axios, this.$auth).update(this.data) : new GymOpeningSheetApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_opening_sheets/${this.data.id}`, {
+          gym_opening_sheet: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_opening_sheets`, {
+          gym_opening_sheet: this.data
+        })
 
       promise
         .then((resp) => {

@@ -490,17 +490,15 @@ import { HoldColorsHelpers } from '@/mixins/HoldColorsHelpers'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { GradeMixin } from '~/mixins/GradeMixin'
 import Spinner from '@/components/layouts/Spiner'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import ColorInput from '@/components/forms/ColorInput'
 import GymRoute from '@/models/GymRoute'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
 import CragRoute from '@/models/CragRoute'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import GymOpenerInput from '~/components/forms/GymOpenerInput'
 import DatePickerMenuInput from '~/components/forms/DatePickerMenuInput'
 import IndoorClimbingStylesInput from '~/components/forms/IndoorClimbingStyleInput'
 import GymRouteTagAndHold from '~/components/gymRoutes/partial/GymRouteTagAndHold'
-import GymLevelApi from '~/services/oblyk-api/GymLevelApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLevel from '~/models/GymLevel'
 import GymRouteLevelInput from '~/components/forms/GymRouteLevelInput'
 import GymRouteSubLevelInput from '~/components/forms/GymRouteSubLevelInput'
@@ -634,7 +632,13 @@ export default {
   methods: {
     submit () {
       this.addingRoute = true
-      const promise = (this.isEditingForm()) ? new GymRouteApi(this.$axios, this.$auth).update(this.data) : new GymRouteApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_spaces/${this.data.gym_space_id}/gym_sectors/${this.data.gym_sector_id}/gym_routes/${this.data.id}`, {
+          gym_route: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_spaces/${this.data.gym_space_id}/gym_sectors/${this.data.gym_sector_id}/gym_routes`, {
+          gym_route: this.data
+        })
 
       promise
         .then((resp) => {
@@ -691,8 +695,8 @@ export default {
 
     findRandomRoute () {
       this.findingRandomName = true
-      new CragRouteApi(this.$axios, this.$auth)
-        .random()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crag_routes/random')
         .then((resp) => {
           this.cragRoute = new CragRoute({ attributes: resp.data })
           this.data.name = this.cragRoute.name
@@ -704,8 +708,8 @@ export default {
 
     getSimilarSectors () {
       this.loadingSimilarSector = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .similarSectors(this.gymSector.gym.id, this.gymRoute.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymSector.gym.id}/gym_routes/${this.gymRoute.id}/similar_sectors`)
         .then((resp) => {
           this.similarSectors = resp.data
         })
@@ -746,13 +750,10 @@ export default {
 
     getGymLevels () {
       this.loadingLevels = true
-      new GymLevelApi(this.$axios, this.$auth)
-        .all(
-          this.gymSector.gym.id,
-          {
-            average_for_sector_id: this.gymSector.id
-          }
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymSector.gym.id}/gym_levels`, {
+          average_for_sector_id: this.gymSector.id
+        })
         .then((resp) => {
           this.gymLevels = {
             sport_climbing: null,

@@ -42,7 +42,7 @@
 import { mdiEye, mdiEyeOff } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ConnectionForm',
@@ -74,8 +74,10 @@ export default {
     submit () {
       this.submitOverlay = true
 
-      new CurrentUserApi(this.$axios, this.$auth)
-        .updatePassword(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users/update_password', {
+          user: this.data
+        })
         .then(() => {
           this.$auth.fetchUser().then(() => {
             this.$router.push('/')

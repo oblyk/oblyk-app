@@ -73,7 +73,7 @@
 <script>
 import { mdiFilter } from '@mdi/js'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymRoutesFilterBtn',
@@ -123,8 +123,8 @@ export default {
 
     getRoutesByStyles () {
       this.loadingStyle = true
-      new GymApi(this.$axios, this.$auth)
-        .routesByStyles(this.gym.id, { gym_space_id: this.gymSpace?.id })
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/routes_by_styles`, { gym_space_id: this.gymSpace?.id })
         .then((resp) => {
           this.styles = resp.data
         })

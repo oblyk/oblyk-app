@@ -52,7 +52,7 @@
 
 <script>
 import { DateHelpers } from '@/mixins/DateHelpers'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -79,8 +79,10 @@ export default {
   methods: {
     acceptSubscribes () {
       this.loadingAccept = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .acceptSubscribes(this.user.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/current_users/accept_followers', {
+          user_id: this.user.id
+        })
         .then(() => {
           this.callback('accept')
         })
@@ -88,8 +90,10 @@ export default {
 
     rejectSubscribes () {
       this.loadingReject = true
-      new CurrentUserApi(this.$axios, this.$auth)
-        .rejectSubscribes(this.user.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete('/current_users/reject_followers', {
+          user_id: this.user.id
+        })
         .then(() => {
           this.callback('reject')
         })

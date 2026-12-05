@@ -46,7 +46,7 @@
 
 <script>
 import { mdiTag } from '@mdi/js'
-import GymRouteStatisticApi from '~/services/oblyk-api/GymRouteStatisticApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorLevelChart from '~/components/logBooks/indoors/IndoorLevelChart.vue'
 
 export default {
@@ -89,8 +89,8 @@ export default {
   methods: {
     getGrades () {
       this.loading = true
-      new GymRouteStatisticApi(this.$axios, this.$auth)
-        .levels(this.gym.id, this.filters)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/statistics/gym_route_statistics/routes_by_levels`, { filters: this.filters })
         .then((resp) => {
           this.levels = resp.data
         })

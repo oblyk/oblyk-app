@@ -96,7 +96,7 @@
 <script>
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import GymSpaceRouteList from '~/components/gymRoutes/GymSpaceRouteList'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRoute from '~/models/GymRoute'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
@@ -189,12 +189,9 @@ export default {
         this.$refs.GymRouteDialog?.signal()
         this.loadingGymRoute = false
       } else {
-        new GymRouteApi(this.$axios, this.$auth)
-          .find(
-            this.$route.params.gymId,
-            this.$route.params.gymSpaceId,
-            routeId
-          ).then((resp) => {
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_routes/${routeId}`)
+          .then((resp) => {
             this.gymRoute = new GymRoute({ attributes: resp.data })
             this.$refs.GymRouteDialog?.signal()
           }).finally(() => {

@@ -419,10 +419,9 @@ import {
 } from '@mdi/js'
 import { GymSpaceConcern } from '~/concerns/GymSpaceConcern'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSector from '~/models/GymSector'
 import GymSpaceThreeDMissing from '~/components/gymSpaces/GymSpaceThreeDMissing.vue'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
 const GymSpaceThreeDEditor = () => import('~/components/gymSpaces/GymSpaceThreeDEditor')
 
 export default {
@@ -481,11 +480,8 @@ export default {
   methods: {
     getSectors () {
       this.loadingSectors = true
-      new GymSectorApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.gymSpaceId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_sectors`)
         .then((resp) => {
           this.gymSectors = []
           for (const sector of resp.data) {
@@ -570,14 +566,16 @@ export default {
     save () {
       const points = this.$refs.gymSpaceThreeDEditor.getSectorPoints()
       this.$refs.gymSpaceThreeDEditor.endEditingSector()
-      new GymSectorApi(this.$axios, this.$auth).update(
-        {
-          gym_id: this.gymSpace.gym.id,
-          gym_space_id: this.gymSpace.id,
-          id: this.editSector.id,
-          three_d_path: points,
-          three_d_height: this.sectorHeight,
-          three_d_elevated: this.sectorElevated
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${this.editSector.id}`, {
+          gym_sector: {
+            gym_id: this.gymSpace.gym.id,
+            gym_space_id: this.gymSpace.id,
+            id: this.editSector.id,
+            three_d_path: points,
+            three_d_height: this.sectorHeight,
+            three_d_elevated: this.sectorElevated
+          }
         })
         .then(() => {
           this.getSectors()
@@ -592,15 +590,17 @@ export default {
 
     saveLabelPosition () {
       this.savingLabelPosition = true
-      new GymSectorApi(this.$axios, this.$auth).update(
-        {
-          gym_id: this.gymSpace.gym.id,
-          gym_space_id: this.gymSpace.id,
-          id: this.editLabelPositionSector.id,
-          three_d_label_options: {
-            x: parseInt(this.labelX),
-            y: parseFloat(this.labelY.toString().replace(',', '.')),
-            z: parseInt(this.labelZ)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${this.editLabelPositionSector.id}`, {
+          gym_sector: {
+            gym_id: this.gymSpace.gym.id,
+            gym_space_id: this.gymSpace.id,
+            id: this.editLabelPositionSector.id,
+            three_d_label_options: {
+              x: parseInt(this.labelX),
+              y: parseFloat(this.labelY.toString().replace(',', '.')),
+              z: parseInt(this.labelZ)
+            }
           }
         })
         .then(() => {
@@ -616,11 +616,13 @@ export default {
 
     switchRepresentationTo (representationType) {
       this.loadingSwitch = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .update({
-          gym_id: this.gymSpace.gym.id,
-          id: this.gymSpace.id,
-          representation_type: representationType
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}`, {
+          gym_space: {
+            gym_id: this.gymSpace.gym.id,
+            id: this.gymSpace.id,
+            representation_type: representationType
+          }
         })
         .finally(() => {
           location.reload()
@@ -630,8 +632,8 @@ export default {
     deleteSectorPath (sector) {
       this.editLoading = true
       this.$refs.gymSpaceThreeDEditor.endEditingSector()
-      new GymSectorApi(this.$axios, this.$auth)
-        .deleteThreeDPath(this.gymSpace.gym.id, this.gymSpace.id, sector.id)
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${sector.id}/delete_three_d_path`)
         .then(() => {
           this.getSectors()
           this.$refs.gymSpaceThreeDEditor.sectorsBuilder()

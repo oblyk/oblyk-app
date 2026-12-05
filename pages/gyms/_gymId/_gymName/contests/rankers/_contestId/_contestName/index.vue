@@ -336,7 +336,7 @@ import {
   mdiShimmer,
   mdiRecord
 } from '@mdi/js'
-import ContestApi from '~/services/oblyk-api/ContestApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
 import ContestRankerParticipant from '~/components/contests/ContestRankerParticipant'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -471,12 +471,11 @@ export default {
   methods: {
     getRank () {
       this.loadingResult = true
-      new ContestApi(this.$axios, this.$auth)
-        .results(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          this.byTeam
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/results`, {
+          by_team: this.byTeam,
+          unisex: false
+        })
         .then((resp) => {
           this.results = resp.data
         })
@@ -487,12 +486,11 @@ export default {
 
     refreshResults () {
       this.reloading = true
-      new ContestApi(this.$axios, this.$auth)
-        .results(
-          this.$route.params.gymId,
-          this.$route.params.contestId,
-          this.byTeam
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/results`, {
+          by_team: this.byTeam,
+          unisex: false
+        })
         .then((resp) => {
           this.results = resp.data
           this.pushNotification({ message: 'Classement actualisé', icon: mdiRefresh, color: 'blue' })
@@ -550,11 +548,8 @@ export default {
     },
 
     getContest () {
-      new ContestApi(this.$axios, this.$auth)
-        .find(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}`)
         .then((resp) => {
           this.contest = new Contest({ attributes: resp.data })
         })

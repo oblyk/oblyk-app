@@ -38,7 +38,7 @@ import { mdiArrowRight } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '~/components/layouts/Spiner'
 import LevelsForm from '~/components/gyms/forms/LevelsForm'
-import GymLevelApi from '~/services/oblyk-api/GymLevelApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLevel from '~/models/GymLevel'
 
 export default {
@@ -101,8 +101,8 @@ export default {
   methods: {
     getLevel () {
       this.loadingGymLevels = true
-      new GymLevelApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_levels`)
         .then((resp) => {
           this.gymLevels = {
             sport_climbing: null,

@@ -44,7 +44,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LocalityUser from '~/models/LocalityUser'
 import LoadingMore from '~/components/layouts/LoadingMore'
@@ -123,12 +123,13 @@ export default {
         this.reloading = true
       }
       this.moreIsBeingLoaded()
-      new CurrentUserApi(this.$auth, this.$auth)
-        .partnerAroundLocalities(
-          this.filters,
-          this.lastPartnerCheckAt,
-          this.page
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/partner_around_localities', {
+          level: this.filters.level,
+          climbing_type: this.filters.climbingType,
+          new_since: this.lastPartnerCheckAt,
+          page: this.page
+        })
         .then((resp) => {
           for (const climberLocality of resp.data) {
             this.climberLocalities.push(new LocalityUser({ attributes: climberLocality }))
@@ -143,8 +144,8 @@ export default {
     },
 
     partnerChecked () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .partnerChecked()
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users/partner_checked')
         .then(() => {
           this.$auth.fetchUser()
         })

@@ -404,7 +404,7 @@ import GymRouteClimbingStyles from '@/components/gymRoutes/partial/GymRouteClimb
 import LikeBtn from '@/components/forms/LikeBtn'
 import GymRoutePicture from '@/components/gymRoutes/GymRoutePicture'
 import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRoute from '~/models/GymRoute'
 import GymRouteTagAndHoldV2 from '~/components/gymRoutes/partial/GymRouteTagAndHoldV2'
 import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
@@ -536,8 +536,8 @@ export default {
     },
 
     reloadGymRoute () {
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(this.route.gym.id, this.route.gym_space.id, this.route.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.route.gym.id}/gym_spaces/${this.route.gym_space.id}/gym_routes/${this.route.id}`)
         .then((resp) => {
           this.$localforage.gymRoutes.setItem(resp.data.id, resp.data)
           this.route = new GymRoute({ attributes: resp.data })

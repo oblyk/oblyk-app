@@ -94,7 +94,7 @@
 <script>
 import { mdiPlus, mdiFileDocumentOutline, mdiArrowLeft, mdiLock, mdiArrowUpBoldHexagonOutline } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymLabelTemplateApi from '~/services/oblyk-api/GymLabelTemplateApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLabelTemplate from '~/models/GymLabelTemplate'
 import Spinner from '~/components/layouts/Spiner.vue'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
@@ -163,8 +163,8 @@ export default {
   methods: {
     getLabelTemplates () {
       this.loadingLabelTemplates = true
-      new GymLabelTemplateApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId, true)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_label_templates`, { with_archived: true })
         .then((resp) => {
           this.labelTemplates = []
           for (const labelTemplate of resp.data) {

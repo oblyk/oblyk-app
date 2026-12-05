@@ -42,7 +42,7 @@
 import { mdiArrowLeft } from '@mdi/js'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import ConversationList from '~/components/messengers/ConversationsList'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
 
 export default {
@@ -101,8 +101,8 @@ export default {
   methods: {
     getConversations () {
       this.loadingConversations = true
-      new ConversationApi(this.$axios, this.$auth)
-        .all()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/conversations')
         .then((resp) => {
           this.conversations = resp.data
         })

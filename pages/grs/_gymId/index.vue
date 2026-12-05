@@ -61,7 +61,7 @@
 </template>
 
 <script>
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRoute from '~/models/GymRoute'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
@@ -93,13 +93,13 @@ export default {
   methods: {
     getRoutes () {
       this.loadingRoutes = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.routeIds,
-          'grade',
-          'asc'
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_routes`, {
+          order_by: 'grade',
+          route_ids: this.routeIds,
+          qrcode_link: false,
+          direction: 'asc'
+        })
         .then((resp) => {
           this.routes = []
           for (const route of resp.data) {
@@ -115,8 +115,8 @@ export default {
       this.refreshDialogKey += 1
       this.loadingRoute = true
       this.routeDialog = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(route.gym.id, route.gym_sector_id, route.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${route.gym.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = new GymRoute({ attributes: resp.data })
         })

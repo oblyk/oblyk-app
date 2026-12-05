@@ -321,13 +321,11 @@ import {
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import ContestRouteLine from '~/components/contests/ContestRouteLine.vue'
-import ContestRouteGroupApi from '~/services/oblyk-api/ContestRouteGroupApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRouteGroup from '~/models/ContestRouteGroup'
 import ContestRouteGroupForm from '~/components/contests/forms/ContestRouteGroupForm'
 import GenderIcon from '~/components/ui/GenderIcon.vue'
 import ContestTreeRouteForm from '~/components/contests/forms/ContestTreeRouteForm'
-import ContestRouteApi from '~/services/oblyk-api/ContestRouteApi'
-import ContestJudgeApi from '~/services/oblyk-api/ContestJudgeApi'
 
 export default {
   name: 'ContestRouteGroupCard',
@@ -389,14 +387,8 @@ export default {
   methods: {
     getRouteGroup () {
       this.refreshing = false
-      new ContestRouteGroupApi(this.$axios, this.$auth)
-        .find(
-          this.contest.gym_id,
-          this.contest.id,
-          this.contestStage.id,
-          this.contestStageStep.id,
-          this.contestRouteGroup.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.contestStageStep.id}/contest_route_groups/${this.contestRouteGroup.id}`)
         .then((resp) => {
           this.routeGroup = new ContestRouteGroup({ attributes: resp.data })
         })
@@ -408,8 +400,8 @@ export default {
 
     getJudges () {
       this.loadingJudges = true
-      new ContestJudgeApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_judges`)
         .then((resp) => {
           this.judges = resp.data
         })
@@ -420,14 +412,8 @@ export default {
 
     deleteGroup () {
       this.loadingAction = true
-      new ContestRouteGroupApi(this.$axios, this.$auth)
-        .delete(
-          this.contest.gym_id,
-          this.contest.id,
-          this.contestStage.id,
-          this.contestStageStep.id,
-          this.routeGroup.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.contestStageStep.id}/contest_route_groups/${this.routeGroup.id}`)
         .then(() => {
           this.getContestStageStep()
         })
@@ -438,14 +424,8 @@ export default {
 
     addRoute () {
       this.loadingAction = true
-      new ContestRouteGroupApi(this.$axios, this.$auth)
-        .addRoute({
-          gym_id: this.contest.gym_id,
-          contest_id: this.contest.id,
-          contest_stage_id: this.contestStage.id,
-          contest_stage_step_id: this.contestStageStep.id,
-          id: this.contestRouteGroup.id
-        })
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.contestStageStep.id}/contest_route_groups/${this.contestRouteGroup.id}/add_route`)
         .then(() => {
           this.getRouteGroup()
         })
@@ -466,15 +446,15 @@ export default {
     },
 
     routeSelected (gymRoute) {
-      new ContestRouteApi(this.$axios, this.$auth)
-        .linked(
-          {
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.linkedRoute.id}/linked`, {
+          contest_route: {
             gym_id: this.contest.gym_id,
             contest_id: this.contest.id,
             id: this.linkedRoute.id,
             gym_route_id: gymRoute.id
           }
-        )
+        })
         .then(() => {
           this.getRouteGroup()
         })
@@ -498,8 +478,10 @@ export default {
 
     addJudge (judgeId) {
       this.loadingAddJudge = true
-      new ContestJudgeApi(this.$axios, this.$auth)
-        .addRoutes(this.contest.gym_id, this.contest.id, judgeId, this.selectedRoutes)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_judges/${judgeId}/add_routes`, {
+          contest_judge: { contest_route_ids: this.selectedRoutes }
+        })
         .finally(() => {
           this.loadingAddJudge = false
           this.judgeModal = false

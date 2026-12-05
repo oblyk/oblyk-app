@@ -1,5 +1,5 @@
 import GymSpace from '@/models/GymSpace'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const GymSpaceConcern = {
@@ -84,8 +84,8 @@ export const GymSpaceConcern = {
       if (gymSpace) {
         this.gymSpace = gymSpace
       } else {
-        new GymSpaceApi(this.$axios, this.$auth)
-          .find(this.gymSpace.id)
+        new OblykApi(this.$axios, this.$auth)
+          .get(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}`)
           .then((resp) => {
             this.gymSpace = new GymSpace({ attributes: resp.data })
           })

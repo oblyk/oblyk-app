@@ -376,15 +376,11 @@ import {
   mdiQrcode,
   mdiAutoFix
 } from '@mdi/js'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
 import ContestParticipant from '~/models/ContestParticipant'
 import ContestParticipantForm from '~/components/contests/forms/ContestParticipantForm.vue'
 import ContestParticipantCard from '~/components/contests/ContestParticipantCard.vue'
-import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
 import ContestCategory from '~/models/ContestCategory'
-import ContestWaveApi from '~/services/oblyk-api/ContestWaveApi'
 import ContestWave from '~/models/ContestWave'
-import ContestTeamApi from '~/services/oblyk-api/ContestTeamApi'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -557,11 +553,8 @@ export default {
   methods: {
     getParticipants () {
       this.loadingParticipants = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId,
-          this.$route.params.contestId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_participants`)
         .then((resp) => {
           this.participants = []
           for (const participant of resp.data) {
@@ -581,8 +574,8 @@ export default {
     getParticipant (participantId, mode = 'edit') {
       this.editModal = mode === 'edit'
       this.showModal = mode === 'get'
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .find(this.contest.gym_id, this.contest.id, participantId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${participantId}`)
         .then((resp) => {
           this.participant = new ContestParticipant({ attributes: resp.data })
         })
@@ -592,8 +585,8 @@ export default {
     },
 
     getCategories () {
-      new ContestCategoryApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_categories`)
         .then((resp) => {
           this.contestCategories = []
           for (const category of resp.data) {
@@ -603,8 +596,8 @@ export default {
     },
 
     getWaves () {
-      new ContestWaveApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_waves`)
         .then((resp) => {
           this.contestWaves = []
           for (const wave of resp.data) {
@@ -614,8 +607,8 @@ export default {
     },
 
     getTeams () {
-      new ContestTeamApi(this.$axios, this.$auth)
-        .all(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_teams`)
         .then((resp) => {
           this.contestTeams = []
           for (const team of resp.data) {
@@ -644,8 +637,8 @@ export default {
     deleteParticipant (participantId) {
       if (confirm("Êtes-vous sûr de vouloir supprimer ce participant ? Il n'y a aucun retour possible")) {
         this.loadingParticipants = true
-        new ContestParticipantApi(this.$axios, this.$auth)
-          .delete(this.contest.gym_id, this.contest.id, participantId)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${participantId}`)
           .finally(() => {
             this.getParticipants()
           })
@@ -654,8 +647,8 @@ export default {
 
     exportParticipants () {
       this.loadingExport = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .export(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/export`, {}, { responseType: 'blob' })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')
@@ -671,8 +664,8 @@ export default {
 
     importTemplate () {
       this.loadingImportTemplate = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .importTemplate(this.contest.gym_id, this.contest.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/import_template`, {}, { responseType: 'blob' })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')

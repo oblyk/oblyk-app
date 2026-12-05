@@ -24,7 +24,7 @@
 
 <script>
 import { mdiMap } from '@mdi/js'
-import GymChainApi from '~/services/oblyk-api/GymChainApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -53,8 +53,8 @@ export default {
 
   methods: {
     getGeoJson () {
-      new GymChainApi(this.$axios, this.$auth)
-        .geoJson(this.gymChain.slug_name)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gym_chains/${this.gymChain.slug_name}/gyms_geo_json`)
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           setTimeout(() => {

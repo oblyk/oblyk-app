@@ -79,7 +79,7 @@
 <script>
 import { mdiArrowLeft } from '@mdi/js'
 import { GymSpaceConcern } from '~/concerns/GymSpaceConcern'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '~/models/GymSpace'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 const GymSpaceThreeDPicture = () => import('~/components/gymSpaces/GymSpaceThreeDPicture')
@@ -134,10 +134,8 @@ export default {
 
     getSpaces () {
       this.loadingGymSpaces = true
-      new GymSpaceApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.gymId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_spaces`)
         .then((resp) => {
           this.gymSpaces = []
           for (const space of resp.data) {

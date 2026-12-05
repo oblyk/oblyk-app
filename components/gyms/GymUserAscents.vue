@@ -125,7 +125,7 @@
 <script>
 import { mdiFormatListChecks, mdiCircleSmall, mdiCircle } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import LogBookIndoorApi from '~/services/oblyk-api/LogBookIndoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorGradeChart from '~/components/logBooks/indoors/IndoorGradeChart.vue'
 import IndoorLevelChart from '~/components/logBooks/indoors/IndoorLevelChart.vue'
 import ClimbingSession from '~/components/climbingSessions/ClimbingSession.vue'
@@ -168,8 +168,8 @@ export default {
   methods: {
     getGymUserAscents () {
       this.loadingUserAscents = false
-      new LogBookIndoorApi(this.$axios, this.$auth)
-        .simpleStatsByGyms({
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/log_books/indoors/simple_stats_by_gyms', {
           gym_id: this.gym.id
         })
         .then((resp) => {

@@ -275,7 +275,7 @@ import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '~/components/layouts/Spiner'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import GymLabelTemplateForm from '~/components/gymLabelTemplates/forms/GymLabelTemplateForm'
-import GymLabelTemplateApi from '~/services/oblyk-api/GymLabelTemplateApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLabelTemplate from '~/models/GymLabelTemplate'
 
 export default {
@@ -400,8 +400,8 @@ export default {
     archived () {
       if (confirm(this.$t('common.areYouSurArchived'))) {
         this.loadingAction = true
-        new GymLabelTemplateApi(this.$axios, this.$auth)
-          .archived(this.gym.id, this.gymLabelTemplate.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/archived`)
           .then((resp) => {
             this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
           })
@@ -413,8 +413,8 @@ export default {
 
     unarchived () {
       this.loadingAction = true
-      new GymLabelTemplateApi(this.$axios, this.$auth)
-        .unarchived(this.gym.id, this.gymLabelTemplate.id)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/unarchived`)
         .then((resp) => {
           this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
         })
@@ -426,11 +426,8 @@ export default {
     deleteGymLabel () {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
         this.loadingAction = true
-        new GymLabelTemplateApi(this.$axios, this.$auth)
-          .delete({
-            gym_id: this.gym.id,
-            id: this.gymLabelTemplate.id
-          })
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}`)
           .then(() => {
             this.$router.push(`${this.gym.adminPath}/label-templates`)
           })
@@ -442,8 +439,8 @@ export default {
 
     copy () {
       this.loadingCopy = true
-      new GymLabelTemplateApi(this.$axios, this.$auth)
-        .copy(this.gym.id, this.gymLabelTemplate.id)
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/copy`)
         .then((resp) => {
           const gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
           this.$router.push(gymLabelTemplate.path)

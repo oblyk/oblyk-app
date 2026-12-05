@@ -96,8 +96,7 @@ import { mdiArrowLeft } from '@mdi/js'
 import { ConversationConcern } from '~/concerns/ConversationConcern'
 import Spinner from '~/components/layouts/Spiner.vue'
 import ConversationMessageForm from '~/components/messengers/forms/ConversationMessageForm.vue'
-import ConversationMessageApi from '~/services/oblyk-api/ConversationMessageApi'
-import ConversationApi from '~/services/oblyk-api/ConversationApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ConversationMessageList from '~/components/messengers/ConversationMessageList.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import User from '~/models/User'
@@ -196,7 +195,7 @@ export default {
 
   beforeDestroy () {
     this.cableConversationUnsubscribe()
-    new ConversationApi(this.$axios, this.$auth).read(this.conversation.id)
+    new OblykApi(this.$axios, this.$auth).post(`/conversations/${this.conversation.id}/read`)
     this.$root.$off('scrollToBottomConversation')
   },
 
@@ -217,11 +216,10 @@ export default {
     getMessages () {
       if (!this.initialLoad) { this.recordScrollPosition() }
       this.loadingConversationMessages = true
-      new ConversationMessageApi(this.$axios, this.$auth)
-        .all(
-          this.$route.params.conversationId,
-          this.oldestMessageDate
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/conversations/${this.$route.params.conversationId}/conversation_messages`, {
+          older_than: this.oldestMessageDate
+        })
         .then((resp) => {
           this.$root.$emit('showMessengerMessageList')
           if (resp.data.length < 25) { this.noMoreOlderMessage = true }

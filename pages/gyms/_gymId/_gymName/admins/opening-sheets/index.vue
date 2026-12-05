@@ -145,7 +145,7 @@ import {
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import Spinner from '~/components/layouts/Spiner'
-import GymOpeningSheetApi from '~/services/oblyk-api/GymOpeningSheetApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymOpeningSheet from '~/models/GymOpeningSheet'
 import IndoorSubscriptionUpBtn from '~/components/indoorSubscription/IndoorSubscriptionUpBtn.vue'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
@@ -228,8 +228,10 @@ export default {
 
     getSheets (archive = false) {
       this.loadingSheets = true
-      new GymOpeningSheetApi(this.$axios, this.$auth)
-        .all(this.$route.params.gymId, archive)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_opening_sheets`, {
+          archived: archive
+        })
         .then((resp) => {
           this.sheets = []
           for (const sheet of resp.data) {
@@ -244,8 +246,8 @@ export default {
     deleteSheet (sheet) {
       if (confirm('Êtes-vous sûr de vouloir supprimer cette fiche ?')) {
         this.loadingSheets = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .delete(this.$route.params.gymId, sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${sheet.id}`)
           .finally(() => {
             this.getSheets()
           })
@@ -255,15 +257,15 @@ export default {
     archiveSheet (sheet) {
       if (sheet.archived_at && confirm('Êtes-vous sûr de vouloir désarchiver cette fiche ?')) {
         this.loadingAction = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .unArchived(this.$route.params.gymId, sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${sheet.id}/unarchived`)
           .finally(() => {
             this.getSheets(true)
           })
       } else if (confirm('Êtes-vous sûr de vouloir archiver cette fiche ?')) {
         this.loadingAction = true
-        new GymOpeningSheetApi(this.$axios, this.$auth)
-          .archived(this.$route.params.gymId, sheet.id)
+        new OblykApi(this.$axios, this.$auth)
+          .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${sheet.id}/archived`)
           .finally(() => {
             this.getSheets()
           })

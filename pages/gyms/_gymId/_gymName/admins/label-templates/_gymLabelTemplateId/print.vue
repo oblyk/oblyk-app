@@ -177,7 +177,7 @@
 </template>
 
 <script>
-import GymLabelTemplateApi from '~/services/oblyk-api/GymLabelTemplateApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymLabelTemplate from '~/models/GymLabelTemplate'
 import GymRoute from '~/models/GymRoute'
 import GymLabelRoute from '~/components/gymLabelTemplates/GymLabelRoute'
@@ -255,12 +255,8 @@ export default {
       if (this.routesByPage) { params.routes_by_page = this.routesByPage }
       if (this.reference) { params.reference = this.reference }
 
-      new GymLabelTemplateApi(this.$axios, this.$auth)
-        .print(
-          this.$route.params.gymId,
-          this.$route.params.gymLabelTemplateId,
-          params
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_label_templates/${this.$route.params.gymLabelTemplateId}/print`, params)
         .then((resp) => {
           this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data.gym_label_template })
           this.gym = new Gym({ attributes: resp.data.gym })

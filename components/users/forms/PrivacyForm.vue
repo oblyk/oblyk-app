@@ -38,7 +38,7 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 
 export default {
@@ -70,8 +70,10 @@ export default {
     submit () {
       this.submitOverlay = true
 
-      new CurrentUserApi(this.$axios, this.$auth)
-        .update(this.data)
+      new OblykApi(this.$axios, this.$auth)
+        .put('/current_users', {
+          user: this.data
+        })
         .then(() => {
           this.$router.push(this.redirectTo)
         })

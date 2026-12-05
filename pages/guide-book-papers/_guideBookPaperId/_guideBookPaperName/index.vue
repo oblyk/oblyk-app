@@ -57,7 +57,7 @@ import { mdiComment, mdiTerrain } from '@mdi/js'
 import GuideBookPaperArticles from '@/components/guideBookPapers/GuideBookPaperArticles'
 import CommentList from '~/components/comments/CommentList'
 import VersionInformation from '~/components/ui/VersionInformation'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaperCrags from '~/components/guideBookPapers/GuideBookPaperCrags'
 import GuideBookPaperHead from '~/components/guideBookPapers/layouts/GuideBookPaperHead'
 
@@ -86,14 +86,11 @@ export default {
   },
 
   async fetch () {
-    await new GuideBookPaperApi(
-      this.$axios,
-      this.$store
-    ).cragsFigures(
-      this.$route.params.guideBookPaperId
-    ).then((resp) => {
-      this.crags = resp.data
-    })
+    await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/guide_book_papers/${this.$route.params.guideBookPaperId}/crags_figures`)
+      .then((resp) => {
+        this.crags = resp.data
+      })
   },
 
   created () {

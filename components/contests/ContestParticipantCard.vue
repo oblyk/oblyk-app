@@ -66,7 +66,7 @@
 <script>
 import { mdiClose } from '@mdi/js'
 import CopyBtn from '~/components/ui/CopyBtn.vue'
-import ContestParticipantApi from '~/services/oblyk-api/ContestParticipantApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestParticipant from '~/models/ContestParticipant'
 import ContestRoutesRealised from '~/components/contests/forms/ContestRoutesRealised.vue'
 
@@ -105,8 +105,8 @@ export default {
   methods: {
     getParticipant () {
       this.loadingParticipant = true
-      new ContestParticipantApi(this.$axios, this.$auth)
-        .find(this.contest.gym_id, this.contest.id, this.contestParticipantId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipantId}`)
         .then((resp) => {
           this.participant = new ContestParticipant({ attributes: resp.data })
           this.tabIndex = this.participant.steps.length - 1

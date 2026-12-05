@@ -95,7 +95,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 
@@ -276,11 +276,8 @@ export default {
 
     sectorsBuilder () {
       this.clearSectors()
-      new GymSpaceApi(this.$axios, this.$auth)
-        .threeDElements(
-          this.gymSpace.gym.id,
-          this.gymSpace.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/three_d_elements`)
         .then((resp) => {
           for (const sector of resp.data.gym_sectors) {
             if (sector.three_d_path !== null) {

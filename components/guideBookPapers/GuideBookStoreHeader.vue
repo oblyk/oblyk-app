@@ -135,7 +135,7 @@ import {
   mdiMapMarkerRadiusOutline,
   mdiBookPlus
 } from '@mdi/js'
-import CurrentUserApi from '~/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import DescriptionLine from '@/components/ui/DescriptionLine'
 
 export default {
@@ -175,16 +175,16 @@ export default {
 
   methods: {
     getRecommendedGuides () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .ascentsWithoutGuides()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/ascents_without_guides')
         .then((resp) => {
           this.suggestGuides = resp.data
         })
     },
 
     newGuidesVersion () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .newGuideBooksVersion()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/new_guide_books_version')
         .then((resp) => {
           this.newGuides = resp.data
         })

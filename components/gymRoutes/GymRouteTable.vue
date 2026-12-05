@@ -462,10 +462,9 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import GymApi from '~/services/oblyk-api/GymApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRoute from '@/models/GymRoute'
 import GymRouteTagAndHold from '@/components/gymRoutes/partial/GymRouteTagAndHold'
-import GymRouteApi from '~/services/oblyk-api/GymRouteApi'
 import AscentGymRoute from '~/models/AscentGymRoute'
 import Note from '~/components/notes/Note'
 import PrintLabelDialog from '~/components/gymLabelTemplates/PrintLabelDialog'
@@ -747,8 +746,11 @@ export default {
       this.loadingRoutes = true
       this.routes = []
       this.tableRoutes = []
-      new GymApi(this.$axios, this.$auth)
-        .routes(this.gym.id, gymSpaceId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/routes`, {
+          dismounted: false,
+          gym_space_id: gymSpaceId
+        })
         .then((resp) => {
           for (const route of resp.data) {
             this.routes.push(new GymRoute({ attributes: route }))
@@ -840,8 +842,8 @@ export default {
         routeIds.push(route.id)
       }
       this.loadingRoutes = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .dismountCollection(this.gym.id, routeIds)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_routes/dismount_collection`, { route_ids: routeIds })
         .then(() => {
           this.routeSelected = []
           this.getRoutes()
@@ -856,8 +858,8 @@ export default {
         routeIds.push(route.id)
       }
       this.loadingRoutes = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .mountCollection(this.gym.id, routeIds)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gym.id}/gym_routes/mount_collection`, { route_ids: routeIds })
         .then(() => {
           this.routeSelected = []
           this.getRoutes()
@@ -903,8 +905,10 @@ export default {
         routeIds.push(route.id)
       }
       this.loadingRoutes = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .exportCollection(this.gym.id, routeIds)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_routes/export`, {
+          ids: routeIds
+        }, { format: '.csv', responseType: 'blob' })
         .then((resp) => {
           const newBlob = new Blob([resp.data], { type: 'text/csv' })
           if (window.navigator && window.navigator.msSaveOrOpenBlob) {
@@ -942,8 +946,8 @@ export default {
       this.ascentsDialog = true
       this.loadingAscents = true
       this.routeAscents = []
-      new GymRouteApi(this.$axios, this.$auth)
-        .routeAscents(this.gym.id, routeId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_routes/${routeId}/ascents`)
         .then((resp) => {
           for (const routeAscent of resp.data) {
             if (routeAscent.ascent_status === 'project') { continue }
@@ -987,8 +991,8 @@ export default {
     getGymRoute (route) {
       this.loadingGymRoute = true
       this.gymRouteDialog = true
-      new GymRouteApi(this.$axios, this.$auth)
-        .find(this.gym.id, route.gym_space.id, route.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = new GymRoute({ attributes: resp.data })
           this.$refs.GymRouteDialog?.signal()

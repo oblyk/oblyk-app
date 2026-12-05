@@ -256,9 +256,7 @@ import {
   mdiArrowLeft
 } from '@mdi/js'
 import CragSearchForm from '~/components/crags/forms/CragSearchForm'
-import CragApi from '~/services/oblyk-api/CragApi'
 import Crag from '~/models/Crag'
-import CragRouteApi from '~/services/oblyk-api/CragRouteApi'
 import CragRoute from '~/models/CragRoute'
 import AscentCragRouteForm from '~/components/ascentCragRoutes/forms/AscentCragRouteForm'
 import CragRoutes from '~/components/cragRoutes/CragRoutes'
@@ -367,8 +365,8 @@ export default {
 
     getCrag () {
       this.loadingCragFromQuery = true
-      new CragApi(this.$axios, this.$auth)
-        .find(this.cragId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.cragId}`)
         .then((resp) => {
           this.crag = new Crag({ attributes: resp.data })
           setTimeout(() => {
@@ -382,8 +380,8 @@ export default {
 
     getCragRoute (cragRouteId) {
       this.loadingCragRoute = true
-      new CragRouteApi(this.$axios, this.$auth)
-        .find(this.cragId, cragRouteId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.cragId}/crag_routes/${cragRouteId}`)
         .then((resp) => {
           this.cragRoute = new CragRoute({ attributes: resp.data })
           setTimeout(() => {

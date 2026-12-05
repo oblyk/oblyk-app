@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import CurrentUserApi from '@/services/oblyk-api/CurrentUserApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import PageHeader from '~/components/layouts/PageHeader'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
@@ -65,8 +65,10 @@ export default {
 
   methods: {
     getGeoJson () {
-      new CurrentUserApi(this.$axios, this.$auth)
-        .ascendedCragsGeoJson()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/ascended_crags_geo_json', {
+          minimalistic: true
+        })
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           if (resp.data.features.length > 0) {

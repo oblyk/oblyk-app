@@ -56,12 +56,11 @@
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import CragRouteSmallLine from '@/components/cragRoutes/CragRouteSmallLine'
-import LogBookOutdoorApi from '~/services/oblyk-api/LogBookOutdoorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRoute from '@/models/CragRoute'
 import Spinner from '@/components/layouts/Spiner'
 import LoadingMore from '@/components/layouts/LoadingMore'
 import { GradeMixin } from '@/mixins/GradeMixin'
-import UserApi from '~/services/oblyk-api/UserApi'
 
 export default {
   name: 'LogBookList',
@@ -125,19 +124,22 @@ export default {
     ascendedCragRoutes () {
       let promise
       if (this.user) {
-        promise = new UserApi(this.$axios, this.$auth).ascendedCragRoutes(
-          this.user.uuid,
-          this.order,
-          this.filters,
-          this.page
-        )
+        promise = new OblykApi(this.$axios, this.$auth).get(`/users/${this.user.uuid}/ascended_crag_routes`, {
+          roping_filter: this.filters.ropingStatusList,
+          ascent_filter: this.filters.ascentStatusList,
+          climbing_type_filter: this.filters.climbingTypeList,
+          order: this.order,
+          page: this.page
+        })
       } else {
-        promise = new LogBookOutdoorApi(this.$axios, this.$auth)
-          .ascendedCragRoutes(
-            this.order,
-            this.filters,
-            this.page
-          )
+        promise = new OblykApi(this.$axios, this.$auth)
+          .get('/current_users/log_books/outdoors/ascended_crag_routes', {
+            roping_filter: this.filters.ropingStatusList,
+            ascent_filter: this.filters.ascentStatusList,
+            climbing_type_filter: this.filters.climbingTypeList,
+            order: this.order,
+            page: this.page
+          })
       }
       this.moreIsBeingLoaded()
       promise

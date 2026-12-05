@@ -249,7 +249,7 @@
 
 <script>
 import { mdiDotsVertical, mdiDelete, mdiPencil, mdiContentSave } from '@mdi/js'
-import GymSectorApi from '~/services/oblyk-api/GymSectorApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSectorsEditTable',
@@ -318,8 +318,8 @@ export default {
     deleteSector (sectorId) {
       if (confirm(this.$t('common.areYouSurToDelete'))) {
         this.startLoadingStructuresCallback()
-        new GymSectorApi(this.$axios, this.$auth)
-          .delete(this.gymSpace.gym.id, this.gymSpace.id, sectorId)
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${sectorId}`)
           .then(() => {
             this.reloadSpaceCallback()
           })
@@ -346,8 +346,10 @@ export default {
         }
       })
 
-      new GymSectorApi(this.$axios, this.$auth)
-        .bulkUpdate(this.gymSpace.gym.id, this.gymSpace.id, sectors)
+      new OblykApi(this.$axios, this.$auth)
+        .put(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/bulk_update`, {
+          gym_sectors: sectors
+        })
         .finally(() => {
           this.loadingSave = false
         })

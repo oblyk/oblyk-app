@@ -471,7 +471,7 @@ import {
   mdiTarget,
   mdiWindowClose
 } from '@mdi/js'
-import CragApi from '~/services/oblyk-api/CragApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import SearchPlaceInput from '~/components/forms/SearchPlaceInput'
 import { GradeMixin } from '~/mixins/GradeMixin'
 import CragsTable from '~/components/crags/CragsTable'
@@ -694,8 +694,8 @@ export default {
         filterParams.grade.max = this.gradeByValue[this.maxGrade]
       }
 
-      new CragApi(this.$axios, this.$auth)
-        .advancedSearch(filterParams)
+      new OblykApi(this.$axios, this.$auth)
+        .post('/public/crags/advanced_search', filterParams)
         .then((resp) => {
           this.crags = resp.data
         })

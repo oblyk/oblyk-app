@@ -29,7 +29,7 @@ import { mdiTrendingUp } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import GuideBookPaperSmallCard from '~/components/guideBookPapers/GuideBookPaperSmallCard'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GuideBookPapersByPopularity',
@@ -51,8 +51,13 @@ export default {
 
   methods: {
     getGuideBooks () {
-      new GuideBookPaperApi(this.$axios, this.$auth)
-        .all(null, this.page, null, { order: 'popularity' })
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/guide_book_papers', {
+          ids: null,
+          page: this.page,
+          per_page: null,
+          order: 'popularity'
+        })
         .then((resp) => {
           for (const guideBook of resp.data) {
             this.guideBookPapers.push(guideBook)

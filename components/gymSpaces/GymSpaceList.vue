@@ -37,7 +37,7 @@
 </template>
 
 <script>
-import GymSpaceApi from '~/services/oblyk-api/GymSpaceApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSpace from '~/models/GymSpace'
 import Spinner from '~/components/layouts/Spiner.vue'
 import GymSpaceCard from '~/components/gymSpaces/GymSpaceCard.vue'
@@ -70,8 +70,8 @@ export default {
       this.loadingGymSpaces = true
       this.groups = []
       this.ungroupedSpaces = []
-      new GymSpaceApi(this.$axios, this.$auth)
-        .groups(this.gym.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/gym_spaces/groups`)
         .then((resp) => {
           for (const group of resp.data.grouped_spaces) {
             const spaces = []

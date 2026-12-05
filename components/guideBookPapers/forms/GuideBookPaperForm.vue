@@ -69,7 +69,7 @@
 import { mdiCurrencyEur, mdiBookOpenPageVariant } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GuideBookPaperApi from '~/services/oblyk-api/GuideBookPaperApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
 import GuideBookPaper from '@/models/GuideBookPaper'
 import FundingStatusInput from '@/components/forms/FundingStatusInput'
@@ -124,7 +124,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new GuideBookPaperApi(this.$axios, this.$auth).update(this.data) : new GuideBookPaperApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/public/guide_book_papers/${this.data.id}`, {
+          guide_book_paper: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post('/public/guide_book_papers', {
+          guide_book_paper: this.data
+        })
 
       promise
         .then((resp) => {

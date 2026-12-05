@@ -25,10 +25,9 @@
 </template>
 
 <script>
-import ChampionshipApi from '~/services/oblyk-api/ChampionshipApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import Contest from '~/models/Contest'
 import ContestItemList from '~/components/contests/ContestItemList'
-import ChampionshipContestApi from '~/services/oblyk-api/ChampionshipContestApi'
 
 export default {
   name: 'ChampionshipAddContestForm',
@@ -60,8 +59,8 @@ export default {
   methods: {
     getAvailableContests () {
       this.loadingContests = true
-      new ChampionshipApi(this.$axios, this.$auth)
-        .availableContests(this.gym.id, this.championship.id)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.gym.id}/championships/${this.championship.id}/available_contests`)
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
@@ -75,12 +74,12 @@ export default {
 
     addContest (contest) {
       this.loadingContests = true
-      new ChampionshipContestApi(this.$axios, this.$auth)
-        .create(
-          this.championship.gym_id,
-          this.championship.id,
-          contest.id
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .post(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/championship_contests`, {
+          championship: {
+            contest_id: contest.id
+          }
+        })
         .then(() => {
           this.getContests()
         })

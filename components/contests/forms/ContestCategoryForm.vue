@@ -134,7 +134,7 @@
 <script>
 import SubmitForm from '~/components/forms/SubmitForm'
 import { FormHelpers } from '~/mixins/FormHelpers'
-import ContestCategoryApi from '~/services/oblyk-api/ContestCategoryApi'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestCategory from '~/models/ContestCategory'
 import ContestCategoryObligationInput from '~/components/forms/ContestCategoryObligationInput.vue'
 
@@ -211,7 +211,13 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
-      const promise = (this.isEditingForm()) ? new ContestCategoryApi(this.$axios, this.$auth).update(this.data) : new ContestCategoryApi(this.$axios, this.$auth).create(this.data)
+      const promise = (this.isEditingForm())
+        ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_categories/${this.data.id}`, {
+          contest_category: this.data
+        })
+        : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/contests/${this.data.contest_id}/contest_categories`, {
+          contest_category: this.data
+        })
 
       promise
         .then((resp) => {
