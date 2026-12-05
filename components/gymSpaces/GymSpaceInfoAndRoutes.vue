@@ -40,7 +40,7 @@
 
       <!-- Space selector -->
       <gym-space-selector
-        v-if="gym.gym_spaces.length > 1"
+        v-if="gym.gym_spaces.length > 1 || gym.active_spray_walls?.length > 0"
         class="mt-2 px-1"
         :selected-gym-space-id="gymSpace.id"
         :gym="gymSpace.gym"

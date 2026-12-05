@@ -13,6 +13,7 @@
       >
         <!-- All spaces -->
         <nuxt-link
+          v-if="gymSpacesCount > 1"
           :to="`/gyms/${gym.id}/${gym.slug_name}/spaces`"
           class="gym-space-block text-center discrete-link"
           :class="allGym ? 'active' : 'inactive'"
@@ -217,6 +218,12 @@ export default {
 
       mdiMapOutline,
       oblykSprayWall
+    }
+  },
+
+  computed: {
+    gymSpacesCount () {
+      return this.ungroupedSpaces.length + this.groups.reduce((sum, group) => sum + group.gym_spaces.length, 0)
     }
   },
 
