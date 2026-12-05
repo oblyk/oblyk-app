@@ -604,7 +604,8 @@ export default {
       this.selectedHold = null
       this.enableMouseDrag = false
       if (this.addingMode && this.drawingHoldPolygon._latlngs[0]?.length >= 3) {
-        this.saveHold().then(() => {
+        this.saveHold().then((saved) => {
+          if (!saved) { return }
           this.addingMode = true
           this.enableMouseDrag = false
           this.drawingHoldPolygon = this.pictureMap.editTools.startPolygon()
@@ -616,41 +617,42 @@ export default {
     },
 
     saveHold () {
-      return new Promise((resolve, reject) => {
-        const points = []
-        const latlngs = this.drawingHoldPolygon._latlngs[0]
-        for (const latLng of latlngs) {
-          points.push(this.toPoint(latLng))
-        }
-        this.drawingHoldPolygon.disableEdit()
-        this.savingHold = true
-        const data = { spray_wall_hold: { points } }
-        let promise = new OblykApi(this.$axios, this.$auth)
-        promise = this.addingMode
-          ? promise.post(`/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds`, data)
-          : promise.put(`/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds/${this.selectedHold.id}`, data)
+      if ((!this.addingMode && !this.editingMode) || this.drawingHoldPolygon === null || this.savingHold) {
+        return Promise.resolve(false)
+      }
 
-        promise
-          .then((resp) => {
-            if (this.addingMode) {
-              this.drawingHoldPolygon.remove()
-            }
-            this.addingMode = false
-            this.editingMode = false
-            this.savingHold = false
-            this.enableMouseDrag = true
-            this.stopFreezingEditingHold()
-            resolve()
-          })
-          .catch((err) => {
-            this.addingMode = false
-            this.editingMode = false
-            this.savingHold = false
-            this.enableMouseDrag = true
-            this.stopFreezingEditingHold()
-            reject(err)
-          })
-      })
+      const points = []
+      const latlngs = this.drawingHoldPolygon._latlngs[0]
+      for (const latLng of latlngs) {
+        points.push(this.toPoint(latLng))
+      }
+      this.drawingHoldPolygon.disableEdit()
+      this.savingHold = true
+      const data = { spray_wall_hold: { points } }
+      let promise = new OblykApi(this.$axios, this.$auth)
+      promise = this.addingMode
+        ? promise.post(`/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds`, data)
+        : promise.put(`/gyms/${this.sprayWall.gym.id}/spray_walls/${this.sprayWall.id}/spray_wall_holds/${this.selectedHold.id}`, data)
+
+      return promise.then(
+        () => {
+          if (this.addingMode) {
+            this.drawingHoldPolygon.remove()
+          }
+          this.addingMode = false
+          this.editingMode = false
+          this.savingHold = false
+          this.enableMouseDrag = true
+          this.stopFreezingEditingHold()
+          return true
+        },
+        (err) => {
+          this.savingHold = false
+          this.drawingHoldPolygon?.enableEdit()
+          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+          return false
+        }
+      )
     },
 
     applyMapDrag (enabled = this.enableMouseDrag) {
@@ -673,6 +675,9 @@ export default {
         .then(() => {
           this.selectedHold = null
         })
+        .catch((err) => {
+          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+        })
         .finally(() => {
           this.deletingHold = false
         })
@@ -692,6 +697,9 @@ export default {
         )
         .then(() => {
           this.selectedHold = null
+        })
+        .catch((err) => {
+          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
         })
         .finally(() => {
           this.activatingHold = false

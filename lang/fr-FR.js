@@ -2397,7 +2397,10 @@ export default {
       must_have_a_minimum_or_maximum_age_specified: 'doit avoir un age minimum ou maximum de renseigné',
       posting_limit_for_today: "Vous avez atteint votre limite de publication pour aujourd'hui",
       too_long: 'est trop long',
-      bad_answer: 'Mauvaise réponse'
+      bad_answer: 'Mauvaise réponse',
+      must_be_between_3_and_100_points: 'doit avoir entre 3 et 100 points',
+      must_be_larger: 'est trop petit',
+      must_not_have_self_intersecting_contour: 'ne doit pas se croiser'
     }
   },
   models: {
@@ -2560,6 +2563,9 @@ export default {
     },
     sprayWall: {
       sector: 'Secteur'
+    },
+    sprayWallHold: {
+      points: 'Le contour de la prise'
     },
     sprayWallRoute: {
       footRules: 'Règle pour les pieds',

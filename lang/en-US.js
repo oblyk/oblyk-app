@@ -2397,7 +2397,10 @@ export default {
       must_have_a_minimum_or_maximum_age_specified: 'must have a minimum or maximum age specified',
       posting_limit_for_today: 'You have reached your posting limit for today',
       too_long: 'is too long',
-      bad_answer: 'Incorrect answer'
+      bad_answer: 'Incorrect answer',
+      must_be_between_3_and_100_points: 'must have between 3 and 100 points',
+      must_be_larger: 'is too small',
+      must_not_have_self_intersecting_contour: 'must not cross itself'
     }
   },
   models: {
@@ -2560,6 +2563,9 @@ export default {
     },
     sprayWall: {
       sector: 'Sector'
+    },
+    sprayWallHold: {
+      points: 'The hold outline'
     },
     sprayWallRoute: {
       footRules: 'Foot rule',
