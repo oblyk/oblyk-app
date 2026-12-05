@@ -85,7 +85,9 @@ export default {
       received (data) {
         if (data.action === 'destroy') {
           const index = this.sprayWallHolds.findIndex(item => item.id === data.id)
-          this.sprayWallHolds.splice(index, 1)
+          if (index !== -1) {
+            this.sprayWallHolds.splice(index, 1)
+          }
         } else {
           const hold = new Jsona().deserialize(data)
           const index = this.sprayWallHolds.findIndex(item => item.id === hold.id)

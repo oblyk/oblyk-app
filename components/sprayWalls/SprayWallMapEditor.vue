@@ -23,15 +23,15 @@
           :bounds="bounds"
         />
         <editable-polygon
-          v-for="(hold, holdIndex) in sprayWallHolds"
-          :key="`polygon-hold-${holdIndex}`"
+          v-for="hold in sprayWallHolds"
+          :key="`polygon-hold-${hold.id}`"
           :ref="`polygon-hold-${hold.id}`"
           :fill-opacity="0.2"
           :fill-color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           class-name="spray-wall-hold-polygon"
           :color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           :weight="3"
-          :lat-lngs="pointsToLatLngs(hold.points)"
+          :lat-lngs="hold.id === editingHoldId ? editingLatLngs : pointsToLatLngs(hold.points)"
           @click="selectHold(hold)"
         />
       </editable-map>
@@ -352,6 +352,8 @@ export default {
       editingMode: false,
       savingHold: false,
       selectedHold: null,
+      editingHoldId: null,
+      editingLatLngs: null,
       deletingHold: false,
       activatingHold: false,
       runningPipeline: false,
@@ -410,6 +412,17 @@ export default {
   watch: {
     enableMouseDrag (enabled) {
       this.applyMapDrag(enabled)
+    },
+
+    sprayWallHolds () {
+      if (this.selectedHold === null) { return }
+
+      const hold = this.sprayWallHolds.find(item => item.id === this.selectedHold.id)
+      if (!hold) {
+        this.escape()
+      } else if (hold !== this.selectedHold) {
+        this.selectedHold = hold
+      }
     }
   },
 
@@ -478,6 +491,7 @@ export default {
         }
         this.drawingHoldPolygon = null
       }
+      this.stopFreezingEditingHold()
       this.selectedHold = null
       this.addingMode = false
       this.editingMode = false
@@ -555,6 +569,7 @@ export default {
       const polygonHold = this.$refs[`polygon-hold-${this.selectedHold.id}`]
       if (polygonHold) {
         this.drawingHoldPolygon = polygonHold[0].mapObject
+        this.freezeEditingHold(this.selectedHold)
         setTimeout(() => {
           this.drawingHoldPolygon.enableEdit()
         }, 150)
@@ -571,6 +586,17 @@ export default {
       if (this.drawingHoldPolygon !== null) {
         this.drawingHoldPolygon.disableEdit()
       }
+      this.stopFreezingEditingHold()
+    },
+
+    freezeEditingHold (hold) {
+      this.editingHoldId = hold.id
+      this.editingLatLngs = Object.freeze(this.pointsToLatLngs(hold.points))
+    },
+
+    stopFreezingEditingHold () {
+      this.editingHoldId = null
+      this.editingLatLngs = null
     },
 
     addHold () {
@@ -613,6 +639,7 @@ export default {
             this.editingMode = false
             this.savingHold = false
             this.enableMouseDrag = true
+            this.stopFreezingEditingHold()
             resolve()
           })
           .catch((err) => {
@@ -620,6 +647,7 @@ export default {
             this.editingMode = false
             this.savingHold = false
             this.enableMouseDrag = true
+            this.stopFreezingEditingHold()
             reject(err)
           })
       })
