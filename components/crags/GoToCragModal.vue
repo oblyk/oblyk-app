@@ -379,7 +379,7 @@ export default {
 
     getVeloGrimpeLink () {
       this.loadingVeloGrimpeLink = true
-      new OblykApi(this.$auth, this.$axios)
+      new OblykApi(this.$axios, this.$auth)
         .get('/velo_grimpes/oblyk_get_id', { crag_id: this.crag.id })
         .then((resp) => {
           this.veloGrimpeLinks = resp.data
