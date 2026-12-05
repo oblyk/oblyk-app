@@ -51,19 +51,46 @@
           pointer-events="none"
         />
 
-        <!-- contour des prises sélectionnées -->
         <path
           v-for="(hold, routeHoldIndex) in routeHolds"
           :key="`selected-hold-index-${routeHoldIndex}`"
           :d="holdPath(hold)"
-          :stroke="holdColor(hold.hold_type)"
+          :stroke="holdColor(hold.hold_usage)"
           :class="selectedHold?.id === hold.id ? 'selected-hold' : 'unselected-hold'"
           :stroke-width="strokeWidth * (selectedHold?.id === hold.id ? 6 : 4)"
           stroke-linecap="round"
           pointer-events="none"
         />
 
-        <!-- zones cliquables : TOUTES les prises, invisibles -->
+        <g
+          class="hold-markers"
+          fill="none"
+          stroke-linecap="round"
+          pointer-events="none"
+        >
+          <line
+            v-for="tape in holdMarkerShapes.tapes"
+            :key="tape.key"
+            :x1="tape.x1"
+            :y1="tape.y1"
+            :x2="tape.x2"
+            :y2="tape.y2"
+            :stroke="tape.color"
+            :stroke-width="tape.strokeWidth"
+          />
+          <rect
+            v-for="frame in holdMarkerShapes.frames"
+            :key="frame.key"
+            :x="frame.x"
+            :y="frame.y"
+            :width="frame.width"
+            :height="frame.height"
+            stroke-linejoin="round"
+            :stroke="frame.color"
+            :stroke-width="frame.strokeWidth"
+          />
+        </g>
+
         <path
           v-for="(hold, holdIndex) in sprayWallHolds"
           :key="`all-hold-index-${holdIndex}`"
@@ -128,24 +155,11 @@
         v-if="selectedHold"
         class="bottom-toolbar d-flex"
       >
+        <!-- HAND / HAND_OR_FOOT / FOOT -->
         <div
-          class="hold-type-btn --start-hold"
-          :class="selectedHold.hold_type === 'start' ? '--selected-hold-type' : ''"
-          @click.stop="pushHoldTo('start')"
-        >
-          <v-btn icon>
-            <v-icon>
-              {{ oblykStartHold }}
-            </v-icon>
-          </v-btn>
-          <div class="button-label">
-            {{ $t('models.sprayWallRouteHolds.names.start') }}
-          </div>
-        </div>
-        <div
-          class="hold-type-btn --middle-hold"
-          :class="selectedHold.hold_type === 'middle' ? '--selected-hold-type' : ''"
-          @click.stop="pushHoldTo('middle')"
+          class="hold-type-btn --hand-hold"
+          :class="selectedHold.hold_usage === 'hand' ? '--selected-hold-type' : ''"
+          @click.stop="setSelectedHoldUsage('hand')"
         >
           <v-btn icon>
             <v-icon>
@@ -157,9 +171,23 @@
           </div>
         </div>
         <div
+          class="hold-type-btn --middle-hold"
+          :class="selectedHold.hold_usage === 'hand_or_foot' ? '--selected-hold-type' : ''"
+          @click.stop="setSelectedHoldUsage('hand_or_foot')"
+        >
+          <v-btn icon>
+            <v-icon>
+              {{ oblykHandOrFoot }}
+            </v-icon>
+          </v-btn>
+          <div class="button-label">
+            {{ $t('models.sprayWallRouteHolds.names.hand_or_foot') }}
+          </div>
+        </div>
+        <div
           class="hold-type-btn --foot-hold"
-          :class="selectedHold.hold_type === 'foot' ? '--selected-hold-type' : ''"
-          @click.stop="pushHoldTo('foot')"
+          :class="selectedHold.hold_usage === 'foot' ? '--selected-hold-type' : ''"
+          @click.stop="setSelectedHoldUsage('foot')"
         >
           <v-btn icon>
             <v-icon>
@@ -170,14 +198,32 @@
             {{ $t('models.sprayWallRouteHolds.names.feet') }}
           </div>
         </div>
+
+        <div class="toolbar-separator" />
+
+        <!-- START / TOP -->
         <div
-          class="hold-type-btn --top-hold"
-          :class="selectedHold.hold_type === 'top' ? '--selected-hold-type' : ''"
-          @click.stop="pushHoldTo('top')"
+          class="hold-type-btn --start-and-top-hold"
+          :class="selectedHold.hold_type === 'start' ? '--selected-hold-type' : ''"
+          @click.stop="setSelectedHoldType('start')"
         >
           <v-btn icon>
             <v-icon>
-              {{ mdiFlagCheckered }}
+              {{ oblykStartHold }}
+            </v-icon>
+          </v-btn>
+          <div class="button-label">
+            {{ $t('models.sprayWallRouteHolds.names.start') }}
+          </div>
+        </div>
+        <div
+          class="hold-type-btn --start-and-top-hold mr-2"
+          :class="selectedHold.hold_type === 'top' ? '--selected-hold-type' : ''"
+          @click.stop="setSelectedHoldType('top')"
+        >
+          <v-btn icon>
+            <v-icon>
+              {{ oblykTopHold }}
             </v-icon>
           </v-btn>
           <div class="button-label">
@@ -218,11 +264,10 @@ import {
   mdiClose,
   mdiHandFrontRight,
   mdiFootPrint,
-  mdiFlagCheckered,
   mdiArrowLeft,
   mdiContentSave
 } from '@mdi/js'
-import { oblykStartHold } from '~/assets/oblyk-icons'
+import { oblykStartHold, oblykHandOrFoot, oblykTopHold } from '~/assets/oblyk-icons'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { SprayWallPanzoomMixin } from '~/mixins/SprayWallPanzoomMixin'
 import SprayWallRouteEditorDialog from '~/components/sprayWallRoutes/SprayWallRouteEditorDialog'
@@ -264,9 +309,10 @@ export default {
       mdiHandFrontRight,
       mdiFootPrint,
       oblykStartHold,
-      mdiFlagCheckered,
       mdiArrowLeft,
-      mdiContentSave
+      mdiContentSave,
+      oblykHandOrFoot,
+      oblykTopHold
     }
   },
 
@@ -300,22 +346,28 @@ export default {
     setSprayWallRouteHolds () {
       if (this.sprayWallRoute === null) { return }
 
-      for (const routeHold of this.sprayWallRoute.spray_wall_route_holds || []) {
-        const index = this.sprayWallHolds.findIndex(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
-        const hold = this.sprayWallHolds[index]
-        hold.hold_type = routeHold.hold_type
-        this.routeHolds.push(hold)
-      }
+      this.pushRouteHoldsFrom(this.sprayWallRoute)
     },
 
     setSprayWallRouteFormParent () {
       if (this.sprayWallRouteParent === null) { return }
 
-      for (const routeHold of this.sprayWallRouteParent.spray_wall_route_holds || []) {
-        const index = this.sprayWallHolds.findIndex(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
-        const hold = this.sprayWallHolds[index]
-        hold.hold_type = routeHold.hold_type
-        this.routeHolds.push(hold)
+      this.pushRouteHoldsFrom(this.sprayWallRouteParent)
+    },
+
+    pushRouteHoldsFrom (sprayWallRoute) {
+      for (const routeHold of sprayWallRoute.spray_wall_route_holds || []) {
+        const hold = this.sprayWallHolds.find(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
+        if (!hold) { continue }
+        this.routeHolds.push(this.buildRouteHold(hold, routeHold))
+      }
+    },
+
+    buildRouteHold (hold, { hold_type: holdType, hold_usage: holdUsage }) {
+      return {
+        ...hold,
+        hold_type: holdType || 'middle',
+        hold_usage: holdUsage || 'hand_or_foot'
       }
     },
 
@@ -325,26 +377,22 @@ export default {
         return
       }
 
-      const index = this.routeHolds.findIndex(item => item.id === hold.id)
-      if (index === -1) {
-        if (this.routeHolds.length === 0) {
-          hold.hold_type = 'start'
-        } else {
-          hold.hold_type ||= 'middle'
-        }
-        this.routeHolds.push(hold)
+      let routeHold = this.routeHolds.find(item => item.id === hold.id)
+      if (!routeHold) {
+        routeHold = this.buildRouteHold(hold, { hold_type: this.routeHolds.length === 0 ? 'start' : 'middle' })
+        this.routeHolds.push(routeHold)
       }
-      this.selectedHold = hold
+      this.selectedHold = routeHold
       this.setRegistrable()
     },
 
-    pushHoldTo (type) {
-      const mutationHold = { ...this.selectedHold }
-      mutationHold.hold_type = type
-      this.deleteHold()
-      this.addHold(mutationHold)
-      this.selectedHold = null
+    setSelectedHoldType (type) {
+      this.selectedHold.hold_type = this.selectedHold.hold_type === type ? 'middle' : type
       this.setRegistrable()
+    },
+
+    setSelectedHoldUsage (usage) {
+      this.selectedHold.hold_usage = usage
     },
 
     deleteHold () {
@@ -419,6 +467,11 @@ export default {
     transform: translateX(-50%);
     background-color: rgba(0, 0, 0, 0.3);
     border-radius: 6px;
+    .toolbar-separator {
+      width: 1px;
+      margin: 6px 4px;
+      background-color: rgba(255, 255, 255, 0.5);
+    }
     .hold-type-btn {
       border-style: solid;
       border-width: 2px;
@@ -427,10 +480,10 @@ export default {
       border-color: rgba(255, 255, 255, 0);
       width: 50px;
       text-align: center;
-      &.--start-hold {
+      &.--hand-hold {
         &:hover {
-          border-color: rgb(255, 255, 0, 1);
-          background-color: rgba(255, 255, 0, 0.2);
+          border-color: rgba(130, 177, 255, 1);
+          background-color: rgba(130, 177, 255, 0.2);
         }
       }
       &.--middle-hold {
@@ -445,16 +498,16 @@ export default {
           background-color: rgba(0, 230, 118, 0.2);
         }
       }
-      &.--top-hold {
+      &.--start-and-top-hold {
         &:hover {
           border-color: rgba(255, 23, 68, 1);
           background-color: rgba(255, 23, 68, 0.2);
         }
       }
       &.--selected-hold-type {
-        &.--start-hold {
-          border-color: rgba(255, 255, 0, 1);
-          background-color: rgba(255, 255, 0, 0.2);
+        &.--hand-hold {
+          border-color: rgba(130, 177, 255, 1);
+          background-color: rgba(130, 177, 255, 0.2);
         }
         &.--middle-hold {
           border-color: rgba(255, 255, 255, 1);
@@ -464,7 +517,7 @@ export default {
           border-color: rgba(0, 230, 118, 1);
           background-color: rgba(0, 230, 118, 0.2);
         }
-        &.--top-hold {
+        &.--start-and-top-hold {
           border-color: rgba(255, 23, 68, 1);
           background-color: rgba(255, 23, 68, 0.2);
         }

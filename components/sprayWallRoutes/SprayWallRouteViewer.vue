@@ -59,13 +59,42 @@
           :key="`selected-hold-index-${routeHoldIndex}`"
           :data-hold-id="hold.id"
           :d="holdPath(hold)"
-          :stroke="holdColor(hold.hold_type)"
+          :stroke="holdColor(hold.hold_usage)"
           :class="selectedHold?.id === hold.id ? 'selected-hold' : 'unselected-hold'"
           :stroke-width="strokeWidth * (selectedHold?.id === hold.id ? 6 : 4)"
           stroke-linecap="round"
           :pathLength="dashPathLengths[hold.id]"
           pointer-events="none"
         />
+
+        <g
+          class="hold-markers"
+          fill="none"
+          stroke-linecap="round"
+          pointer-events="none"
+        >
+          <line
+            v-for="tape in holdMarkerShapes.tapes"
+            :key="tape.key"
+            :x1="tape.x1"
+            :y1="tape.y1"
+            :x2="tape.x2"
+            :y2="tape.y2"
+            :stroke="tape.color"
+            :stroke-width="tape.strokeWidth"
+          />
+          <rect
+            v-for="frame in holdMarkerShapes.frames"
+            :key="frame.key"
+            :x="frame.x"
+            :y="frame.y"
+            :width="frame.width"
+            :height="frame.height"
+            stroke-linejoin="round"
+            :stroke="frame.color"
+            :stroke-width="frame.strokeWidth"
+          />
+        </g>
 
         <!-- zones cliquables : TOUTES les prises, invisibles -->
         <path
@@ -141,6 +170,12 @@ export default {
     }
   },
 
+  computed: {
+    markedHolds () {
+      return this.routeHolds.filter(hold => hold !== this.selectedHold)
+    }
+  },
+
   watch: {
     sprayWallRoute () {
       this.setSprayWallRouteHolds()
@@ -169,8 +204,6 @@ export default {
       this.routeHolds = []
     },
 
-    // Arrondit la longueur de chaque contour au multiple de la période du motif
-    // (stroke-dasharray: 15 35 => 50) pour que l'animation boucle sans couture
     setDashPathLengths () {
       const period = 50
       const lengths = {}
@@ -186,10 +219,13 @@ export default {
       this.routeHolds = []
 
       for (const routeHold of this.sprayWallRoute.spray_wall_route_holds || []) {
-        const index = this.sprayWallHolds.findIndex(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
-        const hold = this.sprayWallHolds[index]
-        hold.hold_type = routeHold.hold_type
-        this.routeHolds.push(hold)
+        const hold = this.sprayWallHolds.find(item => parseInt(item.id) === parseInt(routeHold.spray_wall_hold.id))
+        if (!hold) { continue }
+        this.routeHolds.push({
+          ...hold,
+          hold_type: routeHold.hold_type || 'middle',
+          hold_usage: routeHold.hold_usage || 'hand_or_foot'
+        })
       }
       if (this.selectedHold) { this.routeHolds.push(this.selectedHold) }
     },

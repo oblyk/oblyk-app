@@ -162,17 +162,31 @@
         >
           <!-- Foot rules -->
           <v-col
-            v-if="sprayWallRoute.foot_authorization"
+            v-if="sprayWallRoute.authorize_little_foot_holds || sprayWallRoute.authorize_volume_foot_holds"
             cols="12"
-            md="6"
             class="my-1"
           >
             <description-line
               :icon="mdiFootPrint"
-              :item-title="$t('models.sprayWallRoute.foot_authorization')"
-              :item-value="$t(`models.footAuthorizations.${sprayWallRoute.foot_authorization}`)"
-              class="rounded-sm py-1"
-            />
+              :item-title="$t('models.sprayWallRoute.footRules')"
+            >
+              <template #content>
+                <div>
+                  <p v-if="sprayWallRoute.authorize_little_foot_holds" class="mb-0">
+                    <v-icon left color="green">
+                      {{ mdiCheck }}
+                    </v-icon>
+                    {{ $t('models.sprayWallRoute.authorize_little_foot_holds') }}
+                  </p>
+                  <p v-if="sprayWallRoute.authorize_volume_foot_holds" class="mb-0">
+                    <v-icon left color="green">
+                      {{ mdiCheck }}
+                    </v-icon>
+                    {{ $t('models.sprayWallRoute.authorize_volume_foot_holds') }}
+                  </p>
+                </div>
+              </template>
+            </description-line>
           </v-col>
 
           <v-col
@@ -380,6 +394,7 @@ import {
   mdiGauge,
   mdiFootPrint,
   mdiCancel,
+  mdiCheck,
   mdiArrowRightTopBold
 } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -456,6 +471,7 @@ export default {
 
       mdiHeart,
       mdiCheckAll,
+      mdiCheck,
       mdiCalendar,
       mdiChiliMild,
       mdiPound,

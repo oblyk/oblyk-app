@@ -2562,7 +2562,9 @@ export default {
       sector: 'Secteur'
     },
     sprayWallRoute: {
-      foot_authorization: 'Règle spécifique pour les pieds'
+      footRules: 'Règle pour les pieds',
+      authorize_little_foot_holds: 'Petites prises autorisées en pied',
+      authorize_volume_foot_holds: 'Volumes authorisés en pied'
     },
     ascentSprayWallRoute: {
       ascent_status: "Statut de l'ascension",
@@ -3055,7 +3057,8 @@ export default {
     },
     sprayWallRoutes: {
       name: 'Nom de mon bloc',
-      foot_authorization: 'Règle particulière pour les pieds ?',
+      authorize_little_foot_holds: 'Autoriser les petites prises en pied',
+      authorize_volume_foot_holds: 'Autoriser les volumes en pied',
       commentaire: 'Remarques',
       boulderContents: 'Mon bloc a %{count} prises, dont :',
       clickOnHoldsForAdd: 'Cliquez sur les prises pour les ajouter à votre bloc',
@@ -3063,7 +3066,8 @@ export default {
       typeCounts: {
         holds: 'Une prise | %{count} prises',
         strats: 'Un départ | %{count} départs',
-        middles: 'Une main | %{count} mains',
+        hands: 'Une main | %{count} mains',
+        handOrFoots: 'Une main / pied | %{count} mains / pieds',
         foot: 'Un pied | %{count} pieds',
         tops: 'Un top | %{count} tops'
       }
@@ -3073,6 +3077,7 @@ export default {
         start: 'Départ',
         hand: 'Main',
         feet: 'Pied',
+        hand_or_foot: 'Main / pied',
         top: 'Top'
       }
     },
@@ -3151,12 +3156,6 @@ export default {
       u17: 'U17',
       u18: 'U18',
       u19: 'U19'
-    },
-    footAuthorizations: {
-      foot_imposed: 'Pieds imposés (les mains ne sont pas des pieds)',
-      no_foot: 'No foot',
-      free_cachou: 'Petites prises autorisés (les cachous)',
-      free_foot: 'Pied libre'
     },
     word: {
       name: 'Mot',

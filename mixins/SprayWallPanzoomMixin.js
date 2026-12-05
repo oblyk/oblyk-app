@@ -1,4 +1,11 @@
 import * as panzoom from 'panzoom'
+import { computeHoldMarkers } from '~/mixins/SprayWallHoldMarkersHelpers'
+
+const MARKER_WIDTH = 6
+const TAPE_LENGTH = 24
+const TAPE_GAP = 2 + MARKER_WIDTH / 2
+const FRAME_MARGIN = 10
+const MARKER_COLOR = '#FF1744'
 
 export const SprayWallPanzoomMixin = {
   data () {
@@ -23,6 +30,47 @@ export const SprayWallPanzoomMixin = {
 
     strokeWidth () {
       return 1 / (this.px * this.scale)
+    },
+
+    markedHolds () {
+      return this.routeHolds || []
+    },
+
+    holdMarkerShapes () {
+      const holds = this.markedHolds
+      const markers = computeHoldMarkers(holds, {
+        width: this.W,
+        height: this.H,
+        tapeLength: TAPE_LENGTH * this.strokeWidth,
+        tapeGap: TAPE_GAP * this.strokeWidth,
+        frameMargin: FRAME_MARGIN * this.strokeWidth
+      })
+      const tapes = []
+      const frames = []
+      for (const hold of holds) {
+        const marker = markers[hold.id]
+        if (!marker) { continue }
+        for (const [tapeIndex, [start, end]] of (marker.tapes || []).entries()) {
+          tapes.push({
+            key: `tape-${hold.id}-${tapeIndex}`,
+            x1: start[0],
+            y1: start[1],
+            x2: end[0],
+            y2: end[1],
+            color: MARKER_COLOR,
+            strokeWidth: MARKER_WIDTH * this.strokeWidth
+          })
+        }
+        if (marker.frame) {
+          frames.push({
+            key: `frame-${hold.id}`,
+            ...marker.frame,
+            color: MARKER_COLOR,
+            strokeWidth: MARKER_WIDTH * this.strokeWidth
+          })
+        }
+      }
+      return { tapes, frames }
     }
   },
 
@@ -135,15 +183,13 @@ export const SprayWallPanzoomMixin = {
       return Math.hypot(e.clientX - g.x, e.clientY - g.y) < 6
     },
 
-    holdColor (type) {
-      if (type === 'start') {
-        return '#FFFF00'
-      } else if (type === 'foot') {
+    holdColor (usage) {
+      if (usage === 'hand') {
+        return '#00E5FF'
+      } else if (usage === 'foot') {
         return '#00E676'
-      } else if (type === 'top') {
-        return '#FF1744'
       } else {
-        return 'white'
+        return '#FFFFFF'
       }
     },
 

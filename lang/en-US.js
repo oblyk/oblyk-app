@@ -2562,7 +2562,9 @@ export default {
       sector: 'Sector'
     },
     sprayWallRoute: {
-      foot_authorization: 'Specific rule for feet'
+      footRules: 'Foot rule',
+      authorize_little_foot_holds: 'Small foot holds permitted',
+      authorize_volume_foot_holds: 'Volumes foot permitted'
     },
     ascentSprayWallRoute: {
       ascent_status: 'Ascent status',
@@ -3055,7 +3057,8 @@ export default {
     },
     sprayWallRoutes: {
       name: 'Name of my boulder',
-      foot_authorization: 'Special rule for feet ?',
+      authorize_little_foot_holds: 'Allow small foot holds',
+      authorize_volume_foot_holds: 'Allow volume foot holds',
       commentaire: 'Comments',
       boulderContents: 'My boulder has %{count} holds, including:',
       clickOnHoldsForAdd: 'Click on the holds to add them to your boulder',
@@ -3063,8 +3066,9 @@ export default {
       typeCounts: {
         holds: 'One hold | %{count} holds',
         strats: 'One start | %{count} starts',
-        middles: 'One hand | %{count} hands',
-        foot: 'One feet | %{count} foot',
+        hands: 'One hand | %{count} hands',
+        handOrFoots: 'One hand / foot | %{count} hands / feet',
+        foot: 'One foot | %{count} feet',
         tops: 'One top | %{count} tops'
       }
     },
@@ -3073,6 +3077,7 @@ export default {
         start: 'Start',
         hand: 'Hand',
         feet: 'Feet',
+        hand_or_foot: 'Hand / foot',
         top: 'Top'
       }
     },
@@ -3151,12 +3156,6 @@ export default {
       u17: 'U17',
       u18: 'U18',
       u19: 'U19'
-    },
-    footAuthorizations: {
-      foot_imposed: 'Prescribed feet (hands are not feet)',
-      no_foot: 'No foot',
-      free_cachou: 'Small catches permitted (cachous)',
-      free_foot: 'Free-standing'
     },
     word: {
       name: 'Word',

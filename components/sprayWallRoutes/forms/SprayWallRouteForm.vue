@@ -7,17 +7,47 @@
       {{ $t('models.sprayWallRoutes.boulderContents', { count: sprayWallRouteHolds.length }) }}
     </p>
     <div class="mb-6">
-      <v-chip style="border-style: solid; border-width: 2px; border-color: #FFFF00">
-        {{ $tc('models.sprayWallRoutes.typeCounts.strats', holdTypesCount.start, { count:holdTypesCount.start }) }}
+      <!-- START AND TOP -->
+      <v-chip outlined class="mb-1">
+        <v-icon left small>
+          {{ oblykStartHold }}
+        </v-icon>
+        {{ $tc('models.sprayWallRoutes.typeCounts.strats', holdCounts.start, { count: holdCounts.start }) }}
       </v-chip>
-      <v-chip style="border-style: solid; border-width: 2px; border-color: rgb(255, 255, 255)">
-        {{ $tc('models.sprayWallRoutes.typeCounts.middles', holdTypesCount.middle, { count:holdTypesCount.middle }) }}
+      <v-chip outlined class="mb-1">
+        <v-icon left small>
+          {{ oblykTopHold }}
+        </v-icon>
+        {{ $tc('models.sprayWallRoutes.typeCounts.tops', holdCounts.top, { count: holdCounts.top }) }}
       </v-chip>
-      <v-chip style="border-style: solid; border-width: 2px; border-color: #00E676">
-        {{ $tc('models.sprayWallRoutes.typeCounts.foot', holdTypesCount.foot, { count:holdTypesCount.foot }) }}
+      <br>
+      <!-- USAGE (HAND, HAND OR FOOT, FOOT) -->
+      <v-chip
+        class="mb-1"
+        :style="usageChipStyle('hand')"
+      >
+        <v-icon left small>
+          {{ mdiHandFrontRight }}
+        </v-icon>
+        {{ $tc('models.sprayWallRoutes.typeCounts.hands', holdCounts.hand, { count: holdCounts.hand }) }}
       </v-chip>
-      <v-chip style="border-style: solid; border-width: 2px; border-color: #FF1744">
-        {{ $tc('models.sprayWallRoutes.typeCounts.tops', holdTypesCount.top, { count:holdTypesCount.top }) }}
+      <v-chip
+        class="mb-1"
+        :style="usageChipStyle('hand_or_foot')"
+      >
+        <v-icon left small>
+          {{ oblykHandOrFoot }}
+        </v-icon>
+        {{ $tc('models.sprayWallRoutes.typeCounts.handOrFoots', holdCounts.hand_or_foot, { count: holdCounts.hand_or_foot }) }}
+      </v-chip>
+      <v-chip
+        class="mb-1"
+        :style="usageChipStyle('foot')"
+      >
+        <v-icon left small>
+          {{ mdiFootPrint }}
+        </v-icon>
+        {{ $tc('models.sprayWallRoutes.typeCounts.foot', holdCounts.foot, { count: holdCounts.foot }) }}
       </v-chip>
     </div>
     <v-text-field
@@ -47,20 +77,21 @@
       :required="gymLevels['spray_wall'].grade_system !== null"
       :label="$t('models.gymRoute.grade')"
     />
-    <v-select
-      v-model="data.foot_authorization"
-      outlined
-      :prepend-icon="mdiFootPrint"
-      :label="$t('models.sprayWallRoutes.foot_authorization')"
-      :items="footAuthorizations"
-      clearable
-      item-text="text"
-      item-value="value"
-    />
     <indoor-climbing-styles-input
       v-model="data.styles"
       climbing-type="spray_wall"
       :gym="gym"
+    />
+    <v-checkbox
+      v-model="data.authorize_little_foot_holds"
+      class="mt-0"
+      :label="$t('models.sprayWallRoutes.authorize_little_foot_holds')"
+      hide-details
+    />
+    <v-checkbox
+      v-model="data.authorize_volume_foot_holds"
+      :label="$t('models.sprayWallRoutes.authorize_volume_foot_holds')"
+      class="mb-4"
     />
     <v-textarea
       v-model="data.comment"
@@ -72,7 +103,8 @@
 </template>
 
 <script>
-import { mdiFootPrint, mdiAlphabetLatin, mdiExponent } from '@mdi/js'
+import { mdiFootPrint, mdiAlphabetLatin, mdiExponent, mdiHandFrontRight } from '@mdi/js'
+import { oblykStartHold, oblykHandOrFoot, oblykTopHold } from '~/assets/oblyk-icons'
 import { FormHelpers } from '~/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorClimbingStylesInput from '~/components/forms/IndoorClimbingStyleInput'
@@ -128,42 +160,41 @@ export default {
         level_index: this.sprayWallRoute?.level_index || this.sprayWallRouteParent?.level_index,
         sub_level: this.sprayWallRoute?.sub_level || this.sprayWallRouteParent?.sub_level,
         grade_text: this.sprayWallRoute?.grade_text || this.sprayWallRouteParent?.grade_text,
-        foot_authorization: this.sprayWallRoute?.foot_authorization || this.sprayWallRouteParent?.foot_authorization,
+        authorize_little_foot_holds: this.sprayWallRoute?.authorize_little_foot_holds ?? this.sprayWallRouteParent?.authorize_little_foot_holds ?? false,
+        authorize_volume_foot_holds: this.sprayWallRoute?.authorize_volume_foot_holds ?? this.sprayWallRouteParent?.authorize_volume_foot_holds ?? false,
         styles: this.sprayWallRoute?.styles || this.sprayWallRouteParent?.styles || [],
         spray_wall_route_holds_attributes: this.sprayWallRouteHolds.map((hold) => {
           return {
             spray_wall_hold_id: hold.id,
             hold_type: hold.hold_type,
+            hold_usage: hold.hold_usage,
             number: hold.number
           }
         })
       },
-      footAuthorizations: [
-        { text: this.$t('models.footAuthorizations.foot_imposed'), value: 'foot_imposed' },
-        { text: this.$t('models.footAuthorizations.no_foot'), value: 'no_foot' },
-        { text: this.$t('models.footAuthorizations.free_cachou'), value: 'free_cachou' },
-        { text: this.$t('models.footAuthorizations.free_foot'), value: 'free_foot' }
-      ],
 
       mdiFootPrint,
+      oblykTopHold,
+      mdiHandFrontRight,
+      oblykStartHold,
+      oblykHandOrFoot,
       mdiAlphabetLatin,
       mdiExponent
     }
   },
 
   computed: {
-    holdTypesCount () {
+    holdCounts () {
       const counts = {
         start: 0,
-        middle: 0,
-        foot: 0,
-        top: 0
+        top: 0,
+        hand: 0,
+        hand_or_foot: 0,
+        foot: 0
       }
       for (const hold of this.sprayWallRouteHolds) {
-        if (hold.hold_type === 'start') { counts.start += 1 }
-        if (hold.hold_type === 'middle' || hold.hold_type === undefined) { counts.middle += 1 }
-        if (hold.hold_type === 'foot') { counts.foot += 1 }
-        if (hold.hold_type === 'top') { counts.top += 1 }
+        if (hold.hold_type in counts) { counts[hold.hold_type] += 1 }
+        counts[hold.hold_usage || 'hand_or_foot'] += 1
       }
       return counts
     }
@@ -176,6 +207,7 @@ export default {
           return {
             spray_wall_hold_id: hold.id,
             hold_type: hold.hold_type,
+            hold_usage: hold.hold_usage,
             number: hold.number
           }
         })
@@ -189,6 +221,15 @@ export default {
   },
 
   methods: {
+    usageChipStyle (usage) {
+      const colors = {
+        hand: '#82B1FF',
+        hand_or_foot: this.$vuetify.theme.dark ? '#FFFFFF' : 'rgb(50, 50, 50)',
+        foot: '#00E676'
+      }
+      return { borderStyle: 'solid', borderWidth: '2px', borderColor: colors[usage] }
+    },
+
     submit () {
       this.savingRoute = true
       this.savingCallback(true)
