@@ -1,9 +1,29 @@
 <template>
   <div class="gym-spaces-selector">
-    <div v-if="loadingGymSpaces">
-      <v-skeleton-loader class="d-inline-block" type="avatar" />
-      <v-skeleton-loader class="d-inline-block" type="avatar" />
-      <v-skeleton-loader class="d-inline-block" type="avatar" />
+    <div
+      v-if="loadingGymSpaces"
+      class="text-no-wrap overflow-hidden"
+    >
+      <div
+        v-for="skeletonIndex in 3"
+        :key="`gym-space-skeleton-${skeletonIndex}`"
+        class="gym-space-block text-center inactive"
+      >
+        <v-avatar
+          size="70"
+          class="gym-space-avatar gym-space-skeleton-avatar"
+        >
+          <v-skeleton-loader type="avatar" />
+        </v-avatar>
+        <p class="text-center mb-0">
+          <small>&nbsp;</small>
+          <v-skeleton-loader
+            type="text"
+            width="50"
+            class="d-inline-block gym-space-skeleton-label"
+          />
+        </p>
+      </div>
     </div>
     <div v-if="!loadingGymSpaces && (groups.length > 0 || ungroupedSpaces.length > 0)">
       <div
@@ -326,6 +346,16 @@ export default {
     border-style: solid;
     border-width: 4px;
     transition: background-color 0.3s, border-color 0.3s;
+  }
+  .gym-space-skeleton-avatar::v-deep .v-skeleton-loader__avatar {
+    height: 62px;
+    width: 62px;
+  }
+  .gym-space-skeleton-label {
+    vertical-align: middle;
+    &::v-deep .v-skeleton-loader__text {
+      margin-bottom: 0;
+    }
   }
 }
 .theme--light {
