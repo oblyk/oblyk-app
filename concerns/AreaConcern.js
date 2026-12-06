@@ -1,5 +1,6 @@
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const AreaConcern = {
   mixins: [ImageVariantHelpers],
@@ -21,23 +22,23 @@ export const AreaConcern = {
       if (this.area && this.area.photo.attachments.picture.attached) {
         return this.imageVariant(this.area.photo.attachments.picture, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     areaMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.area?.app_path}`
+      return `${AppEnv.appUrl}${this.area?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name}, Groupe de sites d'escalade",
-        metaDescription: "Voir le résumé du groupe de sites d'escalade de %{name}, quels spots de grimpe il présente ou encore quelle variété de cotations on y trouve"
+        metaTitle: "{name}, Groupe de sites d'escalade",
+        metaDescription: "Voir le résumé du groupe de sites d'escalade de {name}, quels spots de grimpe il présente ou encore quelle variété de cotations on y trouve"
       },
       en: {
-        metaTitle: '%{name}, climbing crags group',
-        metaDescription: 'See the summary of the group of climbing sites of %{name}, what kind of climbing spots it offers or what variety of grades can be found there'
+        metaTitle: '{name}, climbing crags group',
+        metaDescription: 'See the summary of the group of climbing sites of {name}, what kind of climbing spots it offers or what variety of grades can be found there'
       }
     }
   },

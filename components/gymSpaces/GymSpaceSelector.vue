@@ -293,7 +293,7 @@ export default {
             }, 100)
           }
         }).catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSpace')
+          this.$bus.emit('alertFromApiError', err, 'gymSpace')
         }).finally(() => {
           this.loadingGymSpaces = false
         })

@@ -95,13 +95,13 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('updateAreaBannerSrc', (picture) => {
+    this.$bus.on('updateAreaBannerSrc', (picture) => {
       this.picture = picture
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('updateAreaBannerSrc')
+    this.$bus.off('updateAreaBannerSrc')
   }
 }
 </script>

@@ -15,12 +15,16 @@
 <script>
 export default {
   name: 'SeasonInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -30,13 +34,13 @@ export default {
         { text: this.$t('models.seasons.winter'), value: 'winter' },
         { text: this.$t('models.seasons.spring'), value: 'spring' }
       ],
-      seasons: this.value
+      seasons: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.seasons)
+      this.$emit('update:modelValue', this.seasons)
     }
   }
 }

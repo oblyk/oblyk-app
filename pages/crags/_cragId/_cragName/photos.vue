@@ -66,6 +66,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
 import PhotoGallery from '@/components/photos/PhotoGallery'
 import VideoCard from '@/components/videos/VideoCard'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'CragPhotosView',
@@ -104,12 +105,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les photos de %{name}, escalade en %{region}',
-        metaDescription: "Les photos de %{name} : site d'escalade à %{city} en %{region}"
+        metaTitle: 'Les photos de {name}, escalade en {region}',
+        metaDescription: "Les photos de {name} : site d'escalade à {city} en {region}"
       },
       en: {
-        metaTitle: 'Pictures of %{name}, climb in %{region}',
-        metaDescription: 'Pictures of %{name} : climbing crag in %{city} in %{region}'
+        metaTitle: 'Pictures of {name}, climb in {region}',
+        metaDescription: 'Pictures of {name} : climbing crag in {city} in {region}'
       }
     }
   },
@@ -136,7 +137,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/photos`
+          content: `${AppEnv.appUrl}${this.crag.app_path}/photos`
         }
       ]
     }
@@ -155,7 +156,7 @@ export default {
           this.videos = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'video')
+          this.$bus.emit('alertFromApiError', err, 'video')
         })
         .finally(() => {
           this.loadingVideos = false

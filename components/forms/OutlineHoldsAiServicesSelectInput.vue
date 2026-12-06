@@ -93,8 +93,10 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'OutlineHoldsAiServicesSelectInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Number,
       default: null
     },
@@ -104,9 +106,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      outlineHoldsAiServiceId: parseInt(this.value),
+      outlineHoldsAiServiceId: parseInt(this.modelValue),
       loadingAiServices: true,
       aiServices: [],
 
@@ -127,8 +131,8 @@ export default {
   },
 
   watch: {
-    value () {
-      this.outlineHoldsAiServiceId = parseInt(this.value)
+    modelValue () {
+      this.outlineHoldsAiServiceId = parseInt(this.modelValue)
     }
   },
 
@@ -152,7 +156,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.outlineHoldsAiServiceId)
+      this.$emit('update:modelValue', this.outlineHoldsAiServiceId)
     }
   }
 }

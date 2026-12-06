@@ -32,12 +32,16 @@
 <script>
 export default {
   name: 'CombinedRankingTypeInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -58,13 +62,13 @@ export default {
           value: 'decrement_points'
         }
       ],
-      combinedRakingType: this.value
+      combinedRakingType: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.combinedRakingType)
+      this.$emit('update:modelValue', this.combinedRakingType)
     }
   }
 }

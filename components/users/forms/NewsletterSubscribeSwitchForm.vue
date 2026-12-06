@@ -67,7 +67,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .delete('/subscribes', { email: this.user.email })
         .then(() => {
-          this.$root.$emit('alertSimpleSuccess', this.$t('components.user.youAreUnsubscribedToTheNewsletter'))
+          this.$bus.emit('alertSimpleSuccess', this.$t('components.user.youAreUnsubscribedToTheNewsletter'))
         })
     },
 
@@ -75,7 +75,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .post('/subscribes', { email: this.user.email })
         .then(() => {
-          this.$root.$emit('alertSimpleSuccess', this.$t('components.user.youAreSubscribedToTheNewsletter'))
+          this.$bus.emit('alertSimpleSuccess', this.$t('components.user.youAreSubscribedToTheNewsletter'))
         })
     }
   }

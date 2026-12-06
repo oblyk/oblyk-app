@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const GymSpaceConcern = {
   mixins: [ImageVariantHelpers],
@@ -11,13 +12,11 @@ export const GymSpaceConcern = {
   },
 
   mounted () {
-    this.$root.$on('ReFetchGymSpace', (gymSpace) => {
-      this.reFetchGymSpace(gymSpace)
-    })
+    this.$bus.on('ReFetchGymSpace', this.reFetchGymSpace)
   },
 
   beforeDestroy () {
-    this.$root.$off('ReFetchGymSpace')
+    this.$bus.off('ReFetchGymSpace', this.reFetchGymSpace)
   },
 
   computed: {
@@ -31,23 +30,23 @@ export const GymSpaceConcern = {
       if (this.gymSpace && this.gymSpace.gym.attachments.banner.attached) {
         return this.imageVariant(this.gymSpace.gym.attachments.banner, { fit: 'scale-down', height: 1920, width: 1290 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     gymSpaceMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.app_path}`
+      return `${AppEnv.appUrl}${this.gymSpace?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name} topo indoor de la salle d'escalade %{gym}",
-        metaDescription: "Consulter le détail des voies d'escalade de %{gym}, ajoutez vos croix pour suivre votre progression"
+        metaTitle: "{name} topo indoor de la salle d'escalade {gym}",
+        metaDescription: "Consulter le détail des voies d'escalade de {gym}, ajoutez vos croix pour suivre votre progression"
       },
       en: {
-        metaTitle: '%{name} indoor guide book of climbing gym %{gym}',
-        metaDescription: 'Consult the details of the climbing routes of %{gym}, add your ascents to track your progress'
+        metaTitle: '{name} indoor guide book of climbing gym {gym}',
+        metaDescription: 'Consult the details of the climbing routes of {gym}, add your ascents to track your progress'
       }
     }
   },

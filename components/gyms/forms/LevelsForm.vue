@@ -18,11 +18,11 @@
               <v-col cols="12" md="4">
                 <grade-system-input
                   v-model="data.sport_climbing.grade_system"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
                 <level-representation-input
                   v-model="data.sport_climbing.level_representation"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -30,7 +30,7 @@
                   v-model="data.sport_climbing.levels"
                   hide-details
                   :gym-level="data.sport_climbing"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -80,11 +80,11 @@
               <v-col cols="12" md="4">
                 <grade-system-input
                   v-model="data.bouldering.grade_system"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
                 <level-representation-input
                   v-model="data.bouldering.level_representation"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -92,7 +92,7 @@
                   v-model="data.bouldering.levels"
                   hide-details
                   :gym-level="data.bouldering"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -142,11 +142,11 @@
               <v-col cols="12" md="4">
                 <grade-system-input
                   v-model="data.pan.grade_system"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
                 <level-representation-input
                   v-model="data.pan.level_representation"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -154,7 +154,7 @@
                   v-model="data.pan.levels"
                   hide-details
                   :gym-level="data.pan"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -204,7 +204,7 @@
               <v-col cols="12" md="4">
                 <grade-system-input
                   v-model="data.spray_wall.grade_system"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -212,7 +212,7 @@
                   v-model="data.spray_wall.levels"
                   hide-details
                   :gym-level="data.spray_wall"
-                  @input="changes = true"
+                  @update:modelValue="changes = true"
                 />
               </v-col>
               <v-col cols="12" md="4">

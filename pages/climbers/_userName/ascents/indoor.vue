@@ -124,6 +124,7 @@ import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClim
 import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart.vue'
 import IndoorLevelChart from '~/components/logBooks/indoors/IndoorLevelChart.vue'
 import { SubscribeConcern } from '~/concerns/SubscribeConcern'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { IndoorLevelChart, LogBookGradeChart, LogBookClimbingTypeChart, Spinner, LogBookIndoorFigures },
@@ -160,12 +161,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les croix outdoor de %{name}',
-        metaDescription: 'Consulter les croix outdoor faites par %{name} tout au long de sa vie de grimpeur·euse'
+        metaTitle: 'Les croix outdoor de {name}',
+        metaDescription: 'Consulter les croix outdoor faites par {name} tout au long de sa vie de grimpeur·euse'
       },
       en: {
-        metaTitle: 'The outdoor ascents of %{name}',
-        metaDescription: 'Consult the outdoor ascents made by %{name} throughout his climbing life'
+        metaTitle: 'The outdoor ascents of {name}',
+        metaDescription: 'Consult the outdoor ascents made by {name} throughout his climbing life'
       }
     }
   },
@@ -191,7 +192,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/ascents/indoor`
+        return `${AppEnv.appUrl}${this.user?.app_path}/ascents/indoor`
       }
       return ''
     }

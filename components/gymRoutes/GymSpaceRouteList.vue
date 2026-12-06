@@ -301,11 +301,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('dismountGymRoutesInSector', (gymId, spaceId, sectorId) => {
+    this.$bus.on('dismountGymRoutesInSector', (gymId, spaceId, sectorId) => {
       this.dismountRoutes(gymId, spaceId, sectorId)
     })
 
-    this.$root.$on('reloadSpaceRoutes', () => {
+    this.$bus.on('reloadSpaceRoutes', () => {
       this.reloadRoutes()
     })
 
@@ -319,8 +319,8 @@ export default {
   },
 
   beforeDestroy () {
-    this.$root.$off('dismountGymRoutesInSector')
-    this.$root.$off('reloadSpaceRoutes')
+    this.$bus.off('dismountGymRoutesInSector')
+    this.$bus.off('reloadSpaceRoutes')
     this.$localforage.gymRoutes.clear()
   },
 
@@ -348,7 +348,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymRoute')
+          this.$bus.emit('alertFromApiError', err, 'gymRoute')
           this.failureToLoadingMore()
         })
         .finally(() => {
@@ -396,7 +396,7 @@ export default {
         })
         .catch((err) => {
           if (err.response) {
-            this.$root.$emit('alertFromApiError', err, 'gymRoute')
+            this.$bus.emit('alertFromApiError', err, 'gymRoute')
           }
         })
         .finally(() => {
@@ -483,7 +483,7 @@ export default {
 
     removeFilter (filter, reload = true) {
       if (filter.type === 'sector' && reload === true) {
-        this.$root.$emit('setMapView')
+        this.$bus.emit('setMapView')
         this.sort.column = localStorage.getItem('gym_route_sort_column') || 'sector'
         this.sort.direction = localStorage.getItem('gym_route_sort_direction') || 'asc'
         const query = { ...this.$route.query } || {}

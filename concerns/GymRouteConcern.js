@@ -28,7 +28,7 @@ export const GymRouteConcern = {
           this.gymRoute = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymRoute')
+          this.$bus.emit('alertFromApiError', err, 'gymRoute')
         }).finally(() => {
           this.loadingGymRoute = false
         })

@@ -16,17 +16,21 @@
 import { mdiSortAscending } from '@mdi/js'
 export default {
   name: 'CragRouteSort',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       mdiSortAscending,
-      routeSort: this.value || 'difficulty_desc',
+      routeSort: this.modelValue || 'difficulty_desc',
       sortItems: [
         { text: this.$t('components.cragRoute.sort.difficulty_desc'), value: 'difficulty_desc' },
         { text: this.$t('components.cragRoute.sort.difficulty_asc'), value: 'difficulty_asc' },
@@ -38,7 +42,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.routeSort)
+      this.$emit('update:modelValue', this.routeSort)
     }
   }
 }

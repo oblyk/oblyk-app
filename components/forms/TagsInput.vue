@@ -23,8 +23,10 @@ import { mdiPound } from '@mdi/js'
 
 export default {
   name: 'TagsInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -45,6 +47,8 @@ export default {
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -101,13 +105,13 @@ export default {
         { text: this.$t('models.tags.bouldery_move'), value: 'bouldery_move' },
         { text: this.$t('models.tags.bulge'), value: 'bulge' }
       ],
-      tags: this.value
+      tags: this.modelValue
     }
   },
 
   watch: {
-    value () {
-      this.tags = this.value
+    modelValue () {
+      this.tags = this.modelValue
     }
   },
 
@@ -117,7 +121,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.tags)
+      this.$emit('update:modelValue', this.tags)
     },
 
     sortTags () {

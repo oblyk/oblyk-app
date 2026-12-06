@@ -14,8 +14,10 @@
 <script>
 export default {
   name: 'ContestCategoriesInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -25,19 +27,21 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       categories: [
         { text: this.$t('models.contestCategoryType.official_under_age'), value: 'official_under_age' },
         { text: this.$t('models.contestCategoryType.custom'), value: 'custom' }
       ],
-      category: this.value
+      category: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.category)
+      this.$emit('update:modelValue', this.category)
     }
   }
 }

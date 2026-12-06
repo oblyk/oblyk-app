@@ -60,7 +60,7 @@ export default {
           this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'word')
+          this.$bus.emit('alertFromApiError', err, 'word')
         }).then(() => {
           this.submitOverlay = false
         })

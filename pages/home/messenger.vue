@@ -84,18 +84,18 @@ export default {
     this.onResize()
     window.addEventListener('resize', this.onResize, { passive: true })
 
-    this.$root.$on('showMessengerConversationList', () => {
+    this.$bus.on('showMessengerConversationList', () => {
       this.showConversationList()
     })
 
-    this.$root.$on('showMessengerMessageList', () => {
+    this.$bus.on('showMessengerMessageList', () => {
       this.showMessageList()
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('showMessengerConversationList')
-    this.$root.$off('showMessengerMessageList')
+    this.$bus.off('showMessengerConversationList')
+    this.$bus.off('showMessengerMessageList')
   },
 
   methods: {

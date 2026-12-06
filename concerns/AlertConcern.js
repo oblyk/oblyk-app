@@ -21,7 +21,7 @@ export const AlertConcern = {
           this.alert = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'alert')
+          this.$bus.emit('alertFromApiError', err, 'alert')
         })
         .finally(() => {
           this.loadingAlert = false

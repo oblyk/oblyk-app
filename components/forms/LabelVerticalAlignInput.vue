@@ -51,8 +51,10 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'LabelVerticalAlignInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -66,9 +68,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      vertical: this.value,
+      vertical: this.modelValue,
 
       mdiClose
     }
@@ -77,7 +81,7 @@ export default {
   methods: {
     selectVertical (style) {
       this.vertical = style
-      this.$emit('input', this.vertical)
+      this.$emit('update:modelValue', this.vertical)
     }
   }
 }

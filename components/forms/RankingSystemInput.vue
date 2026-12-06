@@ -21,13 +21,17 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'RankingSystemInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: { type: String, default: null },
+    modelValue: { type: String, default: null },
     hideDetails: {
       type: Boolean,
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -36,19 +40,19 @@ export default {
         { text: this.$t('models.rankingSystem.point_by_grade'), value: 'point_by_grade' },
         { text: this.$t('models.rankingSystem.fixed_points'), value: 'fixed_points' }
       ],
-      rankingSystem: this.value
+      rankingSystem: this.modelValue
     }
   },
 
   watch: {
-    value () {
-      this.rankingSystem = this.value
+    modelValue () {
+      this.rankingSystem = this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.rankingSystem)
+      this.$emit('update:modelValue', this.rankingSystem)
     },
 
     onFocus () {

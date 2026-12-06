@@ -127,7 +127,7 @@ export default {
         })
         .catch((err) => {
           if (err.response !== undefined) {
-            this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
+            this.$bus.emit('alertFromApiError', err, 'guideBookPaper')
           }
           this.failureToLoadingMore()
         })

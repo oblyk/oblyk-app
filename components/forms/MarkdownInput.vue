@@ -48,8 +48,10 @@ import MarkdownExplain from '@/components/ui/MarkdownExplain'
 export default {
   name: 'MarkdownInput',
   components: { MarkdownExplain },
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -95,6 +97,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       rules: [
@@ -102,7 +106,7 @@ export default {
       ],
       markdownModal: false,
       showTips: false,
-      body: this.value
+      body: this.modelValue
     }
   },
 
@@ -113,14 +117,14 @@ export default {
   },
 
   watch: {
-    value () {
-      this.body = this.value
+    modelValue () {
+      this.body = this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.body)
+      this.$emit('update:modelValue', this.body)
     },
 
     onBlur () {

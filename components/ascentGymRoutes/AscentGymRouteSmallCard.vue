@@ -111,7 +111,7 @@ export default {
             this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'ascentGymRoute')
+            this.$bus.emit('alertFromApiError', err, 'ascentGymRoute')
           })
       }
     }

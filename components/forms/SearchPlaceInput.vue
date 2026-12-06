@@ -48,8 +48,10 @@ import OsmNominatim from '~/services/osm-nominatim'
 export default {
   name: 'SearchPlaceInput',
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       default: null
     },
@@ -64,6 +66,8 @@ export default {
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -142,7 +146,7 @@ export default {
       if (this.callback) {
         this.callback(result)
       }
-      this.$emit('input', result)
+      this.$emit('update:modelValue', result)
     },
 
     scrollToElement () {

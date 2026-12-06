@@ -20,12 +20,16 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'SunInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -35,13 +39,13 @@ export default {
         { text: this.$t('models.suns.sunny_afternoon'), value: 'sunny_afternoon' },
         { text: this.$t('models.suns.sunny_morning'), value: 'sunny_morning' }
       ],
-      sun: this.value
+      sun: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.sun)
+      this.$emit('update:modelValue', this.sun)
     },
 
     onFocus () {

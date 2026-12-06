@@ -57,8 +57,10 @@ const ENVIRONMENT_COLORS = {
 export default {
   name: 'DownToCloseDialog',
   components: { AnimateOblykLogo },
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Boolean,
       default: false
     },
@@ -84,6 +86,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       dialog: false,
@@ -94,7 +98,7 @@ export default {
   },
 
   watch: {
-    value (val) {
+    modelValue (val) {
       if (val) {
         this.open()
       } else {
@@ -237,7 +241,7 @@ export default {
 
     emitClose () {
       if (this.closeCallback) { this.closeCallback() }
-      this.$emit('input', false)
+      this.$emit('update:modelValue', false)
     }
   }
 }

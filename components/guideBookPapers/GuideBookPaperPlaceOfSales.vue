@@ -85,7 +85,7 @@ export default {
           this.placeOfSales = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'placeOfSale')
+          this.$bus.emit('alertFromApiError', err, 'placeOfSale')
         })
         .finally(() => {
           this.loadingPlaceOfSales = false

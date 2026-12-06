@@ -96,7 +96,7 @@ export default {
           this.$router.push(`/home/messenger/${resp.data.id}`)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         }).then(() => {
           this.submitOverlay = false
         })

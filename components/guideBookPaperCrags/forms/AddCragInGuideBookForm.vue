@@ -42,7 +42,7 @@ export default {
           this.$router.push(`${this.guideBookPaper.app_path}/crags`)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
+          this.$bus.emit('alertFromApiError', err, 'guideBookPaper')
         })
         .finally(() => {
           this.submitOverlay = false

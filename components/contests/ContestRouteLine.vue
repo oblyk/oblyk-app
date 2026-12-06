@@ -299,8 +299,10 @@ export default {
   name: 'ContestRouteLine',
   components: { ContestRoutePictureForm, GymRouteSimpleItem, ContestRouteForm },
   mixins: [ImageVariantHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -334,6 +336,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       editModal: false,
@@ -341,8 +345,8 @@ export default {
       pictureModal: false,
       loadingAction: false,
       route: { ...this.contestRoute },
-      selected: this.value.includes(this.contestRoute.id),
-      selectedRoutes: this.value,
+      selected: this.modelValue.includes(this.contestRoute.id),
+      selectedRoutes: this.modelValue,
 
       mdiDotsVertical,
       mdiPencil,
@@ -376,18 +380,18 @@ export default {
 
     selected () {
       if (this.selected) {
-        if (!this.value.includes(this.contestRoute.id)) {
+        if (!this.modelValue.includes(this.contestRoute.id)) {
           this.selectedRoutes.push(this.contestRoute.id)
         }
       } else {
         this.selectedRoutes = this.selectedRoutes.filter(id => id !== this.contestRoute.id)
       }
-      this.$emit('input', this.selectedRoutes)
+      this.$emit('update:modelValue', this.selectedRoutes)
     },
 
-    value () {
-      this.selectedRoutes = this.value
-      this.selected = this.value.includes(this.contestRoute.id)
+    modelValue () {
+      this.selectedRoutes = this.modelValue
+      this.selected = this.modelValue.includes(this.contestRoute.id)
     }
   },
 

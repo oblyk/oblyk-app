@@ -222,7 +222,7 @@ export default {
     openCard () {
       if (this.openCard === true) {
         setTimeout(() => {
-          this.$root.$emit('fitMapOnGeoJsonBounds')
+          this.$bus.emit('fitMapOnGeoJsonBounds')
         }, 1000)
       }
     }

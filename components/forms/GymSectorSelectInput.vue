@@ -77,8 +77,10 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSectorSelectInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Number,
       default: null
     },
@@ -92,9 +94,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      gymSectorId: parseInt(this.value),
+      gymSectorId: parseInt(this.modelValue),
       loadingSectorsTree: true,
       spacesTree: [],
       gymLabelFonts: [],
@@ -104,8 +108,8 @@ export default {
   },
 
   watch: {
-    value () {
-      this.gymSectorId = parseInt(this.value)
+    modelValue () {
+      this.gymSectorId = parseInt(this.modelValue)
     }
   },
 
@@ -132,7 +136,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.gymSectorId)
+      this.$emit('update:modelValue', this.gymSectorId)
     }
   }
 }

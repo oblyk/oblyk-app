@@ -23,8 +23,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'ReceptionInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -33,6 +35,8 @@ export default {
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -43,13 +47,13 @@ export default {
         { text: this.$t('models.receptionType.bad'), value: 'bad' },
         { text: this.$t('models.receptionType.dangerous'), value: 'dangerous' }
       ],
-      reception: this.value
+      reception: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.reception)
+      this.$emit('update:modelValue', this.reception)
     },
 
     onFocus () {

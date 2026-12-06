@@ -150,13 +150,13 @@ export default {
 
   mounted () {
     this.getPhotos()
-    this.$root.$on('LightBoxChangeSelectedIndex', (photoIndex) => {
+    this.$bus.on('LightBoxChangeSelectedIndex', (photoIndex) => {
       this.changeSelectedIndex(photoIndex)
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('LightBoxChangeSelectedIndex')
+    this.$bus.off('LightBoxChangeSelectedIndex')
   },
 
   methods: {

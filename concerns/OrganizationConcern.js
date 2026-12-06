@@ -1,4 +1,5 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const OrganizationConcern = {
   data () {
@@ -13,7 +14,7 @@ export const OrganizationConcern = {
     },
     organizationMetaUrl () {
       if (this.organization) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.organization.app_path}`
+        return `${AppEnv.appUrl}${this.organization.app_path}`
       }
     }
   },

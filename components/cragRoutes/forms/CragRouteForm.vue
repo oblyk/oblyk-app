@@ -431,13 +431,13 @@ export default {
     if (grade) {
       this.data.sections[0].grade = grade
     }
-    this.$root.$on('showSimilarRoute', (results) => {
+    this.$bus.on('showSimilarRoute', (results) => {
       this.showSimilarRoute(results)
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('showSimilarRoute')
+    this.$bus.off('showSimilarRoute')
   },
 
   methods: {
@@ -496,13 +496,13 @@ export default {
             if (this.addedFromAscent) {
               this.$router.push(`${this.redirectTo}?crag_id=${route.crag.id}&crag_route_id=${route.id}`)
             } else {
-              this.$root.$emit('clearRouteSearchGiveFocus')
-              this.$root.$emit('alertSimpleSuccess', this.$t('components.cragRoute.routeAdded', { name: route.name }))
+              this.$bus.emit('clearRouteSearchGiveFocus')
+              this.$bus.emit('alertSimpleSuccess', this.$t('components.cragRoute.routeAdded', { name: route.name }))
             }
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragRoute')
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
         })
         .then(() => {
           this.submitOverlay = false

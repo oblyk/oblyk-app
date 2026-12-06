@@ -103,7 +103,7 @@ export default {
         })
         .catch((err) => {
           if (err.response !== undefined) {
-            this.$root.$emit('alertFromApiError', err, 'crag')
+            this.$bus.emit('alertFromApiError', err, 'crag')
           }
           this.failureToLoadingMore()
         })

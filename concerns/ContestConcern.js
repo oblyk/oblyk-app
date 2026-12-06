@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const ContestConcern = {
   mixins: [ImageVariantHelpers],
@@ -29,23 +30,23 @@ export const ContestConcern = {
       } else if (this.contest && this.contest?.gym && this.contest?.gym?.attachments.banner.attached) {
         return this.imageVariant(this.contest.gym.attachments.banner, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     contestMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest?.app_path}`
+      return `${AppEnv.appUrl}${this.contest?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name}, contest de %{gymName}',
-        metaDescription: "%{name}, inscrivez-vous au contest d'escalade de la salle de %{gymName}"
+        metaTitle: '{name}, contest de {gymName}',
+        metaDescription: "{name}, inscrivez-vous au contest d'escalade de la salle de {gymName}"
       },
       en: {
-        metaTitle: "%{gymName}'s %{name} contest",
-        metaDescription: '%{name} sign up for the %{gymName} climbing contest'
+        metaTitle: "{gymName}'s {name} contest",
+        metaDescription: '{name} sign up for the {gymName} climbing contest'
       }
     }
   },

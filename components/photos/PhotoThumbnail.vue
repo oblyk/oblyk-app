@@ -204,17 +204,17 @@ export default {
         .put(url, data)
         .then((resp) => {
           if (this.environnementType === 'crag') {
-            this.$root.$emit('updateCragBannerSrc', resp.data.photo.attachments.picture)
+            this.$bus.emit('updateCragBannerSrc', resp.data.photo.attachments.picture)
           } else if (this.environnementType === 'cragSector') {
-            this.$root.$emit('updateCragSectorBannerSrc', resp.data.photo.attachments.picture)
+            this.$bus.emit('updateCragSectorBannerSrc', resp.data.photo.attachments.picture)
           } else if (this.environnementType === 'cragRoute') {
-            this.$root.$emit('updateCragRouteBannerSrc', resp.data.photo.attachments.picture)
+            this.$bus.emit('updateCragRouteBannerSrc', resp.data.photo.attachments.picture)
           } else if (this.environnementType === 'area') {
-            this.$root.$emit('updateAreaBannerSrc', resp.data.photo.attachments.picture)
+            this.$bus.emit('updateAreaBannerSrc', resp.data.photo.attachments.picture)
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, this.environnementType)
+          this.$bus.emit('alertFromApiError', err, this.environnementType)
         })
         .finally(() => {
           this.updatingBanner = false
@@ -230,7 +230,7 @@ export default {
             this.deleted = true
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'photo')
+            this.$bus.emit('alertFromApiError', err, 'photo')
           })
           .finally(() => {
             this.deletingPhoto = false

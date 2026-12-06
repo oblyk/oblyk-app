@@ -49,7 +49,7 @@ export default {
           this.$auth.fetchUser()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'tickList')
+          this.$bus.emit('alertFromApiError', err, 'tickList')
         })
         .finally(() => {
           this.loadingDelete = false

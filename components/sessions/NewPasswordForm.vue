@@ -109,7 +109,7 @@ export default {
               this.overlay = false
             })
         }).catch(() => {
-          this.$root.$emit('alertSimpleError', this.$t('components.session.newPasswordError'))
+          this.$bus.emit('alertSimpleError', this.$t('components.session.newPasswordError'))
           this.overlay = false
         })
     }

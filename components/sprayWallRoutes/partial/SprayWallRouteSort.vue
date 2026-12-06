@@ -112,17 +112,21 @@ import {
 
 export default {
   name: 'SprayWallRouteSort',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       required: true
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      column: this.value.column,
-      direction: this.value.direction,
+      column: this.modelValue.column,
+      direction: this.modelValue.direction,
       dismounted: false,
 
       sortIcon: {
@@ -140,10 +144,10 @@ export default {
   },
 
   watch: {
-    value: {
+    modelValue: {
       handler () {
-        this.column = this.value.column
-        this.direction = this.value.direction
+        this.column = this.modelValue.column
+        this.direction = this.modelValue.direction
       },
       deep: true
     }
@@ -160,12 +164,12 @@ export default {
       this.dismounted = dismounted
       localStorage.setItem('spray_wall_route_sort_column', this.column)
       localStorage.setItem('spray_wall_route_sort_direction', this.direction)
-      this.$emit('input', { column: this.column, direction: this.direction, dismounted: this.dismounted })
+      this.$emit('update:modelValue', { column: this.column, direction: this.direction, dismounted: this.dismounted })
     },
 
     switchDirection () {
       this.direction = this.direction === 'asc' ? 'desc' : 'asc'
-      this.$emit('input', { column: this.column, direction: this.direction, dismounted: this.dismounted })
+      this.$emit('update:modelValue', { column: this.column, direction: this.direction, dismounted: this.dismounted })
     }
   }
 }

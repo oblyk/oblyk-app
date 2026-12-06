@@ -40,8 +40,10 @@ import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 export default {
   name: 'GymRouteLevelInput',
   mixins: [HoldColorsHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [Number, String],
       default: null
     },
@@ -59,9 +61,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      levelIndex: this.value,
+      levelIndex: this.modelValue,
 
       mdiCircle
     }
@@ -80,7 +84,7 @@ export default {
   methods: {
     onChange () {
       this.changeCallback(this.levels.levels[this.levelIndex])
-      this.$emit('input', this.levelIndex)
+      this.$emit('update:modelValue', this.levelIndex)
     }
   }
 }

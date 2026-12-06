@@ -141,7 +141,7 @@ export default {
           await this.$router.push('/home')
         }
       } catch (err) {
-        this.$root.$emit('alertFromApiError', err, 'user')
+        this.$bus.emit('alertFromApiError', err, 'user')
       }
       this.overlay = false
     }

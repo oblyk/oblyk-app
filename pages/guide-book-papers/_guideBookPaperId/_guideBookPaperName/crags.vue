@@ -18,6 +18,7 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaperCrags from '~/components/guideBookPapers/GuideBookPaperCrags'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'GuideBookPaperCragsView',
@@ -53,12 +54,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Les falaises de %{name}, topo d'escalade",
-        metaDescription: "Voir les falaises du topo d'escalade %{name}."
+        metaTitle: "Les falaises de {name}, topo d'escalade",
+        metaDescription: "Voir les falaises du topo d'escalade {name}."
       },
       en: {
-        metaTitle: 'Crags of %{name}, climbing guide book',
-        metaDescription: 'See the crags of %{name} climbing guide book'
+        metaTitle: 'Crags of {name}, climbing guide book',
+        metaDescription: 'See the crags of {name} climbing guide book'
       }
     }
   },
@@ -85,7 +86,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/crags`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/crags`
         }
       ]
     }

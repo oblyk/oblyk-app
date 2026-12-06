@@ -33,18 +33,22 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymRolesInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       loadingRoles: true,
       rolesList: [],
-      roles: this.value
+      roles: this.modelValue
     }
   },
 
@@ -69,7 +73,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.roles)
+      this.$emit('update:modelValue', this.roles)
     }
   }
 }

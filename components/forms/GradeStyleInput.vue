@@ -60,8 +60,10 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'GradeStyleInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -75,9 +77,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      gradeStyle: this.value,
+      gradeStyle: this.modelValue,
 
       mdiClose
     }
@@ -86,7 +90,7 @@ export default {
   methods: {
     selectGrade (style) {
       this.gradeStyle = style
-      this.$emit('input', this.gradeStyle)
+      this.$emit('update:modelValue', this.gradeStyle)
     }
   }
 }

@@ -15,6 +15,7 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -44,12 +45,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "La carte de %{name}, topo d'escalade",
-        metaDescription: "Voir la carte du topo d'escalade %{name}."
+        metaTitle: "La carte de {name}, topo d'escalade",
+        metaDescription: "Voir la carte du topo d'escalade {name}."
       },
       en: {
-        metaTitle: 'Map of %{name}, climbing guide book',
-        metaDescription: 'See the map of %{name} climbing guide book'
+        metaTitle: 'Map of {name}, climbing guide book',
+        metaDescription: 'See the map of {name} climbing guide book'
       }
     }
   },
@@ -76,7 +77,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/map`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/map`
         }
       ]
     }
@@ -100,7 +101,7 @@ export default {
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           setTimeout(() => {
-            this.$root.$emit('fitMapOnGeoJsonBounds')
+            this.$bus.emit('fitMapOnGeoJsonBounds')
           }, 1000)
         })
     }

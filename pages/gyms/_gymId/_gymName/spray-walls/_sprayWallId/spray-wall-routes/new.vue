@@ -35,10 +35,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Créer un bloc sur %{name}'
+        metaTitle: 'Créer un bloc sur {name}'
       },
       en: {
-        metaTitle: 'Create a problem on %{name}'
+        metaTitle: 'Create a problem on {name}'
       }
     }
   },

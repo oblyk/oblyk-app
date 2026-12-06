@@ -21,8 +21,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'GradeSystemInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -31,6 +33,8 @@ export default {
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -41,19 +45,19 @@ export default {
         { text: this.$t('models.grade.usa_bouldering'), value: 'usa_bouldering' },
         { text: this.$t('models.grade.pick_district'), value: 'pick_district' }
       ],
-      gradeSystem: this.value
+      gradeSystem: this.modelValue
     }
   },
 
   watch: {
-    value () {
-      this.gradeSystem = this.value
+    modelValue () {
+      this.gradeSystem = this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.gradeSystem)
+      this.$emit('update:modelValue', this.gradeSystem)
     },
 
     onFocus () {

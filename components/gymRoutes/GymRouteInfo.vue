@@ -511,7 +511,7 @@ export default {
 
     showSector () {
       this.closeGymRouteCard()
-      this.$root.$emit('setMapViewOnSector', this.route.gym_sector_id)
+      this.$bus.emit('setMapViewOnSector', this.route.gym_sector_id)
       const query = { ...this.$route.query } || {}
       query.sector = this.route.gym_sector_id
       this.$router.push({ path: this.$route.path, query })

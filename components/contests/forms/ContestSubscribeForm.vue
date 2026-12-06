@@ -760,7 +760,7 @@ export default {
           if (err.response?.data?.error === 'need_authentification') {
             this.needAuthentification = true
           } else {
-            this.$root.$emit('alertFromApiError', err, 'contestParticipant')
+            this.$bus.emit('alertFromApiError', err, 'contestParticipant')
           }
         })
         .finally(() => {
@@ -882,7 +882,7 @@ export default {
         })
         .catch((err) => {
           this.loadingCreateAccount = false
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
     },
 

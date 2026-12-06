@@ -31,23 +31,23 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('alertFromApiError', (err, object) => {
+    this.$bus.on('alertFromApiError', (err, object) => {
       this.fromApiError(err, object)
     })
 
-    this.$root.$on('alertSimpleError', (message) => {
+    this.$bus.on('alertSimpleError', (message) => {
       this.simpleError(message)
     })
 
-    this.$root.$on('alertSimpleSuccess', (message) => {
+    this.$bus.on('alertSimpleSuccess', (message) => {
       this.successAlert(message)
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('alertFromApiError')
-    this.$root.$off('alertSimpleError')
-    this.$root.$off('alertSimpleSuccess')
+    this.$bus.off('alertFromApiError')
+    this.$bus.off('alertSimpleError')
+    this.$bus.off('alertSimpleSuccess')
   },
 
   methods: {

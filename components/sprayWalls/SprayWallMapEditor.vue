@@ -9,33 +9,11 @@
       class="leaflet-spray-wall-container"
       :class="sprayWallContainerClasses"
     >
-      <editable-map
-        ref="pictureMap"
-        editable
-        :min-zoom="minZoom"
-        :crs="crs"
-        :options="{ zoomControl: false, zoomSnap: 0.2, zoomDelta: 0.2, doubleClickZoom: false, keyboard: false }"
+      <!-- Carte Leaflet créée dans initMap (image du mur et polygones des prises) -->
+      <div
+        ref="pictureMapContainer"
         style="height: 100%; width: 100%"
-        @ready="setPictureMap"
-      >
-        <l-image-overlay
-          :url="url"
-          :bounds="bounds"
-        />
-        <editable-polygon
-          v-for="hold in sprayWallHolds"
-          :key="`polygon-hold-${hold.id}`"
-          :ref="`polygon-hold-${hold.id}`"
-          :fill-opacity="0.2"
-          :fill-color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
-          :class-name="`spray-wall-hold-polygon spray-wall-hold-id-${hold.id}`"
-          :color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
-          :weight="3"
-          :dash-array="hold.hidden_hold ? '6, 6' : null"
-          :lat-lngs="hold.id === editingHoldId ? editingLatLngs : pointsToLatLngs(hold.points)"
-          @click="selectHold(hold)"
-        />
-      </editable-map>
+      />
 
       <!-- Pipelines overlay -->
       <v-fade-transition>
@@ -312,9 +290,8 @@ import {
   mdiCancel,
   mdiChevronUpCircleOutline
 } from '@mdi/js'
-import { CRS, point } from 'leaflet'
-import { LImageOverlay } from 'vue2-leaflet'
-import { EditableMap, EditablePolygon } from 'vue2-leaflet-editable'
+import L from 'leaflet'
+import 'leaflet-editable'
 import { oblykAddHold, oblykHiddenHold } from '~/assets/oblyk-icons'
 import 'leaflet/dist/leaflet.css'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -324,6 +301,10 @@ import SprayWallEditorPipelineDialog from '~/components/sprayWalls/SprayWallEdit
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo'
 import SprayWallEditorHelpDialog from '~/components/sprayWalls/SprayWallEditorHelpDialog'
 import SprayWallHoldSvg from '~/components/sprayWallHolds/SprayWallHoldSvg'
+import { destroyMap } from '~/services/leaflet/LeafletHelpers'
+
+const MIN_ZOOM = -2
+const SELECTED_HOLD_COLOR = '#3388ff'
 
 export default {
   name: 'SprayWallMapEditor',
@@ -332,10 +313,7 @@ export default {
     SprayWallEditorHelpDialog,
     AnimateOblykLogo,
     SprayWallEditorPipelineDialog,
-    SprayWallPipelineCard,
-    EditableMap,
-    EditablePolygon,
-    LImageOverlay
+    SprayWallPipelineCard
   },
   mixins: [ImageVariantHelpers],
   props: {
@@ -359,16 +337,11 @@ export default {
 
   data () {
     return {
-      pictureMap: null,
-      minZoom: -2,
-      crs: CRS.Simple,
-      drawingHoldPolygon: null,
       addingMode: false,
       editingMode: false,
       savingHold: false,
       selectedHold: null,
       editingHoldId: null,
-      editingLatLngs: null,
       deletingHold: false,
       activatingHold: false,
       togglingHiddenHold: false,
@@ -431,20 +404,44 @@ export default {
       this.applyMapDrag(enabled)
     },
 
-    sprayWallHolds () {
-      if (this.selectedHold === null) { return }
+    url (url) {
+      this.imageOverlay?.setUrl(url)
+    },
 
-      const hold = this.sprayWallHolds.find(item => item.id === this.selectedHold.id)
-      if (!hold) {
-        this.escape()
-      } else if (hold !== this.selectedHold) {
-        this.selectedHold = hold
-      }
+    bounds (bounds) {
+      this.imageOverlay?.setBounds(L.latLngBounds(bounds))
+    },
+
+    // Polygones des prises : remplace le rendu de <editable-polygon> (voir syncHoldLayers)
+    sprayWallHolds: [
+      {
+        handler () {
+          this.syncHoldLayers()
+        },
+        deep: true
+      },
+      'onSprayWallHoldsChange'
+    ],
+
+    selectedHold () {
+      this.styleHoldLayers()
+    },
+
+    editingHoldId () {
+      this.syncHoldLayers()
     }
   },
 
+  created () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.pictureMap = null
+    this.imageOverlay = null
+    this.drawingHoldPolygon = null
+    this.holdLayers = {}
+  },
+
   mounted () {
-    this.setPictureMap()
+    this.initMap()
     window.addEventListener('keydown', this.onKey)
     if (this.sprayWallHolds.length === 0) {
       this.$refs.sprayWallEditorHelpDialog.toggleHelpDialog()
@@ -454,9 +451,25 @@ export default {
   beforeDestroy () {
     window.removeEventListener('keydown', this.onKey)
     this.pictureMap?.getContainer().removeEventListener('mousedown', this.onMapMouseDown, true)
+    destroyMap(this.pictureMap)
+    this.pictureMap = null
+    this.imageOverlay = null
+    this.drawingHoldPolygon = null
+    this.holdLayers = {}
   },
 
   methods: {
+    onSprayWallHoldsChange () {
+      if (this.selectedHold === null) { return }
+
+      const hold = this.sprayWallHolds.find(item => item.id === this.selectedHold.id)
+      if (!hold) {
+        this.escape()
+      } else if (hold !== this.selectedHold) {
+        this.selectedHold = hold
+      }
+    },
+
     onKey (e) {
       // ne pas intercepter pendant une saisie de texte
       const t = e.target
@@ -534,11 +547,79 @@ export default {
       this.selectedHold = hold
     },
 
-    setPictureMap () {
-      this.pictureMap = this.$refs.pictureMap.mapObject
+    initMap () {
+      this.pictureMap = L.map(this.$refs.pictureMapContainer, {
+        crs: L.CRS.Simple,
+        minZoom: MIN_ZOOM,
+        center: [0, 0],
+        zoom: 0,
+        zoomControl: false,
+        zoomSnap: 0.2,
+        zoomDelta: 0.2,
+        doubleClickZoom: false,
+        keyboard: false,
+        editable: true
+      })
+      this.imageOverlay = L.imageOverlay(this.url, this.bounds).addTo(this.pictureMap)
+      this.syncHoldLayers()
       this.setPictureMapView()
       this.patchEditableClickTolerance()
       this.pictureMap.getContainer().addEventListener('mousedown', this.onMapMouseDown, true)
+    },
+
+    holdStyle (hold) {
+      const color = hold.id === this.selectedHold?.id ? SELECTED_HOLD_COLOR : this.holdColor(hold)
+      return {
+        color,
+        fillColor: color,
+        dashArray: hold.hidden_hold ? '6, 6' : null
+      }
+    },
+
+    // Ajoute, met à jour et retire les polygones des prises selon sprayWallHolds.
+    // La prise en cours d'édition garde les points de son éditeur (leaflet-editable).
+    syncHoldLayers () {
+      if (!this.pictureMap) { return }
+
+      const holdIds = new Set()
+      for (const hold of this.sprayWallHolds) {
+        const key = String(hold.id)
+        holdIds.add(key)
+        let layer = this.holdLayers[key]
+        if (!layer) {
+          layer = L.polygon(this.pointsToLatLngs(hold.points), {
+            fillOpacity: 0.2,
+            weight: 3,
+            className: 'spray-wall-hold-polygon',
+            ...this.holdStyle(hold)
+          })
+          layer.on('click', () => {
+            this.selectHold(this.sprayWallHolds.find(item => item.id === hold.id) || hold)
+          })
+          layer.addTo(this.pictureMap)
+          this.holdLayers[key] = layer
+        } else {
+          if (hold.id !== this.editingHoldId) {
+            layer.setLatLngs(this.pointsToLatLngs(hold.points))
+          }
+          layer.setStyle(this.holdStyle(hold))
+        }
+      }
+
+      for (const key of Object.keys(this.holdLayers)) {
+        if (!holdIds.has(key)) {
+          const layer = this.holdLayers[key]
+          if (layer.editEnabled()) { layer.disableEdit() }
+          layer.remove()
+          delete this.holdLayers[key]
+        }
+      }
+    },
+
+    styleHoldLayers () {
+      for (const hold of this.sprayWallHolds) {
+        this.holdLayers[String(hold.id)]?.setStyle(this.holdStyle(hold))
+      }
     },
 
     setPictureMapView () {
@@ -583,9 +664,9 @@ export default {
         return false
       }
 
-      const polygonHold = this.$refs[`polygon-hold-${this.selectedHold.id}`]
+      const polygonHold = this.holdLayers[String(this.selectedHold.id)]
       if (polygonHold) {
-        this.drawingHoldPolygon = polygonHold[0].mapObject
+        this.drawingHoldPolygon = polygonHold
         this.freezeEditingHold(this.selectedHold)
         setTimeout(() => {
           this.drawingHoldPolygon.enableEdit()
@@ -608,12 +689,10 @@ export default {
 
     freezeEditingHold (hold) {
       this.editingHoldId = hold.id
-      this.editingLatLngs = Object.freeze(this.pointsToLatLngs(hold.points))
     },
 
     stopFreezingEditingHold () {
       this.editingHoldId = null
-      this.editingLatLngs = null
     },
 
     addHold () {
@@ -666,7 +745,7 @@ export default {
         (err) => {
           this.savingHold = false
           this.drawingHoldPolygon?.enableEdit()
-          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+          this.$bus.emit('alertFromApiError', err, 'sprayWallHold')
           return false
         }
       )
@@ -693,7 +772,7 @@ export default {
           this.selectedHold = null
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+          this.$bus.emit('alertFromApiError', err, 'sprayWallHold')
         })
         .finally(() => {
           this.deletingHold = false
@@ -716,7 +795,7 @@ export default {
           this.selectedHold = null
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+          this.$bus.emit('alertFromApiError', err, 'sprayWallHold')
         })
         .finally(() => {
           this.activatingHold = false
@@ -734,7 +813,7 @@ export default {
           { spray_wall_hold: { hidden_hold: !this.selectedHold.hidden_hold } }
         )
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'sprayWallHold')
+          this.$bus.emit('alertFromApiError', err, 'sprayWallHold')
         })
         .finally(() => {
           this.togglingHiddenHold = false
@@ -772,8 +851,8 @@ export default {
         if (mouseDown && editor) {
           editor.onDrawingMouseUp(e)
           if (editTools._drawingEditor === editor && !this.tempDrag) {
-            const origin = point(mouseDown.originalEvent.clientX, mouseDown.originalEvent.clientY)
-            const current = point(e.originalEvent.clientX, e.originalEvent.clientY)
+            const origin = L.point(mouseDown.originalEvent.clientX, mouseDown.originalEvent.clientY)
+            const current = L.point(e.originalEvent.clientX, e.originalEvent.clientY)
             const ratio = window.devicePixelRatio || 1
             const tolerance = this.enableMouseDrag ? 9 * ratio : 50 * ratio
 

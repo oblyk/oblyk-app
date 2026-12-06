@@ -6,6 +6,7 @@
 
 <script>
 import GuideBookPaperPlaceOfSale from '@/components/guideBookPapers/GuideBookPaperPlaceOfSales'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
@@ -22,12 +23,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Les points de vente de %{name}, topo d'escalade",
-        metaDescription: "Voir les points de vente du topo d'escalade %{name}."
+        metaTitle: "Les points de vente de {name}, topo d'escalade",
+        metaDescription: "Voir les points de vente du topo d'escalade {name}."
       },
       en: {
-        metaTitle: 'Points of sale of %{name}, climbing guide book',
-        metaDescription: 'See the Points of sale of %{name} climbing guide book'
+        metaTitle: 'Points of sale of {name}, climbing guide book',
+        metaDescription: 'See the Points of sale of {name} climbing guide book'
       }
     }
   },
@@ -54,7 +55,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/points-of-sales`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/points-of-sales`
         }
       ]
     }

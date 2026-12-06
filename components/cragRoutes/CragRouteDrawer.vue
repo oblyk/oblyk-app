@@ -77,7 +77,7 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('getCragRouteInDrawer', (cragId, cragRouteId) => {
+    this.$bus.on('getCragRouteInDrawer', (cragId, cragRouteId) => {
       this.cragRouteId = cragRouteId
       this.cragId = cragId
       this.getCragRoute()
@@ -85,7 +85,7 @@ export default {
   },
 
   beforeDestroy () {
-    this.$root.$off('getCragRouteInDrawer')
+    this.$bus.off('getCragRouteInDrawer')
   },
 
   methods: {
@@ -101,7 +101,7 @@ export default {
           this.cragRoute = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragRoute')
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
         })
         .then(() => {
           this.loadingCragRoute = false

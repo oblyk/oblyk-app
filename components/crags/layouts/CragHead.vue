@@ -173,13 +173,13 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('updateCragBannerSrc', (picture) => {
+    this.$bus.on('updateCragBannerSrc', (picture) => {
       this.picture = picture
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('updateCragBannerSrc')
+    this.$bus.off('updateCragBannerSrc')
   }
 }
 </script>

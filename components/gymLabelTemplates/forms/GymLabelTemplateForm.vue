@@ -891,7 +891,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymLabelTemplate')
+          this.$bus.emit('alertFromApiError', err, 'gymLabelTemplate')
         }).then(() => {
           this.submitOverlay = false
         })

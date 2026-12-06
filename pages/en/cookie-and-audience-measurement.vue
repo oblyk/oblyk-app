@@ -79,6 +79,7 @@
 import { mdiCookie, mdiChartBar } from '@mdi/js'
 import AppFooter from '~/components/layouts/AppFooter'
 import MatomoConsent from '~/components/matomo/MatomoConsent'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { MatomoConsent, AppFooter },
@@ -98,7 +99,7 @@ export default {
         { hid: 'description', name: 'description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
         { hid: 'og:title', property: 'og:title', content: 'Cookie & Audience measurement' },
         { hid: 'og:description', property: 'og:description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

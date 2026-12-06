@@ -8,6 +8,7 @@
 
 <script>
 import PhotoGallery from '~/components/photos/PhotoGallery.vue'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { PhotoGallery },
@@ -21,12 +22,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Photos de %{name}',
-        metaDescription: "Voir les photos d'escalade prise par %{name} sur les différentes falaises qu'iel a parcourut"
+        metaTitle: 'Photos de {name}',
+        metaDescription: "Voir les photos d'escalade prise par {name} sur les différentes falaises qu'iel a parcourut"
       },
       en: {
-        metaTitle: 'Photos of %{name}',
-        metaDescription: 'See the climbing pictures taken by %{name} on the different cliffs he climbed'
+        metaTitle: 'Photos of {name}',
+        metaDescription: 'See the climbing pictures taken by {name} on the different cliffs he climbed'
       }
     }
   },
@@ -52,7 +53,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/media/photos`
+        return `${AppEnv.appUrl}${this.user?.app_path}/media/photos`
       }
       return ''
     }

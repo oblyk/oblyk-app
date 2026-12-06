@@ -333,6 +333,7 @@
 
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter },
@@ -345,7 +346,7 @@ export default {
         { hid: 'description', name: 'description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
         { hid: 'og:title', property: 'og:title', content: 'Terms and conditions of use' },
         { hid: 'og:description', property: 'og:description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

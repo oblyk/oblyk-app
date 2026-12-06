@@ -65,12 +65,16 @@ export default {
   name: 'AscentFiltersForm',
   components: { ClimbingTypeInput, SubmitForm, RopingStatusInput, AscentStatusInput },
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
     onlyClimbingFilter: {
       type: Boolean,
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -111,12 +115,12 @@ export default {
         }
       }
     }
-    this.$emit('input', this.filters)
+    this.$emit('update:modelValue', this.filters)
   },
 
   methods: {
     onSubmit () {
-      this.$emit('input', { ...this.filters }) // Emit fresh copy of changes
+      this.$emit('update:modelValue', { ...this.filters }) // Emit fresh copy of changes
       this.showForm = false
       localStorage.setItem('filters', JSON.stringify(this.filters))
     },

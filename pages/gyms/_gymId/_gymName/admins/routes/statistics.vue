@@ -123,10 +123,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} - Statistique'
+        metaTitle: '{name} - Statistique'
       },
       en: {
-        metaTitle: '%{name} - Statistic'
+        metaTitle: '{name} - Statistic'
       }
     }
   },

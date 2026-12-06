@@ -37,6 +37,7 @@ import VideoCard from '~/components/videos/VideoCard'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { LoadingMore, VideoCard, Spinner },
@@ -58,12 +59,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Videos de %{name}',
-        metaDescription: "Voir les vidéos d'escalade prise par %{name} sur les différentes falaises qu'iel a parcourut"
+        metaTitle: 'Videos de {name}',
+        metaDescription: "Voir les vidéos d'escalade prise par {name} sur les différentes falaises qu'iel a parcourut"
       },
       en: {
-        metaTitle: 'Videos of %{name}',
-        metaDescription: 'See the climbing videos taken by %{name} on the different cliffs he climbed'
+        metaTitle: 'Videos of {name}',
+        metaDescription: 'See the climbing videos taken by {name} on the different cliffs he climbed'
       }
     }
   },
@@ -89,7 +90,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/videos`
+        return `${AppEnv.appUrl}${this.user?.app_path}/videos`
       }
       return ''
     }
@@ -111,7 +112,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'video')
+          this.$bus.emit('alertFromApiError', err, 'video')
           this.failureToLoadingMore()
         })
         .finally(() => {

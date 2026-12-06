@@ -1,6 +1,7 @@
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const ArticleConcern = {
   mixins: [DateHelpers, ImageVariantHelpers],
@@ -16,12 +17,12 @@ export const ArticleConcern = {
       if (this.article) {
         return this.imageVariant(this.article.attachments.cover, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     articleMetaUrl () {
       if (this.article) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.article.app_path}`
+        return `${AppEnv.appUrl}${this.article.app_path}`
       }
     },
     articleMetaPublishTime () {

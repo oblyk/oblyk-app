@@ -135,7 +135,7 @@ export default {
           this.$router.push(this.redirectTo)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'placeOfSale')
+          this.$bus.emit('alertFromApiError', err, 'placeOfSale')
         })
         .then(() => {
           this.submitOverlay = false

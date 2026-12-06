@@ -23,6 +23,9 @@ export default {
       required: true
     }
   },
+
+  emits: ['input'],
+
   methods: {
     emit () {
       this.$emit('input', this.opener.value)

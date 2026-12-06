@@ -60,7 +60,7 @@ export default {
           this.$router.push(this.guideBookPaper.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'guide_book_paper')
+          this.$bus.emit('alertFromApiError', err, 'guide_book_paper')
         }).then(() => {
           this.submitOverlay = false
         })

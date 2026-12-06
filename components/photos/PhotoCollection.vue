@@ -58,7 +58,7 @@ export default {
     },
 
     changeSelectedPhoto (photoIndex) {
-      this.$root.$emit('LightBoxChangeSelectedIndex', photoIndex)
+      this.$bus.emit('LightBoxChangeSelectedIndex', photoIndex)
     }
   }
 }

@@ -38,8 +38,8 @@ export default {
 
   methods: {
     stopEditingSectorPolygon () {
-      this.$root.$emit('showEditingExplain', false)
-      this.$root.$emit('stopEditingSectorPolygon')
+      this.$bus.emit('showEditingExplain', false)
+      this.$bus.emit('stopEditingSectorPolygon')
     }
   }
 }

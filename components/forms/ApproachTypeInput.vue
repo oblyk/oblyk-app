@@ -14,12 +14,16 @@
 <script>
 export default {
   name: 'ApproachTypeInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -31,13 +35,13 @@ export default {
         { text: this.$t('models.approachType.steep_ascent'), value: 'steep_ascent' },
         { text: this.$t('models.approachType.various'), value: 'various' }
       ],
-      approachType: this.value
+      approachType: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.approachType)
+      this.$emit('update:modelValue', this.approachType)
     }
   }
 }

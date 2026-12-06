@@ -88,7 +88,7 @@ export default {
             this.ungroupedSpaces.push(space)
           }
         }).catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSpace')
+          this.$bus.emit('alertFromApiError', err, 'gymSpace')
         }).finally(() => {
           this.loadingGymSpaces = false
         })

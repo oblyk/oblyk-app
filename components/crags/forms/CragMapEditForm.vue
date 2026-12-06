@@ -291,47 +291,19 @@
     </v-card>
 
     <!-- Editable map -->
-    <client-only>
-      <editable-map
-        ref="map"
-        editable
-        :zoom="16"
-        :center="[crag.latitude, crag.longitude]"
-        :options="{ zoomControl: false }"
-        @ready="onReadyMap()"
-      >
-        <l-control-zoom position="topright" />
-
-        <!-- Layer Selector -->
-        <l-control position="topright">
-          <leaflet-layer-selector
-            v-model="layerIndex"
-            :layers="layers"
-            map-style="outdoor"
-          />
-        </l-control>
-
-        <l-tile-layer
-          :url="layer.url"
-          :attribution="layer.attribution"
-          :options="{ maxZoom: 20 }"
-        />
-
-        <l-geo-json
-          v-if="geoJsons"
-          :geojson="geoJsons"
-          :options="geoJsonOptions"
-        />
-
-        <editable-polyline
-          ref="editable-marker-line"
-          :fill-opacity="0"
-          :editable="true"
-          :weight="2"
-          dash-array="5px"
-        />
-      </editable-map>
-    </client-only>
+    <div
+      ref="mapContainer"
+      style="height: 100%; width: 100%"
+    />
+    <!-- Contrôle déplacé dans la carte au mounted (voir addVueControl) -->
+    <div class="d-none">
+      <leaflet-layer-selector
+        ref="leafletLayerSelector"
+        v-model="layerIndex"
+        :layers="layers"
+        map-style="outdoor"
+      />
+    </div>
   </div>
 </template>
 
@@ -350,8 +322,7 @@ import {
 import L from 'leaflet'
 import 'leaflet-textpath/leaflet.textpath'
 import 'leaflet/dist/leaflet.css'
-import { LControl, LControlZoom, LGeoJson, LTileLayer } from 'vue2-leaflet'
-import { EditableMap, EditablePolyline } from 'vue2-leaflet-editable'
+import 'leaflet-editable'
 import { oblykReverseRockBar } from '~/assets/oblyk-icons'
 import { MapMarkerHelpers } from '~/mixins/MapMarkerHelpers'
 import { MapPopupHelpers } from '~/mixins/MapPopupHelpers'
@@ -361,6 +332,7 @@ import ParkForm from '~/components/parks/forms/ParkForm'
 import ApproachFrom from '~/components/approaches/forms/ApproachForm'
 import RockBarFrom from '~/components/rockBars/forms/RockBarForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { BASE_LAYERS, switchTileLayer, addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
 
 export default {
   name: 'CragMapEditForm',
@@ -368,13 +340,7 @@ export default {
     RockBarFrom,
     ApproachFrom,
     ParkForm,
-    LeafletLayerSelector,
-    EditableMap,
-    EditablePolyline,
-    LTileLayer,
-    LControl,
-    LControlZoom,
-    LGeoJson
+    LeafletLayerSelector
   },
   mixins: [MapMarkerHelpers, MapPopupHelpers, MapDrawingHelpers],
   props: {
@@ -391,10 +357,8 @@ export default {
       geoJsons: [],
       savedGeoJsons: [],
       layerIndex: 0,
-      map: null,
       editablePolyline: null,
       editablePolylineLocated: false,
-      editableMarker: null,
       editableMarkerLocated: false,
       newLatLng: null,
       newPolyline: null,
@@ -403,35 +367,10 @@ export default {
       submitMethod: null,
       currentEditableObject: null,
       layers: [
-        {
-          title: 'reliefMapbox',
-          name: 'Mapbox Outdoor',
-          url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_TERRAIN_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
-          attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'satellite',
-          name: 'Eseri Satelite',
-          url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_SATELLITE_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
-          attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'detailedRelief',
-          name: 'CyclOSM',
-          url: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
-          attribution: '&copy; <a href="https://www.cyclosm.org">CyclOSM</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        }
+        { title: 'reliefMapbox', ...BASE_LAYERS.reliefMapbox },
+        { title: 'satellite', ...BASE_LAYERS.satellite },
+        { title: 'detailedRelief', ...BASE_LAYERS.detailedRelief }
       ],
-      geoJsonOptions: {
-        onEachFeature: this.onEachFeatureFunction(),
-        pointToLayer: this.pointToLayerFunction()
-      },
-      editableIcon: L.icon({
-        iconUrl: '/markers/new-marker.png',
-        iconSize: [23, 30],
-        iconAnchor: [11.5, 30],
-        popupAnchor: [0, 0]
-      }),
 
       updateCrag: false,
 
@@ -458,8 +397,8 @@ export default {
   },
 
   computed: {
-    layer () {
-      return this.layers[this.layerIndex]
+    center () {
+      return [this.crag.latitude, this.crag.longitude]
     },
 
     parkData () {
@@ -490,11 +429,86 @@ export default {
     }
   },
 
+  watch: {
+    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    center (newCenter) {
+      if (!this.map) { return }
+      const center = L.latLng(newCenter)
+      if (!center.equals(this.lastSetCenter)) {
+        this.lastSetCenter = center
+        this.map.panTo(center)
+      }
+    },
+
+    layerIndex () {
+      this.setTileLayer()
+    },
+
+    geoJsons: {
+      handler () {
+        this.setGeoJsons()
+      },
+      deep: true
+    }
+  },
+
+  created () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.map = null
+    this.editableMarker = null
+    this.editableIcon = L.icon({
+      iconUrl: '/markers/new-marker.png',
+      iconSize: [23, 30],
+      iconAnchor: [11.5, 30],
+      popupAnchor: [0, 0]
+    })
+  },
+
   mounted () {
+    this.initMap()
     this.getCragGeoJson()
   },
 
+  beforeDestroy () {
+    destroyMap(this.map)
+    this.map = null
+    this.tileLayer = null
+    this.geoJsonLayer = null
+    this.editableMarker = null
+  },
+
   methods: {
+    initMap () {
+      this.lastSetCenter = L.latLng(this.center)
+      this.map = L.map(this.$refs.mapContainer, {
+        center: this.lastSetCenter,
+        zoom: 16,
+        zoomControl: false,
+        editable: true
+      })
+      L.control.zoom({ position: 'topright' }).addTo(this.map)
+      addVueControl(this.map, this.$refs.leafletLayerSelector.$el, 'topright')
+      this.setTileLayer()
+      this.geoJsonLayer = L.geoJSON(null, {
+        onEachFeature: this.onEachFeatureFunction(),
+        pointToLayer: this.pointToLayerFunction()
+      }).addTo(this.map)
+      this.setGeoJsons()
+    },
+
+    setTileLayer () {
+      if (!this.map) { return }
+      this.tileLayer = switchTileLayer(this.map, this.tileLayer, this.layers[this.layerIndex], { maxZoom: 20 })
+    },
+
+    setGeoJsons () {
+      if (!this.geoJsonLayer) { return }
+      this.geoJsonLayer.clearLayers()
+      if (this.geoJsons) {
+        this.geoJsonLayer.addData(this.geoJsons)
+      }
+    },
+
     getCragGeoJson () {
       this.loadingGeoJson = true
       new OblykApi(this.$axios, this.$auth)
@@ -507,10 +521,6 @@ export default {
         .finally(() => {
           this.loadingGeoJson = false
         })
-    },
-
-    onReadyMap () {
-      this.map = this.$refs.map.mapObject
     },
 
     pointToLayerFunction () {

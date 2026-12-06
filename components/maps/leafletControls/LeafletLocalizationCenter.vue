@@ -42,7 +42,7 @@ export default {
           zoom: 15
         })
       } else {
-        this.$root.$emit('ShowLocalizationPopup', true)
+        this.$bus.emit('ShowLocalizationPopup', true)
       }
     }
   }

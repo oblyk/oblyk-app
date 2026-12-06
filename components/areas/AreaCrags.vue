@@ -65,7 +65,7 @@ export default {
             this.$router.go(0)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'area')
+            this.$bus.emit('alertFromApiError', err, 'area')
           })
       }
     }

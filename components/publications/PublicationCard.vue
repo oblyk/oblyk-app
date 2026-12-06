@@ -339,6 +339,7 @@ import PublicationAttachmentList from '~/components/publications/PublicationAtta
 import PublicationCardAlert from '~/components/publications/PublicationCardAlert'
 import PublicationAttachmentPhotos from '~/components/publications/PublicationAttachmentPhotos'
 import PublicationAttachmentVideos from '~/components/publications/PublicationAttachmentVideos'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'PublicationCard',
@@ -382,8 +383,8 @@ export default {
       iframeDialog: false,
       iframeCode: null,
       title: `Publication de ${this.publication.publishable.name}`,
-      url: `${process.env.VUE_APP_OBLYK_APP_URL}/publications/${this.publication.id}`,
-      embedHref: `${process.env.VUE_APP_OBLYK_APP_URL}${this.publication.publishable.app_path}/publications`,
+      url: `${AppEnv.appUrl}/publications/${this.publication.id}`,
+      embedHref: `${AppEnv.appUrl}${this.publication.publishable.app_path}/publications`,
       copied: false,
       showAttachments: false,
 
@@ -465,7 +466,7 @@ export default {
       const comments = card.querySelector('.publication-comment-part')
       const height = card.clientHeight - (comments?.clientHeight || 0)
       const iframe = document.createElement('iframe')
-      iframe.src = `${process.env.VUE_APP_OBLYK_APP_URL}/embed/publications/${this.publication.id}`
+      iframe.src = `${AppEnv.appUrl}/embed/publications/${this.publication.id}`
       iframe.title = `Message posté sur Oblyk par ${this.publication.publishable.name}`
       iframe.width = '430'
       iframe.height = height.toString()

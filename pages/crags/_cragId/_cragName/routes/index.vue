@@ -9,6 +9,7 @@
 
 <script>
 import CragRoutes from '~/components/cragRoutes/CragRoutes'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer')
 
 export default {
@@ -24,12 +25,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Les voies de %{name}, site d'escalade en %{region}",
-        metaDescription: "Retrouvez toutes les voies et blocs du site d'escalade de %{name}, les cotations et les avis des grimpeurs"
+        metaTitle: "Les voies de {name}, site d'escalade en {region}",
+        metaDescription: "Retrouvez toutes les voies et blocs du site d'escalade de {name}, les cotations et les avis des grimpeurs"
       },
       en: {
-        metaTitle: 'The routes of %{name}, climbing site in %{region}',
-        metaDescription: "Find all the routes and boulders of the %{name} climbing site, the quotations and the climbers' opinions"
+        metaTitle: 'The routes of {name}, climbing site in {region}',
+        metaDescription: "Find all the routes and boulders of the {name} climbing site, the quotations and the climbers' opinions"
       }
     }
   },
@@ -68,7 +69,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/routes`
+          content: `${AppEnv.appUrl}${this.crag.app_path}/routes`
         }
       ]
     }

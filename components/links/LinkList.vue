@@ -94,7 +94,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'link')
+          this.$bus.emit('alertFromApiError', err, 'link')
         })
         .then(() => {
           this.loadingLinks = false

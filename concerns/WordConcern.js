@@ -1,4 +1,5 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const WordConcern = {
   data () {
@@ -25,7 +26,7 @@ export const WordConcern = {
         { hid: 'description', name: 'description', content: this.word?.definition },
         { hid: 'og:title', property: 'og:title', content: `${this.word?.name} - ${this.$t('metaTitle')}` },
         { hid: 'og:description', property: 'og:description', content: this.word?.definition },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

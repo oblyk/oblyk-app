@@ -63,14 +63,14 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('reloadAscentCragRoute', () => {
+    this.$bus.on('reloadAscentCragRoute', () => {
       this.getAscents()
     })
     this.getAscents()
   },
 
   beforeDestroy () {
-    this.$root.$off('reloadAscentCragRoute')
+    this.$bus.off('reloadAscentCragRoute')
   },
 
   methods: {
@@ -83,7 +83,7 @@ export default {
           this.ascents = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentCragRouteApi')
+          this.$bus.emit('alertFromApiError', err, 'ascentCragRouteApi')
         })
         .finally(() => {
           this.loadingAscents = false

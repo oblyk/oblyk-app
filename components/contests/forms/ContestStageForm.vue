@@ -98,7 +98,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'contestStage')
+          this.$bus.emit('alertFromApiError', err, 'contestStage')
         }).then(() => {
           this.submitOverlay = false
         })

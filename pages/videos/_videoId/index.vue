@@ -144,7 +144,7 @@ export default {
             this.$router.push('/')
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'video')
+            this.$bus.emit('alertFromApiError', err, 'video')
             this.deletingVideo = false
           })
       }

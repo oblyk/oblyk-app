@@ -89,7 +89,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'video')
+          this.$bus.emit('alertFromApiError', err, 'video')
           this.failureToLoadingMore()
         })
         .finally(() => {

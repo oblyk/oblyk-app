@@ -66,7 +66,7 @@ export default {
           )
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'conversation')
+          this.$bus.emit('alertFromApiError', err, 'conversation')
         })
         .finally(() => {
           this.loadingStartConversation = false

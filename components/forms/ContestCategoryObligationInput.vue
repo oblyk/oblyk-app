@@ -16,8 +16,10 @@
 <script>
 export default {
   name: 'ContestCategoryObligationInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -30,6 +32,8 @@ export default {
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -48,13 +52,13 @@ export default {
         { text: this.$t('models.contestCategoryObligationType.veteran_1'), value: 'veteran_1' },
         { text: this.$t('models.contestCategoryObligationType.veteran_2'), value: 'veteran_2' }
       ],
-      obligation: this.value
+      obligation: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.obligation)
+      this.$emit('update:modelValue', this.obligation)
     }
   }
 }

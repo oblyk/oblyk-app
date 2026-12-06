@@ -15,8 +15,10 @@
 
 export default {
   name: 'SuffixInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -42,15 +44,17 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      unPrefixedValue: this.value?.replace(this.suffix, '')?.trim()
+      unPrefixedValue: this.modelValue?.replace(this.suffix, '')?.trim()
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', `${this.unPrefixedValue}${this.suffix}`)
+      this.$emit('update:modelValue', `${this.unPrefixedValue}${this.suffix}`)
     }
   }
 }

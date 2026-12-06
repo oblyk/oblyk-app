@@ -201,8 +201,10 @@
 export default {
   name: 'ContestRouteAscentForm',
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       default: null
     },
@@ -223,6 +225,8 @@ export default {
       required: true
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -384,7 +388,7 @@ export default {
         data.ascent_time = `00:${minutes}:${secondes}.${this.ascent.milliseconds}`
       }
 
-      this.$emit('input', data)
+      this.$emit('update:modelValue', data)
     },
 
     showHighestHold () {

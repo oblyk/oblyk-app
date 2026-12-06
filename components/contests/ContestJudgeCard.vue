@@ -164,6 +164,7 @@ import { mdiClose, mdiTrashCan, mdiArrowLeft } from '@mdi/js'
 import CopyBtn from '~/components/ui/CopyBtn'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'ContestJudgeCard',
@@ -258,7 +259,7 @@ export default {
     },
 
     judgePath () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}/contests/${this.contest.gym_id}/${this.contest.id}/${this.judge?.uuid}`
+      return `${AppEnv.appUrl}/contests/${this.contest.gym_id}/${this.contest.id}/${this.judge?.uuid}`
     }
   },
 

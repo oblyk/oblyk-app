@@ -217,6 +217,7 @@ import { oblykIndoor, oblykPartner } from '~/assets/oblyk-icons'
 import NearbyGymsCarousel from '~/components/gyms/NearbyGymsCarousel'
 import LogBookIndoorSmallFigures from '~/components/logBooks/indoors/LogBookIndoorSmallFigures'
 import IndoorGlobalSearch from '~/components/indoor/IndoorGlobalSearch'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const MyFavoriteGymsCarousel = () => import('~/components/gyms/MyFavoriteGymsCarousel')
 const MyUpcomingContests = () => import('~/components/users/MyUpcomingContests')
 
@@ -264,7 +265,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

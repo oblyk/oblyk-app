@@ -60,7 +60,7 @@ export default {
 
   methods: {
     successCallback () {
-      this.$root.$emit('reloadAscentCragRoute')
+      this.$bus.emit('reloadAscentCragRoute')
       this.ascentModal = false
     }
   }

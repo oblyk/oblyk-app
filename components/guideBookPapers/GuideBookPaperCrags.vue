@@ -69,7 +69,7 @@ export default {
             this.$router.go()
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
+            this.$bus.emit('alertFromApiError', err, 'guideBookPaper')
           })
       }
     }

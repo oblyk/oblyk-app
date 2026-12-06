@@ -116,6 +116,7 @@ import { mdiParking, mdiWalk, mdiMap } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import ApproachCard from '~/components/approaches/ApproachCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'CragMapDetailsView',
@@ -152,12 +153,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'La carte de %{name}, escalade en %{region}',
-        metaDescription: "La carte de %{name} : site d'escalade à %{city} en %{region}"
+        metaTitle: 'La carte de {name}, escalade en {region}',
+        metaDescription: "La carte de {name} : site d'escalade à {city} en {region}"
       },
       en: {
-        metaTitle: 'Map of %{name}, climb in %{region}',
-        metaDescription: 'Map of %{name} : climbing crag in %{city} in %{region}'
+        metaTitle: 'Map of {name}, climb in {region}',
+        metaDescription: 'Map of {name} : climbing crag in {city} in {region}'
       }
     }
   },
@@ -184,7 +185,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/maps`
+          content: `${AppEnv.appUrl}${this.crag.app_path}/maps`
         }
       ]
     }

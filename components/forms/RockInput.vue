@@ -15,12 +15,16 @@
 <script>
 export default {
   name: 'RockInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -43,13 +47,13 @@ export default {
         { text: this.$t('models.rocks.schist'), value: 'schist' },
         { text: this.$t('models.rocks.phonolite'), value: 'phonolite' }
       ],
-      rocks: this.value
+      rocks: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.rocks)
+      this.$emit('update:modelValue', this.rocks)
     }
   }
 }

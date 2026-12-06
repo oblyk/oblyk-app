@@ -65,7 +65,7 @@ export default {
             this.getLinks()
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'link')
+            this.$bus.emit('alertFromApiError', err, 'link')
           })
       }
     }

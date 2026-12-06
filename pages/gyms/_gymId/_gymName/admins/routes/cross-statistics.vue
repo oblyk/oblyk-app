@@ -19,7 +19,7 @@
                 dense
                 hide-details
                 :disabled="loading"
-                @input="getResults"
+                @update:modelValue="getResults"
               />
             </v-col>
             <v-col
@@ -288,10 +288,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} - Tableau croisé'
+        metaTitle: '{name} - Tableau croisé'
       },
       en: {
-        metaTitle: '%{name} - Cross statistics'
+        metaTitle: '{name} - Cross statistics'
       }
     }
   },

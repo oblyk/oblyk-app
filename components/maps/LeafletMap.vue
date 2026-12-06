@@ -546,145 +546,25 @@
         </div>
       </v-sheet>
 
-      <!-- MAP -->
-      <l-map
+      <!-- MAP : carte Leaflet créée dans initMap -->
+      <div
         ref="leafletMap"
-        :zoom="zoom"
-        :center="center"
-        :options="{
-          zoomControl: false,
-          worldCopyJump: true,
-          scrollWheelZoom: scrollWheelZoom
-        }"
-        @click="onClickMap"
-        @move="onMoveMap"
-        @moveend="getBoundsFeatures"
-        @zoom="onZoomMap"
-      >
-        <!-- Zoom Control -->
-        <l-control-zoom position="topright" />
+        class="leaflet-map-container"
+      />
 
-        <!-- Layer Selector -->
-        <l-control position="topright">
-          <leaflet-layer-selector
-            ref="leafletLayerSelector"
-            v-model="layerIndex"
-            :layers="layers"
-          />
-        </l-control>
-
-        <!-- Set center to localization -->
-        <l-control position="topright">
-          <leaflet-localization-center
-            :set-map-view="setView"
-          />
-        </l-control>
-
-        <!-- Legend -->
-        <l-control position="bottomright">
-          <leaflet-legend ref="leafletLegend" />
-        </l-control>
-
-        <!-- Layer -->
-        <l-tile-layer
-          :url="layer.url"
-          :attribution="layer.attribution"
-          :options="{ maxZoom: 20 }"
+      <!-- Contrôles déplacés dans la carte à sa création (voir addVueControl) -->
+      <div class="d-none">
+        <leaflet-layer-selector
+          ref="leafletLayerSelector"
+          v-model="layerIndex"
+          :layers="layers"
         />
-
-        <!-- GeoJson & Marker cluster if clustered -->
-        <v-marker-cluster
-          v-if="clusteredMarker"
-          :options="{ disableClusteringAtZoom: 11, showCoverageOnHover: false }"
-        >
-          <l-geo-json
-            :key="`cluster-geo-json-${rerenderGeoJsonKey}`"
-            :geojson="geoJsons"
-            :options="geoJsonOptions"
-          />
-        </v-marker-cluster>
-
-        <!-- GeoJson & Marker cluster if not clustered -->
-        <l-geo-json
-          v-if="!clusteredMarker"
-          :key="`un-cluster-geo-json-${rerenderGeoJsonKey}`"
-          :geojson="geoJsons"
-          :options="geoJsonOptions"
+        <leaflet-localization-center
+          ref="leafletLocalizationCenter"
+          :set-map-view="setView"
         />
-
-        <!-- Additional Geo json features-->
-        <l-geo-json
-          v-if="zoom >= minZoomAdditionalGeoJson"
-          :key="`additional-geo-json-${rerenderAddGeoJsonKey}`"
-          :geojson="additionalGeoJson"
-          :options="geoJsonOptions"
-        />
-
-        <!-- Circle -->
-        <l-circle
-          v-if="circleProperties"
-          :lat-lng="circleProperties.center"
-          :radius="circleProperties.radius"
-          :color="circleProperties.color || 'blue'"
-          :dash-array="circleProperties.dashArray.toString() || null"
-          :fill="circleProperties.fill || false"
-          :fill-color="circleProperties.fillColor || 'blue'"
-          :fill-opacity="circleProperties.fillOpacity || 0.2"
-          :weight="circleProperties.weight || 3"
-        />
-
-        <!-- Locality users -->
-        <l-circle
-          v-for="(localityUser, localityUserIndex) in localityUsers"
-          :key="`locality-user-index-${localityUserIndex}`"
-          :lat-lng="[localityUser.locality.latitude, localityUser.locality.longitude]"
-          :radius="localityUser.radius * 1000"
-          color="rgb(49, 153, 78)"
-          :fill="false"
-          :interactive="false"
-          :weight="1"
-        />
-
-        <l-marker
-          v-if="showLocalization && IAmGeolocated"
-          :lat-lng="myLatLng"
-          :icon="myLocationIcon"
-        >
-          <l-tooltip>
-            {{ $t('components.localization.IAmHere') }}
-          </l-tooltip>
-        </l-marker>
-
-        <!-- Magic place marker --->
-        <l-marker
-          v-if="magicPlace"
-          :lat-lng="[magicPlace.lat, magicPlace.lng]"
-          :icon="magicMarkerIcon"
-        />
-
-        <!-- Sun on the map -->
-        <l-marker
-          v-if="sunLocation"
-          :lat-lng="[sunLocation.lat, sunLocation.lng]"
-          :icon="sunMarker"
-        />
-
-        <l-polyline
-          v-if="sunLocation && magicPlace && showSunRay"
-          :lat-lngs="[[magicPlace.lat, magicPlace.lng], [sunLocation.lat, sunLocation.lng]]"
-          :options="{ color: '#ffcc00', weight: 5, dashArray: [10, 10] }"
-        />
-
-        <!-- Shadow -->
-        <template v-for="(sunnyPart, sunnyPartIndex) in sunnyPartOfRocks">
-          <l-polyline
-            v-if="sunData != null && ((!sunnyPart.useOr && (sunData.alpha >= sunnyPart.minAlpha && sunData.alpha <= sunnyPart.maxAlpha)) || (sunnyPart.useOr && (sunData.alpha <= sunnyPart.minAlpha || sunData.alpha >= sunnyPart.maxAlpha))) && minute >= sunTimes.sunrise && minute <= sunTimes.sunset"
-            :key="`sunny-part-index-${sunnyPartIndex}`"
-            :lat-lngs="sunnyPart.latLngs"
-            :options="{ color: '#ffcc00', weight: 5 }"
-          />
-        </template>
-      </l-map>
+        <leaflet-legend ref="leafletLegend" />
+      </div>
     </div>
   </client-only>
 </template>
@@ -705,12 +585,11 @@ import {
   mdiFilter,
   mdiFilterOff
 } from '@mdi/js'
-import L, { icon } from 'leaflet'
+import L from 'leaflet'
 import 'leaflet-textpath/leaflet.textpath'
+import 'leaflet.markercluster'
 import 'leaflet/dist/leaflet.css'
 import SunCalc from 'suncalc'
-import { LMap, LTileLayer, LControlZoom, LGeoJson, LControl, LCircle, LMarker, LTooltip, LPolyline } from 'vue2-leaflet'
-import Vue2LeafletMarkerCluster from 'vue2-leaflet-markercluster'
 import { MapPopupHelpers } from '@/mixins/MapPopupHelpers'
 import { MapMarkerHelpers } from '@/mixins/MapMarkerHelpers'
 import LeafletLayerSelector from '@/components/maps/leafletControls/LeafletLayerSelector'
@@ -718,6 +597,8 @@ import LeafletLegend from '@/components/maps/leafletControls/LeafletLegend'
 import LeafletLocalizationCenter from '~/components/maps/leafletControls/LeafletLocalizationCenter'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import OsmNominatim from '~/services/osm-nominatim'
+import { AppEnv } from '~/services/app-env/AppEnv'
+import { switchTileLayer, addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
 
@@ -727,17 +608,7 @@ export default {
   components: {
     LeafletLocalizationCenter,
     LeafletLegend,
-    LeafletLayerSelector,
-    LMap,
-    LCircle,
-    LGeoJson,
-    LControl,
-    LControlZoom,
-    LTileLayer,
-    LMarker,
-    LTooltip,
-    LPolyline,
-    'v-marker-cluster': Vue2LeafletMarkerCluster
+    LeafletLayerSelector
   },
   mixins: [MapPopupHelpers, MapMarkerHelpers],
 
@@ -827,7 +698,6 @@ export default {
 
   data () {
     return {
-      map: null,
       showLayersSelector: false,
       layerIndex: 0,
       additionalGeoJson: { features: [] },
@@ -836,48 +706,12 @@ export default {
       fetchCragIds: [],
       zoom: this.zoomForce || parseFloat(localStorage.getItem('map-zoom') || '10'),
       showMapFilter: false,
-      rerenderGeoJsonKey: 1,
-      rerenderAddGeoJsonKey: 1,
       clusteredMarker: this.clustered,
       timeToFilter: null,
-      center: L.latLng(
-        this.latitudeForce || parseFloat(localStorage.getItem('map-latitude') || '45'),
-        this.longitudeForce || parseFloat(localStorage.getItem('map-longitude') || '4.5')
-      ),
       geoJsonOptions: {
         onEachFeature: this.onEachFeatureFunction(),
         pointToLayer: this.pointToLayerFunction()
       },
-      myLocationIcon: icon(
-        {
-          iconUrl: '/markers/i-am-here.png', iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -7]
-        }
-      ),
-      magicMarkerIcon: icon(
-        {
-          iconUrl: '/markers/magic-marker.png', iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -7]
-        }
-      ),
-      sunMarkerIcon: icon(
-        {
-          iconUrl: '/markers/sun-marker.png', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
-        }
-      ),
-      nightMarkerIcon: icon(
-        {
-          iconUrl: '/markers/night-marker.png', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
-        }
-      ),
-      sunriseMarkerIcon: icon(
-        {
-          iconUrl: '/markers/sunrise-marker.png', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
-        }
-      ),
-      sunsetMarkerIcon: icon(
-        {
-          iconUrl: '/markers/sunset-marker.png', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
-        }
-      ),
       cragFilter: {
         climbing_style: null,
         gradeRange: [0, 52],
@@ -976,13 +810,13 @@ export default {
           {
             title: 'reliefMapbox',
             name: 'Mapbox',
-            url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_TERRAIN_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
+            url: `https://api.mapbox.com/styles/v1/${AppEnv.mapboxTerrainStyle}/tiles/256/{z}/{x}/{y}@2x?access_token=${AppEnv.mapboxToken}`,
             attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">OpenStreetMap</a> contributors'
           },
           {
             title: 'satellite',
             name: 'Mapbox',
-            url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_SATELLITE_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
+            url: `https://api.mapbox.com/styles/v1/${AppEnv.mapboxSatelliteStyle}/tiles/256/{z}/{x}/{y}@2x?access_token=${AppEnv.mapboxToken}`,
             attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">OpenStreetMap</a> contributors'
           },
           {
@@ -1067,7 +901,7 @@ export default {
     sunLocation () {
       if (this.magicPlace && this.sunController) {
         const date = this.sunDateTime
-        const zoom = this.$refs.leafletMap.mapObject.getZoom()
+        const zoom = this.map.getZoom()
         const sunPosition = SunCalc.getPosition(date, this.magicPlace.lat, this.magicPlace.lng)
         const hypotenuseLength = 100 / Math.pow(2, zoom - 1) // 1
         const xGap = Math.sin(sunPosition.azimuth) * hypotenuseLength
@@ -1143,6 +977,35 @@ export default {
       return false
     },
 
+    // État des couches Leaflet suivi par les watchers (remplace le rendu conditionnel de vue2-leaflet)
+    additionalGeoJsonToShow () {
+      return this.zoom >= this.minZoomAdditionalGeoJson ? this.additionalGeoJson : null
+    },
+
+    myLocationLatLng () {
+      return this.showLocalization && this.IAmGeolocated ? this.myLatLng : null
+    },
+
+    magicPlaceLatLng () {
+      return this.magicPlace ? [this.magicPlace.lat, this.magicPlace.lng] : null
+    },
+
+    sunLayers () {
+      if (!this.sunLocation) { return null }
+      const sunLatLng = [this.sunLocation.lat, this.sunLocation.lng]
+      return {
+        latLng: sunLatLng,
+        icon: this.sunMarker,
+        ray: this.magicPlace && this.showSunRay ? [[this.magicPlace.lat, this.magicPlace.lng], sunLatLng] : null
+      }
+    },
+
+    visibleSunnyParts () {
+      return this.sunnyPartOfRocks.filter((sunnyPart) => {
+        return this.sunData != null && ((!sunnyPart.useOr && (this.sunData.alpha >= sunnyPart.minAlpha && this.sunData.alpha <= sunnyPart.maxAlpha)) || (sunnyPart.useOr && (this.sunData.alpha <= sunnyPart.minAlpha || this.sunData.alpha >= sunnyPart.maxAlpha))) && this.minute >= this.sunTimes.sunrise && this.minute <= this.sunTimes.sunset
+      })
+    },
+
     additionalClass () {
       const addClasses = []
       if (this.mapStyle === 'indoor') {
@@ -1169,8 +1032,53 @@ export default {
     },
 
     geoJsons () {
-      this.rerenderGeoJsonKey += 1
+      this.renderGeoJsons()
       this.loadingFilter = false
+    },
+
+    clusteredMarker () {
+      this.renderGeoJsons()
+    },
+
+    layer () {
+      this.setTileLayer()
+    },
+
+    additionalGeoJsonToShow: {
+      handler () {
+        this.renderAdditionalGeoJson()
+      },
+      deep: true
+    },
+
+    circleProperties: {
+      handler () {
+        this.renderCircle()
+      },
+      deep: true
+    },
+
+    localityUsers: {
+      handler () {
+        this.renderLocalityUsers()
+      },
+      deep: true
+    },
+
+    myLocationLatLng () {
+      this.renderMyLocation()
+    },
+
+    magicPlaceLatLng () {
+      this.renderMagicPlace()
+    },
+
+    sunLayers () {
+      this.renderSun()
+    },
+
+    visibleSunnyParts () {
+      this.renderSunnyParts()
     },
 
     cragFilter: {
@@ -1188,7 +1096,23 @@ export default {
     }
   },
 
+  created () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.map = null
+    const markerIcon = (name, size) => L.icon({
+      iconUrl: `/markers/${name}.png`, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2]
+    })
+    this.myLocationIcon = markerIcon('i-am-here', 14)
+    this.magicMarkerIcon = markerIcon('magic-marker', 14)
+    this.sunMarkerIcon = markerIcon('sun-marker', 34)
+    this.nightMarkerIcon = markerIcon('night-marker', 34)
+    this.sunriseMarkerIcon = markerIcon('sunrise-marker', 34)
+    this.sunsetMarkerIcon = markerIcon('sunset-marker', 34)
+  },
+
   mounted () {
+    // <client-only> n'affiche son contenu qu'après le mounted : la carte est alors créée au rendu suivant (updated)
+    this.initMap()
     if (this.filterCallback) {
       let callbackSend = false
       if (this.cragMapFilter && localStorage.getItem(leafletMapCragFilterKey)) {
@@ -1211,13 +1135,19 @@ export default {
         this.filterCallback()
       }
     }
-    this.$root.$on('fitMapOnGeoJsonBounds', () => {
+    this.$bus.on('fitMapOnGeoJsonBounds', () => {
       this.fitGeoJsonBounds()
     })
   },
 
+  updated () {
+    if (!this.map) { this.initMap() }
+  },
+
   beforeDestroy () {
-    this.$root.$off('fitMapOnGeoJsonBounds')
+    this.$bus.off('fitMapOnGeoJsonBounds')
+    destroyMap(this.map)
+    this.map = null
   },
 
   beforeMount () {
@@ -1225,6 +1155,199 @@ export default {
   },
 
   methods: {
+    initMap () {
+      if (this.map || !this.$refs.leafletMap) { return }
+
+      this.map = L.map(this.$refs.leafletMap, {
+        center: [
+          this.latitudeForce || parseFloat(localStorage.getItem('map-latitude') || '45'),
+          this.longitudeForce || parseFloat(localStorage.getItem('map-longitude') || '4.5')
+        ],
+        zoom: this.zoom,
+        zoomControl: false,
+        worldCopyJump: true,
+        scrollWheelZoom: this.scrollWheelZoom
+      })
+      this.map.on({
+        click: this.onClickMap,
+        move: this.onMoveMap,
+        moveend: this.getBoundsFeatures,
+        zoom: this.onZoomMap
+      })
+
+      L.control.zoom({ position: 'topright' }).addTo(this.map)
+      addVueControl(this.map, this.$refs.leafletLayerSelector.$el, 'topright')
+      addVueControl(this.map, this.$refs.leafletLocalizationCenter.$el, 'topright')
+      addVueControl(this.map, this.$refs.leafletLegend.$el, 'bottomright')
+
+      this.tileLayer = null
+      this.mainGeoJsonLayer = null
+      this.clusterGroup = null
+      this.additionalGeoJsonLayer = null
+      this.circleLayer = null
+      this.localityUsersLayer = L.layerGroup()
+      this.myLocationMarker = null
+      this.magicPlaceMarker = null
+      this.sunMarkerLayer = null
+      this.sunRayLayer = null
+      this.sunnyPartsLayer = L.layerGroup()
+
+      // Même ordre d'ajout que l'ancien template
+      this.setTileLayer()
+      this.renderGeoJsons()
+      this.renderAdditionalGeoJson()
+      this.renderCircle()
+      this.localityUsersLayer.addTo(this.map)
+      this.renderLocalityUsers()
+      this.renderMyLocation()
+      this.renderMagicPlace()
+      this.renderSun()
+      this.sunnyPartsLayer.addTo(this.map)
+      this.renderSunnyParts()
+    },
+
+    setTileLayer () {
+      if (!this.map) { return }
+      this.tileLayer = switchTileLayer(this.map, this.tileLayer, this.layer, { maxZoom: 20 })
+    },
+
+    // GeoJSON principal, regroupé (markercluster) ou non : recréé à chaque nouveau geoJsons
+    renderGeoJsons () {
+      if (!this.map) { return }
+
+      if (this.mainGeoJsonLayer) {
+        (this.clusterGroup || this.map).removeLayer(this.mainGeoJsonLayer)
+        this.mainGeoJsonLayer = null
+      }
+      if (this.clusterGroup && !this.clusteredMarker) {
+        this.map.removeLayer(this.clusterGroup)
+        this.clusterGroup = null
+      }
+      if (!this.clusterGroup && this.clusteredMarker) {
+        this.clusterGroup = L.markerClusterGroup({ disableClusteringAtZoom: 11, showCoverageOnHover: false }).addTo(this.map)
+      }
+
+      this.mainGeoJsonLayer = L.geoJSON(this.geoJsons, this.geoJsonOptions)
+      if (this.clusterGroup) {
+        this.clusterGroup.addLayer(this.mainGeoJsonLayer)
+      } else {
+        this.mainGeoJsonLayer.addTo(this.map)
+      }
+    },
+
+    renderAdditionalGeoJson () {
+      if (!this.map) { return }
+
+      if (this.additionalGeoJsonLayer) {
+        this.map.removeLayer(this.additionalGeoJsonLayer)
+        this.additionalGeoJsonLayer = null
+      }
+      if (this.additionalGeoJsonToShow) {
+        this.additionalGeoJsonLayer = L.geoJSON(this.additionalGeoJsonToShow, this.geoJsonOptions).addTo(this.map)
+      }
+    },
+
+    renderCircle () {
+      if (!this.map) { return }
+
+      if (this.circleLayer) {
+        this.map.removeLayer(this.circleLayer)
+        this.circleLayer = null
+      }
+      const circle = this.circleProperties
+      if (circle) {
+        this.circleLayer = L.circle(circle.center, {
+          radius: circle.radius,
+          color: circle.color || 'blue',
+          dashArray: circle.dashArray.toString() || null,
+          fill: circle.fill || false,
+          fillColor: circle.fillColor || 'blue',
+          fillOpacity: circle.fillOpacity || 0.2,
+          weight: circle.weight || 3
+        }).addTo(this.map)
+      }
+    },
+
+    renderLocalityUsers () {
+      if (!this.map) { return }
+
+      this.localityUsersLayer.clearLayers()
+      for (const localityUser of this.localityUsers || []) {
+        L.circle([localityUser.locality.latitude, localityUser.locality.longitude], {
+          radius: localityUser.radius * 1000,
+          color: 'rgb(49, 153, 78)',
+          fill: false,
+          interactive: false,
+          weight: 1
+        }).addTo(this.localityUsersLayer)
+      }
+    },
+
+    renderMyLocation () {
+      if (!this.map) { return }
+
+      const latLng = this.myLocationLatLng
+      if (!latLng) {
+        this.myLocationMarker?.remove()
+        this.myLocationMarker = null
+      } else if (this.myLocationMarker) {
+        this.myLocationMarker.setLatLng(latLng)
+      } else {
+        this.myLocationMarker = L.marker(latLng, { icon: this.myLocationIcon })
+          .bindTooltip(this.$t('components.localization.IAmHere'))
+          .addTo(this.map)
+      }
+    },
+
+    renderMagicPlace () {
+      if (!this.map) { return }
+
+      const latLng = this.magicPlaceLatLng
+      if (!latLng) {
+        this.magicPlaceMarker?.remove()
+        this.magicPlaceMarker = null
+      } else if (this.magicPlaceMarker) {
+        this.magicPlaceMarker.setLatLng(latLng)
+      } else {
+        this.magicPlaceMarker = L.marker(latLng, { icon: this.magicMarkerIcon }).addTo(this.map)
+      }
+    },
+
+    renderSun () {
+      if (!this.map) { return }
+
+      const sun = this.sunLayers
+      if (!sun) {
+        this.sunMarkerLayer?.remove()
+        this.sunMarkerLayer = null
+      } else if (this.sunMarkerLayer) {
+        this.sunMarkerLayer.setLatLng(sun.latLng)
+        if (this.sunMarkerLayer.options.icon !== sun.icon) {
+          this.sunMarkerLayer.setIcon(sun.icon)
+        }
+      } else {
+        this.sunMarkerLayer = L.marker(sun.latLng, { icon: sun.icon }).addTo(this.map)
+      }
+
+      if (!sun?.ray) {
+        this.sunRayLayer?.remove()
+        this.sunRayLayer = null
+      } else if (this.sunRayLayer) {
+        this.sunRayLayer.setLatLngs(sun.ray)
+      } else {
+        this.sunRayLayer = L.polyline(sun.ray, { color: '#ffcc00', weight: 5, dashArray: [10, 10] }).addTo(this.map)
+      }
+    },
+
+    renderSunnyParts () {
+      if (!this.map) { return }
+
+      this.sunnyPartsLayer.clearLayers()
+      for (const sunnyPart of this.visibleSunnyParts) {
+        L.polyline(sunnyPart.latLngs, { color: '#ffcc00', weight: 5 }).addTo(this.sunnyPartsLayer)
+      }
+    },
+
     pointToLayerFunction () {
       return (feature, latLng) => {
         if (feature.properties.icon === 'locality') {
@@ -1291,7 +1414,7 @@ export default {
     },
 
     onMoveMap () {
-      this.zoom = this.$refs.leafletMap.mapObject.getZoom()
+      this.zoom = this.map.getZoom()
       this.savePosition()
     },
 
@@ -1307,7 +1430,7 @@ export default {
     openSunController () {
       this.goToPlace(
         this.magicPlace,
-        this.$refs.leafletMap.mapObject.getZoom()
+        this.map.getZoom()
       )
       this.sunController = true
     },
@@ -1339,7 +1462,7 @@ export default {
     savePosition () {
       if (!this.trackLocation) { return }
 
-      const center = this.$refs.leafletMap.mapObject.getCenter()
+      const center = this.map.getCenter()
       localStorage.setItem('map-latitude', center.lat)
       localStorage.setItem('map-longitude', center.lng)
     },
@@ -1347,17 +1470,17 @@ export default {
     saveZoom () {
       if (!this.trackLocation) { return }
 
-      const zoom = this.$refs.leafletMap.mapObject.getZoom()
+      const zoom = this.map.getZoom()
       localStorage.setItem('map-zoom', zoom)
     },
 
     fitGeoJsonBounds () {
       const bounds = L.geoJson(this.geoJsons).getBounds()
-      this.$refs.leafletMap.mapObject.fitBounds(bounds)
+      this.map.fitBounds(bounds)
     },
 
     setView (options) {
-      this.$refs.leafletMap.mapObject.setView([options.latitude, options.longitude], options.zoom)
+      this.map.setView([options.latitude, options.longitude], options.zoom)
     },
 
     buildPopup (marker, properties) {
@@ -1401,16 +1524,15 @@ export default {
           this.additionalGeoJson = { features }
         })
       this.minZoomAdditionalGeoJson = 1
-      this.rerenderAddGeoJsonKey += 1
     },
 
     getBoundsFeatures () {
-      const zoom = this.$refs.leafletMap.mapObject.getZoom()
+      const zoom = this.map.getZoom()
       if (zoom < 14 || !this.cragAddFetching) { return false }
 
-      const bounds = this.$refs.leafletMap.mapObject.getBounds()
+      const bounds = this.map.getBounds()
       const cragsIds = []
-      this.$refs.leafletMap.mapObject.eachLayer(function (layer) {
+      this.map.eachLayer(function (layer) {
         if (layer instanceof L.Marker) {
           if (bounds.contains(layer.getLatLng())) {
             if (layer.feature?.properties?.type === 'Crag') {
@@ -1511,7 +1633,7 @@ export default {
     },
 
     goToPlace (place, zoom = 15) {
-      this.$refs.leafletMap.mapObject.setView(
+      this.map.setView(
         [place.lat, place.lng],
         zoom,
         {
@@ -1588,6 +1710,10 @@ export default {
   height: 100%;
   width: 100%;
   position: relative;
+  .leaflet-map-container {
+    height: 100%;
+    width: 100%;
+  }
   &.rounded-leaflet {
     .leaflet-container {
       border-radius: 15px;

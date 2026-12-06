@@ -106,7 +106,7 @@ export default {
           localStorage.removeItem(this.draftStorageKey)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'conversationMessage')
+          this.$bus.emit('alertFromApiError', err, 'conversationMessage')
         })
         .then(() => {
           this.messageSending = false

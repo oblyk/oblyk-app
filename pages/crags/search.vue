@@ -477,6 +477,7 @@ import { GradeMixin } from '~/mixins/GradeMixin'
 import CragsTable from '~/components/crags/CragsTable'
 import PageHeader from '~/components/layouts/PageHeader'
 import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon.vue'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { ClimbingStyleIcon, PageHeader, CragsTable, SearchPlaceInput },
@@ -569,7 +570,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/meta-advanced-search.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-advanced-search.jpg` }
       ]
     }
   },

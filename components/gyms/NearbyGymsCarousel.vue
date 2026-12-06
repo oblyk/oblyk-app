@@ -132,7 +132,7 @@ export default {
           this.successLoadingMore(resp, 5)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gym')
+          this.$bus.emit('alertFromApiError', err, 'gym')
           this.failureToLoadingMore()
         })
         .finally(() => {
@@ -142,7 +142,7 @@ export default {
     },
 
     openLocalizationPopup () {
-      this.$root.$emit('ShowLocalizationPopup', true)
+      this.$bus.emit('ShowLocalizationPopup', true)
     }
   }
 }

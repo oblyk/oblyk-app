@@ -51,8 +51,10 @@ import { mdiCreation } from '@mdi/js'
 
 export default {
   name: 'ContestRankingInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -61,6 +63,8 @@ export default {
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -120,7 +124,7 @@ export default {
           recommendation: 'Conseillé pour la vitesse !'
         }
       ],
-      category: this.value,
+      category: this.modelValue,
 
       mdiCreation
     }
@@ -128,7 +132,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.category)
+      this.$emit('update:modelValue', this.category)
     }
   }
 }

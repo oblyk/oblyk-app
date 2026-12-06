@@ -248,6 +248,7 @@ import Spinner from '~/components/layouts/Spiner'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import DepartmentDescription from '~/components/departments/DepartmentDescription'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const LeafletMap = () => import('~/components/maps/LeafletMap')
 
 export default {
@@ -335,12 +336,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Escalade %{name} : falaises, topos et salles d'escalade",
-        metaDescription: "Retrouve les informations sur les sites d'escalade %{name} (voie, grande voie, bloc, via ferrata ...), les topos et les salles d'escalade sur Oblyk"
+        metaTitle: "Escalade {name} : falaises, topos et salles d'escalade",
+        metaDescription: "Retrouve les informations sur les sites d'escalade {name} (voie, grande voie, bloc, via ferrata ...), les topos et les salles d'escalade sur Oblyk"
       },
       en: {
-        metaTitle: 'Climbing %{name} : crags, guide book and climbing gyms',
-        metaDescription: 'Find information on climbing sites %{name} (routes, multi pitches, boulder, via ferrata ...), guide books and climbing gyms on Oblyk'
+        metaTitle: 'Climbing {name} : crags, guide book and climbing gyms',
+        metaDescription: 'Find information on climbing sites {name} (routes, multi pitches, boulder, via ferrata ...), guide books and climbing gyms on Oblyk'
       }
     }
   },
@@ -352,7 +353,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription', { name: this.metaDescriptionName }) },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle', { name: this.metaTitleName }) },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription', { name: this.metaDescriptionName }) },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/meta-image-escalade-en-france.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
       ]
     }
   },
@@ -426,7 +427,7 @@ export default {
           this.geoJsons = { features: resp.data.features }
           if (fit) {
             setTimeout(() => {
-              this.$root.$emit('fitMapOnGeoJsonBounds')
+              this.$bus.emit('fitMapOnGeoJsonBounds')
             }, 2000)
           }
         })

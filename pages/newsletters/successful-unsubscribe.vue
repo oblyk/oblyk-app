@@ -15,6 +15,7 @@
 
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter },
@@ -39,7 +40,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:url', property: 'og:url', content: `${process.env.VUE_APP_OBLYK_APP_URL}/newsletters/successful-unsubscribe` }
+        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/successful-unsubscribe` }
       ]
     }
   }

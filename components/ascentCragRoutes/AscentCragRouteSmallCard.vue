@@ -214,11 +214,11 @@ export default {
           .delete(`/ascent_crag_routes/${this.ascentCragRoute.id}`)
           .then(() => {
             this.$auth.fetchUser().then(() => {
-              this.$root.$emit('reloadAscentCragRoute')
+              this.$bus.emit('reloadAscentCragRoute')
             })
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'ascentCragRoute')
+            this.$bus.emit('alertFromApiError', err, 'ascentCragRoute')
           })
       }
     },
@@ -231,11 +231,11 @@ export default {
         )
         .then(() => {
           this.$auth.fetchUser().then(() => {
-            this.$root.$emit('reloadAscentCragRoute')
+            this.$bus.emit('reloadAscentCragRoute')
           })
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentUser')
+          this.$bus.emit('alertFromApiError', err, 'ascentUser')
         })
     },
 
@@ -246,11 +246,11 @@ export default {
           { ascent_user: { user_id: user.id } }
         )
         .then(() => {
-          this.$root.$emit('reloadAscentCragRoute')
+          this.$bus.emit('reloadAscentCragRoute')
           this.ascentUserDialog = false
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentUser')
+          this.$bus.emit('alertFromApiError', err, 'ascentUser')
         })
     },
 
@@ -264,7 +264,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
         .finally(() => {
           this.loadingSubscribes = false

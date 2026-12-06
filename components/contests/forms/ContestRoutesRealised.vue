@@ -56,7 +56,7 @@
                 :contest-route="route"
                 :contest="contest"
                 :participant-token="participantToken"
-                @input="storeChange"
+                @update:modelValue="storeChange"
               />
             </td>
           </tr>
@@ -255,13 +255,13 @@ export default {
         .then(() => {
           this.ascents = {}
           this.changed = false
-          this.$root.$emit('alertSimpleSuccess', 'Progression sauvegardée avec succès !')
+          this.$bus.emit('alertSimpleSuccess', 'Progression sauvegardée avec succès !')
           if (this.saveCallback) {
             this.saveCallback()
           }
         })
         .catch(() => {
-          this.$root.$emit('alertSimpleError', "Une erreur s'est produite...")
+          this.$bus.emit('alertSimpleError', "Une erreur s'est produite...")
         })
         .finally(() => {
           this.saving = false

@@ -93,8 +93,10 @@ import ColorSystemForm from '~/components/colorSystems/forms/ColorSystemForm.vue
 export default {
   name: 'ColorSystemInput',
   components: { ColorSystemForm },
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null
     },
@@ -110,10 +112,12 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       colorSystemModal: false,
-      colorSystemId: this.value,
+      colorSystemId: this.modelValue,
       colorsSystems: [],
       loadingColorsSystem: true,
       addingMode: false,
@@ -165,14 +169,14 @@ export default {
     setColorSystem (colorSystem) {
       this.colorSystemId = colorSystem.id
       this.callback(colorSystem)
-      this.$emit('input', this.colorSystemId)
+      this.$emit('update:modelValue', this.colorSystemId)
     },
 
     onSelect (status) {
       this.colorSystemId = status
       this.colorSystemModal = false
       this.callback(this.selectedColorSystem)
-      this.$emit('input', this.colorSystemId)
+      this.$emit('update:modelValue', this.colorSystemId)
     }
   }
 }

@@ -26,10 +26,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Ajouter un topo à %{name}'
+        metaTitle: 'Ajouter un topo à {name}'
       },
       en: {
-        metaTitle: 'Add paper guide at %{name}'
+        metaTitle: 'Add paper guide at {name}'
       }
     }
   },

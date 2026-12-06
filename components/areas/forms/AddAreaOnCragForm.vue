@@ -101,7 +101,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'area')
+          this.$bus.emit('alertFromApiError', err, 'area')
         })
         .finally(() => {
           this.loadingAroundAreas = false
@@ -115,7 +115,7 @@ export default {
           this.$router.push(this.crag.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'area')
+          this.$bus.emit('alertFromApiError', err, 'area')
         })
     }
   }

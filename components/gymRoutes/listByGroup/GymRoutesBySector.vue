@@ -5,7 +5,7 @@
       :id="`gym-route-sector-${item.sector.id}`"
       :key="`sector-${index}`"
       class="mb-5"
-      @mouseenter="$root.$emit('activeSector', item.sector.id)"
+      @mouseenter="$bus.emit('activeSector', item.sector.id)"
     >
       <!-- Route List by sector -->
       <v-list
@@ -115,7 +115,7 @@ export default {
 
   methods: {
     setMapViewOnSector (sectorId) {
-      this.$root.$emit('setMapViewOnSector', sectorId)
+      this.$bus.emit('setMapViewOnSector', sectorId)
       if (this.$vuetify.breakpoint.mobile) {
         window.scrollTo({
           top: 0,

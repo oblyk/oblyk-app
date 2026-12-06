@@ -18,6 +18,7 @@
 <script>
 import { SubscribeConcern } from '~/concerns/SubscribeConcern'
 import PublicationList from '~/components/publications/PublicationList'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { PublicationList },
@@ -41,12 +42,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les publications et actualités de %{name}',
-        metaDescription: 'Les publications et actualités de %{name}'
+        metaTitle: 'Les publications et actualités de {name}',
+        metaDescription: 'Les publications et actualités de {name}'
       },
       en: {
-        metaTitle: "%{name}'s publications and news",
-        metaDescription: "%{name}'s publications and news"
+        metaTitle: "{name}'s publications and news",
+        metaDescription: "{name}'s publications and news"
       }
     }
   },
@@ -73,7 +74,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/publications`
+          content: `${AppEnv.appUrl}${this.user?.app_path}/publications`
         }
       ]
     }

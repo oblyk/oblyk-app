@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const ChampionshipConcern = {
   mixins: [ImageVariantHelpers],
@@ -29,23 +30,23 @@ export const ChampionshipConcern = {
       } else if (this.championship && this.championship?.gym && this.championship?.gym?.attachments.banner.attached) {
         return this.imageVariant(this.championship.gym.attachments.banner, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     championshipMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.championship?.app_path}`
+      return `${AppEnv.appUrl}${this.championship?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name}',
-        metaDescription: '%{name}, %{description}'
+        metaTitle: '{name}',
+        metaDescription: '{name}, {description}'
       },
       en: {
-        metaTitle: '%{name}',
-        metaDescription: '%{name}, %{description}'
+        metaTitle: '{name}',
+        metaDescription: '{name}, {description}'
       }
     }
   },

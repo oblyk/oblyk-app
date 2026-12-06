@@ -66,7 +66,7 @@ export default {
           this.$router.push(this.gym.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gym')
+          this.$bus.emit('alertFromApiError', err, 'gym')
         }).then(() => {
           this.overlay = false
         })

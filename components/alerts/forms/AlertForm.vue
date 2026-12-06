@@ -77,7 +77,7 @@ export default {
           this.$router.push(this.redirectTo)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'alert')
+          this.$bus.emit('alertFromApiError', err, 'alert')
         })
         .then(() => {
           this.submitOverlay = false

@@ -96,6 +96,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import GymSpaceInfoAndRoutes from '~/components/gymSpaces/GymSpaceInfoAndRoutes'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const GymSpaceThreeDMissing = () => import('~/components/gymSpaces/GymSpaceThreeDMissing')
 const GymSpaceThreeD = () => import('~/components/gymSpaces/GymSpaceThreeD')
 const GymRouteInfo = () => import('~/components/gymRoutes/GymRouteInfo')
@@ -173,23 +174,23 @@ export default {
       if (this.gymSpace && this.gymSpace.gym.attachments.banner.attached) {
         return this.imageVariant(this.gymSpace.gym.attachments.banner, { fit: 'scale-down', height: 1920, width: 1290 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     gymSpaceMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.app_path}`
+      return `${AppEnv.appUrl}${this.gymSpace?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name} topo indoor de la salle d'escalade %{gym}",
-        metaDescription: "Consulter le détail des voies d'escalade de %{gym}, ajoutez vos croix pour suivre votre progression"
+        metaTitle: "{name} topo indoor de la salle d'escalade {gym}",
+        metaDescription: "Consulter le détail des voies d'escalade de {gym}, ajoutez vos croix pour suivre votre progression"
       },
       en: {
-        metaTitle: '%{name} indoor guide book of climbing gym %{gym}',
-        metaDescription: 'Consult the details of the climbing routes of %{gym}, add your ascents to track your progress'
+        metaTitle: '{name} indoor guide book of climbing gym {gym}',
+        metaDescription: 'Consult the details of the climbing routes of {gym}, add your ascents to track your progress'
       }
     }
   },
@@ -220,21 +221,23 @@ export default {
     if (route) {
       this.getGymRoute(route)
     }
-    this.$root.$on('ReFetchGymSpace', (gymSpace) => {
+    this.$bus.on('ReFetchGymSpace', this.onReFetchGymSpace)
+    this.getGymSpace()
+  },
+
+  beforeDestroy () {
+    this.$bus.off('ReFetchGymSpace', this.onReFetchGymSpace)
+  },
+
+  methods: {
+    onReFetchGymSpace (gymSpace) {
       if (gymSpace) {
         this.gymSpace = gymSpace
       } else {
         this.getGymSpace()
       }
-    })
-    this.getGymSpace()
-  },
+    },
 
-  beforeDestroy () {
-    this.$root.$off('ReFetchGymSpace')
-  },
-
-  methods: {
     getGymSpace () {
       this.loadingGymSpace = true
       new OblykApi(this.$axios, this.$auth)

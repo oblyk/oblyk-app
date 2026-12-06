@@ -90,6 +90,7 @@ import { mdiArrowLeft, mdiArrowRight } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ClimbingSessionConcern } from '~/concerns/ClimbingSessionConcern'
 import ClimbingSessionDetail from '~/components/climbingSessions/ClimbingSessionDetail.vue'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
@@ -111,12 +112,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Ma session de grimpe du %{date}',
-        metaDescription: "Les croix, lieux, grimpeurs et grimpeuses avec qui j'ai grimpé le %{date}"
+        metaTitle: 'Ma session de grimpe du {date}',
+        metaDescription: "Les croix, lieux, grimpeurs et grimpeuses avec qui j'ai grimpé le {date}"
       },
       en: {
-        metaTitle: 'My climbing session on %{date}',
-        metaDescription: 'My ascents, places, climbers with whom I climbed on %{date}'
+        metaTitle: 'My climbing session on {date}',
+        metaDescription: 'My ascents, places, climbers with whom I climbed on {date}'
       }
     }
   },
@@ -129,7 +130,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

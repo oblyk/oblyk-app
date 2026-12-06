@@ -84,7 +84,7 @@ export default {
           this.IHaveAnAnswer = true
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
         .finally(() => {
           this.answerSending = false
@@ -103,7 +103,7 @@ export default {
           })
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
         .finally(() => {
           this.answerSending = false

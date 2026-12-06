@@ -81,7 +81,7 @@ export default {
           this.callback(resp.data)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'contestJudge')
+          this.$bus.emit('alertFromApiError', err, 'contestJudge')
         })
         .finally(() => {
           this.submitOverlay = false

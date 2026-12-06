@@ -49,8 +49,10 @@
 <script>
 export default {
   name: 'DateOfBirthInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -64,11 +66,13 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      dateFormatted: this.formatDate(this.value),
+      dateFormatted: this.formatDate(this.modelValue),
       modal: false,
-      date: this.value
+      date: this.modelValue
     }
   },
 
@@ -101,7 +105,7 @@ export default {
     },
 
     selectDate () {
-      this.$emit('input', this.date)
+      this.$emit('update:modelValue', this.date)
     }
   }
 }

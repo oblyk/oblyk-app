@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const UserConcern = {
   mixins: [ImageVariantHelpers],
@@ -21,12 +22,12 @@ export const UserConcern = {
       if (this.user && this.user.attachments.banner) {
         return this.imageVariant(this.user.attachments.banner, { fit: 'scale-down', height: 1920, width: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}`
+        return `${AppEnv.appUrl}${this.user?.app_path}`
       }
     }
   },
@@ -34,12 +35,12 @@ export const UserConcern = {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} son profil de grimpeur·euse',
-        metaDescription: 'Consulter le profil de %{name}, grimpeur·euse de la communauté Oblyk'
+        metaTitle: '{name} son profil de grimpeur·euse',
+        metaDescription: 'Consulter le profil de {name}, grimpeur·euse de la communauté Oblyk'
       },
       en: {
-        metaTitle: '%{name} his climbing profile',
-        metaDescription: 'View the profile of  %{name}, climber of the community Oblyk'
+        metaTitle: '{name} his climbing profile',
+        metaDescription: 'View the profile of  {name}, climber of the community Oblyk'
       }
     }
   },

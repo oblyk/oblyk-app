@@ -47,6 +47,7 @@
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   meta: {
@@ -81,7 +82,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

@@ -59,8 +59,10 @@ import {
 export default {
   name: 'RopingStatusInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Array],
       default: null
     },
@@ -82,9 +84,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      ropingStatus: this.value,
+      ropingStatus: this.modelValue,
 
       mdiCheckboxMultipleMarked,
       mdiCheckboxMultipleBlankOutline
@@ -129,7 +133,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.ropingStatus)
+      this.$emit('update:modelValue', this.ropingStatus)
     },
 
     switchSelection () {

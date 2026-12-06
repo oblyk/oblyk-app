@@ -105,13 +105,13 @@ export default {
       promise
         .then((resp) => {
           if (this.isEditingForm()) {
-            this.$root.$emit('alertSimpleSuccess', this.$t('components.article.articleUpdate'))
+            this.$bus.emit('alertSimpleSuccess', this.$t('components.article.articleUpdate'))
           } else {
             this.$router.push(resp.data.app_path)
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'article')
+          this.$bus.emit('alertFromApiError', err, 'article')
         })
         .finally(() => {
           this.submitOverlay = false

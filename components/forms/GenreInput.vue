@@ -17,8 +17,10 @@
 <script>
 export default {
   name: 'GenreInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -44,9 +46,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      genre: this.value
+      genre: this.modelValue
     }
   },
 
@@ -67,7 +71,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.genre)
+      this.$emit('update:modelValue', this.genre)
     },
 
     onFocus () {

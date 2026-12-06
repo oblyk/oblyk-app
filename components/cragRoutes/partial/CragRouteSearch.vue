@@ -50,8 +50,10 @@ export default {
     LoadingMore
   },
   mixins: [LoadingMoreHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -93,6 +95,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       query: null,
@@ -114,19 +118,19 @@ export default {
   },
 
   watch: {
-    value () {
-      this.query = this.value
+    modelValue () {
+      this.query = this.modelValue
     }
   },
 
   mounted () {
-    this.$root.$on('clearRouteSearchGiveFocus', () => {
+    this.$bus.on('clearRouteSearchGiveFocus', () => {
       this.giveFocus()
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('clearRouteSearchGiveFocus')
+    this.$bus.off('clearRouteSearchGiveFocus')
   },
 
   methods: {
@@ -135,7 +139,7 @@ export default {
     },
 
     search () {
-      this.$emit('input', this.query)
+      this.$emit('update:modelValue', this.query)
 
       if (this.previousQuery === this.query || this.query === '' || this.query === null) {
         this.searching = false
@@ -187,7 +191,7 @@ export default {
         })
         .catch((err) => {
           if (err.response !== undefined) {
-            this.$root.$emit('alertFromApiError', err, 'cragRoute')
+            this.$bus.emit('alertFromApiError', err, 'cragRoute')
           }
           this.failureToLoadingMore()
         })

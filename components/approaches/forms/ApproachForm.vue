@@ -27,50 +27,19 @@
           {{ $t('components.approach.editPolylineExplain') }}
         </p>
 
-        <client-only>
-          <editable-map
-            ref="approachMap"
-            class="mt-5 approach-editable-map"
-            editable
-            :zoom="15"
-            :center="[crag.latitude, crag.longitude]"
-            :options="{ zoomControl: false }"
-            style="height: 500px; width: 100%"
-            @ready="onReadyMap()"
-          >
-            <l-control-zoom position="topright" />
-
-            <!-- Layer Selector -->
-            <l-control position="topright">
-              <leaflet-layer-selector
-                ref="leafletLayerSelector"
-                v-model="layerIndex"
-                :layers="layers"
-              />
-            </l-control>
-
-            <l-tile-layer
-              :url="layer.url"
-              :attribution="layer.attribution"
-            />
-
-            <l-geo-json
-              v-if="geoJsons"
-              :geojson="geoJsons"
-              :options="geoJsonOptions"
-            />
-
-            <editable-polyline
-              v-if="approach"
-              ref="approach-editable-line"
-              :fill-opacity="0"
-              :editable="true"
-              :weight="2"
-              dash-array="5px"
-              :lat-lngs="approach.polyline"
-            />
-          </editable-map>
-        </client-only>
+        <div
+          ref="approachMap"
+          class="mt-5 approach-editable-map"
+          style="height: 500px; width: 100%"
+        />
+        <!-- Contrôle déplacé dans la carte à sa création (voir addVueControl) -->
+        <div class="d-none">
+          <leaflet-layer-selector
+            ref="leafletLayerSelector"
+            v-model="layerIndex"
+            :layers="layers"
+          />
+        </div>
       </div>
 
       <submit-form
@@ -86,8 +55,7 @@
 
 <script>
 import L from 'leaflet'
-import { LControl, LControlZoom, LGeoJson, LTileLayer } from 'vue2-leaflet'
-import { EditableMap, EditablePolyline } from 'vue2-leaflet-editable'
+import 'leaflet-editable'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import { MapMarkerHelpers } from '@/mixins/MapMarkerHelpers'
 import { MapPopupHelpers } from '@/mixins/MapPopupHelpers'
@@ -97,18 +65,13 @@ import LeafletLayerSelector from '@/components/maps/leafletControls/LeafletLayer
 import 'leaflet/dist/leaflet.css'
 import ApproachTypeInput from '@/components/forms/ApproachTypeInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { BASE_LAYERS, switchTileLayer, addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
 
 export default {
   name: 'ApproachFrom',
   components: {
     ApproachTypeInput,
-    EditableMap,
-    EditablePolyline,
     LeafletLayerSelector,
-    LTileLayer,
-    LControl,
-    LControlZoom,
-    LGeoJson,
     SubmitForm,
     Spinner
   },
@@ -140,7 +103,6 @@ export default {
     return {
       loadingGeoJson: true,
       geoJsons: [],
-      newApproachPolyline: null,
       data: {
         id: this.approach?.id,
         description: this.approach?.description,
@@ -150,41 +112,49 @@ export default {
       },
       layerIndex: 0,
       layers: [
-        {
-          title: 'relief',
-          name: 'Eseri Topo',
-          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-          attribution: '&copy; <a href="https://www.esrifrance.fr/">Esri</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'satellite',
-          name: 'Eseri Satelite',
-          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-          attribution: '&copy; <a href="https://www.esrifrance.fr/">Esri</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'detailedRelief',
-          name: 'CyclOSM',
-          url: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
-          attribution: '&copy; <a href="https://www.cyclosm.org">CyclOSM</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        }
-      ],
-      geoJsonOptions: {
-        onEachFeature: this.onEachFeatureFunction(),
-        pointToLayer: this.pointToLayerFunction()
-      }
+        { title: 'relief', ...BASE_LAYERS.relief },
+        { title: 'satellite', ...BASE_LAYERS.esriSatellite },
+        { title: 'detailedRelief', ...BASE_LAYERS.detailedRelief }
+      ]
     }
   },
 
   computed: {
-    layer () {
-      return this.layers[this.layerIndex]
+    center () {
+      return [this.crag.latitude, this.crag.longitude]
     }
   },
 
   watch: {
-    'approach.polyline' () {
-      this.data.polyline = this.approach.polyline
+    'approach.polyline': {
+      handler () {
+        this.data.polyline = this.approach.polyline
+        if (this.approachPolyline) {
+          this.approachPolyline.setLatLngs(this.approach.polyline)
+        }
+      },
+      deep: true
+    },
+
+    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    center (newCenter) {
+      if (!this.approachMap) { return }
+      const center = L.latLng(newCenter)
+      if (!center.equals(this.lastSetCenter)) {
+        this.lastSetCenter = center
+        this.approachMap.panTo(center)
+      }
+    },
+
+    layerIndex () {
+      this.setTileLayer()
+    },
+
+    geoJsons: {
+      handler () {
+        this.setGeoJsons()
+      },
+      deep: true
     }
   },
 
@@ -196,21 +166,65 @@ export default {
     }
   },
 
-  methods: {
-    onReadyMap () {
-      this.approachMap = this.$refs.approachMap.mapObject
-      if (!this.isEditingForm()) { this.newApproachPolyline = this.approachMap.editTools.startPolyline() }
-    },
+  beforeDestroy () {
+    destroyMap(this.approachMap)
+    this.approachMap = null
+    this.tileLayer = null
+    this.geoJsonLayer = null
+    this.approachPolyline = null
+    this.newApproachPolyline = null
+  },
 
-    pointToLayerFunction () {
-      return (feature, latLng) => {
-        return L.marker(latLng, { icon: L.icon(this.markers[feature.properties.icon]) })
+  methods: {
+    // Crée la carte quand son conteneur est affiché (après le chargement du GeoJSON voisin).
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs.
+    initMap () {
+      if (this.approachMap || !this.$refs.approachMap) { return }
+      this.lastSetCenter = L.latLng(this.center)
+      this.approachMap = L.map(this.$refs.approachMap, {
+        center: this.lastSetCenter,
+        zoom: 15,
+        zoomControl: false,
+        editable: true
+      })
+      L.control.zoom({ position: 'topright' }).addTo(this.approachMap)
+      addVueControl(this.approachMap, this.$refs.leafletLayerSelector.$el, 'topright')
+      this.setTileLayer()
+
+      this.geoJsonLayer = L.geoJSON(null, {
+        onEachFeature: (feature, layer) => {
+          layer.bindPopup(this.getHtmlPopup(feature))
+        },
+        pointToLayer: (feature, latLng) => {
+          return L.marker(latLng, { icon: L.icon(this.markers[feature.properties.icon]) })
+        }
+      }).addTo(this.approachMap)
+      this.setGeoJsons()
+
+      if (this.approach) {
+        this.approachPolyline = L.polyline(this.approach.polyline, {
+          fillOpacity: 0,
+          weight: 2,
+          dashArray: '5px'
+        }).addTo(this.approachMap)
+        this.approachPolyline.enableEdit()
+      }
+
+      if (!this.isEditingForm()) {
+        this.newApproachPolyline = this.approachMap.editTools.startPolyline()
       }
     },
 
-    onEachFeatureFunction () {
-      return (feature, layer) => {
-        layer.bindPopup(this.getHtmlPopup(feature))
+    setTileLayer () {
+      if (!this.approachMap) { return }
+      this.tileLayer = switchTileLayer(this.approachMap, this.tileLayer, this.layers[this.layerIndex])
+    },
+
+    setGeoJsons () {
+      if (!this.geoJsonLayer) { return }
+      this.geoJsonLayer.clearLayers()
+      if (this.geoJsons) {
+        this.geoJsonLayer.addData(this.geoJsons)
       }
     },
 
@@ -219,10 +233,9 @@ export default {
 
       if (this.map) {
         if (this.isEditingForm()) {
-          const polyline = this.$refs['approach-editable-line']
-          this.data.polyline = this.latLngToArray(polyline.mapObject._latlngs)
+          this.data.polyline = this.latLngToArray(this.approachPolyline.getLatLngs())
         } else {
-          this.data.polyline = this.latLngToArray(this.newApproachPolyline._latlngs)
+          this.data.polyline = this.latLngToArray(this.newApproachPolyline.getLatLngs())
         }
       }
 
@@ -239,7 +252,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'approach')
+          this.$bus.emit('alertFromApiError', err, 'approach')
         })
         .then(() => {
           this.submitOverlay = false
@@ -267,6 +280,7 @@ export default {
         })
         .finally(() => {
           this.loadingGeoJson = false
+          this.$nextTick(() => { this.initMap() })
         })
     }
   }

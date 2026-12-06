@@ -16,8 +16,10 @@
 <script>
 export default {
   name: 'GradeSelectInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null
     },
@@ -34,6 +36,8 @@ export default {
       default: 'models.user.grade_max'
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -60,13 +64,13 @@ export default {
         { text: '9b', value: 51 },
         { text: '9c', value: 53 }
       ],
-      grade: this.value
+      grade: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.grade)
+      this.$emit('update:modelValue', this.grade)
     }
   }
 }

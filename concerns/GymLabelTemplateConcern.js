@@ -21,7 +21,7 @@ export const GymLabelTemplateConcern = {
           this.gymLabelTemplate = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymLabelTemplate')
+          this.$bus.emit('alertFromApiError', err, 'gymLabelTemplate')
         }).finally(() => {
           this.loadingGymLabelTemplate = false
         })

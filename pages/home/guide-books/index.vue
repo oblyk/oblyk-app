@@ -122,7 +122,7 @@ export default {
           this.subscribes = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
         .finally(() => {
           this.loadingSubscribes = false
@@ -136,7 +136,7 @@ export default {
           this.figures = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
     }
   }

@@ -122,8 +122,10 @@ import { HoldColorsHelpers } from '@/mixins/HoldColorsHelpers'
 export default {
   name: 'ColorInput',
   mixins: [HoldColorsHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [Array, String],
       default: null
     },
@@ -173,11 +175,13 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       colorModal: false,
       openable: true,
-      selectedColors: this.value,
+      selectedColors: this.modelValue,
 
       mdiCircle,
       mdiBookmark
@@ -195,8 +199,8 @@ export default {
   },
 
   watch: {
-    value () {
-      this.selectedColors = this.value
+    modelValue () {
+      this.selectedColors = this.modelValue
     }
   },
 
@@ -212,7 +216,7 @@ export default {
 
       if (color === '#00000000') {
         this.selectedColors = [color]
-        this.$emit('input', this.selectedColors)
+        this.$emit('update:modelValue', this.selectedColors)
         this.colorModal = false
       } else if (this.multiple) {
         if (this.selectedColors.includes('#00000000')) {
@@ -229,7 +233,7 @@ export default {
         }
       } else {
         this.selectedColors = color
-        this.$emit('input', this.selectedColors)
+        this.$emit('update:modelValue', this.selectedColors)
         this.colorModal = false
       }
     },

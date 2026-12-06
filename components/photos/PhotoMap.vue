@@ -1,45 +1,18 @@
 <template>
-  <div class="photo-map">
-    <client-only>
-      <l-map
-        :zoom="14"
-        :center="[parseFloat(photo.illustrable.location[0]), parseFloat(photo.illustrable.location[1])]"
-        :options="{
-          zoomControl: false,
-          worldCopyJump: true
-        }"
-      >
-        <l-control-zoom position="topright" />
-
-        <l-tile-layer
-          :url="layerUrl"
-          :attribution="layerAttribution"
-        />
-
-        <l-geo-json
-          v-if="geoJsons"
-          :geojson="geoJsons"
-          :options="geoJsonOptions"
-        />
-      </l-map>
-    </client-only>
-  </div>
+  <div
+    ref="map"
+    class="photo-map"
+  />
 </template>
 
 <script>
-import { LMap, LTileLayer, LControlZoom, LGeoJson } from 'vue2-leaflet'
 import L from 'leaflet'
 import { MapMarkerHelpers } from '@/mixins/MapMarkerHelpers'
+import { baseTileLayer, destroyMap } from '~/services/leaflet/LeafletHelpers'
 import 'leaflet/dist/leaflet.css'
 
 export default {
   name: 'PhotoMap',
-  components: {
-    LMap,
-    LTileLayer,
-    LGeoJson,
-    LControlZoom
-  },
   mixins: [MapMarkerHelpers],
   props: {
     photo: {
@@ -48,36 +21,50 @@ export default {
     }
   },
 
-  data () {
-    return {
-      layerUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      layerAttribution: '&copy; <a href="https://www.esrifrance.fr/">Esri</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors',
-      geoJsons: null,
-      geoJsonOptions: {
-        pointToLayer: this.pointToLayerFunction()
-      }
-    }
-  },
-
   watch: {
     photo () {
+      if (!this.map) { return }
+      this.map.panTo(this.photoLatLng())
       this.setGeoJson()
     }
   },
 
-  created () {
+  mounted () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.map = L.map(this.$refs.map, {
+      center: this.photoLatLng(),
+      zoom: 14,
+      zoomControl: false,
+      worldCopyJump: true
+    })
+    L.control.zoom({ position: 'topright' }).addTo(this.map)
+    baseTileLayer('relief').addTo(this.map)
+    this.geoJsonLayer = L.geoJSON(null, {
+      pointToLayer: (feature, latLng) => {
+        return L.marker(latLng, { icon: L.icon(this.markers[feature.properties.icon]) })
+      }
+    }).addTo(this.map)
     this.setGeoJson()
   },
 
+  beforeDestroy () {
+    destroyMap(this.map)
+    this.map = null
+    this.geoJsonLayer = null
+  },
+
   methods: {
-    pointToLayerFunction () {
-      return (feature, latLng) => {
-        return L.marker(latLng, { icon: L.icon(this.markers[feature.properties.icon]) })
-      }
+    photoLatLng () {
+      return [
+        parseFloat(this.photo.illustrable.location[0]),
+        parseFloat(this.photo.illustrable.location[1])
+      ]
     },
 
     setGeoJson () {
-      this.geoJsons = {
+      this.geoJsonLayer.clearLayers()
+      this.geoJsonLayer.addData({
+        type: 'FeatureCollection',
         features: [
           {
             type: 'Feature',
@@ -95,7 +82,7 @@ export default {
             }
           }
         ]
-      }
+      })
     }
   }
 }

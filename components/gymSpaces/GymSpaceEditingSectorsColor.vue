@@ -91,8 +91,8 @@ export default {
 
   methods: {
     cancel () {
-      this.$root.$emit('setTestColour', this.gymSpace.sectors_color || defaultColor)
-      this.$root.$emit('showEditingSectorColor', false)
+      this.$bus.emit('setTestColour', this.gymSpace.sectors_color || defaultColor)
+      this.$bus.emit('showEditingSectorColor', false)
     },
 
     valid () {
@@ -107,19 +107,19 @@ export default {
             }
           })
           .then((resp) => {
-            this.$root.$emit('ReFetchGymSpace', resp.data)
+            this.$bus.emit('ReFetchGymSpace', resp.data)
           })
           .finally(() => {
             this.updatingColor = false
-            this.$root.$emit('showEditingSectorColor', false)
+            this.$bus.emit('showEditingSectorColor', false)
           })
       } else {
-        this.$root.$emit('showEditingSectorColor', false)
+        this.$bus.emit('showEditingSectorColor', false)
       }
     },
 
     setTestColor () {
-      this.$root.$emit('setTestColour', this.newColor)
+      this.$bus.emit('setTestColour', this.newColor)
     }
   }
 }

@@ -145,7 +145,7 @@ export default {
           this.$router.push(`${this.gym.app_paths.admin}/administrators`)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymAdministrator')
+          this.$bus.emit('alertFromApiError', err, 'gymAdministrator')
         })
         .finally(() => {
           this.submitOverlay = false

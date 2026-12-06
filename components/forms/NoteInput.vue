@@ -51,12 +51,16 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'NoteInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -69,7 +73,7 @@ export default {
         { text: this.$t('models.note.very_nice'), value: 5 },
         { text: this.$t('models.note.classic'), value: 6 }
       ],
-      note: this.value,
+      note: this.modelValue,
 
       mdiStar,
       mdiStarOutline,
@@ -94,7 +98,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.note)
+      this.$emit('update:modelValue', this.note)
     }
   }
 }

@@ -123,7 +123,7 @@ export default {
           this.$auth.fetchUser()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'organization')
+          this.$bus.emit('alertFromApiError', err, 'organization')
         }).then(() => {
           this.submitOverlay = false
         })

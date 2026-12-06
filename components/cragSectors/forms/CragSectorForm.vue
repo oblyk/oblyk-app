@@ -152,7 +152,7 @@ export default {
           this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragSector')
+          this.$bus.emit('alertFromApiError', err, 'cragSector')
         }).then(() => {
           this.submitOverlay = false
         })

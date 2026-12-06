@@ -158,7 +158,7 @@ export default {
             this.$router.push('/')
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'photo')
+            this.$bus.emit('alertFromApiError', err, 'photo')
             this.deletingPhoto = false
           })
       }

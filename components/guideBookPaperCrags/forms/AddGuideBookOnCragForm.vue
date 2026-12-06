@@ -99,7 +99,7 @@ export default {
           this.aroundGuideBooks.push(...resp.data)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
+          this.$bus.emit('alertFromApiError', err, 'guideBookPaper')
         })
         .finally(() => {
           this.loadingAroundGuideBooks = false
@@ -117,7 +117,7 @@ export default {
           this.$router.push(`${this.crag.app_path}/guide-books`)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
+          this.$bus.emit('alertFromApiError', err, 'guideBookPaper')
         })
     }
   }

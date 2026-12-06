@@ -59,7 +59,7 @@ export default {
 
   methods: {
     showMessengerMessageList () {
-      this.$root.$emit('showMessengerMessageList')
+      this.$bus.emit('showMessengerMessageList')
     }
   }
 }

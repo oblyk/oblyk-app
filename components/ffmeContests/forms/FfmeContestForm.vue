@@ -145,7 +145,7 @@ export default {
           location.reload()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ffmeContest')
+          this.$bus.emit('alertFromApiError', err, 'ffmeContest')
         }).then(() => {
           this.submitOverlay = false
         })

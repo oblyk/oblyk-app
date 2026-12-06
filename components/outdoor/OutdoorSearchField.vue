@@ -78,6 +78,8 @@ export default {
     }
   },
 
+  emits: ['input'],
+
   data () {
     return {
       showClearBtn: false,

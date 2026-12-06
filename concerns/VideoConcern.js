@@ -21,7 +21,7 @@ export const VideoConcern = {
           this.video = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'video')
+          this.$bus.emit('alertFromApiError', err, 'video')
         }).finally(() => {
           this.loadingVideo = false
         })

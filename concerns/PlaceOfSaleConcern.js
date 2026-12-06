@@ -21,7 +21,7 @@ export const PlaceOfSaleConcern = {
           this.placeOfSale = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'placeOfSale')
+          this.$bus.emit('alertFromApiError', err, 'placeOfSale')
         }).finally(() => {
           this.loadingPlaceOfSale = false
         })

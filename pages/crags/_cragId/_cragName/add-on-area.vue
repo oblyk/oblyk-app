@@ -26,10 +26,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Ajouter %{name} à une zone'
+        metaTitle: 'Ajouter {name} à une zone'
       },
       en: {
-        metaTitle: 'Add %{name} in area'
+        metaTitle: 'Add {name} in area'
       }
     }
   },

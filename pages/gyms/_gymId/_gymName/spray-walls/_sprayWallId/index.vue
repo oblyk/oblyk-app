@@ -141,12 +141,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} - Spray Wall de %{gym}',
-        metaDescription: "Voir les blocs du Spray Wall %{name} de la salle d'escalade %{gym}"
+        metaTitle: '{name} - Spray Wall de {gym}',
+        metaDescription: "Voir les blocs du Spray Wall {name} de la salle d'escalade {gym}"
       },
       en: {
-        metaTitle: "%{name} - %{gym} Spray Wall's",
-        metaDescription: 'See the problems of the %{name} Spray Wall in the climbing gym %{gym}'
+        metaTitle: "{name} - {gym} Spray Wall's",
+        metaDescription: 'See the problems of the {name} Spray Wall in the climbing gym {gym}'
       }
     }
   },

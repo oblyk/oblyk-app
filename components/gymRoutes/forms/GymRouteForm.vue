@@ -652,7 +652,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymRoute')
+          this.$bus.emit('alertFromApiError', err, 'gymRoute')
         }).then(() => {
           this.addingRoute = false
         })

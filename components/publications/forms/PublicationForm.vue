@@ -297,7 +297,7 @@ export default {
             this.editingPublication = publication
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'publication')
+            this.$bus.emit('alertFromApiError', err, 'publication')
           })
           .finally(() => {
             this.loadingSaveDraft = false
@@ -317,7 +317,7 @@ export default {
               this.$router.push(this.backLink)
             })
             .catch((err) => {
-              this.$root.$emit('alertFromApiError', err, 'publication')
+              this.$bus.emit('alertFromApiError', err, 'publication')
             })
             .finally(() => {
               this.loadingPublish = false

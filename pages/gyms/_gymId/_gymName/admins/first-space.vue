@@ -51,6 +51,7 @@
 import { mdiArrowLeft } from '@mdi/js'
 import { GymConcern } from '@/concerns/GymConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   meta: { orphanRoute: true },
@@ -66,12 +67,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Créer le premier espace de %{name}',
-        metaDescription: "commencez à créer votre topo d'escalade indoor en créant le première espace de %{name}"
+        metaTitle: 'Créer le premier espace de {name}',
+        metaDescription: "commencez à créer votre topo d'escalade indoor en créant le première espace de {name}"
       },
       en: {
-        metaTitle: 'Create the first space for %{name}',
-        metaDescription: 'Start creating your indoor climbing map by creating the first %{name} space'
+        metaTitle: 'Create the first space for {name}',
+        metaDescription: 'Start creating your indoor climbing map by creating the first {name} space'
       }
     }
   },
@@ -98,7 +99,7 @@ export default {
     },
 
     firstSpaceMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}/admins/first-space`
+      return `${AppEnv.appUrl}${this.gym?.app_path}/admins/first-space`
     }
   }
 }

@@ -243,7 +243,7 @@ export default {
           this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'sprayWallRoute')
+          this.$bus.emit('alertFromApiError', err, 'sprayWallRoute')
         })
         .finally(() => {
           this.savingRoute = false

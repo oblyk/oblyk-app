@@ -239,18 +239,16 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('searchCragRoutesResults', (results) => {
-      this.haveSearchResults(results)
-    })
-    this.$root.$on('reloadCragRouteList', () => {
+    this.$bus.on('searchCragRoutesResults', this.haveSearchResults)
+    this.$bus.on('reloadCragRouteList', () => {
       this.reloadRoutes()
     })
     this.getRoutes()
   },
 
   beforeDestroy () {
-    this.$root.$off('searchCragRoutesResults')
-    this.$root.$off('reloadCragRouteList')
+    this.$bus.off('searchCragRoutesResults', this.haveSearchResults)
+    this.$bus.off('reloadCragRouteList')
   },
 
   methods: {
@@ -301,7 +299,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragRoute')
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
           this.failureToLoadingMore()
         })
         .finally(() => {

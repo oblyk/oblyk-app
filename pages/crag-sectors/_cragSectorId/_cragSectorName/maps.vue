@@ -38,6 +38,7 @@
 
 <script>
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'CragSectorMapView',
@@ -59,12 +60,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "La carte de %{name}, secteur d'escalade de %{crag}",
-        metaDescription: "La carte de  %{name}, secteur d'escalade %{crag} situé à %{city} en %{region}."
+        metaTitle: "La carte de {name}, secteur d'escalade de {crag}",
+        metaDescription: "La carte de  {name}, secteur d'escalade {crag} situé à {city} en {region}."
       },
       en: {
-        metaTitle: 'Map of %{name}, climbing sector of %{crag}',
-        metaDescription: 'Map of %{name}, climbing sector of %{crag} located at %{city} in %{region}'
+        metaTitle: 'Map of {name}, climbing sector of {crag}',
+        metaDescription: 'Map of {name}, climbing sector of {crag} located at {city} in {region}'
       }
     }
   },
@@ -120,7 +121,7 @@ export default {
     },
     cragSectorMetaUrl () {
       if (this.cragSector) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.app_path}/maps`
+        return `${AppEnv.appUrl}${this.cragSector.app_path}/maps`
       }
       return ''
     }

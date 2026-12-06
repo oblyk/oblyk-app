@@ -21,7 +21,7 @@ export const ConversationConcern = {
           this.conversation = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'conversation')
+          this.$bus.emit('alertFromApiError', err, 'conversation')
         })
         .finally(() => {
           this.loadingConversation = false

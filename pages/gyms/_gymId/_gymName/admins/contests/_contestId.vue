@@ -601,6 +601,7 @@ import ContestBannerForm from '~/components/contests/forms/ContestBannerForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestTombola from '~/components/contests/ContestTombola'
 import FfmeContestCard from '~/components/ffmeContests/FfmeContestCard'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
@@ -743,7 +744,7 @@ export default {
 
     contestQrCode () {
       new OblykApi(this.$axios, this.$auth)
-        .get('/tools/qr_coder', { message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.app_path}` })
+        .get('/tools/qr_coder', { message: `${AppEnv.appUrl}${this.contest.app_path}` })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')

@@ -1,5 +1,6 @@
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const SprayWallConcern = {
   mixins: [ImageVariantHelpers],
@@ -24,23 +25,23 @@ export const SprayWallConcern = {
       if (this.sprayWall && this.sprayWall.attachments.picture.attached) {
         return this.imageVariant(this.sprayWall.attachments.picture, { fit: 'scale-down', height: 1920, width: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     sprayWallMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}`
+      return `${AppEnv.appUrl}${this.gym?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name}',
-        metaDescription: 'Consulte les blocs de la communauté et crée les tiens sur le %{name}'
+        metaTitle: '{name}',
+        metaDescription: 'Consulte les blocs de la communauté et crée les tiens sur le {name}'
       },
       en: {
-        metaTitle: '%{name}',
-        metaDescription: 'Check out the community problem and create your own on %{name}'
+        metaTitle: '{name}',
+        metaDescription: 'Check out the community problem and create your own on {name}'
       }
     }
   },

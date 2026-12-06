@@ -21,7 +21,7 @@ export const GymOpenerConcern = {
           this.gymOpener = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymOpener')
+          this.$bus.emit('alertFromApiError', err, 'gymOpener')
         }).finally(() => {
           this.loadingGymOpener = false
         })

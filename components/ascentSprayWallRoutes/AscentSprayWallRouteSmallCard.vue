@@ -104,7 +104,7 @@ export default {
             this.$store.dispatch('ascentsPusher/updateSprayWallRouteAscents', resp.data)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'ascentSprayWallRoute')
+            this.$bus.emit('alertFromApiError', err, 'ascentSprayWallRoute')
           })
       }
     }

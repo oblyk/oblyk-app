@@ -96,7 +96,7 @@ export default {
             this.getVideos()
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'video')
+            this.$bus.emit('alertFromApiError', err, 'video')
           })
       }
     }

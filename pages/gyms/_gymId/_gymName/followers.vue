@@ -89,12 +89,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les abonnés de %{name}',
-        metaDescription: "Voir les grimpeurs et grimpeuses abonné·es à la salle d'escalade %{name}"
+        metaTitle: 'Les abonnés de {name}',
+        metaDescription: "Voir les grimpeurs et grimpeuses abonné·es à la salle d'escalade {name}"
       },
       en: {
-        metaTitle: 'The subscribers of %{name}',
-        metaDescription: 'See the climbers subscribed to %{name} climbing gym'
+        metaTitle: 'The subscribers of {name}',
+        metaDescription: 'See the climbers subscribed to {name} climbing gym'
       }
     }
   },
@@ -130,7 +130,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gym')
+          this.$bus.emit('alertFromApiError', err, 'gym')
           this.failureToLoadingMore()
         })
         .finally(() => {

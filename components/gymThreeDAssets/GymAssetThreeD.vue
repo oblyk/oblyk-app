@@ -184,7 +184,7 @@ export default {
           { multipart: true }
         )
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymRoute')
+          this.$bus.emit('alertFromApiError', err, 'gymRoute')
         })
         .then(() => {
           this.loadingCapture = false

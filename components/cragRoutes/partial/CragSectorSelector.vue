@@ -26,8 +26,10 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'CragSectorSelector',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null
     },
@@ -44,6 +46,8 @@ export default {
       default: false
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -77,7 +81,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragSector')
+          this.$bus.emit('alertFromApiError', err, 'cragSector')
         })
         .finally(() => {
           this.loadingCragSectors = false
@@ -86,7 +90,7 @@ export default {
 
     onChange () {
       if (this.isFilter) {
-        this.$emit('input', this.cragSectorId)
+        this.$emit('update:modelValue', this.cragSectorId)
         return
       }
 

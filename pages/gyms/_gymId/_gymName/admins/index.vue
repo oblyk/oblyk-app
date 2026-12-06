@@ -161,10 +161,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} - Dashboard'
+        metaTitle: '{name} - Dashboard'
       },
       en: {
-        metaTitle: '%{name} - Dashboard'
+        metaTitle: '{name} - Dashboard'
       }
     }
   },

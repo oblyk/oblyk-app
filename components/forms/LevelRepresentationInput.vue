@@ -80,8 +80,10 @@
 
 export default {
   name: 'LevelRepresentationInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -95,22 +97,24 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      levelRepresentation: this.value
+      levelRepresentation: this.modelValue
     }
   },
 
   watch: {
-    value () {
-      this.levelRepresentation = this.value
+    modelValue () {
+      this.levelRepresentation = this.modelValue
     }
   },
 
   methods: {
     selectRepresentation (representation) {
       this.levelRepresentation = representation
-      this.$emit('input', this.levelRepresentation)
+      this.$emit('update:modelValue', this.levelRepresentation)
     }
   }
 }

@@ -91,7 +91,7 @@ export default {
           this.syncLikes()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'follow')
+          this.$bus.emit('alertFromApiError', err, 'follow')
         })
     },
 

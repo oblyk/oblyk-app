@@ -20,8 +20,10 @@ import { mdiChiliMild } from '@mdi/js'
 
 export default {
   name: 'GymRouteSubLevelInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [Number, String],
       default: null
     },
@@ -39,9 +41,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      subLevel: this.value,
+      subLevel: this.modelValue,
 
       colors: {
         0: [],
@@ -64,7 +68,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.subLevel)
+      this.$emit('update:modelValue', this.subLevel)
     },
 
     tickLabels () {

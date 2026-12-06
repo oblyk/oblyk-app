@@ -39,6 +39,7 @@ import { mdiFountainPenTip } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AppFooter from '@/components/layouts/AppFooter'
 import ArticleCard from '~/components/articles/ArticleCard'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { ArticleCard, AppFooter },
@@ -79,7 +80,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/img/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/img/images/oblyk-og-image.jpg` }
       ]
     }
   }

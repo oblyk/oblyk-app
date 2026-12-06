@@ -51,8 +51,8 @@ export default {
 
   methods: {
     changePhotoIndex () {
-      if (this.direction === 'next') { this.$root.$emit('LightBoxChangeSelectedIndex', this.selectedIndex + 1) }
-      if (this.direction === 'previous') { this.$root.$emit('LightBoxChangeSelectedIndex', this.selectedIndex - 1) }
+      if (this.direction === 'next') { this.$bus.emit('LightBoxChangeSelectedIndex', this.selectedIndex + 1) }
+      if (this.direction === 'previous') { this.$bus.emit('LightBoxChangeSelectedIndex', this.selectedIndex - 1) }
     }
   }
 }

@@ -143,7 +143,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'championship')
+          this.$bus.emit('alertFromApiError', err, 'championship')
         })
         .finally(() => {
           this.loadingChampionships = false

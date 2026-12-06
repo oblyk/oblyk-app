@@ -21,7 +21,7 @@ export const CommentConcern = {
           this.comment = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'comment')
+          this.$bus.emit('alertFromApiError', err, 'comment')
         }).finally(() => {
           this.loadingComment = false
         })

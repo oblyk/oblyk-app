@@ -194,7 +194,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymOpener')
+          this.$bus.emit('alertFromApiError', err, 'gymOpener')
         })
         .finally(() => {
           this.loadingOpeners = false

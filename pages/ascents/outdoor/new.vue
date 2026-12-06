@@ -327,13 +327,11 @@ export default {
       this.getCragRoute(cragRouteId)
       this.getAscents(cragRouteId)
     }
-    this.$root.$on('searchCragRoutesResults', (results) => {
-      this.haveCragRoutesResults(results)
-    })
+    this.$bus.on('searchCragRoutesResults', this.haveCragRoutesResults)
   },
 
   beforeDestroy () {
-    this.$root.$off('searchCragRoutesResults')
+    this.$bus.off('searchCragRoutesResults', this.haveCragRoutesResults)
   },
 
   methods: {
@@ -400,7 +398,7 @@ export default {
           this.ascents = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentCragRouteApi')
+          this.$bus.emit('alertFromApiError', err, 'ascentCragRouteApi')
         })
         .finally(() => {
           this.loadingAscents = false
@@ -423,7 +421,7 @@ export default {
     },
 
     openRouteInDrawer (cragRoute) {
-      this.$root.$emit('getCragRouteInDrawer', cragRoute.crag.id, cragRoute.id)
+      this.$bus.emit('getCragRouteInDrawer', cragRoute.crag.id, cragRoute.id)
     }
   }
 }

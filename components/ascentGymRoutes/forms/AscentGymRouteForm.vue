@@ -197,7 +197,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentGymRoute')
+          this.$bus.emit('alertFromApiError', err, 'ascentGymRoute')
         })
         .then(() => {
           this.submitOverlay = false

@@ -23,8 +23,10 @@ import { mdiCircle } from '@mdi/js'
 
 export default {
   name: 'ColorSystemLineInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null
     },
@@ -35,9 +37,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      colorLineId: this.value,
+      colorLineId: this.modelValue,
 
       mdiCircle
     }
@@ -46,7 +50,7 @@ export default {
   methods: {
     onSelect (colorLineId) {
       this.colorLineId = colorLineId
-      this.$emit('input', this.colorLineId)
+      this.$emit('update:modelValue', this.colorLineId)
     }
   }
 }

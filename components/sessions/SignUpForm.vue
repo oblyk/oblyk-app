@@ -349,7 +349,7 @@ export default {
 
     signUp () {
       if (!this.termsOfUse) {
-        this.$root.$emit('alertSimpleError', this.$t('components.session.youMustBeAgree'))
+        this.$bus.emit('alertSimpleError', this.$t('components.session.youMustBeAgree'))
         this.step = 1
         return
       }
@@ -383,7 +383,7 @@ export default {
         .catch((err) => {
           this.step = 1
           this.loading = false
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         })
     }
   }

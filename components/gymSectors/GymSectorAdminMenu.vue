@@ -186,13 +186,13 @@ export default {
 
   methods: {
     startEditSectorPolygon () {
-      this.$root.$emit('startEditSectorPolygon', this.gymSector.id)
-      this.$root.$emit('showEditingExplain', true)
+      this.$bus.emit('startEditSectorPolygon', this.gymSector.id)
+      this.$bus.emit('showEditingExplain', true)
     },
 
     dismountRoutes () {
       if (confirm(this.$t('common.areYouSurDismountedRoute'))) {
-        this.$root.$emit(
+        this.$bus.emit(
           'dismountGymRoutesInSector',
           this.gym.id,
           this.gymSector.gym_space.id,

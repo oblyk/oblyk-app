@@ -6,7 +6,7 @@ export default {
     submit: 'Submit',
     cancel: 'Cancel',
     edit: 'Edit',
-    editName: 'Edit %{name}',
+    editName: 'Edit {name}',
     new: 'New',
     move: 'Move',
     add: 'Add',
@@ -86,7 +86,7 @@ export default {
     shareOn: 'Share on',
     share: 'Share',
     suggest: 'Suggest',
-    backToName: 'Back to %{name}',
+    backToName: 'Back to {name}',
     addMember: 'Add member',
     addOpener: 'Add route setter',
     addPrivateComment: 'Add private comment',
@@ -115,7 +115,7 @@ export default {
     unsubscribe: 'Unsubscribe',
     addToLibrary: 'Add to my library',
     removeFromLibrary: 'Remove from my library',
-    valueCopied: '%{value} copied!',
+    valueCopied: '{value} copied!',
     errorHasOccurred: 'An error has occurred',
     localisationError: 'An error occurred while retrieving the location',
     changeCover: 'Change cover',
@@ -135,7 +135,7 @@ export default {
     addGuideBook: 'Add guidebook',
     addWebGuideBook: 'Add web guidebook',
     addPdfGuideBook: 'Add PDF guidebook',
-    seeNumberMore: 'See %{number} more',
+    seeNumberMore: 'See {number} more',
     addPark: 'Add parking',
     addApproach: 'Add approach',
     createAndQuite: 'Create & quit',
@@ -233,8 +233,8 @@ export default {
     yearsOld: ' years old',
     format_dd_mm_yyyy: 'dd/mm/yyyy',
     format_hhmm: '00:00',
-    lastActivity: 'last activity %{date} ago',
-    sentAt: 'sent at %{date}'
+    lastActivity: 'last activity {date} ago',
+    sentAt: 'sent at {date}'
   },
   common: {
     tip: 'Tip',
@@ -247,14 +247,14 @@ export default {
     videos: 'videos',
     variants: 'Variants',
     hiddenVariants: 'Hidden variants',
-    commentsCount: 'Comment | One comment | %{count} comments',
-    videosCount: 'Video | One video | %{count} videos',
+    commentsCount: 'Comment | One comment | {count} comments',
+    videosCount: 'Video | One video | {count} videos',
     loading: 'Loading…',
     loading3D: 'Loading 3D…',
     loadingCommentModule: 'Loading the comment module…',
     loadingVideoModule: 'Loading the video module…',
     meters: 'meters',
-    noResultFor: 'No result for: "%{query}"',
+    noResultFor: 'No result for: "{query}"',
     votes: 'Votes',
     minutes: 'minutes',
     month: 'Month',
@@ -267,9 +267,9 @@ export default {
     whatDoYouWantToDo: 'What do you want to do?',
     others: 'Others',
     myFavorites: 'My favorites',
-    goTo: 'Go to %{name}',
+    goTo: 'Go to {name}',
     realFavorite: 'Real favorite',
-    realFavoriteCount: 'One favorite | %{count} favorites',
+    realFavoriteCount: 'One favorite | {count} favorites',
     experimental: 'Experimental',
     archives: 'Archives',
     whatIsIt: 'What is it?',
@@ -303,14 +303,14 @@ export default {
     me: 'Me',
     posted: 'Posted',
     crosses: 'crosses',
-    linesCount: 'one line | %{count} lines',
-    followerCount: 'Followers | 1 Follower | %{count} Followers',
+    linesCount: 'one line | {count} lines',
+    followerCount: 'Followers | 1 Follower | {count} Followers',
     subscribed: 'Subscribed',
     seeMore: 'see more',
     seeAll: 'See all',
     ascents: 'Ascents',
-    since: 'since %{date}',
-    count: 'one | %{count}',
+    since: 'since {date}',
+    count: 'one | {count}',
     areYouSurToDelete: 'Are you sure you want to delete?',
     areYouSurArchived: 'Are you sure you want to archive?',
     areYouSurDismountedRoute: 'Are you sure you want to take down the route(s)?',
@@ -321,15 +321,15 @@ export default {
     map: 'Map',
     setting: 'Setting',
     optional: 'Optional',
-    new: '%{count} new | %{count} new',
+    new: '{count} new | {count} new',
     group: 'Group',
     coming: 'Coming soon',
     ongoing: 'Ongoing',
     past: 'Past',
     inBrief: 'In brief',
-    createdOn: 'Created on %{date}',
-    archivedOn: 'Archived on %{date}',
-    remainingPlaces: 'Complet | One remaining place | %{count} remaining places',
+    createdOn: 'Created on {date}',
+    archivedOn: 'Archived on {date}',
+    remainingPlaces: 'Complet | One remaining place | {count} remaining places',
     findAnotherWay: 'Find another way',
     community: 'Community',
     congratulations: 'Congratulations!',
@@ -344,26 +344,26 @@ export default {
     iframeCodeToCopy: 'Code to copy onto your website',
     drafts: 'Drafts',
     draft: 'Draft',
-    updatedAt: 'Updated at %{date}',
+    updatedAt: 'Updated at {date}',
     signboards: 'Signboards',
     environments: 'Environments',
-    resultsCount: 'One result | %{count} results',
-    holdsCount: 'One hold | %{count} holds',
+    resultsCount: 'One result | {count} results',
+    holdsCount: 'One hold | {count} holds',
     holds: 'Holds',
     archived: 'Archived',
     published: 'Published',
     figures: {
-      countries: '%{count} country | %{count} countries',
-      crags: '%{count} crag | %{count} crags',
-      cragRoutes: '%{count} route | %{count} routes',
-      climbers: '%{count} climber | %{count} climbers',
-      gyms: '%{count} gym | %{count} gyms',
-      gymGuideBooks: '%{count} guide | %{count} guides',
-      regions: '%{count} region | %{count} regions',
-      ascents: '%{count} ascent | %{count} ascents',
-      additionalAscents: 'no ascents | one ascent | %{count} ascents',
-      meters: '%{count} meter climbed | %{count} meters climbed',
-      max_grade: '%{grade} max'
+      countries: '{count} country | {count} countries',
+      crags: '{count} crag | {count} crags',
+      cragRoutes: '{count} route | {count} routes',
+      climbers: '{count} climber | {count} climbers',
+      gyms: '{count} gym | {count} gyms',
+      gymGuideBooks: '{count} guide | {count} guides',
+      regions: '{count} region | {count} regions',
+      ascents: '{count} ascent | {count} ascents',
+      additionalAscents: 'no ascents | one ascent | {count} ascents',
+      meters: '{count} meter climbed | {count} meters climbed',
+      max_grade: '{grade} max'
     },
     months: {
       '01': '01 - January',
@@ -381,10 +381,10 @@ export default {
     },
     indexMonthsName: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     climbers: {
-      long: '%{count} climber | %{count} climbers',
+      long: '{count} climber | {count} climbers',
       longWithoutCount: 'climber | climbers',
       coma: 'climber | climbers',
-      short: '%{count} climber | %{count} climbers',
+      short: '{count} climber | {count} climbers',
       shortWithoutCount: 'climber | climbers'
     },
     pages: {
@@ -458,10 +458,10 @@ export default {
         howIsWork: 'How does it work?',
         explain: 'Coming in a new region, looking for someone to climb with, in the gym or outdoor? You may find happiness here!',
         connect: 'To see registered climbers, you have to register your own account!',
-        figuresGlobal: 'Already %{global} climbers are registered to the map',
-        figuresWeekly: ', including %{weekly} new this week!',
+        figuresGlobal: 'Already {global} climbers are registered to the map',
+        figuresWeekly: ', including {weekly} new this week!',
         emptyClimbersWithFilter: 'There are no climbers with the filters you have chosen',
-        connectForMatch: 'Create an account and meet the <strong>climbers</strong><br>registered at <strong>%{name}</strong>!',
+        connectForMatch: 'Create an account and meet the <strong>climbers</strong><br>registered at <strong>{name}</strong>!',
         steps: {
           configuration: {
             title: 'Step 1: My profile',
@@ -589,9 +589,9 @@ export default {
               elevation: 'Elevation (meters)',
               orientation: 'What orientations?',
               whatDifficulty: 'What difficulty are you looking for?',
-              orMore: '%{type} of %{grade} or more',
-              orLess: '%{type} of %{grade} or less',
-              around: '%{type} around %{min} and %{max}'
+              orMore: '{type} of {grade} or more',
+              orLess: '{type} of {grade} or less',
+              around: '{type} around {min} and {max}'
             }
           },
           aroundCity: {
@@ -666,7 +666,7 @@ export default {
         whichSeason: 'Favourable season?',
         cragMustContain: 'The site must contain lines <strong>between:</strong>',
         chooseYourFilters: 'Pick your filters',
-        noResults: 'We did not find any climbing crags within %{distance}km of %{city} with these filters.',
+        noResults: 'We did not find any climbing crags within {distance}km of {city} with these filters.',
         expandTo: 'Expanding search to:',
         filters: {
           climbingType: {
@@ -731,7 +731,7 @@ export default {
       emailNotifications: 'Receive email notification when:',
       usageType: 'Usage Type',
       foundingStatus: 'Contributes to the funding of the sites?',
-      colorMulti: 'Choose up to %{colorsLimit} colours',
+      colorMulti: 'Choose up to {colorsLimit} colours',
       colorSingle: 'Choose a colour',
       ascentStatusIcon: 'Status of the sequence',
       gymOpener: 'Route setters',
@@ -752,7 +752,7 @@ export default {
       sectorLink: 'Link to a sector',
       colorSystem: {
         chooseOrder: 'Choose a colour ordering',
-        usage: 'Already used %{count} times here',
+        usage: 'Already used {count} times here',
         create: 'Create a new colour ordering'
       }
     },
@@ -801,7 +801,7 @@ export default {
       title: 'Search',
       searchA: 'Search',
       searchLabel: 'Look for a crag, a route, a gym, etc.',
-      noResultsFor: 'No results for <strong>%{query}</strong>',
+      noResultsFor: 'No results for <strong>{query}</strong>',
       searchAroundTitle: 'Find crags and climbing gyms around me',
       activeLocalization: 'Activate localization to search around me!',
       count: {
@@ -839,15 +839,15 @@ export default {
       empty: 'You have no notifications',
       markedAllAsRead: 'Mark all as read',
       type: {
-        new_message: 'new message from %{name}',
-        new_follower: '%{name} started following you',
-        subscribe_accepted: '%{name} has agreed to let you follow them',
-        request_for_follow_up: '%{name} asks to follow you',
-        new_article: 'New article! %{name}',
-        new_like: '%{name} likes your %{type}',
-        new_reply: '%{name} has replied to one of your comments',
-        new_publication: 'New publication of %{name}',
-        new_spray_wall_route_variant: '%{name} has created a variation of one of your problem'
+        new_message: 'new message from {name}',
+        new_follower: '{name} started following you',
+        subscribe_accepted: '{name} has agreed to let you follow them',
+        request_for_follow_up: '{name} asks to follow you',
+        new_article: 'New article! {name}',
+        new_like: '{name} likes your {type}',
+        new_reply: '{name} has replied to one of your comments',
+        new_publication: 'New publication of {name}',
+        new_spray_wall_route_variant: '{name} has created a variation of one of your problem'
       }
     },
     country: {
@@ -865,7 +865,7 @@ export default {
       gradeOf: 'in grades',
       inFigures: 'in figures',
       mapTitle: 'Maps of crags and climbing gyms',
-      bookCovering: 'One climbing book covering | %{count} climbing books covering',
+      bookCovering: 'One climbing book covering | {count} climbing books covering',
       selfGeneratedDescription: 'Description generated from the data available on Oblyk.',
       towns: 'Towns',
       namePrefixType: {
@@ -885,20 +885,20 @@ export default {
       }
     },
     town: {
-      title: 'Climbing around %{name}',
+      title: 'Climbing around {name}',
       searchAnotherCity: 'Look for another city',
-      cragsAround: 'One crag around %{name} | %{count} crags around %{name}',
-      nearestCrag: 'The crag nearest to %{name}',
-      gymsAround: 'One indoor climbing gym in and around %{name} | %{count} indoor climbing gyms in and around %{name}',
-      nearestGym: 'The climbing gym nearest to %{name}',
-      guideBooks: 'Climbing guidebooks around %{name}',
-      map: 'Climbing map of %{name}',
+      cragsAround: 'One crag around {name} | {count} crags around {name}',
+      nearestCrag: 'The crag nearest to {name}',
+      gymsAround: 'One indoor climbing gym in and around {name} | {count} indoor climbing gyms in and around {name}',
+      nearestGym: 'The climbing gym nearest to {name}',
+      guideBooks: 'Climbing guidebooks around {name}',
+      map: 'Climbing map of {name}',
       density: {
         low: 'a low density',
         medium: 'a medium density',
         large: 'a high density'
       },
-      pluralStyle: '1 site | %{count} sites '
+      pluralStyle: '1 site | {count} sites '
     },
     map: {
       title: 'Map',
@@ -960,7 +960,7 @@ export default {
       checkYourMailBox: 'Check your mailbox!',
       resetPasswordError: 'Invalid email address or without associated account',
       newPasswordError: 'The link has expired, or the two passwords are not identical',
-      createAccountForWatch: "Create an account to view %{name}'s profile!",
+      createAccountForWatch: "Create an account to view {name}'s profile!",
       sessionExpired: 'Your session has expired.',
       me: 'Me',
       privacy: 'Privacy',
@@ -1029,9 +1029,9 @@ export default {
       goTo: 'Go to crag',
       parkList: 'Getting to the car park | Getting to the car parks',
       cragBottom: 'Go to bottom of the crag',
-      cragBottomOf: 'Go to bottom of : %{name}',
-      goToPark: 'Go to park %{number}',
-      navigateWith: 'Navigate with %{name}',
+      cragBottomOf: 'Go to bottom of : {name}',
+      goToPark: 'Go to park {number}',
+      navigateWith: 'Navigate with {name}',
       loadParks: 'Loading car parks',
       getTo: 'get there',
       noParks: 'No car parks have yet been referenced',
@@ -1039,7 +1039,7 @@ export default {
       softMobility: 'Soft mobility',
       noSoftMobility: 'No soft mobility has yet been referenced',
       loadSoftMobility: 'Loading soft mobility',
-      goToWithTrainAndBike: 'Go to <b>%{name}</b> by train and bike!',
+      goToWithTrainAndBike: 'Go to <b>{name}</b> by train and bike!',
       defaultApp: 'Default app',
       myNavigationApp: 'My GPS app?'
     },
@@ -1049,13 +1049,13 @@ export default {
       type: 'Crag',
       newCrag: 'New Crag',
       myCrags: 'My Crags',
-      descriptionOf: 'Description of %{name}',
+      descriptionOf: 'Description of {name}',
       localization: 'Localization',
       orientations: 'Orientations',
       group: 'Crags group',
       lines: 'Lines',
       elevation: 'Elevation',
-      rangingFrom: 'From <strong>%{min}</strong> to <strong>%{max}</strong>',
+      rangingFrom: 'From <strong>{min}</strong> to <strong>{max}</strong>',
       noGuide: 'No guide filled in',
       noRoutes: 'There are no routes registered on this site yet.',
       guideAroundThisCrag: 'Guidebooks at 50km around',
@@ -1063,9 +1063,9 @@ export default {
       addOnArea: 'Add this crag on group',
       addThisCragInArea: 'Add this crag in group',
       addThisCragInGuideBook: 'Add this crag in guidebook',
-      cragAround: '%{count} crag around | %{count} crags around',
-      cragCount: '<strong>%{count}</strong> crag | <strong>%{count}</strong> crags',
-      cragAroundInCreate: 'There is one crag within 1km: | There are %{count} crags within 1km:',
+      cragAround: '{count} crag around | {count} crags around',
+      cragCount: '<strong>{count}</strong> crag | <strong>{count}</strong> crags',
+      cragAroundInCreate: 'There is one crag within 1km: | There are {count} crags within 1km:',
       doNotCreateADuplicate: 'Do not create a duplicate if another climber has already referenced this crag!',
       guideBookTitle: 'Climbing guidebooks',
       opinion: "The climbers' opinion",
@@ -1112,8 +1112,8 @@ export default {
       inMeters: 'in meters',
       addPitch: 'Add pitch',
       removePitch: 'Remove pitch',
-      routeAdded: "Route: '%{name}' added",
-      pointCount: 'One point | %{count} points',
+      routeAdded: "Route: '{name}' added",
+      pointCount: 'One point | {count} points',
       mustBeLogin: '<span class="font-weight-bold">Log in</span> or <span class="font-weight-bold">create an account</span> to <span class="font-weight-bold">see route grades</span> and much more!',
       tips: '<strong>Tips</strong>: use <kbd>tab</kbd> to navigate, <kbd>space</kbd> to open lists',
       similarRoute: 'One route looks like | {count} routes look like',
@@ -1131,18 +1131,18 @@ export default {
     protectionGrade: {
       title: "Can't see the grades?",
       level_1: {
-        explain: 'Log in or create an account to view the grades on the crag %{name}.'
+        explain: 'Log in or create an account to view the grades on the crag {name}.'
       },
       level_2: {
-        explain: 'You must have the guidebook to see the grades for the "%{name}" crag.',
-        label: 'I understand the importance of guidebooks in crag maintenance, and <u>I hereby declare on my honor</u> that I own the guidebook for the crag <strong>"%{name}"</strong>.',
+        explain: 'You must have the guidebook to see the grades for the "{name}" crag.',
+        label: 'I understand the importance of guidebooks in crag maintenance, and <u>I hereby declare on my honor</u> that I own the guidebook for the crag <strong>"{name}"</strong>.',
         action: 'I have the guidebook',
         tanks: 'Thanks !'
       },
       level_3: {
         whichGuideBooks: 'What guidebooks do you have?',
-        label: 'I have one of the guidebooks from the “%{name}” crag.',
-        explain: 'You must have the guidebook to view the ratings for the “%{name}” crag.',
+        label: 'I have one of the guidebooks from the “{name}” crag.',
+        explain: 'You must have the guidebook to view the ratings for the “{name}” crag.',
         myAnswer: 'My response',
         goodAnswer: 'Good answer!',
         badAnswer: 'Wrong answer...'
@@ -1158,18 +1158,18 @@ export default {
       season: 'Favorable seasons'
     },
     ascentCragRoute: {
-      new: 'Add %{name} to my logbook',
-      successAdd: '%{name} has been added to your logbook!',
-      edit: 'Edit my ascent of %{name}',
-      myOpinion: 'my opinion of %{name}',
+      new: 'Add {name} to my logbook',
+      successAdd: '{name} has been added to your logbook!',
+      edit: 'Edit my ascent of {name}',
+      myOpinion: 'my opinion of {name}',
       pitchMade: 'Pitches climbed',
-      ascentMadeOn: 'Ascent made on %{date}',
-      madeOn: 'climbed on %{date}',
-      numberOfAttempt: 'Number of attempts: %{number}',
+      ascentMadeOn: 'Ascent made on {date}',
+      madeOn: 'climbed on {date}',
+      numberOfAttempt: 'Number of attempts: {number}',
       myCommentaire: 'My comment',
       privateComment: 'private comment',
       publicComment: 'public comment',
-      iMadeCountPitch: 'I climbed %{count} pitches',
+      iMadeCountPitch: 'I climbed {count} pitches',
       iWasWith: 'I was with',
       whichRoute: 'Which line did you climb?',
       addedAscentToLogbook: 'Add to my logbook',
@@ -1183,27 +1183,27 @@ export default {
       new: 'Add to my logbook',
       edit: 'Edit my ascent',
       pitchMade: 'Pitches climbed',
-      ascentMadeOn: 'Climbed on %{date}',
-      madeOn: 'made on %{date}',
-      iMadeCountPitch: 'I climbed %{count} pitches',
+      ascentMadeOn: 'Climbed on {date}',
+      madeOn: 'made on {date}',
+      iMadeCountPitch: 'I climbed {count} pitches',
       IMadeThisAscentsAt: 'I made these ascents at ...',
-      cumulativeHeight: '<strong>%{meter}m</strong> cumulative',
-      maxGrade: 'Highest grade sent: <strong>%{grade}</strong>',
+      cumulativeHeight: '<strong>{meter}m</strong> cumulative',
+      maxGrade: 'Highest grade sent: <strong>{grade}</strong>',
       noAscents: "I don't have an ascent here",
       whichGym: 'Which gym?',
       gymPage: 'Climbing gym page',
       addNewAscents: 'Add new ascents',
       addingSuccess: 'Ascent(s) added!',
       gymNotFound: "Can't find your climbing gym?",
-      addXAscent: 'Add one ascent | Add %{count} ascents',
-      addXAscentInLogbook: 'Add one ascent in my logbook | Add %{count} ascents in my logbook',
+      addXAscent: 'Add one ascent | Add {count} ascents',
+      addXAscentInLogbook: 'Add one ascent in my logbook | Add {count} ascents in my logbook',
       commentOrReview: 'Any comments? Any thoughts on the difficulty?',
-      newAscentsCount: 'One new ascent | %{count} new ascents',
-      repetitionAscentsCount: 'One repetition | %{count} repetitions',
-      youHaveAddedXAscents: 'You have added %{count} ascents to your logbook!'
+      newAscentsCount: 'One new ascent | {count} new ascents',
+      repetitionAscentsCount: 'One repetition | {count} repetitions',
+      youHaveAddedXAscents: 'You have added {count} ascents to your logbook!'
     },
     ascentSprayWallRoute: {
-      ascentMadeOn: 'Climbed on %{date}'
+      ascentMadeOn: 'Climbed on {date}'
     },
     ascentGymBulk: {
       addMyAscents: 'Fill in my ascents by:',
@@ -1211,11 +1211,11 @@ export default {
       byColor: 'Color <cite>(green, blue…)</cite>',
       colorOrder: 'Order of colours <cite>(click to change)</cite>',
       waiteColor: 'waiting for the colours…',
-      defaultHeight: 'Default height for %{climbingType}: %{height}m',
+      defaultHeight: 'Default height for {climbingType}: {height}m',
       pitchHeight: 'Single pitch height',
       ascentToday: 'Crosses added today',
       addAscentBy: {
-        title: 'Add your ascents by %{ascentsBy}:',
+        title: 'Add your ascents by {ascentsBy}:',
         color: 'color',
         grade: 'grade'
       }
@@ -1224,8 +1224,8 @@ export default {
       plusToAdd: 'Press + to add the colours in the right order'
     },
     area: {
-      description: '<strong>%{name}</strong> is a grouping of %{crags} climbing crags.<br>These crags contain in total %{routes} routes, ranging from <strong>%{min}</strong> to <strong>%{max}</strong>',
-      groupTitle: '%{count} Crags regroupement',
+      description: '<strong>{name}</strong> is a grouping of {crags} climbing crags.<br>These crags contain in total {routes} routes, ranging from <strong>{min}</strong> to <strong>{max}</strong>',
+      groupTitle: '{count} Crags regroupement',
       type: 'Crags group',
       new: 'New crag area',
       addCragInArea: 'Add crag',
@@ -1246,7 +1246,7 @@ export default {
       newPolylineExplain: 'Click at each point where the approach step passes from the parking lot.',
       editPolylineExplain: 'Move the white squares to change the path of the approach step',
       elevation_chart: 'Elevation chart',
-      elevation_description: 'Start at an altitude of %{start} meters, arrive at %{end} meters.',
+      elevation_description: 'Start at an altitude of {start} meters, arrive at {end} meters.',
       walking_time: {
         steep_descent: '(at 6km/h)',
         soft_descent: '(at 6km/h)',
@@ -1263,7 +1263,7 @@ export default {
               You may also be interested in our <a href="/guide-book-papers/find">"Find guides"</a>
               that allows you to find the guidebooks in an area.`,
       orderBy: 'Order by',
-      guides: '%{count} guide | %{count} guides',
+      guides: '{count} guide | {count} guides',
       groupItems: {
         year: 'Publication year',
         alphabetic: 'Alphabetic order'
@@ -1278,7 +1278,7 @@ export default {
     guideBookPaper: {
       fullName: 'Paper guidebook',
       type: 'Guidebook',
-      cragsTitle: 'Climbing sites in: %{name}',
+      cragsTitle: 'Climbing sites in: {name}',
       pointOfSale: 'Salespoint',
       relatedArticles: 'Related articles',
       removeFromGuideBook: 'Remove from guidebook',
@@ -1315,14 +1315,14 @@ export default {
         cragsCovered: 'crags covered',
         routesCount: 'Number of routes',
         routes: 'routes',
-        missingBook: 'One guide might interest you 🙂 | %{count} guides might interest you 🙂',
+        missingBook: 'One guide might interest you 🙂 | {count} guides might interest you 🙂',
         seeGuides: 'See guides',
         newGuides: 'There are new versions!',
-        seeNewGuides: 'One new version | %{count} new versions'
+        seeNewGuides: 'One new version | {count} new versions'
       },
       recommended: {
         title: 'The topos that might interest you',
-        guidesFound: 'We have found one guidebook that might interest you | We have found %{count} guidebooks that might interest you',
+        guidesFound: 'We have found one guidebook that might interest you | We have found {count} guidebooks that might interest you',
         relationToAscents: '(in relation to your ascents)',
         completYouAscent: 'Complete your logbook so that we can suggest more books',
         thisPageFind: 'This page finds guidebooks that might interest you',
@@ -1330,7 +1330,7 @@ export default {
       },
       newVersion: {
         title: 'New versions are available',
-        new_version_explain: 'A new version of <strong><u>%{old_name}</u></strong> was released in <strong><u>%{year}</u></strong>'
+        new_version_explain: 'A new version of <strong><u>{old_name}</u></strong> was released in <strong><u>{year}</u></strong>'
       },
       tabs: {
         info: 'Details',
@@ -1345,14 +1345,14 @@ export default {
     guideBookPaperFind: {
       title: "Tell us where you're going, we'll tell you which guidebooks to take!",
       ray: 'Radius',
-      findGuideInRay: '<strong>One guidebook found</strong> within %{dist}km of %{city} | <strong>%{count} guidebooks found</strong> within %{dist}km of %{city}',
-      noGuideFound: 'No guidebook found within %{dist}km of %{city}',
+      findGuideInRay: '<strong>One guidebook found</strong> within {dist}km of {city} | <strong>{count} guidebooks found</strong> within {dist}km of {city}',
+      noGuideFound: 'No guidebook found within {dist}km of {city}',
       searchAnotherCity: 'Search for another city or increase the radius',
-      cragsInGuide: 'This guide contains one crag at %{dist}km from %{city} | This guide contains %{count} crags at %{dist}km from %{city}',
+      cragsInGuide: 'This guide contains one crag at {dist}km from {city} | This guide contains {count} crags at {dist}km from {city}',
       cragsMap: 'Map of the crags in this guide',
-      seeMore: 'See one more crag | See %{count} more crags',
-      withMoreCrag: '+ one site more than %{dist}km away. | + %{count} sites more than %{dist}km away.',
-      crags: '<strong>1</strong> crag | <strong>%{count}</strong> crags'
+      seeMore: 'See one more crag | See {count} more crags',
+      withMoreCrag: '+ one site more than {dist}km away. | + {count} sites more than {dist}km away.',
+      crags: '<strong>1</strong> crag | <strong>{count}</strong> crags'
     },
     placeOfSale: {
       noPlace: 'There is no point of sale filled in for the moment.'
@@ -1396,28 +1396,28 @@ export default {
       contactAndLocalization: 'Contact & Localization',
       seePhoneNumber: 'See phone number',
       seeEmail: 'See email',
-      gymAround: '%{count} gym around | %{count} gyms around',
-      gymCount: '<strong>%{count}</strong> gym | <strong>%{count}</strong> gyms',
-      gymAroundInCreate: 'There is one gym within 1km: | There are %{count} gyms within 1km:',
+      gymAround: '{count} gym around | {count} gyms around',
+      gymCount: '<strong>{count}</strong> gym | <strong>{count}</strong> gyms',
+      gymAroundInCreate: 'There is one gym within 1km: | There are {count} gyms within 1km:',
       doNotCreateADuplicate: 'Do not create a new one if another climber has already referenced this gym!',
       spaces: 'Spaces',
       guidebook: 'Routes list',
-      upcomingContests: 'One contest coming soon! | %{count} contests coming soon!',
+      upcomingContests: 'One contest coming soon! | {count} contests coming soon!',
       createYourGuidebook: 'Create your climbing gym guidebook!',
-      followersEmpty: '%{name} has no followers yet',
-      connectForSeeFollowers: 'Log in to see followers to %{name}'
+      followersEmpty: '{name} has no followers yet',
+      connectForSeeFollowers: 'Log in to see followers to {name}'
     },
     gymRanking: {
       rankingType: 'Ranking type',
       rank: 'Ranking',
       allRank: 'Overall ranking for all periods',
-      rankOf: 'The %{date} ranking',
-      seeRankOf: 'See the %{date} ranking',
-      rankNumber: '%{number}st | %{number}nd',
+      rankOf: 'The {date} ranking',
+      seeRankOf: 'See the {date} ranking',
+      rankNumber: '{number}st | {number}nd',
       noRank: 'There is no ranking with the selected filters.',
       giveDefaultPoints: 'You can give a default number of points for your different levels',
       allOpenedRoutes: 'All opened routes',
-      myRank: "You're 1st in the ranking! | You are %{count}nd in the ranking!"
+      myRank: "You're 1st in the ranking! | You are {count}nd in the ranking!"
     },
     gymAdmin: {
       administration: 'Administration',
@@ -1428,8 +1428,8 @@ export default {
       GuideBookAndContest: 'My guidebook & Contests',
       gestionSettings: 'Management',
       table: 'Table',
-      searchInXRoutes: 'Search in %{count} routes',
-      selectedCount: 'One selected | %{count} selected',
+      searchInXRoutes: 'Search in {count} routes',
+      selectedCount: 'One selected | {count} selected',
       statistic: 'Stats',
       structure: 'Structure',
       various: 'Various',
@@ -1456,11 +1456,11 @@ export default {
       routes: 'Routes',
       dismountedRoutes: 'Taken down routes',
       mountedRoutes: 'Current routes',
-      dismountRoutes: 'Take down %{count} line | Take down %{count} lines',
-      mountRoutes: 'Open %{count} line | Open %{count} lines',
-      printRoutes: 'Print line | Print %{count} lines',
-      exportRoutes: 'Export line | Export %{count} lines',
-      addPublicationRoutes: 'Add (%{count}) to my black board',
+      dismountRoutes: 'Take down {count} line | Take down {count} lines',
+      mountRoutes: 'Open {count} line | Open {count} lines',
+      printRoutes: 'Print line | Print {count} lines',
+      exportRoutes: 'Export line | Export {count} lines',
+      addPublicationRoutes: 'Add ({count}) to my black board',
       openingSheetForRoutes: 'Create opening sheet',
       missingInformation: 'Some information about your gym is missing, like:',
       addYourLogo: 'Add logo',
@@ -1514,19 +1514,19 @@ export default {
     levelAndGrades: {
       title: 'Colour level & grading system',
       explain: 'Choose the order in which your colours are organised and the grading system you use for each climbing type.',
-      climbingTypeDisabled: "%{gym} doesn't have %{type}."
+      climbingTypeDisabled: "{gym} doesn't have {type}."
     },
     gymStatistic: {
       figuresTitle: 'In a few figures',
       mountedRoutes: 'Mounted routes',
       ascentsCount: 'Number of ascents',
       averageOpeningDayTitle: 'Average age of routes',
-      averageOpeningDay: 'The routes have an average of %{age} days',
+      averageOpeningDay: 'The routes have an average of {age} days',
       oldestOpeningDate: 'Oldest route',
       youngestOpeningDate: 'Most recent route',
-      dayAgo: '%{day} days ago',
+      dayAgo: '{day} days ago',
       levelTitle: 'Level',
-      levelFormToAvg: 'from %{min} to %{max}, average difficulty: %{avg}',
+      levelFormToAvg: 'from {min} to {max}, average difficulty: {avg}',
       filterTitle: 'Filter my analysis',
       filterDate: 'Analyzed the openings as of',
       filterSpace: 'Spaces to be analysed',
@@ -1564,7 +1564,7 @@ export default {
       guest_by_user: 'search for a member on Oblyk:'
     },
     gymAdministrationRequest: {
-      helloName: 'Hello %{name}',
+      helloName: 'Hello {name}',
       isAlreadyAdministered: 'This gym is already administered by its manager.',
       needAccount: 'To take over the management of a climbing gym, you need an Oblyk account in your name.',
       explainJustification: 'Please fill out the form below and give us some information that will allow us to verify that you are entitled to manage this climbing gym.',
@@ -1586,13 +1586,13 @@ export default {
       addNew: 'Add a new space',
       chooseSpace: 'Choose a space',
       explain: 'A <cite>"space"</cite> is a large area of a gym that can contain several sectors. Example: "Routes", "Boulder", "Campus board", etc.<br> It is up to you to find the best division for your gym.',
-      explainMissingPlan: 'Upload a plan of <cite>"%{name}"</cite> on which you can draw the sectors.',
-      explainMissingThreeD: 'Upload a 3D file of <cite>"%{name}"</cite> on which you can draw the sectors.',
-      uploadPlanFor: 'Upload a plan for: %{name}',
-      uploadThreeDFor: 'Upload a 3D file for: %{name}',
+      explainMissingPlan: 'Upload a plan of <cite>"{name}"</cite> on which you can draw the sectors.',
+      explainMissingThreeD: 'Upload a 3D file of <cite>"{name}"</cite> on which you can draw the sectors.',
+      uploadPlanFor: 'Upload a plan for: {name}',
+      uploadThreeDFor: 'Upload a 3D file for: {name}',
       routes: 'Routes',
       plan: 'Plan',
-      showSector: 'Lines in <strong>%{name}</strong> sector.',
+      showSector: 'Lines in <strong>{name}</strong> sector.',
       colorExplain: 'Choose a colour for the sectors on the map.',
       anchorExplain: 'If ticked: you can enter the anchor number for each route.',
       draftExplain: 'Only team members can see this area',
@@ -1603,7 +1603,7 @@ export default {
       addNew: 'Create a new sector',
       chooseSector: 'Choose a sector',
       addNewExplain: 'A sector is a small division of a space, for example: The large slope, slabs, etc.. This is where the lines will be filled in.',
-      resultingParametersOf: 'Resulting from the parameters of: %{name}',
+      resultingParametersOf: 'Resulting from the parameters of: {name}',
       editSectorPolygon: 'Edit the sector drawing on the plan',
       createSectorPolygon: 'Draw the area on the map',
       removeSectorPolygon: 'Remove the drawing',
@@ -1611,12 +1611,12 @@ export default {
       clicOnPlan: 'Click on the map, or move the white handles to edit the plot of the area on the map.',
       clicOnFinish: 'Once finished, click on finish',
       viewOnMap: 'Focus the plan on this area',
-      addToPublication: '%{name} added to your post'
+      addToPublication: '{name} added to your post'
     },
     gymRoute: {
       addNew: 'Add a new route',
       editRoute: 'Edit route',
-      resultingParametersOf: 'Resulting parameters of sector: %{name}',
+      resultingParametersOf: 'Resulting parameters of sector: {name}',
       automaticParameters: 'Automatic parameters',
       addPitch: 'Add pitch',
       removePitch: 'Remove pitch',
@@ -1628,9 +1628,9 @@ export default {
       refTo: 'In reference to',
       climbersComments: "Climbers' comments",
       inMyLogBook: 'In my logbook',
-      ascents: 'One ascent | %{count} ascents',
-      printedFileName: 'Route sheet - %{date} - %{name}.pdf',
-      exportedFileName: 'Routes export - %{date} - %{name}.csv',
+      ascents: 'One ascent | {count} ascents',
+      printedFileName: 'Route sheet - {date} - {name}.pdf',
+      exportedFileName: 'Routes export - {date} - {name}.csv',
       routeAdded: 'Route added',
       takeMainPicture: 'Take main picture',
       addNewRoute: 'Add new route',
@@ -1641,9 +1641,9 @@ export default {
       reusePicture: 'Reusing a picture',
       createCount: 'Create your Oblyk account, track your progress and much more!',
       anchorSuggestion: 'Anchor suggestion',
-      dismountedAt: 'Line taken down at %{date}',
+      dismountedAt: 'Line taken down at {date}',
       dismounted: 'Removed',
-      addToPublicationCount: 'One route added to your publication | %{count} routes added to your publication',
+      addToPublicationCount: 'One route added to your publication | {count} routes added to your publication',
       sorts: {
         opened_at: 'Sort by opening date',
         sector: 'Sort by sector',
@@ -1668,18 +1668,18 @@ export default {
       registeredPart1: 'When you registered, we gave you a code <cite>(your first name + a few random letters, example: oliver.abc)</cite><br>Enter this code to identify yourself.',
       registeredPart2: "We can't find any participants registered with this code on this contest. Please check that you have entered your code correctly and try again.",
       notOpenYet: 'Registrations are not yet open.',
-      comeBackOn: 'Come back on %{date}!',
-      youAreRegisteredAt: 'You are registered at %{name}',
+      comeBackOn: 'Come back on {date}!',
+      youAreRegisteredAt: 'You are registered at {name}',
       useTheCode: 'Use the code below to note your results and follow your ranking during the contest:',
       codeIsSaved: 'This code is saved on this device. You can copy and paste it to record your results on another device. You have also received this code by email.',
-      remainingPlaces: 'Complete | One place left | <strong class="font-weight-black text-h5">%{count}</strong> remaining places',
-      unPublish: "This contest is visible only to you and members of the %{name} team. Publish it when you've finished setting it up.",
+      remainingPlaces: 'Complete | One place left | <strong class="font-weight-black text-h5">{count}</strong> remaining places',
+      unPublish: "This contest is visible only to you and members of the {name} team. Publish it when you've finished setting it up.",
       notPublic: 'This contest is not yet available to the public. Please come back later!',
       toleranceExplain: 'How many minutes do you want your climbers to have to finish filling in their work after the end of the contest?',
       capacityExplain: 'Indicate the maximum number of competitors.<br>Leave blank if there is no maximum.<br>You can then choose a total capacity per category.',
       subscriptionOpenExplain: 'Date from which the contest is public and competitors can register',
       startDateExplain: 'Date of the first stage of the contest',
-      newResultsCount: '<strong>One</strong> new result! | <strong>%{count}</strong> new results!',
+      newResultsCount: '<strong>One</strong> new result! | <strong>{count}</strong> new results!',
       currentAndUpcoming: 'Current & Upcoming',
       past: 'Past'
     },
@@ -1730,8 +1730,8 @@ export default {
     },
     climbingSession: {
       list: 'My sessions',
-      title: 'Session of %{date}',
-      ascentsAt: 'My ascents of %{date}',
+      title: 'Session of {date}',
+      ascentsAt: 'My ascents of {date}',
       climbingPlaces: 'Places where I climbed',
       climbingPlacesGuest: 'Climbing spots',
       climbingPartners: 'The people I climbed with',
@@ -1740,7 +1740,7 @@ export default {
       addComment: 'Comment my session',
       myIndoorSession: 'My indoor sessions',
       myOutdoorSession: 'My outdoor sessions',
-      count: 'No sessions | One session | %{count} sessions',
+      count: 'No sessions | One session | {count} sessions',
       empty: "You don't have a climbing session yet.<br>Add ascents to your logbook to see your sessions!",
       guestEmpty: 'There are no climbing sessions yet.'
     },
@@ -1784,10 +1784,10 @@ export default {
     comment: {
       on: 'Comment on',
       comments: 'Comments',
-      countInfos: 'One comment posted | %{count} comments posted',
+      countInfos: 'One comment posted | {count} comments posted',
       noComment: 'There is no comment here for the moment',
       climbersComments: 'Comments from climbers',
-      seeReplies: 'See a reply | See %{count} replies',
+      seeReplies: 'See a reply | See {count} replies',
       replies: 'Replies',
       moderate: 'This comment has been removed by the moderation team'
     },
@@ -1801,7 +1801,7 @@ export default {
       noVersion: 'There is no modification history for this item.',
       contribution: 'contribution | contributions',
       version: 'version. | versions.',
-      createdUpdated: 'File created on %{created}, last update on %{updated}',
+      createdUpdated: 'File created on {created}, last update on {updated}',
       event: {
         update: 'Update',
         create: 'Create',
@@ -1813,13 +1813,13 @@ export default {
       photos: 'Photos',
       photoOf: 'Photo of',
       postedBy: 'Posted by',
-      countInfos: 'One photo posted | %{count} photos posted',
+      countInfos: 'One photo posted | {count} photos posted',
       noPhoto: 'There is no picture here for the moment',
       addWarning: '<u>Note :</u> Photographs or screenshots of the guidebook are not permitted.<br>Thank you for your understanding.'
     },
     video: {
       workInProgress: 'Optimisation in progress...',
-      countInfos: 'One video posted | %{count} videos posted',
+      countInfos: 'One video posted | {count} videos posted',
       title: 'Videos',
       videoOf: 'Video of',
       postedBy: 'Posted by',
@@ -1830,10 +1830,10 @@ export default {
       addFromComputer: '<u>Or</u>, add a video from my computer'
     },
     ascent: {
-      countInfos: 'One ascent | %{count} ascents'
+      countInfos: 'One ascent | {count} ascents'
     },
     partner: {
-      xAround: 'One climber is around | %{count} climbers are around',
+      xAround: 'One climber is around | {count} climbers are around',
       around: 'Local climbers',
       noClimbers: 'There are no climbers in the area yet.<br> Sign up here so that others can find you.'
     },
@@ -1860,7 +1860,7 @@ export default {
       youControlYourLocationInAppDrawer: 'in the Oblyk menu',
       uploadBanner: '<strong>TIPS!</strong> Upload a banner to customize the header of this page.',
       uploadAvatar: '<strong>TIPS!</strong> Add a profile picture to your account.',
-      bioIsEmpty: '%{name} has not yet written their bio',
+      bioIsEmpty: '{name} has not yet written their bio',
       bio: 'Bio',
       completeBio: 'Complete your bio',
       oblykContribution: 'Oblyk contribution',
@@ -1872,26 +1872,26 @@ export default {
       myDateOfBirth: 'My date of birth',
       dateOfBirthExplain: 'You must be <strong>over 18</strong> to be part of the partner search.',
       climbersActiveRecently: 'Climbers active recently',
-      emptyContribution: '%{name} has not yet contributed to Oblyk',
+      emptyContribution: '{name} has not yet contributed to Oblyk',
       climbersMap: 'In climbers map',
       openClimbersMap: "Open the climbers' map",
-      followersEmpty: "%{name} doesn't have any followers yet.",
-      subscribesEmpty: "%{name} doesn't have any subscriptions yet.",
+      followersEmpty: "{name} doesn't have any followers yet.",
+      subscribesEmpty: "{name} doesn't have any subscriptions yet.",
       myFavoriteCragsEmpty: 'You are not following a crag for the moment',
       myFavoriteGymsEmpty: 'You are not following a gym for the moment',
       searchUser: 'Search for a climber',
-      userAround: '%{count} climber around | %{count} climbers around',
+      userAround: '{count} climber around | {count} climbers around',
       aroundSettings: 'Choose my zone',
       saveMyPreference: 'save my preference',
       chooseNewsArea: 'Choose my news area',
-      distanceSetting: '%{distance} Km around me',
+      distanceSetting: '{distance} Km around me',
       seeInYourFeed: 'What do you want to see in your feed?',
       newGuideBookLabel: 'New guidebook',
       newsFeedLabel: 'Oblyk news',
       subscribeFeedLabel: 'My subscriptions news',
       aroundFeedLabel: 'Local information (crag, route and photo added)',
-      userCount: '<strong>%{count}</strong> climber | <strong>%{count}</strong> climbers',
-      distanceAround: '%{distance}km around me:',
+      userCount: '<strong>{count}</strong> climber | <strong>{count}</strong> climbers',
+      distanceAround: '{distance}km around me:',
       receiveNewsletter: 'Receive the newsletter (one per quarter approximately)',
       recoveryNewsletterSettings: 'recovery of the newsletter settings…',
       youAreSubscribedToTheNewsletter: 'you are registered to the newsletter',
@@ -1906,15 +1906,15 @@ export default {
       exportProjects: 'Export my projects',
       explainGradeValue: "The <cite>'Grade value'</cite> column allows you to sort by difficulty even on different grading systems.",
       gradeMoreInformation: 'More information on the rating system here',
-      privateLogBook: "%{name}'s logbook is private.",
-      privateMedia: 'Photos & videos of %{name} are private.',
+      privateLogBook: "{name}'s logbook is private.",
+      privateMedia: 'Photos & videos of {name} are private.',
       subscribeToSee: 'Subscribe to see it!',
-      waitingFollowers: 'One subscriber is waiting for your confirmation | %{count} subscribers are waiting for your confirmation',
+      waitingFollowers: 'One subscriber is waiting for your confirmation | {count} subscribers are waiting for your confirmation',
       explainLocalization: 'Activate the location to quickly access the crags, gyms and climbers around you.',
-      emptyLogbook: '%{name} has no ascents in their logbook',
+      emptyLogbook: '{name} has no ascents in their logbook',
       seeMyPublicProfile: 'My public profile',
       updateEmailReport: "My subscriptions to my climbing gyms' monthly reports",
-      mutualFriend: '1 mutual friend | %{count} mutual friends',
+      mutualFriend: '1 mutual friend | {count} mutual friends',
       youMayBeFamiliarWith: 'You may be familiar with ...',
       cardsTitle: {
         myLogbook: 'My logbook',
@@ -2016,19 +2016,19 @@ export default {
       }
     },
     feed: {
-      newWord: 'New definition of %{name}',
-      newCrag: 'New crag: %{name}',
-      newGym: 'New climbing gym: %{name}',
-      newGuideBookPaper: 'New paper guidebook: %{name}',
+      newWord: 'New definition of {name}',
+      newCrag: 'New crag: {name}',
+      newGym: 'New climbing gym: {name}',
+      newGuideBookPaper: 'New paper guidebook: {name}',
       newGuideBookPdf: 'New pdf guidebook on: ',
       newGuideBookWeb: 'New web guidebook on: ',
       newVideo: 'New video on: ',
       newAlert: 'New alert on: ',
-      newArticle: 'New article! %{name}',
-      newPhotos: 'One new photo on: | %{count} new photos on: ',
-      newCragRoutes: 'One new route on: | %{count} new routes on: ',
-      newAscentCragRoutes: 'One new ascent by: | %{count} new ascents by: ',
-      displayNMore: 'Display %{count} more',
+      newArticle: 'New article! {name}',
+      newPhotos: 'One new photo on: | {count} new photos on: ',
+      newCragRoutes: 'One new route on: | {count} new routes on: ',
+      newAscentCragRoutes: 'One new ascent by: | {count} new ascents by: ',
+      displayNMore: 'Display {count} more',
       settings: {
         guideBooks: 'Guidebooks',
         articles: 'Articles',
@@ -2037,11 +2037,11 @@ export default {
       }
     },
     publication: {
-      draftInProgress: 'I have one draft in progress! | I have %{count} drafts in progress!',
+      draftInProgress: 'I have one draft in progress! | I have {count} drafts in progress!',
       shareSomething: 'Share something',
       autoRemove: 'Drafts are automatically deleted after two weeks without changes.',
       newMessage: 'New message',
-      youCannotSee: "You cannot see %{name}'s posts",
+      youCannotSee: "You cannot see {name}'s posts",
       placeholder: {
         Gym: 'Share a new route? A competition? A cliff clean-up?',
         User: 'Share a climbing story? A reflection on climbing?',
@@ -2057,21 +2057,21 @@ export default {
           GuideBookPaper: 'Posting on a guidebook allows you to share information of general interest with climbers, such as: a correction, the publication of a new edition, or a restock.'
         },
         body: 'We reserve the right to remove, without prior notice, any posts that are racist, misogynistic, homophobic, discriminatory, or, more generally, that do not comply with French law, as well as any advertising posts.',
-        limitation: 'To prioritise quality over quantity, you cannot post more than %{count} posts per day.',
+        limitation: 'To prioritise quality over quantity, you cannot post more than {count} posts per day.',
         thanks: 'Thank you for your understanding.'
       },
       Gym: {
         title: 'Blackboard',
-        noPublication: "%{name} hasn't written on their blackboard yet, come back later.",
+        noPublication: "{name} hasn't written on their blackboard yet, come back later.",
         writeLabel: 'Write on my blackboard?',
         subject: {
-          create: 'Gym added on %{date}',
-          new_video: 'One video posted on %{week_date} | %{count} videos posted on %{week_date}'
+          create: 'Gym added on {date}',
+          new_video: 'One video posted on {week_date} | {count} videos posted on {week_date}'
         }
       },
       User: {
         title: 'Activities',
-        noPublication: "%{name} hasn't shared anything yet, come back later!",
+        noPublication: "{name} hasn't shared anything yet, come back later!",
         writeLabel: 'Share something?'
       },
       CurrentUser: {
@@ -2081,38 +2081,38 @@ export default {
       },
       Crag: {
         title: 'Information board',
-        noPublication: "%{name} doesn't have any news yet, please come back later.",
-        writeLabel: 'Write news about %{name}?',
+        noPublication: "{name} doesn't have any news yet, please come back later.",
+        writeLabel: 'Write news about {name}?',
         subject: {
-          create: 'Crag added on %{date}',
-          new_alert: 'Alert created on %{date}',
-          new_guide_book_web: 'Web climbing guide added on %{date}',
-          new_guide_book_pdf: 'PDF climbing guide added on %{date}',
-          new_crag_routes: 'One route added during the week of %{week_date} | %{count} routes added during the week of %{week_date}',
-          new_photo: 'One picture added during the week of %{date} | %{count} pictures added during the week of %{date}',
-          new_video: 'One video added during the week of %{date} | %{count} videos added during the week of %{date}'
+          create: 'Crag added on {date}',
+          new_alert: 'Alert created on {date}',
+          new_guide_book_web: 'Web climbing guide added on {date}',
+          new_guide_book_pdf: 'PDF climbing guide added on {date}',
+          new_crag_routes: 'One route added during the week of {week_date} | {count} routes added during the week of {week_date}',
+          new_photo: 'One picture added during the week of {date} | {count} pictures added during the week of {date}',
+          new_video: 'One video added during the week of {date} | {count} videos added during the week of {date}'
         }
       },
       GuideBookPaper: {
         title: 'Information board',
-        noPublication: "%{name} doesn't have any information yet, please come back later!",
-        writeLabel: 'Write information about %{name}?',
+        noPublication: "{name} doesn't have any information yet, please come back later!",
+        writeLabel: 'Write information about {name}?',
         subject: {
-          create: 'Guide book added on %{date}'
+          create: 'Guide book added on {date}'
         }
       },
       Article: {
         subject: {
-          create: 'New article written on %{date}'
+          create: 'New article written on {date}'
         }
       }
     },
     messenger: {
-      messageEmpty: 'Start a conversation with %{name}'
+      messageEmpty: 'Start a conversation with {name}'
     },
     dailyCrosses: {
       title: 'Memories of my climbs',
-      iMade: 'I made %{count} crosses %{ago} <cite>(on %{date})</cite>',
+      iMade: 'I made {count} crosses {ago} <cite>(on {date})</cite>',
       addCrosses: 'Complete my logbook',
       myLogbook: 'My logbook',
       myMap: 'My map'
@@ -2121,9 +2121,9 @@ export default {
       whatsNew: "What's new?",
       edit: 'Edit article',
       articleUpdate: 'Article is updated',
-      writtenBy: 'Written by %{name}',
-      readXTimes: 'Read %{count} time | Read %{count} times',
-      comments: 'One comment | %{count} comments',
+      writtenBy: 'Written by {name}',
+      readXTimes: 'Read {count} time | Read {count} times',
+      comments: 'One comment | {count} comments',
       aboutAuthor: 'About the author',
       seeAllArticles: 'See all articles',
       helpers: {
@@ -2296,7 +2296,7 @@ export default {
     },
     createAccount: {
       title: 'Join us!',
-      body: 'Create an account and join a community of over <strong>%{count} climbers</strong> with a passion for climbing!'
+      body: 'Create an account and join a community of over <strong>{count} climbers</strong> with a passion for climbing!'
     },
     crags: {
       title: 'Check crags information',
@@ -2354,23 +2354,23 @@ export default {
       guides: 'Guides',
       comments: 'Comments',
       videos: 'Videos',
-      addedSince24Hours: '* one element added in the last 24 hours | * %{count} elements added in the last 24 hours',
+      addedSince24Hours: '* one element added in the last 24 hours | * {count} elements added in the last 24 hours',
       in24Hours: {
-        crags: 'One crag was added today | %{count} crags were added today',
-        climbers: 'One climber arrived today | %{count} climbers arrived today',
-        gyms: 'One gym was added today | %{count} gyms have been added today',
-        routes: 'One route was added today | %{count} routes have been added today',
-        ascents: 'One ascent was made today | %{count} ascents were made today',
-        photos: 'One photo was taken today | %{count} photos were taken today',
-        guides: 'One guide has been added today | %{count} guides have been added today',
-        comments: 'One comment was posted today | %{count} comments were posted today',
-        videos: 'One video was added today | %{count} videos were added today'
+        crags: 'One crag was added today | {count} crags were added today',
+        climbers: 'One climber arrived today | {count} climbers arrived today',
+        gyms: 'One gym was added today | {count} gyms have been added today',
+        routes: 'One route was added today | {count} routes have been added today',
+        ascents: 'One ascent was made today | {count} ascents were made today',
+        photos: 'One photo was taken today | {count} photos were taken today',
+        guides: 'One guide has been added today | {count} guides have been added today',
+        comments: 'One comment was posted today | {count} comments were posted today',
+        videos: 'One video was added today | {count} videos were added today'
       }
     }
   },
   errors: {
     rules: {
-      max_characters: 'Max %{count} characters',
+      max_characters: 'Max {count} characters',
       email_or_password_suite_not_find: 'No account found for the given password and email',
       is_required: 'is required',
       is_mandatory: 'is mandatory',
@@ -2713,7 +2713,7 @@ export default {
       rights: 'Rights',
       subscribe_to_comment_feed: 'Notify me of new comments',
       subscribe_to_video_feed: 'Notify me of new videos',
-      email_report: 'Receive monthly reports from %{name}'
+      email_report: 'Receive monthly reports from {name}'
     },
     gymBillingAccount: {
       name: 'Name',
@@ -2843,9 +2843,9 @@ export default {
       name: 'Route name',
       short_name: 'Name',
       height: 'Height',
-      height_by_section: 'Height L.%{index}',
-      tags_by_section: 'Tags L.%{index}',
-      styles_by_section: 'Styles L.%{index}',
+      height_by_section: 'Height L.{index}',
+      tags_by_section: 'Tags L.{index}',
+      styles_by_section: 'Styles L.{index}',
       height_total: 'Height total',
       climbing_type: 'Climbing type',
       favorite: 'Favorite',
@@ -2874,7 +2874,7 @@ export default {
       grade: 'Grade',
       tags: 'Tags',
       styles: 'Styles',
-      grade_by_section: 'Grade L.%{index}',
+      grade_by_section: 'Grade L.{index}',
       anchor_number: 'Anchor n°',
       fixedPoints: 'Give a fixed number of points',
       intensity: 'Intensity',
@@ -2992,8 +2992,8 @@ export default {
       auto_distribute: 'Self-distribution of participants in waves',
       waveable: 'Divide this category into several waves',
       order: 'Display order',
-      contest_participants_female_count: 'No female | One female | %{count} females',
-      contest_participants_male_count: 'No male | One male | %{count} males'
+      contest_participants_female_count: 'No female | One female | {count} females',
+      contest_participants_male_count: 'No male | One male | {count} males'
     },
     contestStage: {
       name: 'Name',
@@ -3024,7 +3024,7 @@ export default {
       end_time: 'Step end time',
       additional_time: 'Additional minutes',
       number_participants_for_next_step: 'Number of participants moving on to the next stage',
-      number_of_routes: 'Number of %{style}s',
+      number_of_routes: 'Number of {style}s',
       contest_categories: 'Categories'
     },
     contestRoute: {
@@ -3075,16 +3075,16 @@ export default {
       authorize_little_foot_holds: 'Allow small foot holds',
       authorize_volume_foot_holds: 'Allow volume foot holds',
       commentaire: 'Comments',
-      boulderContents: 'My boulder has %{count} holds, including:',
+      boulderContents: 'My boulder has {count} holds, including:',
       clickOnHoldsForAdd: 'Click on the holds to add them to your boulder',
       load: 'Loading the boulder creator...',
       typeCounts: {
-        holds: 'One hold | %{count} holds',
-        strats: 'One start | %{count} starts',
-        hands: 'One hand | %{count} hands',
-        handOrFoots: 'One hand / foot | %{count} hands / feet',
-        foot: 'One foot | %{count} feet',
-        tops: 'One top | %{count} tops'
+        holds: 'One hold | {count} holds',
+        strats: 'One start | {count} starts',
+        hands: 'One hand | {count} hands',
+        handOrFoots: 'One hand / foot | {count} hands / feet',
+        foot: 'One foot | {count} feet',
+        tops: 'One top | {count} tops'
       }
     },
     sprayWallRouteHolds: {

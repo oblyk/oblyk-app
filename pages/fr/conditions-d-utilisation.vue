@@ -348,6 +348,7 @@
 
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter },
@@ -360,7 +361,7 @@ export default {
         { hid: 'description', name: 'description', content: "Voir les conditions générales d'utilisation d'Oblyk, le site communautaire d'escalade : notre politique de confidentialité et nos mentions légales" },
         { hid: 'og:title', property: 'og:title', content: "Condition d'utilisation" },
         { hid: 'og:description', property: 'og:description', content: "Voir les conditions générales d'utilisation d'Oblyk, le site communautaire d'escalade : notre politique de confidentialité et nos mentions légales" },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

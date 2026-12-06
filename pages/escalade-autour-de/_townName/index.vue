@@ -298,6 +298,7 @@ import CragsTable from '~/components/crags/CragsTable'
 import Spinner from '~/components/layouts/Spiner'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const TownSearchForm = () => import('~/components/towns/forms/TownSearchForm')
 const LeafletMap = () => import('~/components/maps/LeafletMap')
 
@@ -344,12 +345,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Escalade %{name} : falaises, topos et salles d'escalade",
-        metaDescription: "Retrouve les informations sur les sites d'escalade autour de %{name} (%{department_number}) : voie, grande voie, bloc, via ferrata ..., les topos et les salles d'escalade sur Oblyk"
+        metaTitle: "Escalade {name} : falaises, topos et salles d'escalade",
+        metaDescription: "Retrouve les informations sur les sites d'escalade autour de {name} ({department_number}) : voie, grande voie, bloc, via ferrata ..., les topos et les salles d'escalade sur Oblyk"
       },
       en: {
-        metaTitle: 'Climbing %{name} : crags, guide book and climbing gyms',
-        metaDescription: 'Find information on climbing sites around %{name} (%{department_number}) : routes, multi pitches, boulder, via ferrata ..., guide books and climbing gyms on Oblyk'
+        metaTitle: 'Climbing {name} : crags, guide book and climbing gyms',
+        metaDescription: 'Find information on climbing sites around {name} ({department_number}) : routes, multi pitches, boulder, via ferrata ..., guide books and climbing gyms on Oblyk'
       }
     }
   },
@@ -361,7 +362,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription', { name: this.town.name, department_number: this.town.department?.department_number }) },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle', { name: this.town.name }) },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription', { name: this.town.name, department_number: this.town.department?.department_number }) },
-        { hid: 'og:image', property: 'og:image', content: `${process.env.VUE_APP_OBLYK_APP_URL}/images/meta-image-escalade-en-france.jpg` }
+        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
       ]
     }
   },
@@ -398,7 +399,7 @@ export default {
           this.geoJsons = { features: resp.data.features }
           if (resp.data.features.length > 0) {
             setTimeout(() => {
-              this.$root.$emit('fitMapOnGeoJsonBounds')
+              this.$bus.emit('fitMapOnGeoJsonBounds')
             }, 2000)
           }
         })

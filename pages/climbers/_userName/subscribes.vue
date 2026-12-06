@@ -53,6 +53,7 @@ import Spinner from '~/components/layouts/Spiner.vue'
 import GuideBookPaperSmallCard from '~/components/guideBookPapers/GuideBookPaperSmallCard.vue'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
@@ -82,12 +83,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Abonnement de %{name}',
-        metaDescription: 'Voir les abonnements aux falaises, salles, et autre grimpeur·euse de %{name}'
+        metaTitle: 'Abonnement de {name}',
+        metaDescription: 'Voir les abonnements aux falaises, salles, et autre grimpeur·euse de {name}'
       },
       en: {
-        metaTitle: 'Subscribe of %{name}',
-        metaDescription: 'View memberships to cliffs, gyms, and other climbers in %{name}'
+        metaTitle: 'Subscribe of {name}',
+        metaDescription: 'View memberships to cliffs, gyms, and other climbers in {name}'
       }
     }
   },
@@ -113,7 +114,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user.app_path}/subscribes`
+        return `${AppEnv.appUrl}${this.user.app_path}/subscribes`
       }
       return ''
     }
@@ -141,7 +142,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
           this.failureToLoadingMore()
         })
         .finally(() => {

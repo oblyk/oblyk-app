@@ -7,53 +7,24 @@
       <cite>{{ $t('components.map.input.explain') }}</cite>
     </p>
     <div class="map-selector">
-      <client-only>
-        <l-map
-          :zoom="defaultZoom"
-          :center="[defaultLatitude || 47, defaultLongitude || 3.1]"
-          :options="{
-            zoomControl: false,
-            worldCopyJump: true
-          }"
-          @click="clickOnMap"
-        >
-          <l-control-zoom position="topright" />
-
-          <!-- Layer Selector -->
-          <l-control position="topright">
-            <leaflet-layer-selector
-              ref="leafletLayerSelector"
-              v-model="layerIndex"
-              :layers="layers"
-            />
-          </l-control>
-
-          <l-tile-layer
-            :url="layer.url"
-            :attribution="layer.attribution"
-          />
-
-          <l-geo-json
-            v-if="geoJsons"
-            :geojson="geoJsons"
-            :options="geoJsonOptions"
-          />
-
-          <l-marker
-            ref="draggableMaker"
-            :draggable="true"
-            :icon="icon"
-            :lat-lng="newMarker"
-            @dragend="onMarkerDragEnd"
-          />
-        </l-map>
-      </client-only>
+      <div
+        ref="map"
+        class="map-input-leaflet"
+      />
+      <!-- Contrôle déplacé dans la carte au mounted (voir addVueControl) -->
+      <div class="d-none">
+        <leaflet-layer-selector
+          ref="leafletLayerSelector"
+          v-model="layerIndex"
+          :layers="layers"
+        />
+      </div>
     </div>
     <p class="caption mt-1">
-      <cite v-if="value.latitude">
-        [{{ value.latitude }}, {{ value.longitude }}]
-        {{ value.country }}({{ value.country_code }}) -
-        {{ value.region }}
+      <cite v-if="modelValue.latitude">
+        [{{ modelValue.latitude }}, {{ modelValue.longitude }}]
+        {{ modelValue.country }}({{ modelValue.country_code }}) -
+        {{ modelValue.region }}
       </cite>
     </p>
   </div>
@@ -62,27 +33,25 @@
 <script>
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { LMap, LTileLayer, LMarker, LControl, LControlZoom, LGeoJson } from 'vue2-leaflet'
 import OsmNominatim from '~/services/osm-nominatim'
 import LeafletLayerSelector from '@/components/maps/leafletControls/LeafletLayerSelector'
 import { MapMarkerHelpers } from '@/mixins/MapMarkerHelpers'
 import { MapPopupHelpers } from '@/mixins/MapPopupHelpers'
+import { BASE_LAYERS, switchTileLayer, addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
+
+const LAYER_KEYS = ['relief', 'reliefMapbox', 'satellite', 'detailedRelief']
 
 export default {
   name: 'MapInput',
   components: {
-    LeafletLayerSelector,
-    LMap,
-    LMarker,
-    LTileLayer,
-    LGeoJson,
-    LControl,
-    LControlZoom
+    LeafletLayerSelector
   },
   mixins: [MapMarkerHelpers, MapPopupHelpers],
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       default: null
     },
@@ -115,56 +84,48 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      mapValue: this.value,
+      mapValue: this.modelValue,
       layerIndex: 0,
-      newMarker: L.latLng(
-        this.defaultLatitude || 47,
-        this.defaultLongitude || 3.1
-      ),
-      layers: [
-        {
-          title: 'relief',
-          name: 'Eseri Topo',
-          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-          attribution: '&copy; <a href="https://www.esrifrance.fr/">Esri</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'reliefMapbox',
-          name: 'Mapbox Outdoor',
-          url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_TERRAIN_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
-          attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'satellite',
-          name: 'Mapbox',
-          url: `https://api.mapbox.com/styles/v1/${process.env.VUE_APP_MAPBOX_SATELLITE_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.VUE_APP_MAPBOX_TOKEN}`,
-          attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        },
-        {
-          title: 'detailedRelief',
-          name: 'CyclOSM',
-          url: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
-          attribution: '&copy; <a href="https://www.cyclosm.org">CyclOSM</a> &copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
-        }
-      ],
-      icon: L.icon({
-        iconUrl: '/markers/new-marker.png',
-        iconSize: [23, 30],
-        iconAnchor: [11.5, 30],
-        popupAnchor: [0, 0]
-      }),
-      geoJsonOptions: {
-        onEachFeature: this.onEachFeatureFunction(),
-        pointToLayer: this.pointToLayerFunction()
-      }
+      layers: LAYER_KEYS.map(key => ({ title: key, ...BASE_LAYERS[key] }))
     }
   },
 
   computed: {
-    layer () {
-      return this.layers[this.layerIndex]
+    center () {
+      return [this.defaultLatitude || 47, this.defaultLongitude || 3.1]
+    }
+  },
+
+  watch: {
+    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    center (newCenter) {
+      if (!this.map) { return }
+      const center = L.latLng(newCenter)
+      if (!center.equals(this.lastSetCenter)) {
+        this.lastSetCenter = center
+        this.map.panTo(center)
+      }
+    },
+
+    defaultZoom (zoom) {
+      if (this.map && zoom !== null && zoom !== undefined) {
+        this.map.setZoom(zoom)
+      }
+    },
+
+    layerIndex () {
+      this.setTileLayer()
+    },
+
+    geoJsons: {
+      handler () {
+        this.setGeoJsons()
+      },
+      deep: true
     }
   },
 
@@ -172,21 +133,66 @@ export default {
     this.layerIndex = 0
   },
 
-  methods: {
-    pointToLayerFunction () {
-      return (feature, latLng) => {
+  mounted () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.lastSetCenter = L.latLng(this.center)
+    this.map = L.map(this.$refs.map, {
+      center: this.lastSetCenter,
+      zoom: this.defaultZoom,
+      zoomControl: false,
+      worldCopyJump: true
+    })
+    this.map.on('click', this.clickOnMap)
+    L.control.zoom({ position: 'topright' }).addTo(this.map)
+    addVueControl(this.map, this.$refs.leafletLayerSelector.$el, 'topright')
+    this.setTileLayer()
+
+    this.geoJsonLayer = L.geoJSON(null, {
+      onEachFeature: (feature, layer) => {
+        layer.bindPopup(this.getHtmlPopup(feature))
+      },
+      pointToLayer: (feature, latLng) => {
         return L.marker(latLng, { icon: L.icon(this.markers[feature.properties.icon]) })
       }
+    }).addTo(this.map)
+    this.setGeoJsons()
+
+    this.draggableMarker = L.marker(this.lastSetCenter, {
+      draggable: true,
+      icon: L.icon({
+        iconUrl: '/markers/new-marker.png',
+        iconSize: [23, 30],
+        iconAnchor: [11.5, 30],
+        popupAnchor: [0, 0]
+      })
+    }).addTo(this.map)
+    this.draggableMarker.on('dragend', this.onMarkerDragEnd)
+  },
+
+  beforeDestroy () {
+    destroyMap(this.map)
+    this.map = null
+    this.tileLayer = null
+    this.geoJsonLayer = null
+    this.draggableMarker = null
+  },
+
+  methods: {
+    setTileLayer () {
+      if (!this.map) { return }
+      this.tileLayer = switchTileLayer(this.map, this.tileLayer, this.layers[this.layerIndex])
     },
 
-    onEachFeatureFunction () {
-      return (feature, layer) => {
-        layer.bindPopup(this.getHtmlPopup(feature))
+    setGeoJsons () {
+      if (!this.geoJsonLayer) { return }
+      this.geoJsonLayer.clearLayers()
+      if (this.geoJsons) {
+        this.geoJsonLayer.addData(this.geoJsons)
       }
     },
 
     onMarkerDragEnd () {
-      const center = this.$refs.draggableMaker.mapObject.getLatLng()
+      const center = this.draggableMarker.getLatLng()
       this.mapValue.latitude = center.lat.toPrecision(6)
       this.mapValue.longitude = center.lng.toPrecision(6)
       this.addressDetail()
@@ -194,13 +200,12 @@ export default {
 
     clickOnMap (e) {
       this.$refs.leafletLayerSelector.hideLeafletMapLayerSelector()
-      this.$root.$emit('hideLeafletMapLayerSelector')
       this.mapValue.latitude = e.latlng.lat.toPrecision(6)
       this.mapValue.longitude = e.latlng.lng.toPrecision(6)
-      this.newMarker = [
-        this.value.latitude,
-        this.value.longitude
-      ]
+      const newLatLng = L.latLng(this.modelValue.latitude, this.modelValue.longitude)
+      if (!newLatLng.equals(this.draggableMarker.getLatLng())) {
+        this.draggableMarker.setLatLng(newLatLng)
+      }
       this.addressDetail()
     },
 
@@ -218,7 +223,7 @@ export default {
           this.mapValue.postal_code = address.postcode
           this.mapValue.region = address.county || address.state
           this.mapValue.address = cityAddress
-          this.$emit('input', this.mapValue)
+          this.$emit('update:modelValue', this.mapValue)
         })
     }
   }
@@ -228,6 +233,11 @@ export default {
 .map-selector {
   width: 100%;
   height: 350px;
+
+  .map-input-leaflet {
+    width: 100%;
+    height: 100%;
+  }
 
   .leaflet-container {
     cursor: crosshair;

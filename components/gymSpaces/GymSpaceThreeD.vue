@@ -151,17 +151,13 @@ export default {
     this.TDArea = document.getElementById('three-d-area')
     this.initThreeJs()
 
-    this.$root.$on('activeSector', (gymSectorId) => {
-      this.highlightSector({ id: gymSectorId }, { render: true })
-    })
-    this.$root.$on('setMapViewOnSector', (gymSectorId) => {
-      this.highlightSector({ id: gymSectorId }, { render: true })
-    })
+    this.$bus.on('activeSector', this.highlightSectorById)
+    this.$bus.on('setMapViewOnSector', this.highlightSectorById)
   },
 
   beforeDestroy () {
-    this.$root.$off('activeSector')
-    this.$root.$off('setMapViewOnSector')
+    this.$bus.off('activeSector', this.highlightSectorById)
+    this.$bus.off('setMapViewOnSector', this.highlightSectorById)
   },
 
   methods: {
@@ -382,6 +378,10 @@ export default {
       this.sectorBoundingBoxes.forEach((boxSector) => { boxSector.visible = this.queryGymSectorId === boxSector.userData.sector.id })
       this.sectorLineSegments.forEach((boxSector) => { boxSector.visible = this.queryGymSectorId === boxSector.userData.sector.id })
       if (options.render) { this.renderScene() }
+    },
+
+    highlightSectorById (gymSectorId) {
+      this.highlightSector({ id: gymSectorId }, { render: true })
     },
 
     highlightSector (sector, options = { render: true }) {

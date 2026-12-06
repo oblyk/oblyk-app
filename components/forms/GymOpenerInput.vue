@@ -124,8 +124,10 @@ export default {
   name: 'GymOpenerInput',
   components: { OpenerBtn, GymOpenerForm },
   mixins: [GymRolesHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -147,12 +149,14 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       loadingOpener: true,
       openable: true,
       openersList: [],
-      openers: this.value,
+      openers: this.modelValue,
       openerModal: false,
       addOpenerModal: false,
       openerQuery: null,
@@ -208,7 +212,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.openers)
+      this.$emit('update:modelValue', this.openers)
     },
 
     addOpener (openerValue) {
@@ -218,7 +222,7 @@ export default {
       } else {
         this.openers.push(openerValue)
       }
-      this.$emit('input', this.openers)
+      this.$emit('update:modelValue', this.openers)
     },
 
     openModal () {

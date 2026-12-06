@@ -22,8 +22,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'FundingStatusInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -41,6 +43,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       fundingStatuses: [
@@ -48,13 +52,13 @@ export default {
         { text: this.$t('models.fundingStatusType.not_contributes_to_financing'), value: 'not_contributes_to_financing' },
         { text: this.$t('models.fundingStatusType.undefined'), value: 'undefined' }
       ],
-      fundingStatus: this.value
+      fundingStatus: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.fundingStatus)
+      this.$emit('update:modelValue', this.fundingStatus)
     },
 
     onFocus () {

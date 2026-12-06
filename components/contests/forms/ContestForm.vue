@@ -21,7 +21,7 @@
           hide-details
           :icon="mdiCalendarArrowRight"
           :label="$t('models.contest.start_date')"
-          @input="setDates()"
+          @update:modelValue="setDates()"
         />
         <p class="text--disabled mb-0">
           {{ $t('components.contest.startDateExplain') }}
@@ -234,7 +234,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'contest')
+          this.$bus.emit('alertFromApiError', err, 'contest')
         }).then(() => {
           this.submitOverlay = false
         })

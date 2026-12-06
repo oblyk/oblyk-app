@@ -110,7 +110,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'contestWave')
+          this.$bus.emit('alertFromApiError', err, 'contestWave')
         }).then(() => {
           this.submitOverlay = false
         })

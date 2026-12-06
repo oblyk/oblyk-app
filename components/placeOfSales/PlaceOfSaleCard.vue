@@ -67,7 +67,7 @@ export default {
             this.getPlaceOfSales()
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'placeOfSale')
+            this.$bus.emit('alertFromApiError', err, 'placeOfSale')
           })
       }
     }

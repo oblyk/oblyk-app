@@ -339,7 +339,7 @@ export default {
             this.closeAscentModal()
           }
           this.callback()
-          this.$root.$emit('reloadClimbingSession')
+          this.$bus.emit('reloadClimbingSession')
           this.savePreferences()
           this.reset()
           this.intiByPreferences()

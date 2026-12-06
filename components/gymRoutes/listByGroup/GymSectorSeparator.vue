@@ -1,5 +1,5 @@
 <template>
-  <div @mouseenter="$root.$emit('activeSector', gymSector.id)">
+  <div @mouseenter="$bus.emit('activeSector', gymSector.id)">
     <div class="rounded-pill py-1 px-4 back-app-color mb-1 d-flex align-center">
       <v-icon left>
         {{ mdiTextureBox }}
@@ -122,7 +122,7 @@ export default {
     },
 
     setMapViewOnSector (sectorId) {
-      this.$root.$emit('setMapViewOnSector', sectorId)
+      this.$bus.emit('setMapViewOnSector', sectorId)
       if (this.$vuetify.breakpoint.mobile) {
         window.scrollTo({
           top: 0,

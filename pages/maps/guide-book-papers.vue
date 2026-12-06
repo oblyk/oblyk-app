@@ -26,6 +26,7 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -62,7 +63,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:url', property: 'og:url', content: `${process.env.VUE_APP_OBLYK_APP_URL}/maps/gyms` }
+        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/gyms` }
       ]
     }
   },

@@ -52,12 +52,16 @@ import {
 
 export default {
   name: 'AscentStatusIconInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -70,7 +74,7 @@ export default {
         { text: this.$t('models.ascentStatus.onsight'), value: 'onsight', icon: mdiEye },
         { text: this.$t('models.ascentStatus.repetition'), value: 'repetition', icon: mdiAutorenew }
       ],
-      ascentStatus: this.value,
+      ascentStatus: this.modelValue,
 
       mdiEye,
       mdiFlash,
@@ -104,7 +108,7 @@ export default {
     onSelect (status) {
       this.ascentStatus = status
       this.ascentModal = false
-      this.$emit('input', this.ascentStatus)
+      this.$emit('update:modelValue', this.ascentStatus)
     }
   }
 }

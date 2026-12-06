@@ -155,17 +155,17 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('showEditingExplain', (visible) => {
+    this.$bus.on('showEditingExplain', (visible) => {
       this.editingSectorPolygon = visible
     })
-    this.$root.$on('showEditingSectorColor', (visible) => {
+    this.$bus.on('showEditingSectorColor', (visible) => {
       this.editingSectorColor = visible
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('showEditingExplain')
-    this.$root.$off('showEditingSectorColor')
+    this.$bus.off('showEditingExplain')
+    this.$bus.off('showEditingSectorColor')
   }
 }
 </script>

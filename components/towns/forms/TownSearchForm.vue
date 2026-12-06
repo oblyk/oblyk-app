@@ -158,7 +158,7 @@ export default {
         })
         .catch((err) => {
           if (err.response !== undefined) {
-            this.$root.$emit('alertFromApiError', err, 'town')
+            this.$bus.emit('alertFromApiError', err, 'town')
           }
           this.failureToLoadingMore()
         })

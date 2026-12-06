@@ -169,8 +169,10 @@ export default {
   },
   mixins: [ImageVariantHelpers, MyAscentStatusMixin],
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -204,10 +206,12 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      selected: this.value?.includes(this.gymRoute.id),
-      selectedRoutes: this.value,
+      selected: this.modelValue?.includes(this.gymRoute.id),
+      selectedRoutes: this.modelValue,
       longPressTimeOut: null,
       activeMultiSelectedOnMouseUp: false,
 
@@ -254,18 +258,18 @@ export default {
   watch: {
     selected () {
       if (this.selected) {
-        if (!this.value.includes(this.gymRoute.id)) {
+        if (!this.modelValue.includes(this.gymRoute.id)) {
           this.selectedRoutes.push(this.gymRoute.id)
         }
       } else {
         this.selectedRoutes = this.selectedRoutes.filter(id => id !== this.gymRoute.id)
       }
-      this.$emit('input', this.selectedRoutes)
+      this.$emit('update:modelValue', this.selectedRoutes)
     },
 
-    value () {
-      this.selectedRoutes = this.value
-      this.selected = this.value.includes(this.gymRoute.id)
+    modelValue () {
+      this.selectedRoutes = this.modelValue
+      this.selected = this.modelValue.includes(this.gymRoute.id)
     }
   },
 
@@ -285,7 +289,7 @@ export default {
 
     onMouseEnter () {
       if (this.highlightSectors) {
-        this.$root.$emit('activeSector', this.gymRoute.gym_sector.id)
+        this.$bus.emit('activeSector', this.gymRoute.gym_sector.id)
       }
     },
 

@@ -36,10 +36,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Modifier %{name}'
+        metaTitle: 'Modifier {name}'
       },
       en: {
-        metaTitle: 'Edit %{name}'
+        metaTitle: 'Edit {name}'
       }
     }
   },

@@ -127,8 +127,10 @@ export default {
     LikeBtn,
     GymRouteAvatar
   },
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       required: true
     },
@@ -142,9 +144,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      ascent: this.value,
+      ascent: this.modelValue,
 
       ascentStatusIcons: {
         red_point: mdiRecordCircle,
@@ -187,7 +191,7 @@ export default {
     },
 
     emit () {
-      this.$emit('input', this.ascent)
+      this.$emit('update:modelValue', this.ascent)
     }
   }
 }

@@ -89,7 +89,7 @@ export default {
           this.projects = routes
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragRoute')
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
         })
         .finally(() => {
           this.loadingProjects = false

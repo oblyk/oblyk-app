@@ -327,7 +327,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'contestRouteGroup')
+          this.$bus.emit('alertFromApiError', err, 'contestRouteGroup')
         }).then(() => {
           this.submitOverlay = false
         })

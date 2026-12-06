@@ -16,8 +16,10 @@
 <script>
 export default {
   name: 'TextAlignInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -31,6 +33,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       textAlignsList: [
@@ -38,13 +42,13 @@ export default {
         { text: this.$t('models.textAlignes.right'), value: 'right' },
         { text: this.$t('models.textAlignes.center'), value: 'center' }
       ],
-      textAlign: this.value
+      textAlign: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.textAlign)
+      this.$emit('update:modelValue', this.textAlign)
     }
   }
 }

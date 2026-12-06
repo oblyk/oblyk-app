@@ -109,8 +109,10 @@ export default {
   name: 'IndoorClimbingStylesInput',
   components: { ClimbingStyleBtn },
   mixins: [ClimbingStylesMixin],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -144,12 +146,14 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       styleModal: false,
       openable: true,
       loadingClimbingStyle: true,
-      climbingStylesValue: this.value,
+      climbingStylesValue: this.modelValue,
       gymClimbingStyles: {},
       favoriteStyles: [],
       othersStyles: []
@@ -192,8 +196,8 @@ export default {
   },
 
   watch: {
-    value () {
-      this.climbingStylesValue = this.value
+    modelValue () {
+      this.climbingStylesValue = this.modelValue
     }
   },
 
@@ -224,7 +228,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.climbingStylesValue)
+      this.$emit('update:modelValue', this.climbingStylesValue)
     },
 
     addStyle (styleValue) {
@@ -234,7 +238,7 @@ export default {
       } else {
         this.climbingStylesValue.push(styleValue)
       }
-      this.$emit('input', this.climbingStylesValue)
+      this.$emit('update:modelValue', this.climbingStylesValue)
     },
 
     openModal () {

@@ -71,7 +71,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'UserApplication')
+          this.$bus.emit('alertFromApiError', err, 'UserApplication')
         })
         .then(() => {
           this.submitForm = false

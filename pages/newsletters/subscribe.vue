@@ -22,6 +22,7 @@
 <script>
 import NewsletterSubscribeForm from '~/components/newsletters/forms/NewsletterSubscribeForm'
 import AppFooter from '~/components/layouts/AppFooter'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter, NewsletterSubscribeForm },
@@ -46,7 +47,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:url', property: 'og:url', content: `${process.env.VUE_APP_OBLYK_APP_URL}/newsletters/subscribe` }
+        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/subscribe` }
       ]
     }
   }

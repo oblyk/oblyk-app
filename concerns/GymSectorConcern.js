@@ -31,7 +31,7 @@ export const GymSectorConcern = {
           this.gymSector = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSector')
+          this.$bus.emit('alertFromApiError', err, 'gymSector')
         }).finally(() => {
           this.loadingGymSector = false
         })

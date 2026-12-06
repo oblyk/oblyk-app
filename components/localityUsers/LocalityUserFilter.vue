@@ -49,8 +49,10 @@ export default {
     GradeSelectInput
   },
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       required: true
     },
@@ -66,7 +68,7 @@ export default {
 
   data () {
     return {
-      filters: this.value,
+      filters: this.modelValue,
 
       mdiClose
     }

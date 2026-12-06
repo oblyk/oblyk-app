@@ -32,6 +32,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AddLocalityUserToMap } from '~/mixins/AddLocalityUserToMap'
 import LocalityUserDrawer from '~/components/localityUsers/LocalityUsersDrawer'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -74,7 +75,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'o:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'o:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'o:url', property: 'og:url', content: `${process.env.VUE_APP_OBLYK_APP_URL}/maps/climbers` }
+        { hid: 'o:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/climbers` }
       ]
     }
   },

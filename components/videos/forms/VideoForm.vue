@@ -142,7 +142,7 @@ export default {
             this.$router.push(this.redirectTo)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'video')
+            this.$bus.emit('alertFromApiError', err, 'video')
           }).then(() => {
             this.submitOverlay = false
           })
@@ -177,7 +177,7 @@ export default {
             }
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'video')
+            this.$bus.emit('alertFromApiError', err, 'video')
           }).then(() => {
             this.submitOverlay = false
           })

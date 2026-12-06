@@ -434,12 +434,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Le classement de %{name}',
-        metaDescription: "Voir le classement des grimpeurs et grimpeuses de la salle d'escalade %{name}"
+        metaTitle: 'Le classement de {name}',
+        metaDescription: "Voir le classement des grimpeurs et grimpeuses de la salle d'escalade {name}"
       },
       en: {
-        metaTitle: "%{name}'s ranking",
-        metaDescription: 'See the ranking of climbers in the climbing gym %{name}'
+        metaTitle: "{name}'s ranking",
+        metaDescription: 'See the ranking of climbers in the climbing gym {name}'
       }
     }
   },

@@ -256,7 +256,7 @@ export default {
     },
 
     openLocalizationPopup () {
-      this.$root.$emit('ShowLocalizationPopup', true)
+      this.$bus.emit('ShowLocalizationPopup', true)
     }
   }
 }

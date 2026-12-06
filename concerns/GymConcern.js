@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const GymConcern = {
   mixins: [ImageVariantHelpers],
@@ -29,23 +30,23 @@ export const GymConcern = {
       if (this.gym && this.gym.attachments.banner.attached) {
         return this.imageVariant(this.gym.attachments.banner, { fit: 'scale-down', height: 1920, width: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     gymMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}`
+      return `${AppEnv.appUrl}${this.gym?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name}, salle d'escalade à %{city}",
-        metaDescription: "%{name} est une salle d'escalade à %{city} en %{region} (proche de %{big_city}). consultez la localisation, les photos, le topo, etc."
+        metaTitle: "{name}, salle d'escalade à {city}",
+        metaDescription: "{name} est une salle d'escalade à {city} en {region} (proche de {big_city}). consultez la localisation, les photos, le topo, etc."
       },
       en: {
-        metaTitle: '%{name}, climbing gym in  %{city}',
-        metaDescription: '%{name} is a climbing gym in  %{city} in %{region} (near to %{big_city}). consult the location, photos, indoor guide, etc.'
+        metaTitle: '{name}, climbing gym in  {city}',
+        metaDescription: '{name} is a climbing gym in  {city} in {region} (near to {big_city}). consult the location, photos, indoor guide, etc.'
       }
     }
   },

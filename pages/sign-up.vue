@@ -34,6 +34,7 @@
 import SignUpForm from '@/components/sessions/SignUpForm'
 import AppFooter from '@/components/layouts/AppFooter'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { PageHeader, AppFooter, SignUpForm },
@@ -65,7 +66,7 @@ export default {
         { hid: 'description', name: 'description', content: this.$t('metaDescription') },
         { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
         { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
-        { hid: 'og:url', property: 'og:url', content: `${process.env.VUE_APP_OBLYK_APP_URL}/sign-in` }
+        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
       ]
     }
   },

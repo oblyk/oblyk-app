@@ -63,7 +63,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        @click="$root.$emit('showEditingSectorColor', true)"
+        @click="$bus.emit('showEditingSectorColor', true)"
       >
         <v-list-item-content>
           <v-list-item-title>

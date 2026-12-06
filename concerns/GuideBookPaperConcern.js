@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const GuideBookPaperConcern = {
   mixins: [ImageVariantHelpers],
@@ -21,23 +22,23 @@ export const GuideBookPaperConcern = {
       if (this.guideBookPaper && this.guideBookPaper.attachments.cover.attached) {
         return this.imageVariant(this.guideBookPaper.attachments.cover, { fit: 'scale-down', height: 1980, width: 1980 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     guideBookPaperMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper?.app_path}`
+      return `${AppEnv.appUrl}${this.guideBookPaper?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name}, topo d'escalade",
-        metaDescription: "Voir les informations du topo d'escalade %{name}. Détail des sites, localisations, photos, carte, etc."
+        metaTitle: "{name}, topo d'escalade",
+        metaDescription: "Voir les informations du topo d'escalade {name}. Détail des sites, localisations, photos, carte, etc."
       },
       en: {
-        metaTitle: '%{name}, climbing guide book',
-        metaDescription: 'See the information of %{name}. Crag details, location, photos, map, etc.'
+        metaTitle: '{name}, climbing guide book',
+        metaDescription: 'See the information of {name}. Crag details, location, photos, map, etc.'
       }
     }
   },

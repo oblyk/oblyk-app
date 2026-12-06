@@ -26,10 +26,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Changer la couverture de %{name}'
+        metaTitle: 'Changer la couverture de {name}'
       },
       en: {
-        metaTitle: 'Change cover of %{name}'
+        metaTitle: 'Change cover of {name}'
       }
     }
   },

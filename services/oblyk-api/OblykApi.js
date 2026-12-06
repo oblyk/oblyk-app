@@ -1,11 +1,12 @@
 import Jsona from 'jsona'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 class OblykApi {
   constructor (axios, auth) {
     this.axios = axios
     this.auth = auth
-    this.apiAccessToken = process.env.VUE_APP_OBLYK_API_ACCESS_TOKEN
-    this.tokenApiRequest = null
+    this.apiAccessToken = AppEnv.apiAccessToken
+    this.abortController = null
   }
 
   get (url, params = {}, options = {}) {
@@ -29,7 +30,7 @@ class OblykApi {
       const requestOptions = this.mergeOptions(options)
 
       const request = {
-        url: `${process.env.VUE_APP_OBLYK_API_URL}/api/v1${url}${requestOptions.format}`,
+        url: `${AppEnv.apiUrl}/api/v1${url}${requestOptions.format}`,
         headers: {
           Authorization: this.auth.loggedIn ? this.auth.$storage.getUniversal('_token.local') : null,
           HttpApiAccessToken: this.apiAccessToken,
@@ -54,11 +55,10 @@ class OblykApi {
         request.onUploadProgress = requestOptions.onUploadProgress
       }
 
-      // If request is cancelable, we include cancel token to request options
+      // Requête annulable : on lui associe un AbortController (cancelApiRequest() l'annule)
       if (requestOptions.cancelable) {
-        const CancelToken = this.axios.CancelToken
-        this.tokenApiRequest = CancelToken.source()
-        request.cancelToken = this.tokenApiRequest.token
+        this.abortController = new AbortController()
+        request.signal = this.abortController.signal
       }
 
       this.axios
@@ -80,8 +80,8 @@ class OblykApi {
   }
 
   cancelApiRequest () {
-    if (this.tokenApiRequest) {
-      this.tokenApiRequest.cancel()
+    if (this.abortController) {
+      this.abortController.abort()
     }
   }
 

@@ -116,7 +116,7 @@ export default {
     },
 
     showConversation () {
-      this.$root.$emit('showMessengerMessageList')
+      this.$bus.emit('showMessengerMessageList')
       new OblykApi(this.$axios, this.$auth)
         .post(`/conversations/${this.conversation.id}/read`)
         .then(() => {

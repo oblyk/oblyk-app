@@ -62,7 +62,7 @@ export default {
           this.articles = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'articles')
+          this.$bus.emit('alertFromApiError', err, 'articles')
         })
         .finally(() => {
           this.loadingArticles = false

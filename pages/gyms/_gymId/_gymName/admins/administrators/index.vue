@@ -233,7 +233,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymAdministrator')
+          this.$bus.emit('alertFromApiError', err, 'gymAdministrator')
         })
         .finally(() => {
           this.loadingGymAdministrators = false
@@ -249,7 +249,7 @@ export default {
             this.getGymAdministrators()
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'gymAdministrator')
+            this.$bus.emit('alertFromApiError', err, 'gymAdministrator')
             this.loadingGymAdministrators = false
           })
       }

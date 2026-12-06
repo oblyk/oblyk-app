@@ -186,12 +186,16 @@ import {
 
 export default {
   name: 'BorderInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Object,
       required: true
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -199,10 +203,10 @@ export default {
       borderWidthDialog: false,
       borderStyleDialog: false,
       borderRadiusDialog: false,
-      bordeColor: this.value['border-color'] || '#000000',
-      borderWidth: this.value['border-width'].replace('mm', '') || 0.3,
-      borderStyle: this.value['border-style'] || 'solid',
-      borderRadius: this.value['border-radius'].replace('mm', '') || 3,
+      bordeColor: this.modelValue['border-color'] || '#000000',
+      borderWidth: this.modelValue['border-width'].replace('mm', '') || 0.3,
+      borderStyle: this.modelValue['border-style'] || 'solid',
+      borderRadius: this.modelValue['border-radius'].replace('mm', '') || 3,
       styles: [
         { value: 'none', text: this.$t('models.gymLabelTemplate.border_styles.none') },
         { value: 'solid', text: this.$t('models.gymLabelTemplate.border_styles.solid') },
@@ -219,7 +223,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         'border-color': this.bordeColor,
         'border-width': `${this.borderWidth}mm`,
         'border-style': this.borderStyle,

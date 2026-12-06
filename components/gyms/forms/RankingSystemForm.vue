@@ -11,7 +11,7 @@
               <ranking-system-input
                 v-model="data.sport_climbing_ranking"
                 hide-details
-                @input="changes = true"
+                @update:modelValue="changes = true"
               />
               <div
                 v-if="data.sport_climbing_ranking"
@@ -136,7 +136,7 @@
               <ranking-system-input
                 v-model="data.boulder_ranking"
                 hide-details
-                @input="changes = true"
+                @update:modelValue="changes = true"
               />
               <div
                 v-if="data.boulder_ranking"
@@ -241,7 +241,7 @@
               <ranking-system-input
                 v-model="data.pan_ranking"
                 hide-details
-                @input="changes = true"
+                @update:modelValue="changes = true"
               />
               <div
                 v-if="data.pan_ranking"

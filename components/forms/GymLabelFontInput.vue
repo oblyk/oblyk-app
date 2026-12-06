@@ -37,8 +37,10 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymLabelFontInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -56,17 +58,19 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      fontFamily: this.value,
+      fontFamily: this.modelValue,
       loadingGymLabelFont: true,
       gymLabelFonts: []
     }
   },
 
   watch: {
-    value () {
-      this.fontFamily = this.value
+    modelValue () {
+      this.fontFamily = this.modelValue
     }
   },
 
@@ -95,7 +99,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.fontFamily)
+      this.$emit('update:modelValue', this.fontFamily)
     }
   }
 }

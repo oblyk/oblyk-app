@@ -137,11 +137,11 @@ export default {
   mounted () {
     this.isMounted = true
     this.activatedLocalization = this.$store.state.geolocation.status === 'activate'
-    this.$root.$on('ShowLocalizationPopup', (show) => { this.showModal = show })
+    this.$bus.on('ShowLocalizationPopup', (show) => { this.showModal = show })
   },
 
   beforeDestroy () {
-    this.$root.$off('ShowLocalizationPopup')
+    this.$bus.off('ShowLocalizationPopup')
   },
 
   methods: {
@@ -160,10 +160,8 @@ export default {
 .my-location-map {
   height: calc(100vh - 425px);
   max-height: 400px;
-  .vue2leaflet-map {
-    &.leaflet-container {
-      border-radius: 8px;
-    }
+  .leaflet-container {
+    border-radius: 8px;
   }
 }
 </style>

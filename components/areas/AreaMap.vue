@@ -61,7 +61,7 @@ export default {
         .then((resp) => {
           this.geoJsons = { features: resp.data.features }
           setTimeout(() => {
-            this.$root.$emit('fitMapOnGeoJsonBounds')
+            this.$bus.emit('fitMapOnGeoJsonBounds')
           }, 1000)
         })
     }

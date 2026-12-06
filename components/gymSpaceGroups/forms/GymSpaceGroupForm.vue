@@ -100,7 +100,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'GymOpener')
+          this.$bus.emit('alertFromApiError', err, 'GymOpener')
         }).then(() => {
           this.submitOverlay = false
         })

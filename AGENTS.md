@@ -39,7 +39,7 @@ With Docker: `make install`, `make dev`, `make lint` (see `Makefile`).
 
 There are **no automated tests**. CI (`.github/workflows/PR.yml`) only runs `npm ci`, `npm run lint` and `npm run build`. After a change, run at least `npm run lint` (or `npx eslint <files>`).
 
-Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` and read through `process.env` (API, cable, Matomo, Mapbox, Sentry, maintenance, staging…). Never commit `.env`.
+Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, Sentry, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.js` does, as it runs in Node). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
 
 ## Project structure
 
@@ -81,7 +81,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 new OblykApi(this.$axios, this.$auth)
   .post('/public/areas', { area: this.data })
   .then((resp) => { /* resp.data */ })
-  .catch((err) => { this.$root.$emit('alertFromApiError', err, 'area') })
+  .catch((err) => { this.$bus.emit('alertFromApiError', err, 'area') })
   .then(() => { this.submitOverlay = false })
 ```
 
@@ -113,7 +113,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 - `FormHelpers` mixin: `submitMethode` prop (`'post'` / `'put'`), `isEditingForm()`, `submitText()`, `submitOverlay` state.
 - `<submit-form :overlay="submitOverlay" :submit-local-key="submitText()">` and `<close-form>` components in `components/forms/`.
-- API errors: `this.$root.$emit('alertFromApiError', err, '<object>')`; simple success/error messages: `alertSimpleSuccess` / `alertSimpleError` (handled by `components/layouts/AppAlert.vue`).
+- API errors: `this.$bus.emit('alertFromApiError', err, '<object>')`; simple success/error messages: `alertSimpleSuccess` / `alertSimpleError` (handled by `components/layouts/AppAlert.vue`).
 
 ### i18n
 
@@ -129,7 +129,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 ### Component communication
 
-Many events go through the `this.$root.$emit / $on` bus (remember the `$off` in `beforeDestroy`). Shared persistent state goes through Vuex (`this.$store.dispatch('module/action')`).
+Many events go through the global `this.$bus` event bus (`plugins/event-bus.js`: `emit / on / off`, remember the `off` in `beforeDestroy`; `$root.$emit / $on` must no longer be used, they do not exist in Vue 3). Shared persistent state goes through Vuex (`this.$store.dispatch('module/action')`).
 
 ## Things to watch out for
 

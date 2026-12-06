@@ -57,6 +57,7 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSmallCard from '~/components/crags/CragSmallCard'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { GuideBookPaperCoverCard, CragSmallCard },
@@ -87,12 +88,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Topos alternatifs à %{name}',
-        metaDescription: "Liste des autres topos d'escalades qui traitent des mêmes sites que le topo %{name}"
+        metaTitle: 'Topos alternatifs à {name}',
+        metaDescription: "Liste des autres topos d'escalades qui traitent des mêmes sites que le topo {name}"
       },
       en: {
-        metaTitle: 'Alternative guides to %{name}',
-        metaDescription: 'List of other climbing guidebooks that deal with the same crags as the guidebook %{name}'
+        metaTitle: 'Alternative guides to {name}',
+        metaDescription: 'List of other climbing guidebooks that deal with the same crags as the guidebook {name}'
       }
     }
   },
@@ -119,7 +120,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/alternatives`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/alternatives`
         }
       ]
     }

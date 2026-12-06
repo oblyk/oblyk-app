@@ -218,7 +218,7 @@ export default {
 
       // If no date of birth
       if (this.data.date_of_birth === null) {
-        this.$root.$emit('alertSimpleError', `${this.$t('models.user.date_of_birth')} ${this.$t('errors.rules.is_required')}`)
+        this.$bus.emit('alertSimpleError', `${this.$t('models.user.date_of_birth')} ${this.$t('errors.rules.is_required')}`)
         this.submitOverlay = false
         return false
       }
@@ -230,7 +230,7 @@ export default {
           this.today().minus({ years: 18 }).toISO()
         )
       ) {
-        this.$root.$emit('alertSimpleError', this.$t('errors.rules.you_must_be_major'))
+        this.$bus.emit('alertSimpleError', this.$t('errors.rules.you_must_be_major'))
         this.submitOverlay = false
         return false
       }
@@ -245,7 +245,7 @@ export default {
           })
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         }).then(() => {
           this.submitOverlay = false
         })

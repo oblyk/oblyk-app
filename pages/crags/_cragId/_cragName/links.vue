@@ -8,6 +8,7 @@
 
 <script>
 import LinkList from '@/components/links/LinkList'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'CragLinkView',
@@ -37,12 +38,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les liens de %{name}, escalade en %{region}',
-        metaDescription: "Les liens de %{name} : site d'escalade à %{city} en %{region}"
+        metaTitle: 'Les liens de {name}, escalade en {region}',
+        metaDescription: "Les liens de {name} : site d'escalade à {city} en {region}"
       },
       en: {
-        metaTitle: 'Links of %{name}, climb in %{region}',
-        metaDescription: 'Links of %{name} : climbing crag in %{city} in %{region}'
+        metaTitle: 'Links of {name}, climb in {region}',
+        metaDescription: 'Links of {name} : climbing crag in {city} in {region}'
       }
     }
   },
@@ -69,7 +70,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/links`
+          content: `${AppEnv.appUrl}${this.crag.app_path}/links`
         }
       ]
     }

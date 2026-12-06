@@ -47,8 +47,10 @@ import { mdiFormatColorFill } from '@mdi/js'
 
 export default {
   name: 'ColorPickerInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -62,10 +64,12 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       colorDialog: false,
-      color: this.value || '#000000',
+      color: this.modelValue || '#000000',
 
       mdiFormatColorFill
     }
@@ -73,7 +77,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.color)
+      this.$emit('update:modelValue', this.color)
     }
   }
 }

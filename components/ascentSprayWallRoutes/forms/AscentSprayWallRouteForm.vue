@@ -226,7 +226,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentSprayWallRoute')
+          this.$bus.emit('alertFromApiError', err, 'ascentSprayWallRoute')
         })
         .then(() => {
           this.submitOverlay = false

@@ -141,9 +141,9 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/dismount`).then(() => {
             this.reloadRouteCallback()
-            this.$root.$emit('reloadSpaceRoutes')
+            this.$bus.emit('reloadSpaceRoutes')
           }).catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'gymRoute')
+            this.$bus.emit('alertFromApiError', err, 'gymRoute')
           })
       }
     },
@@ -152,9 +152,9 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .put(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/mount`).then(() => {
           this.reloadRouteCallback()
-          this.$root.$emit('reloadSpaceRoutes')
+          this.$bus.emit('reloadSpaceRoutes')
         }).catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymRoute')
+          this.$bus.emit('alertFromApiError', err, 'gymRoute')
         })
     },
 
@@ -163,9 +163,9 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.gymRoute.gym.id}/gym_routes/${this.gymRoute.id}/delete_picture`).then(() => {
             this.reloadRouteCallback()
-            this.$root.$emit('reloadSpaceRoutes')
+            this.$bus.emit('reloadSpaceRoutes')
           }).catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'gymRoute')
+            this.$bus.emit('alertFromApiError', err, 'gymRoute')
           })
       }
     },

@@ -152,7 +152,7 @@ export default {
           for (const route of resp.data) {
             cragRoutes.push(route)
           }
-          this.$root.$emit(this.eventTrigger, cragRoutes)
+          this.$bus.emit(this.eventTrigger, cragRoutes)
         })
         .finally(() => {
           this.loadingGrade = false
@@ -161,7 +161,7 @@ export default {
 
     resetFilter () {
       this.level = null
-      this.$root.$emit('reloadCragRouteList')
+      this.$bus.emit('reloadCragRouteList')
     }
   }
 }

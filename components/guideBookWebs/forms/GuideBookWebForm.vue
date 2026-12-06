@@ -70,7 +70,7 @@ export default {
           this.$router.push(this.redirectTo)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'guideBookWeb')
+          this.$bus.emit('alertFromApiError', err, 'guideBookWeb')
         })
         .then(() => {
           this.submitOverlay = false

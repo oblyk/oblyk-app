@@ -1,3 +1,5 @@
+import { AppEnv } from '~/services/app-env/AppEnv'
+
 export const Cable = {
   watch: {
     'this.$auth.loggedIn' () {
@@ -12,7 +14,7 @@ export const Cable = {
   methods: {
     connectCable () {
       if (this.$auth.loggedIn) {
-        this.$cable.connection.connect(`${process.env.VUE_APP_OBLYK_API_CABLE_URL}?token=${this.$auth.user.ws_token}`)
+        this.$cable.connection.connect(`${AppEnv.cableUrl}?token=${this.$auth.user.ws_token}`)
       }
     },
 

@@ -43,8 +43,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'HardnessStatusInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -54,6 +56,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       hardnessStatuses: [
@@ -61,7 +65,7 @@ export default {
         { text: this.$t('models.hardnessStatusShort.this_grade_is_accurate'), value: 'this_grade_is_accurate' },
         { text: this.$t('models.hardnessStatusShort.sandbagged'), value: 'sandbagged' }
       ],
-      hardnessStatus: this.value,
+      hardnessStatus: this.modelValue,
 
       mdiScaleBalance,
       mdiClose
@@ -75,7 +79,7 @@ export default {
     },
 
     onChange () {
-      this.$emit('input', this.hardnessStatus)
+      this.$emit('update:modelValue', this.hardnessStatus)
     },
 
     onFocus () {

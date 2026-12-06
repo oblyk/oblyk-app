@@ -23,8 +23,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'StartInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -33,6 +35,8 @@ export default {
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -44,13 +48,13 @@ export default {
         { text: this.$t('models.startType.jump'), value: 'jump' },
         { text: this.$t('models.startType.run_and_jump'), value: 'run_and_jump' }
       ],
-      start: this.value
+      start: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.start)
+      this.$emit('update:modelValue', this.start)
     },
 
     onFocus () {

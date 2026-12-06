@@ -86,6 +86,7 @@ import CragRouteAscent from '~/components/cragRoutes/CragRouteAscent'
 import VersionInformation from '~/components/ui/VersionInformation'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import CragGradeProtectionActionRequired from '~/components/crags/CragGradeProtectionActionRequired'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
@@ -109,12 +110,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} %{grade}, %{cragName}',
-        metaDescription: "%{name} %{grade}, %{type} faisant partie du site d'escalade %{cragName}. voir le detail de la ligne : cotation, photo, avis, etc."
+        metaTitle: '{name} {grade}, {cragName}',
+        metaDescription: "{name} {grade}, {type} faisant partie du site d'escalade {cragName}. voir le detail de la ligne : cotation, photo, avis, etc."
       },
       en: {
-        metaTitle: '%{name} %{grade}, %{cragName}',
-        metaDescription: '%{name} %{grade}, %{type} forming part of the climbing site %{cragName}. see the details of the line: grade, photo, opinion, etc.'
+        metaTitle: '{name} {grade}, {cragName}',
+        metaDescription: '{name} {grade}, {type} forming part of the climbing site {cragName}. see the details of the line: grade, photo, opinion, etc.'
       }
     }
   },
@@ -158,11 +159,11 @@ export default {
       if (this.cragRoute && this.cragRoute.photo.attachments.picture.attached) {
         return this.imageVariant(this.cragRoute.photo.attachments.picture, { fit: 'scale-down', height: 1920, width: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     cragMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragRoute?.app_path}`
+      return `${AppEnv.appUrl}${this.cragRoute?.app_path}`
     }
   }
 }

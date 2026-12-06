@@ -178,7 +178,7 @@ export default {
           this.$auth.fetchUser()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'follow')
+          this.$bus.emit('alertFromApiError', err, 'follow')
         })
         .finally(() => {
           this.requesting = false

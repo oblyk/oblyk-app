@@ -118,8 +118,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'AscentStatusInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [String, Array], // array if multipleChoices true
       default: null
     },
@@ -149,9 +151,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      ascentStatus: this.value, // string or array according to multipleChoices false or true
+      ascentStatus: this.modelValue, // string or array according to multipleChoices false or true
       showLegend: false,
 
       mdiChevronUp,
@@ -181,7 +185,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.ascentStatus)
+      this.$emit('update:modelValue', this.ascentStatus)
     },
 
     switchSelection () {

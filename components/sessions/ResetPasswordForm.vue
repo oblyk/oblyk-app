@@ -73,7 +73,7 @@ export default {
         .then(() => {
           this.mailSent = true
         }).catch(() => {
-          this.$root.$emit('alertSimpleError', this.$t('components.session.resetPasswordError'))
+          this.$bus.emit('alertSimpleError', this.$t('components.session.resetPasswordError'))
         }).finally(() => {
           this.overlay = false
         })

@@ -50,11 +50,11 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .post('/reports', { report: this.data })
         .then(() => {
-          this.$root.$emit('alertSimpleSuccess', this.$t('components.report.success'))
+          this.$bus.emit('alertSimpleSuccess', this.$t('components.report.success'))
           this.$router.push(this.redirectTo)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'report')
+          this.$bus.emit('alertFromApiError', err, 'report')
         })
         .then(() => {
           this.submitOverlay = false

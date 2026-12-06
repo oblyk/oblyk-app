@@ -69,7 +69,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gym')
+          this.$bus.emit('alertFromApiError', err, 'gym')
         }).then(() => {
           this.overlay = false
         })

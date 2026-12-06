@@ -11,6 +11,7 @@
 
 <script>
 import PhotoGallery from '@/components/photos/PhotoGallery'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'GuideBookPaperPhotosView',
@@ -37,12 +38,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Les photos de %{name}, topo d'escalade",
-        metaDescription: "Voir les photos du topo d'escalade %{name}."
+        metaTitle: "Les photos de {name}, topo d'escalade",
+        metaDescription: "Voir les photos du topo d'escalade {name}."
       },
       en: {
-        metaTitle: 'Pictures of %{name}, climbing guide book',
-        metaDescription: 'See the pictures of %{name} climbing guide book'
+        metaTitle: 'Pictures of {name}, climbing guide book',
+        metaDescription: 'See the pictures of {name} climbing guide book'
       }
     }
   },
@@ -69,7 +70,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/photos`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/photos`
         }
       ]
     }

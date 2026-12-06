@@ -39,7 +39,7 @@ export default {
           this.$router.push(`${this.area.app_path}/crags`)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'area')
+          this.$bus.emit('alertFromApiError', err, 'area')
         })
         .finally(() => {
           this.submitOverlay = false

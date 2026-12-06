@@ -20,12 +20,16 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'RainInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -33,13 +37,13 @@ export default {
         { text: this.$t('models.rains.protected'), value: 'protected' },
         { text: this.$t('models.rains.exposed'), value: 'exposed' }
       ],
-      rain: this.value
+      rain: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.rain)
+      this.$emit('update:modelValue', this.rain)
     },
 
     onFocus () {

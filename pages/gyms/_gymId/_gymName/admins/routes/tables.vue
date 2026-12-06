@@ -27,10 +27,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name} - Gestion des ouvertures'
+        metaTitle: '{name} - Gestion des ouvertures'
       },
       en: {
-        metaTitle: '%{name} - Routes management'
+        metaTitle: '{name} - Routes management'
       }
     }
   },

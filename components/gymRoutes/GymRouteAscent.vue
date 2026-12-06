@@ -86,7 +86,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentGymRouteApi')
+          this.$bus.emit('alertFromApiError', err, 'ascentGymRouteApi')
         })
         .then(() => {
           this.loadingAscents = false

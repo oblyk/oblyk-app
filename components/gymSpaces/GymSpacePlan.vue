@@ -2,69 +2,44 @@
   <div ref="map-area" class="gym-space-map">
     <spinner v-if="reloadingData" />
 
-    <editable-map
+    <!-- Carte Leaflet créée dans initMap (détruite et recréée au rechargement des données) -->
+    <div
       v-if="!reloadingData"
       ref="map"
-      editable
-      :min-zoom="minZoom"
-      :crs="crs"
-      :options="{ zoomControl: false, zoomSnap: 0.2, zoomDelta: 0.2 }"
       style="height: 100%; width: 100%"
-      @ready="onReadyMap"
-      @click="closeOpenedRoute"
-    >
-      <l-image-overlay
-        :url="url"
-        :bounds="bounds"
-      />
-      <l-control-zoom position="topright" />
+    />
 
-      <l-control position="topright">
-        <div class="leaflet-bar">
-          <a @click="setMapView">
-            <v-icon light small color="black">
-              {{ mdiArrowExpandAll }}
-            </v-icon>
-          </a>
-        </div>
-      </l-control>
-
-      <editable-polygon
-        v-for="(sector, sectorIndex) in sectorPolygons"
-        :key="`polygon-sector-${sectorIndex}`"
-        :ref="`polygon-sector-${sector.id}`"
-        :fill-opacity="0"
-        :weight="2"
-        dash-array="5px"
-        :fill-color="testColour || gymSpace.sectors_color || 'rgb(49, 153, 78)'"
-        :color="testColour || gymSpace.sectors_color || 'rgb(49, 153, 78)'"
-        :lat-lngs="JSON.parse(sector.polygon)"
-        @click="filterBySector(sector.id)"
-      />
-    </editable-map>
+    <!-- Contrôle déplacé dans la carte à sa création (voir addVueControl) -->
+    <div class="d-none">
+      <div ref="mapViewControl" class="leaflet-bar">
+        <a @click="setMapView">
+          <v-icon light small color="black">
+            {{ mdiArrowExpandAll }}
+          </v-icon>
+        </a>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
 import { mdiArrowExpandAll } from '@mdi/js'
-import { CRS } from 'leaflet'
-import { LImageOverlay, LControlZoom, LControl } from 'vue2-leaflet'
-import { EditableMap, EditablePolygon } from 'vue2-leaflet-editable'
+import L from 'leaflet'
+import 'leaflet-editable'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import 'leaflet/dist/leaflet.css'
 import { MapDrawingHelpers } from '@/mixins/MapDrawingHelpers'
 import Spinner from '@/components/layouts/Spiner'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
+
+const MIN_ZOOM = -2
+const DEFAULT_SECTOR_COLOR = 'rgb(49, 153, 78)'
 
 export default {
   name: 'GymSpacePlan',
   components: {
-    Spinner,
-    EditableMap,
-    EditablePolygon,
-    LImageOverlay,
-    LControlZoom,
-    LControl
+    Spinner
   },
   mixins: [MapDrawingHelpers, ImageVariantHelpers],
 
@@ -78,13 +53,9 @@ export default {
   data () {
     return {
       reloadingData: false,
-      map: null,
-      minZoom: -2,
-      drawingSectorPolygon: null,
       editingSectorId: null,
       isNewPolygon: false,
       savingPolygon: false,
-      crs: CRS.Simple,
       gymSpaceData: this.gymSpace,
       testColour: null,
 
@@ -105,6 +76,10 @@ export default {
       return sectorPolygon
     },
 
+    sectorColor () {
+      return this.testColour || this.gymSpace.sectors_color || DEFAULT_SECTOR_COLOR
+    },
+
     bounds () {
       return [[0, 0], [this.gymSpaceData.scheme_height / 6, this.gymSpaceData.scheme_width / 6]]
     },
@@ -121,29 +96,49 @@ export default {
       } else {
         this.clearSectorSelection()
       }
+    },
+
+    // Le conteneur de la carte disparaît pendant le rechargement : on détruit la carte avant
+    // et on la recrée ensuite (comme le v-if sur <editable-map> le faisait)
+    reloadingData (reloading) {
+      if (reloading) {
+        this.removeMap()
+      } else {
+        this.$nextTick(() => { this.initMap() })
+      }
+    },
+
+    sectorColor (color) {
+      for (const layer of Object.values(this.sectorLayers)) {
+        layer.setStyle({ color, fillColor: color })
+      }
     }
   },
 
+  created () {
+    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    this.map = null
+    this.drawingSectorPolygon = null
+    this.sectorLayers = {}
+  },
+
   mounted () {
-    this.$root.$on('startEditSectorPolygon', (gymSectorId) => {
+    this.$bus.on('startEditSectorPolygon', (gymSectorId) => {
       this.startEditSectorPolygon(gymSectorId)
     })
-    this.$root.$on('activeSector', (gymSectorId) => {
-      this.activeSector(gymSectorId)
-    })
-    this.$root.$on('stopEditingSectorPolygon', () => {
+    this.$bus.on('activeSector', this.activeSector)
+    this.$bus.on('stopEditingSectorPolygon', () => {
       this.stopEditingSectorPolygon()
     })
-    this.$root.$on('setMapViewOnSector', (gymSectorId) => {
-      this.activeSector(gymSectorId)
-      this.setMapViewOnSector(gymSectorId)
-    })
-    this.$root.$on('setMapView', () => {
+    this.$bus.on('setMapViewOnSector', this.activeAndSetMapViewOnSector)
+    this.$bus.on('setMapView', () => {
       this.setMapView()
     })
-    this.$root.$on('setTestColour', (color) => {
+    this.$bus.on('setTestColour', (color) => {
       this.testColour = color
     })
+
+    this.initMap()
 
     if (this.activeGymSectorId) {
       setTimeout(() => {
@@ -153,15 +148,62 @@ export default {
   },
 
   beforeDestroy () {
-    this.$root.$off('startEditSectorPolygon')
-    this.$root.$off('activeSector')
-    this.$root.$off('stopEditingSectorPolygon')
-    this.$root.$off('setMapViewOnSector')
-    this.$root.$off('setMapView')
-    this.$root.$off('setTestColour')
+    this.$bus.off('startEditSectorPolygon')
+    this.$bus.off('activeSector', this.activeSector)
+    this.$bus.off('stopEditingSectorPolygon')
+    this.$bus.off('setMapViewOnSector', this.activeAndSetMapViewOnSector)
+    this.$bus.off('setMapView')
+    this.$bus.off('setTestColour')
+    this.removeMap()
   },
 
   methods: {
+    initMap () {
+      if (this.map || !this.$refs.map) { return }
+
+      this.map = L.map(this.$refs.map, {
+        crs: L.CRS.Simple,
+        minZoom: MIN_ZOOM,
+        center: [0, 0],
+        zoom: 0,
+        zoomControl: false,
+        zoomSnap: 0.2,
+        zoomDelta: 0.2,
+        editable: true
+      })
+      this.map.on('click', this.closeOpenedRoute)
+      L.imageOverlay(this.url, this.bounds).addTo(this.map)
+      L.control.zoom({ position: 'topright' }).addTo(this.map)
+      addVueControl(this.map, this.$refs.mapViewControl, 'topright')
+
+      this.sectorLayers = {}
+      for (const sector of this.sectorPolygons) {
+        const layer = L.polygon(JSON.parse(sector.polygon), {
+          fillOpacity: 0,
+          weight: 2,
+          dashArray: '5px',
+          color: this.sectorColor,
+          fillColor: this.sectorColor
+        })
+        layer.on('click', () => { this.filterBySector(sector.id) })
+        layer.addTo(this.map)
+        this.sectorLayers[String(sector.id)] = layer
+      }
+
+      this.setMapView()
+    },
+
+    removeMap () {
+      destroyMap(this.map)
+      this.map = null
+      this.drawingSectorPolygon = null
+      this.sectorLayers = {}
+    },
+
+    sectorLayer (gymSectorId) {
+      return this.sectorLayers[String(gymSectorId)]
+    },
+
     closeOpenedRoute () {
       if (this.$route.query.route) {
         this.$router.push({
@@ -170,12 +212,8 @@ export default {
       }
     },
 
-    onReadyMap () {
-      this.map = this.$refs.map.mapObject
-      this.setMapView()
-    },
-
     setMapView () {
+      if (!this.map) { return }
       const paddingBottom = this.$vuetify.breakpoint.mobile ? 240 : 0
       this.map.fitBounds(
         this.bounds,
@@ -186,11 +224,17 @@ export default {
       )
     },
 
+    activeAndSetMapViewOnSector (gymSectorId) {
+      this.activeSector(gymSectorId)
+      this.setMapViewOnSector(gymSectorId)
+    },
+
     setMapViewOnSector (gymSectorId, maintainZoom = true) {
-      const polygonSector = this.$refs[`polygon-sector-${gymSectorId}`]
+      const polygonSector = this.sectorLayer(gymSectorId)
+      if (!this.map || !polygonSector) { return }
       const paddingBottom = this.$vuetify.breakpoint.mobile ? 240 : 0
       this.map.fitBounds(
-        polygonSector[0].mapObject.getBounds(),
+        polygonSector.getBounds(),
         {
           paddingTopLeft: [0, 0],
           paddingBottomRight: [0, paddingBottom],
@@ -201,12 +245,12 @@ export default {
     },
 
     startEditSectorPolygon (gymSectorId) {
-      const polygonSector = this.$refs[`polygon-sector-${gymSectorId}`]
+      const polygonSector = this.sectorLayer(gymSectorId)
       this.editingSectorId = gymSectorId
 
       if (polygonSector) {
-        polygonSector[0].enableEdit()
-        this.drawingSectorPolygon = polygonSector[0].mapObject
+        polygonSector.enableEdit()
+        this.drawingSectorPolygon = polygonSector
         this.isNewPolygon = false
         this.setMapViewOnSector(gymSectorId, false)
       } else {
@@ -219,32 +263,21 @@ export default {
       this.map.editTools.commitDrawing()
       this.map.editTools.stopDrawing()
       this.drawingSectorPolygon.disableEdit()
-      this.saveSectorPolygon(this.drawingSectorPolygon._latlngs)
+      this.saveSectorPolygon(this.drawingSectorPolygon.getLatLngs())
       this.setMapView()
     },
 
     clearSectorSelection () {
-      for (const ref in this.$refs) {
-        if (ref.includes('polygon-sector-')) {
-          const polygon = this.$refs[ref][0]
-          if (polygon !== undefined) {
-            polygon.setWeight(2)
-            polygon.setFillOpacity(0)
-            polygon.setDashArray('5px')
-          }
-        }
+      for (const layer of Object.values(this.sectorLayers)) {
+        layer.setStyle({ weight: 2, fillOpacity: 0, dashArray: '5px' })
       }
     },
 
     activeSector (gymSectorId) {
       this.clearSectorSelection()
-      if (this.$refs[`polygon-sector-${gymSectorId}`]) {
-        const polygonSector = this.$refs[`polygon-sector-${gymSectorId}`][0]
-        if (polygonSector !== undefined) {
-          polygonSector.setFillOpacity(0.5)
-          polygonSector.setWeight(3)
-          polygonSector.setDashArray('none')
-        }
+      const polygonSector = this.sectorLayer(gymSectorId)
+      if (polygonSector) {
+        polygonSector.setStyle({ fillOpacity: 0.5, weight: 3, dashArray: 'none' })
       }
     },
 
@@ -281,10 +314,10 @@ export default {
         .then((resp) => {
           const gymSpace = resp.data
           this.gymSpaceData = gymSpace
-          this.$root.$emit('ReFetchGymSpace', gymSpace)
+          this.$bus.emit('ReFetchGymSpace', gymSpace)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSpace')
+          this.$bus.emit('alertFromApiError', err, 'gymSpace')
         })
         .finally(() => {
           this.reloadingData = false

@@ -99,6 +99,7 @@ import LogBookClimbingTypeChart from '~/components/logBooks/outdoors/LogBookClim
 import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart'
 import LogBookList from '~/components/logBooks/outdoors/LogBookList'
 import ClimbingTypeLegend from '~/components/ui/ClimbingTypeLegend'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer')
 
@@ -144,12 +145,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les croix outdoor de %{name}',
-        metaDescription: 'Consulter les croix outdoor faites par %{name} tout au long de sa vie de grimpeur·euse'
+        metaTitle: 'Les croix outdoor de {name}',
+        metaDescription: 'Consulter les croix outdoor faites par {name} tout au long de sa vie de grimpeur·euse'
       },
       en: {
-        metaTitle: 'The outdoor ascents of %{name}',
-        metaDescription: 'Consult the outdoor ascents made by %{name} throughout his climbing life'
+        metaTitle: 'The outdoor ascents of {name}',
+        metaDescription: 'Consult the outdoor ascents made by {name} throughout his climbing life'
       }
     }
   },
@@ -175,7 +176,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/ascents/outdoor`
+        return `${AppEnv.appUrl}${this.user?.app_path}/ascents/outdoor`
       }
       return ''
     }

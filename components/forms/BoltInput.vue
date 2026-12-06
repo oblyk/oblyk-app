@@ -25,8 +25,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'BoltInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -44,6 +46,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       mdiNut,
@@ -54,13 +58,13 @@ export default {
         { text: this.$t('models.boltType.staple_u_bolts'), value: 'staple_u_bolts' },
         { text: this.$t('models.boltType.no_bolts'), value: 'no_bolts' }
       ],
-      bolt: this.value
+      bolt: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.bolt)
+      this.$emit('update:modelValue', this.bolt)
     },
 
     onFocus () {

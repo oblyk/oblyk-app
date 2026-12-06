@@ -13,12 +13,16 @@
 <script>
 export default {
   name: 'UsageTypeInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -28,13 +32,13 @@ export default {
         { text: this.$t('models.usageTypes.commercial'), value: 'commercial' },
         { text: this.$t('models.usageTypes.institutional'), value: 'institutional' }
       ],
-      usageType: this.value
+      usageType: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.usageType)
+      this.$emit('update:modelValue', this.usageType)
     }
   }
 }

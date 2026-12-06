@@ -25,8 +25,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'AnchorInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -44,6 +46,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       mdiSourceFork,
@@ -54,13 +58,13 @@ export default {
         { text: this.$t('models.anchorType.traditional_anchor'), value: 'traditional_anchor' },
         { text: this.$t('models.anchorType.no_anchor'), value: 'no_anchor' }
       ],
-      anchor: this.value
+      anchor: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.anchor)
+      this.$emit('update:modelValue', this.anchor)
     },
 
     onFocus () {

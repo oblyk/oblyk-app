@@ -68,7 +68,7 @@ export default {
           this.$router.push('/newsletters/successful-unsubscribe')
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'subscribe')
+          this.$bus.emit('alertFromApiError', err, 'subscribe')
         })
         .finally(() => {
           this.submitOverlay = false

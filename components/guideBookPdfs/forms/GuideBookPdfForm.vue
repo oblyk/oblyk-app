@@ -98,7 +98,7 @@ export default {
             this.$router.push(this.redirectTo)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'guideBookPdf')
+            this.$bus.emit('alertFromApiError', err, 'guideBookPdf')
           })
           .then(() => {
             this.submitOverlay = false
@@ -128,7 +128,7 @@ export default {
             this.$router.push(this.redirectTo)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'guideBookPdf')
+            this.$bus.emit('alertFromApiError', err, 'guideBookPdf')
           })
           .then(() => {
             this.submitOverlay = false

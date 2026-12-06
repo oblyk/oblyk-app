@@ -64,8 +64,10 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 export default {
   name: 'DateOfBirthSelectInput',
   mixins: [DateHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -79,13 +81,15 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       year: null,
       month: null,
       day: null,
       modal: false,
-      date: this.value,
+      date: this.modelValue,
       isValidDate: true,
       rules: {
         day: (value) => {
@@ -122,7 +126,7 @@ export default {
   },
 
   watch: {
-    value () {
+    modelValue () {
       this.splitDate()
     }
   },
@@ -133,8 +137,8 @@ export default {
 
   methods: {
     splitDate () {
-      if (!this.value) { return null }
-      const dateValue = new Date(this.value)
+      if (!this.modelValue) { return null }
+      const dateValue = new Date(this.modelValue)
       this.day = `0${parseInt(dateValue.getDate())}`.slice(-2)
       this.month = dateValue.getMonth() + 1
       this.year = dateValue.getFullYear()
@@ -154,7 +158,7 @@ export default {
         const day = `0${parseInt(this.day)}`.slice(-2)
         const date = new Date(`${this.year}-${month}-${day}`)
         if (date instanceof Date && !isNaN(date.valueOf())) {
-          this.$emit('input', `${this.year}-${month}-${day}`)
+          this.$emit('update:modelValue', `${this.year}-${month}-${day}`)
         } else {
           this.isValidDate = false
         }

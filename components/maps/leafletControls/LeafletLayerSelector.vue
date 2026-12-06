@@ -33,8 +33,10 @@ import { mdiLayers } from '@mdi/js'
 export default {
   name: 'LeafletLayerSelector',
 
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Number,
       default: null
     },
@@ -44,9 +46,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      layerIndex: this.value,
+      layerIndex: this.modelValue,
       showLayersSelector: false,
 
       mdiLayers
@@ -65,7 +69,7 @@ export default {
             const index = parseInt(layer)
             if (this.layers[index].title === localLayer.title) {
               this.layerIndex = index
-              this.$emit('input', this.layerIndex)
+              this.$emit('update:modelValue', this.layerIndex)
               layerFound = true
               break
             }
@@ -84,7 +88,7 @@ export default {
         'MapLayerTitle',
         JSON.stringify({ title: this.layers[this.layerIndex].title, timestamp: new Date().getTime() })
       )
-      this.$emit('input', this.layerIndex)
+      this.$emit('update:modelValue', this.layerIndex)
       this.showLayersSelector = false
     },
 

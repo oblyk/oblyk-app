@@ -62,8 +62,10 @@ import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon.vue'
 export default {
   name: 'ClimbingTypeInput',
   components: { ClimbingStyleIcon },
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: [Array, String],
       default: null
     },
@@ -97,6 +99,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
       climbingCragList: [
@@ -125,7 +129,7 @@ export default {
         { text: this.$t('models.climbs.training_space'), value: 'training_space' },
         { text: this.$t('models.climbs.pan'), value: 'pan' }
       ],
-      climbingTypes: this.value,
+      climbingTypes: this.modelValue,
 
       mdiCheckboxMultipleMarked,
       mdiCheckboxMultipleBlankOutline
@@ -134,7 +138,7 @@ export default {
 
   methods: {
     onChange () {
-      this.$emit('input', this.climbingTypes)
+      this.$emit('update:modelValue', this.climbingTypes)
     },
 
     climbByEnvironment () {

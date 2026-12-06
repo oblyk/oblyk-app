@@ -13,7 +13,7 @@ export const Channels = {
     ConversationChannel: {
       connected () { },
       received (data) {
-        this.$root.$emit('receivedConversationMessage', data)
+        this.$bus.emit('receivedConversationMessage', data)
       },
       disconnected () { }
     },

@@ -21,7 +21,7 @@ export const GymSpaceGroupConcern = {
           this.gymSpaceGroup = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSpaceGroup')
+          this.$bus.emit('alertFromApiError', err, 'gymSpaceGroup')
         }).finally(() => {
           this.loadingGymSpaceGroup = false
         })

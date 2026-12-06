@@ -23,8 +23,10 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'InclineInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: null
     },
@@ -33,6 +35,8 @@ export default {
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -44,13 +48,13 @@ export default {
         { text: this.$t('models.inclineType.overhang'), value: 'overhang' },
         { text: this.$t('models.inclineType.roof'), value: 'roof' }
       ],
-      incline: this.value
+      incline: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.incline)
+      this.$emit('update:modelValue', this.incline)
     },
 
     onFocus () {

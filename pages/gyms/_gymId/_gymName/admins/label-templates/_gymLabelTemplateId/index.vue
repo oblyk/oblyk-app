@@ -332,10 +332,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Étiquette : %{name}'
+        metaTitle: 'Étiquette : {name}'
       },
       en: {
-        metaTitle: 'Label : %{name}'
+        metaTitle: 'Label : {name}'
       }
     }
   },

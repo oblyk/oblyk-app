@@ -62,7 +62,7 @@ export default {
           this.$router.push(gymSpace.app_path)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gymSpace')
+          this.$bus.emit('alertFromApiError', err, 'gymSpace')
         }).then(() => {
           this.submitOverlay = false
         })

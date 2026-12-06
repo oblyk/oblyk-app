@@ -126,7 +126,7 @@ export default {
       if (this.callback) {
         this.callback(this.route)
       } else {
-        this.$root.$emit('getCragRouteInDrawer', this.route.crag.id, this.route.id)
+        this.$bus.emit('getCragRouteInDrawer', this.route.crag.id, this.route.id)
       }
     }
   }

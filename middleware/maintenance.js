@@ -1,5 +1,7 @@
+import { AppEnv } from '~/services/app-env/AppEnv'
+
 export default function ({ redirect, route }) {
-  const isMaintenance = process.env.VUE_APP_OBLYK_APP_MAINTENANCE === 'true'
+  const isMaintenance = AppEnv.maintenance
   if (isMaintenance) {
     return redirect('/maintenance')
   }

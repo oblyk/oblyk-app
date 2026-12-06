@@ -71,7 +71,7 @@ export default {
             })
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
         }).then(() => {
           this.submitOverlay = false
         })

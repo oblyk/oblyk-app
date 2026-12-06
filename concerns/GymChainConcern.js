@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const GymChainConcern = {
   mixins: [ImageVariantHelpers],
@@ -21,21 +22,21 @@ export const GymChainConcern = {
       if (this.gymChain && this.gymChain.attachments.banner.attached) {
         return this.imageVariant(this.gymChain.attachments.banner, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     gymChainMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymChain?.app_path}`
+      return `${AppEnv.appUrl}${this.gymChain?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: "%{name}, réseaux de salles d'escalades"
+        metaTitle: "{name}, réseaux de salles d'escalades"
       },
       en: {
-        metaTitle: '%{name}, climbing gyms chains'
+        metaTitle: '{name}, climbing gyms chains'
       }
     }
   },

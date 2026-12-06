@@ -20,12 +20,16 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'OrientationInput',
   mixins: [InputHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -39,13 +43,13 @@ export default {
         { text: this.$t('models.orientations.west'), value: 'west' },
         { text: this.$t('models.orientations.north_west'), value: 'north_west' }
       ],
-      orientations: this.value
+      orientations: this.modelValue
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.orientations)
+      this.$emit('update:modelValue', this.orientations)
     },
 
     onFocus () {

@@ -184,7 +184,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'comment')
+          this.$bus.emit('alertFromApiError', err, 'comment')
           this.failureToLoadingMore()
         })
         .finally(() => {

@@ -379,6 +379,7 @@ import {
 import ContestParticipantForm from '~/components/contests/forms/ContestParticipantForm.vue'
 import ContestParticipantCard from '~/components/contests/ContestParticipantCard.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { ContestParticipantCard, ContestParticipantForm },
@@ -690,7 +691,7 @@ export default {
           this.getParticipants()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'gym')
+          this.$bus.emit('alertFromApiError', err, 'gym')
         })
         .finally(() => {
           this.loadingImport = false
@@ -709,7 +710,7 @@ export default {
       this.qrCodeModal = true
       new OblykApi(this.$axios, this.$auth)
         .get('/tools/qr_coder', {
-          message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.app_path}?token=${participant.token}`
+          message: `${AppEnv.appUrl}${this.contest.app_path}?token=${participant.token}`
         })
         .then((resp) => {
           this.participantQrCode = resp.data

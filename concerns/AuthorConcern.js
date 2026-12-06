@@ -21,7 +21,7 @@ export const AuthorConcern = {
           this.author = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('authorFromApiError', err, 'author')
+          this.$bus.emit('alertFromApiError', err, 'author')
         })
         .finally(() => {
           this.loadingAuthor = false

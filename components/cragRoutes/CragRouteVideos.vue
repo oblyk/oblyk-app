@@ -97,7 +97,7 @@ export default {
           this.videos = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'cragRoute')
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
         })
         .finally(() => {
           this.loadingVideos = false

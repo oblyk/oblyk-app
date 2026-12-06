@@ -9,6 +9,7 @@
 </template>
 <script>
 import PublicationList from '~/components/publications/PublicationList'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { PublicationList },
@@ -38,12 +39,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les dernières informations de %{name}, escalade en %{region}',
-        metaDescription: "Le panneau d'infos, retrouver les dernières actualité de %{name} : site d'escalade à %{city} en %{region}"
+        metaTitle: 'Les dernières informations de {name}, escalade en {region}',
+        metaDescription: "Le panneau d'infos, retrouver les dernières actualité de {name} : site d'escalade à {city} en {region}"
       },
       en: {
-        metaTitle: 'The latest news from %{name}, climb in %{region}',
-        metaDescription: 'The information board, find the latest news about %{name} : climbing crag in %{city} in %{region}'
+        metaTitle: 'The latest news from {name}, climb in {region}',
+        metaDescription: 'The information board, find the latest news about {name} : climbing crag in {city} in {region}'
       }
     }
   },
@@ -70,7 +71,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/publications`
+          content: `${AppEnv.appUrl}${this.crag.app_path}/publications`
         }
       ]
     }

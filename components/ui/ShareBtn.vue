@@ -68,6 +68,7 @@
 
 <script>
 import { mdiShareVariant, mdiContentCopy, mdiCheck } from '@mdi/js'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'ShareBtn',
@@ -92,7 +93,7 @@ export default {
 
   data () {
     return {
-      copyUrl: `${process.env.VUE_APP_OBLYK_APP_URL}${this.url}`,
+      copyUrl: `${AppEnv.appUrl}${this.url}`,
       copied: false,
       shareDialog: false,
 

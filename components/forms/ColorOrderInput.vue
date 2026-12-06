@@ -19,7 +19,7 @@
                 v-model="level.color"
                 input-style="button"
                 :multiple="false"
-                @input="change"
+                @update:modelValue="change"
               />
               <div class="pt-2 pl-2">
                 {{ hexColorToName(level.color) }}
@@ -125,8 +125,10 @@ export default {
   name: 'ColorOrderInput',
   components: { ColorInput },
   mixins: [HoldColorsHelpers],
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     },
@@ -144,9 +146,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      levels: this.value || [],
+      levels: this.modelValue || [],
       suggestModal: false,
       suggestions: [
         [
@@ -213,14 +217,14 @@ export default {
   },
 
   watch: {
-    value () {
-      this.levels = this.value
+    modelValue () {
+      this.levels = this.modelValue
     }
   },
 
   methods: {
     change () {
-      this.$emit('input', this.levels)
+      this.$emit('update:modelValue', this.levels)
     },
 
     suggest (suggestionIndex) {

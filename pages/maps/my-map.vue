@@ -73,7 +73,7 @@ export default {
           this.geoJsons = { features: resp.data.features }
           if (resp.data.features.length > 0) {
             setTimeout(() => {
-              this.$root.$emit('fitMapOnGeoJsonBounds')
+              this.$bus.emit('fitMapOnGeoJsonBounds')
             }, 1000)
           }
         })

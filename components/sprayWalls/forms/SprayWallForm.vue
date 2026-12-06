@@ -81,7 +81,7 @@ export default {
             this.$router.push(this.sprayWall.admin_app_path)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'sprayWall')
+            this.$bus.emit('alertFromApiError', err, 'sprayWall')
           }).then(() => {
             this.submitOverlay = false
           })
@@ -101,7 +101,7 @@ export default {
             this.$router.push(resp.data.admin_app_path)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'sprayWall')
+            this.$bus.emit('alertFromApiError', err, 'sprayWall')
           }).then(() => {
             this.submitOverlay = false
           })

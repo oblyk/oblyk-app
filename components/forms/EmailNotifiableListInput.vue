@@ -19,12 +19,16 @@
 <script>
 export default {
   name: 'EmailNotifiableListInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: null
     }
   },
+
+  emits: ['update:modelValue'],
 
   data () {
     return {
@@ -34,13 +38,13 @@ export default {
         { text: this.$t('models.emailNotifications.request_for_follow_up'), value: 'request_for_follow_up' },
         { text: this.$t('models.emailNotifications.new_article'), value: 'new_article' }
       ],
-      emailNotifications: this.value ?? ['new_message', 'new_publication']
+      emailNotifications: this.modelValue ?? ['new_message', 'new_publication']
     }
   },
 
   methods: {
     onChange () {
-      this.$emit('input', this.emailNotifications)
+      this.$emit('update:modelValue', this.emailNotifications)
     }
   }
 }

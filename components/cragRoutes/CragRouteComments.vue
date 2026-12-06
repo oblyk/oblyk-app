@@ -133,7 +133,7 @@ export default {
           this.fullComments()
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'comment')
+          this.$bus.emit('alertFromApiError', err, 'comment')
         })
         .then(() => {
           this.loadingComments = false

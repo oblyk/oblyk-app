@@ -175,7 +175,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentCragRoute')
+          this.$bus.emit('alertFromApiError', err, 'ascentCragRoute')
         })
         .then(() => {
           this.submitOverlay = false

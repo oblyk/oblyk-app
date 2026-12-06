@@ -32,14 +32,14 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('receivedConversationMessage', (data) => {
+    this.$bus.on('receivedConversationMessage', (data) => {
       this.receivedConversationMessage(data)
     })
-    this.$root.$emit('scrollToBottomConversation')
+    this.$bus.emit('scrollToBottomConversation')
   },
 
   beforeDestroy () {
-    this.$root.$off('receivedConversationMessage')
+    this.$bus.off('receivedConversationMessage')
   },
 
   methods: {
@@ -47,7 +47,7 @@ export default {
       this.messages.push(data)
       if (data.message_status === 'new_message') {
         setTimeout(() => {
-          this.$root.$emit('scrollToBottomConversation')
+          this.$bus.emit('scrollToBottomConversation')
         }, 500)
       }
     }

@@ -167,7 +167,7 @@ export default {
         })
         .catch((err) => {
           if (err.response !== undefined) {
-            this.$root.$emit('alertFromApiError', err, 'crag')
+            this.$bus.emit('alertFromApiError', err, 'crag')
           }
           this.failureToLoadingMore()
         })
@@ -186,7 +186,7 @@ export default {
     },
 
     openCragRoute (cragRoute) {
-      this.$root.$emit('getCragRouteInDrawer', cragRoute.crag_id, cragRoute.id)
+      this.$bus.emit('getCragRouteInDrawer', cragRoute.crag_id, cragRoute.id)
     }
   }
 }

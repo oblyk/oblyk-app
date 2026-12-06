@@ -100,7 +100,7 @@ export default {
             this.$router.push(this.redirectTo)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'photo')
+            this.$bus.emit('alertFromApiError', err, 'photo')
           }).then(() => {
             this.submitOverlay = false
           })
@@ -131,7 +131,7 @@ export default {
             this.$router.push(this.redirectTo)
           })
           .catch((err) => {
-            this.$root.$emit('alertFromApiError', err, 'photo')
+            this.$bus.emit('alertFromApiError', err, 'photo')
           }).then(() => {
             this.submitOverlay = false
           })

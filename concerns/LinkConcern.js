@@ -21,7 +21,7 @@ export const LinkConcern = {
           this.link = resp.data
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'link')
+          this.$bus.emit('alertFromApiError', err, 'link')
         }).finally(() => {
           this.loadingLink = false
         })

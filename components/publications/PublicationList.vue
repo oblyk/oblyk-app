@@ -237,7 +237,7 @@ export default {
         }
         this.successLoadingMore(resp, 5)
       }).catch((err) => {
-        this.$root.$emit('alertFromApiError', err, 'publication')
+        this.$bus.emit('alertFromApiError', err, 'publication')
         this.failureToLoadingMore()
       }).finally(() => {
         this.loadingPublications = false
@@ -265,7 +265,7 @@ export default {
           this.loadingDrafts = false
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'publication')
+          this.$bus.emit('alertFromApiError', err, 'publication')
         })
         .finally(() => {
           this.loadingDrafts = false

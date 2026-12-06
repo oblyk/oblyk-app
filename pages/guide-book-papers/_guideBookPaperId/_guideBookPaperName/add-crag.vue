@@ -27,10 +27,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Ajouter un site à %{name}'
+        metaTitle: 'Ajouter un site à {name}'
       },
       en: {
-        metaTitle: 'Add crag in %{name}'
+        metaTitle: 'Add crag in {name}'
       }
     }
   },

@@ -49,13 +49,13 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('updateCragRouteBannerSrc', (picture) => {
+    this.$bus.on('updateCragRouteBannerSrc', (picture) => {
       this.picture = picture
     })
   },
 
   beforeDestroy () {
-    this.$root.$off('updateCragRouteBannerSrc')
+    this.$bus.off('updateCragRouteBannerSrc')
   }
 }
 </script>

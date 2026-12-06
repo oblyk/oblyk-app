@@ -29,6 +29,7 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
+    '~/plugins/event-bus',
     { src: '@/plugins/actioncable-vue', mode: 'client' },
     { src: '~/plugins/persisted-state.client.js', mode: 'client' }
   ],

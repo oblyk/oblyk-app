@@ -1,5 +1,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const CragConcern = {
   mixins: [ImageVariantHelpers],
@@ -22,23 +23,23 @@ export const CragConcern = {
       if (this.crag && this.crag.attachments.cover.attached) {
         return this.imageVariant(this.crag.attachments.cover, { fit: 'scale-down', width: 1920, height: 1920 })
       } else {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}/images/oblyk-og-image.jpg`
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
       }
     },
     cragMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag?.app_path}`
+      return `${AppEnv.appUrl}${this.crag?.app_path}`
     }
   },
 
   i18n: {
     messages: {
       fr: {
-        metaTitle: '%{name}, escalade en %{region}',
-        metaDescription: "%{name} : site d'escalade à %{city} en %{region}. Détail des voies, localisation, topos, photos, etc."
+        metaTitle: '{name}, escalade en {region}',
+        metaDescription: "{name} : site d'escalade à {city} en {region}. Détail des voies, localisation, topos, photos, etc."
       },
       en: {
-        metaTitle: '%{name}, climb in %{region}',
-        metaDescription: '%{name} : climbing crag in %{city} in %{region}. Details of the routes, location, guide books, photos, etc.'
+        metaTitle: '{name}, climb in {region}',
+        metaDescription: '{name} : climbing crag in {city} in {region}. Details of the routes, location, guide books, photos, etc.'
       }
     }
   },

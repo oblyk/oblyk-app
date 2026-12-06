@@ -55,13 +55,13 @@
               :with-sent="false"
               :with-repetition="false"
               label-key="components.input.ascentsStatus"
-              @input="setAscentStatusAttributes"
+              @update:modelValue="setAscentStatusAttributes"
             />
             <roping-status-input
               v-if="haveSportClimbing"
               v-model="ropingStatus"
               :multi-pith-roping-statuses="false"
-              @input="setRopingStatusAttributes"
+              @update:modelValue="setRopingStatusAttributes"
             />
           </div>
 
@@ -91,7 +91,7 @@
             v-model="realisedAt"
             required
             :label="$t('components.ascentGymRoute.IMadeThisAscentsAt')"
-            @input="setRealisedAtAttributes"
+            @update:modelValue="setRealisedAtAttributes"
           />
 
           <div class="pb-4" style="position: sticky; bottom: 0">
@@ -271,7 +271,7 @@ export default {
           }
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'ascentGymRoute')
+          this.$bus.emit('alertFromApiError', err, 'ascentGymRoute')
         })
         .finally(() => {
           this.loadingSubmitData = false

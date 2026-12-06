@@ -8,6 +8,7 @@
 
 <script>
 import LinkList from '@/components/links/LinkList'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   name: 'GuideBookPaperLinkView',
@@ -34,12 +35,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Les liens de %{name}, topo d'escalade",
-        metaDescription: "Voir les liens du topo d'escalade %{name}."
+        metaTitle: "Les liens de {name}, topo d'escalade",
+        metaDescription: "Voir les liens du topo d'escalade {name}."
       },
       en: {
-        metaTitle: 'Links of %{name}, climbing guide book',
-        metaDescription: 'See the links of %{name} climbing guide book'
+        metaTitle: 'Links of {name}, climbing guide book',
+        metaDescription: 'See the links of {name} climbing guide book'
       }
     }
   },
@@ -66,7 +67,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/links`
+          content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/links`
         }
       ]
     }

@@ -39,6 +39,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import Spinner from '~/components/layouts/Spiner'
 import LoadingMore from '~/components/layouts/LoadingMore'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { LoadingMore, Spinner, UserSmallCard },
@@ -61,12 +62,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Les abonnés de %{name}',
-        metaDescription: 'Voir les grimpeur·euse·s abonnées à %{name}, grimpeur·euse de la communauté Oblyk'
+        metaTitle: 'Les abonnés de {name}',
+        metaDescription: 'Voir les grimpeur·euse·s abonnées à {name}, grimpeur·euse de la communauté Oblyk'
       },
       en: {
-        metaTitle: 'The subscribers of %{name}',
-        metaDescription: 'See the climbers subscribed to %{name}, climber of the community Oblyk'
+        metaTitle: 'The subscribers of {name}',
+        metaDescription: 'See the climbers subscribed to {name}, climber of the community Oblyk'
       }
     }
   },
@@ -92,7 +93,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/followers`
+        return `${AppEnv.appUrl}${this.user?.app_path}/followers`
       }
       return ''
     }
@@ -120,7 +121,7 @@ export default {
           this.successLoadingMore(resp)
         })
         .catch((err) => {
-          this.$root.$emit('alertFromApiError', err, 'user')
+          this.$bus.emit('alertFromApiError', err, 'user')
           this.failureToLoadingMore()
         })
         .finally(() => {

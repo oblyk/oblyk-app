@@ -37,10 +37,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Studio du Spray Wall %{name}'
+        metaTitle: 'Studio du Spray Wall {name}'
       },
       en: {
-        metaTitle: '%{name} Spray Wall studio'
+        metaTitle: '{name} Spray Wall studio'
       }
     }
   },

@@ -63,8 +63,10 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'LabelByRowInput',
+  model: { prop: 'modelValue', event: 'update:modelValue' },
+
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true
     },
@@ -78,9 +80,11 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data () {
     return {
-      byRow: this.value,
+      byRow: this.modelValue,
 
       mdiClose
     }
@@ -89,7 +93,7 @@ export default {
   methods: {
     selectByRow (byRow) {
       this.byRow = byRow
-      this.$emit('input', this.byRow)
+      this.$emit('update:modelValue', this.byRow)
     }
   }
 }

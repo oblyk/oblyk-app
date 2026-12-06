@@ -137,10 +137,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Conversation avec %{name}'
+        metaTitle: 'Conversation avec {name}'
       },
       en: {
-        metaTitle: 'Conversation with %{name}'
+        metaTitle: 'Conversation with {name}'
       }
     }
   },
@@ -183,7 +183,7 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('scrollToBottomConversation', () => {
+    this.$bus.on('scrollToBottomConversation', () => {
       this.scrollToBottom()
     })
     this.getMessages()
@@ -195,7 +195,7 @@ export default {
   beforeDestroy () {
     this.cableConversationUnsubscribe()
     new OblykApi(this.$axios, this.$auth).post(`/conversations/${this.conversation.id}/read`)
-    this.$root.$off('scrollToBottomConversation')
+    this.$bus.off('scrollToBottomConversation')
   },
 
   methods: {
@@ -220,7 +220,7 @@ export default {
           older_than: this.oldestMessageDate
         })
         .then((resp) => {
-          this.$root.$emit('showMessengerMessageList')
+          this.$bus.emit('showMessengerMessageList')
           if (resp.data.length < 25) { this.noMoreOlderMessage = true }
           this.conversationMessages.unshift(...resp.data)
         })
@@ -236,7 +236,7 @@ export default {
     },
 
     showConversationList () {
-      this.$root.$emit('showMessengerConversationList')
+      this.$bus.emit('showMessengerConversationList')
     },
 
     onResize () {

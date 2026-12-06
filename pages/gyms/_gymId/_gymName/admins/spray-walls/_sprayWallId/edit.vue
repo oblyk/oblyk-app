@@ -30,10 +30,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Éditer le Spray Wall %{name}'
+        metaTitle: 'Éditer le Spray Wall {name}'
       },
       en: {
-        metaTitle: 'Edit Spray Wall %{name}'
+        metaTitle: 'Edit Spray Wall {name}'
       }
     }
   },

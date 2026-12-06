@@ -72,6 +72,7 @@
 import { GymConcern } from '~/concerns/GymConcern'
 import GymAdministratorRequestForm from '~/components/gyms/forms/GymAdministratorRequestForm'
 import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   meta: { orphanRoute: true },
@@ -81,12 +82,12 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: "Demande d'administration de %{name}",
-        metaDescription: "Administrez la salle d'escalade de %{name} pour créer votre topo indoor et animer votre communauté"
+        metaTitle: "Demande d'administration de {name}",
+        metaDescription: "Administrez la salle d'escalade de {name} pour créer votre topo indoor et animer votre communauté"
       },
       en: {
-        metaTitle: 'Request for administration of %{name}',
-        metaDescription: 'Manage the %{name} climbing gym to create your indoor topo and animate your community'
+        metaTitle: 'Request for administration of {name}',
+        metaDescription: 'Manage the {name} climbing gym to create your indoor topo and animate your community'
       }
     }
   },
@@ -113,7 +114,7 @@ export default {
     },
 
     adminRequestMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}/administration-request`
+      return `${AppEnv.appUrl}${this.gym?.app_path}/administration-request`
     }
   }
 }

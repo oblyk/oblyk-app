@@ -273,10 +273,10 @@ export default {
   i18n: {
     messages: {
       fr: {
-        metaTitle: 'Spray Wall %{name}'
+        metaTitle: 'Spray Wall {name}'
       },
       en: {
-        metaTitle: 'Spray Wall %{name}'
+        metaTitle: 'Spray Wall {name}'
       }
     }
   },
