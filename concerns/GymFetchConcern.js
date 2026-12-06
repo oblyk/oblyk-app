@@ -1,4 +1,4 @@
-import Gym from '@/models/Gym'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymFetchConcern = {
   data () {
@@ -7,11 +7,8 @@ export const GymFetchConcern = {
     }
   },
   async fetch () {
-    this.gym = await new Gym({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId
-    )
+    this.gym = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}`)
+      .then((resp) => { return resp.data })
   }
 }

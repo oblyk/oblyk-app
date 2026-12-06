@@ -48,7 +48,6 @@
 <script>
 import { mdiFormatColorFill } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '~/models/GymSpace'
 const defaultColor = 'rgb(0,0,0)'
 
 export default {
@@ -108,7 +107,7 @@ export default {
             }
           })
           .then((resp) => {
-            this.$root.$emit('ReFetchGymSpace', new GymSpace({ attributes: resp.data }))
+            this.$root.$emit('ReFetchGymSpace', resp.data)
           })
           .finally(() => {
             this.updatingColor = false

@@ -44,7 +44,7 @@
         <v-btn
           v-if="!showArchive"
           elevation="0"
-          :to="`${gym.adminPath}/opening-sheets/new`"
+          :to="`${gym.app_paths.admin}/opening-sheets/new`"
           :disabled="gym.plan === 'free'"
           color="primary"
         >
@@ -68,7 +68,7 @@
         >
           <v-list-item-content>
             <v-list-item-title>
-              <nuxt-link :to="sheet.path">
+              <nuxt-link :to="sheet.app_admin_path">
                 {{ sheet.title }} | {{ humanizeDate(sheet.history.created_at) }}
               </nuxt-link>
             </v-list-item-title>
@@ -94,7 +94,7 @@
                 </v-btn>
               </template>
               <v-list>
-                <v-list-item :to="`${sheet.path}/print`">
+                <v-list-item :to="`${sheet.app_admin_path}/print`">
                   <v-list-item-icon>
                     <v-icon>{{ mdiPrinter }}</v-icon>
                   </v-list-item-icon>
@@ -146,7 +146,6 @@ import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymOpeningSheet from '~/models/GymOpeningSheet'
 import IndoorSubscriptionUpBtn from '~/components/indoorSubscription/IndoorSubscriptionUpBtn.vue'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
@@ -197,12 +196,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: "Fiche d'ouvertures",
-          to: `${this.gym?.adminPath}/opening-sheets`,
+          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
           exact: true
         }
       ]
@@ -235,7 +234,7 @@ export default {
         .then((resp) => {
           this.sheets = []
           for (const sheet of resp.data) {
-            this.sheets.push(new GymOpeningSheet({ attributes: sheet }))
+            this.sheets.push(sheet)
           }
         })
         .finally(() => {

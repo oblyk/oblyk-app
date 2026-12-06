@@ -31,7 +31,7 @@
                 class="text--disabled text-center mt-5"
               >
                 {{ $t('components.levelAndGrades.climbingTypeDisabled', { gym: gym.name, type: $t(`models.climbs.${climbingType}`) }) }}<br>
-                <nuxt-link :to="`${gym.adminPath}/levels`">
+                <nuxt-link :to="`${gym.app_paths.admin}/levels`">
                   {{ $t('components.gymAdmin.levelsAndGardes') }}
                 </nuxt-link>
               </p>
@@ -42,7 +42,7 @@
       <div class="border-top d-flex mt-6 pt-4">
         <v-btn
           text
-          :to="`${gym.adminPath}/ranking-systems`"
+          :to="`${gym.app_paths.admin}/ranking-systems`"
         >
           <v-icon left>
             {{ mdiArrowLeft }}
@@ -52,7 +52,7 @@
         <v-btn
           text
           class="ml-auto"
-          :to="`${gym.adminPath}/label-templates`"
+          :to="`${gym.app_paths.admin}/label-templates`"
         >
           {{ $t('components.gymAdmin.labelTemplate') }}
           <v-icon right>
@@ -119,12 +119,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.climbingStyle'),
-          to: `${this.gym?.adminPath}/climbing-styles`,
+          to: `${this.gym?.app_paths?.admin}/climbing-styles`,
           exact: true
         }
       ]

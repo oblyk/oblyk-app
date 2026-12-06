@@ -53,7 +53,6 @@
 import { mdiLinkVariantPlus } from '@mdi/js'
 import LinkCard from '@/components/links/LinkCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Link from '@/models/Link'
 
 export default {
   name: 'LinkList',
@@ -91,7 +90,7 @@ export default {
         .then((resp) => {
           this.links = []
           for (const link of resp.data) {
-            this.links.push(new Link({ attributes: link }))
+            this.links.push(link)
           }
         })
         .catch((err) => {

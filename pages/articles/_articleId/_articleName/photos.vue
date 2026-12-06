@@ -34,7 +34,7 @@
           </div>
           <div class="text-right mt-2">
             <v-btn
-              :to="`${photo.path}/edit?redirect_to=${$route.fullPath}`"
+              :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
               depressed
             >
               {{ $t('actions.edit') }}
@@ -49,7 +49,6 @@
 <script>
 import { mdiImagePlus, mdiPencil } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import Photo from '@/models/Photo'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -84,7 +83,7 @@ export default {
         .get(`/articles/${this.articleId}/photos`)
         .then((resp) => {
           for (const photo of resp.data) {
-            this.photos.push(new Photo({ attributes: photo }))
+            this.photos.push(photo)
           }
         })
         .finally(() => {

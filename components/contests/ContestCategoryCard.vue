@@ -87,7 +87,7 @@
         </v-card-title>
         <div class="pa-4">
           <contest-category-form
-            :gym="contest.Gym"
+            :gym="contest.gym"
             :contest="contest"
             :contest-category="contestCategory"
             submit-methode="put"

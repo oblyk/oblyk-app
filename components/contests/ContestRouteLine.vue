@@ -291,7 +291,6 @@ import {
 } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRouteForm from '~/components/contests/forms/ContestRouteForm'
-import ContestRoute from '~/models/ContestRoute'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem'
 import ContestRoutePictureForm from '~/components/contests/forms/ContestRoutePictureForm'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -341,7 +340,7 @@ export default {
       addPictureModal: false,
       pictureModal: false,
       loadingAction: false,
-      route: new ContestRoute({ attributes: this.contestRoute }),
+      route: { ...this.contestRoute },
       selected: this.value.includes(this.contestRoute.id),
       selectedRoutes: this.value,
 
@@ -372,7 +371,7 @@ export default {
 
   watch: {
     contestRoute () {
-      this.route = new ContestRoute({ attributes: this.contestRoute })
+      this.route = { ...this.contestRoute }
     },
 
     selected () {
@@ -400,7 +399,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_routes/${this.route.id}`)
         .then((resp) => {
-          this.route = new ContestRoute({ attributes: resp.data })
+          this.route = resp.data
         })
         .finally(() => {
           this.loadingAction = false

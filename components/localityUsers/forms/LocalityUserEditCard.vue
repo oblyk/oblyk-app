@@ -170,7 +170,6 @@ import {
 } from '@mdi/js'
 import MarkdownText from '~/components/ui/MarkdownText.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import LocalityUser from '~/models/LocalityUser'
 
 export default {
   name: 'LocalityUserEditCard',
@@ -224,7 +223,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/locality_users/${this.localityUser.id}`)
         .then((resp) => {
-          this.locality = new LocalityUser({ attributes: resp.data })
+          this.locality = resp.data
         })
         .finally(() => {
           this.loading = false

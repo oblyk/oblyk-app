@@ -191,7 +191,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}/ascents/indoor`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/ascents/indoor`
       }
       return ''
     }

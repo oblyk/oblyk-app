@@ -185,7 +185,6 @@ import SignInForm from '~/components/sessions/SignInForm'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
 import GymAdministratorRequestForm from '~/components/gyms/forms/GymAdministratorRequestForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 import PageHeader from '~/components/layouts/PageHeader'
 
 export default {
@@ -254,7 +253,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gymId}`)
         .then((resp) => {
-          this.gym = new Gym({ attributes: resp.data })
+          this.gym = resp.data
         })
         .finally(() => {
           this.loadingGymFromQuery = false

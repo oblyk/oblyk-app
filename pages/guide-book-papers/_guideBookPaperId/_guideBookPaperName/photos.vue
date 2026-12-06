@@ -69,7 +69,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.path}/photos`
+          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/photos`
         }
       ]
     }

@@ -9,7 +9,7 @@
         :key="`crag-index-${cragIndex}`"
         class="crag-carousel-item"
       >
-        <nuxt-link :to="crag.path">
+        <nuxt-link :to="crag.app_path">
           <v-img
             class="rounded"
             :src="imageVariant(crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"

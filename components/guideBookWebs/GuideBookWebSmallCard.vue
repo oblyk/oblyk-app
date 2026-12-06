@@ -23,7 +23,7 @@
                 <v-btn
                   v-if="$auth.loggedIn && $auth.user.uuid === guideBookWeb.user.uuid"
                   icon
-                  :to="`${guideBookWeb.path}/edit?redirect_to=${$route.fullPath}`"
+                  :to="`/guide-book-webs/${guideBookWeb.id}/edit?redirect_to=${$route.fullPath}`"
                 >
                   <v-icon small>{{ mdiPencil }}</v-icon>
                 </v-btn>

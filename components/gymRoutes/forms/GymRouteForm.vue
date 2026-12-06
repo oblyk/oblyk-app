@@ -74,10 +74,10 @@
       >
         {{ $t('components.gymRoute.refTo') }} :
         <u>{{ cragRoute.name }} {{ cragRoute.grade_to_s }}</u>,
-        <nuxt-link class="mr-1" :to="cragRoute.Crag.path" target="_blank">
-          {{ cragRoute.Crag.name }}
+        <nuxt-link class="mr-1" :to="cragRoute.crag.app_path" target="_blank">
+          {{ cragRoute.crag.name }}
         </nuxt-link>
-        <cite>({{ cragRoute.Crag.city }})</cite>
+        <cite>({{ cragRoute.crag.city }})</cite>
       </p>
 
       <!-- Anchors number suggestion -->
@@ -403,7 +403,7 @@
                 large
                 text
                 block
-                :to="newGymRoute.pathInSpace"
+                :to="newGymRoute.gym_space_app_path"
               >
                 <v-icon
                   left
@@ -491,15 +491,12 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import { GradeMixin } from '~/mixins/GradeMixin'
 import Spinner from '@/components/layouts/Spiner'
 import ColorInput from '@/components/forms/ColorInput'
-import GymRoute from '@/models/GymRoute'
-import CragRoute from '@/models/CragRoute'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import GymOpenerInput from '~/components/forms/GymOpenerInput'
 import DatePickerMenuInput from '~/components/forms/DatePickerMenuInput'
 import IndoorClimbingStylesInput from '~/components/forms/IndoorClimbingStyleInput'
 import GymRouteTagAndHold from '~/components/gymRoutes/partial/GymRouteTagAndHold'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLevel from '~/models/GymLevel'
 import GymRouteLevelInput from '~/components/forms/GymRouteLevelInput'
 import GymRouteSubLevelInput from '~/components/forms/GymRouteSubLevelInput'
 const GymRouteThumbnailForm = () => import('~/components/gymRoutes/forms/GymRouteThumbnailForm')
@@ -642,7 +639,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.newGymRoute = new GymRoute({ attributes: resp.data })
+          this.newGymRoute = resp.data
           if (this.isEditingForm()) {
             this.$localforage.gymRoutes.removeItem(this.data.id)
           }
@@ -651,7 +648,7 @@ export default {
           } else if (!this.isEditingForm()) {
             this.afterAddDialog = true
           } else {
-            this.$router.push(`${this.newGymRoute.gymSpacePath}?route=${this.newGymRoute.id}`)
+            this.$router.push(this.newGymRoute.gym_space_app_path)
           }
         })
         .catch((err) => {
@@ -698,7 +695,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get('/public/crag_routes/random')
         .then((resp) => {
-          this.cragRoute = new CragRoute({ attributes: resp.data })
+          this.cragRoute = resp.data
           this.data.name = this.cragRoute.name
         })
         .finally(() => {
@@ -761,7 +758,7 @@ export default {
             pan: null
           }
           for (const level of resp.data) {
-            this.gymLevels[level.climbing_type] = new GymLevel({ attributes: level })
+            this.gymLevels[level.climbing_type] = level
           }
         }).finally(() => {
           this.loadingLevels = false

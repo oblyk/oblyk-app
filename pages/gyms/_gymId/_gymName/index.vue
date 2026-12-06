@@ -55,7 +55,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.app_path, page: this.$route.path })
   }
 }
 </script>

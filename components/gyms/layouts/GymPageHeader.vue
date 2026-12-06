@@ -52,12 +52,12 @@ export default {
     headerLinks () {
       const links = [
         {
-          to: this.gym.path,
+          to: this.gym.app_path,
           title: null,
           icon: mdiInformationOutline
         },
         {
-          to: `${this.gym.path}/publications`,
+          to: `${this.gym.app_path}/publications`,
           title: null,
           badge: this.unreadPublicationCount,
           icon: oblykArdoise
@@ -75,7 +75,7 @@ export default {
 
       if (this.$auth.loggedIn && this.currentUserIsGymAdmin()) {
         links.push({
-          to: this.gym.adminPath,
+          to: this.gym.app_paths.admin,
           title: this.$t('components.gym.tabs.admin'),
           icon: mdiShield
         })
@@ -83,26 +83,26 @@ export default {
 
       if (this.$auth.loggedIn && this.gym.display_ranking) {
         links.push({
-          to: `${this.gym.path}/ranking`,
+          to: `${this.gym.app_path}/ranking`,
           title: this.$t('components.gymRanking.rank'),
           icon: mdiTrophy
         })
       }
 
       links.push({
-        to: `${this.gym.path}/followers`,
+        to: `${this.gym.app_path}/followers`,
         title: this.$tc('common.followerCount', this.gym.follow_count, { count: this.gym.follow_count })
       })
       return links
     },
 
     fluid () {
-      return this.$route.path.search(`${this.gym.path}/spaces`) === 0 || this.$route.path.search(`${this.gym.path}/admins`) === 0 || this.$route.path.search(`${this.gym.path}/spray-walls`) === 0
+      return this.$route.path.search(`${this.gym.app_path}/spaces`) === 0 || this.$route.path.search(`${this.gym.app_path}/admins`) === 0 || this.$route.path.search(`${this.gym.app_path}/spray-walls`) === 0
     },
 
     backTo () {
-      const likeHubPath = this.$route.path.search(`${this.gym.path}/spaces`) === 0 || this.$route.path.search(`${this.gym.path}/admins`) === 0
-      return this.URLBackTo || this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.gym.path, likeHubPath)
+      const likeHubPath = this.$route.path.search(`${this.gym.app_path}/spaces`) === 0 || this.$route.path.search(`${this.gym.app_path}/admins`) === 0
+      return this.URLBackTo || this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.gym.app_path, likeHubPath)
     }
   },
 

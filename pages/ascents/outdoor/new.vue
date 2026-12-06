@@ -224,7 +224,7 @@
                   text
                   block
                   color="primary"
-                  :to="crag.path"
+                  :to="crag.app_path"
                 >
                   <v-icon left>
                     {{ mdiTerrain }}
@@ -256,8 +256,6 @@ import {
   mdiArrowLeft
 } from '@mdi/js'
 import CragSearchForm from '~/components/crags/forms/CragSearchForm'
-import Crag from '~/models/Crag'
-import CragRoute from '~/models/CragRoute'
 import AscentCragRouteForm from '~/components/ascentCragRoutes/forms/AscentCragRouteForm'
 import CragRoutes from '~/components/cragRoutes/CragRoutes'
 import MyFollowedCrags from '~/components/users/MyFollowedCrags'
@@ -368,7 +366,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.cragId}`)
         .then((resp) => {
-          this.crag = new Crag({ attributes: resp.data })
+          this.crag = resp.data
           setTimeout(() => {
             this.$refs.cragRouteList.$el.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }, 500)
@@ -383,7 +381,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.cragId}/crag_routes/${cragRouteId}`)
         .then((resp) => {
-          this.cragRoute = new CragRoute({ attributes: resp.data })
+          this.cragRoute = resp.data
           setTimeout(() => {
             this.$refs.ascentCragRouteForm.$el.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }, 500)

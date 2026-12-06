@@ -38,7 +38,7 @@
         dash-array="5px"
         :fill-color="testColour || gymSpace.sectors_color || 'rgb(49, 153, 78)'"
         :color="testColour || gymSpace.sectors_color || 'rgb(49, 153, 78)'"
-        :lat-lngs="sector.jsonPolygon"
+        :lat-lngs="JSON.parse(sector.polygon)"
         @click="filterBySector(sector.id)"
       />
     </editable-map>
@@ -54,7 +54,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import 'leaflet/dist/leaflet.css'
 import { MapDrawingHelpers } from '@/mixins/MapDrawingHelpers'
 import Spinner from '@/components/layouts/Spiner'
-import GymSpace from '@/models/GymSpace'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -100,7 +99,7 @@ export default {
 
     sectorPolygons () {
       const sectorPolygon = []
-      for (const sector of this.gymSpaceData.GymSectors) {
+      for (const sector of this.gymSpaceData.gym_sectors || []) {
         if (sector.polygon) { sectorPolygon.push(sector) }
       }
       return sectorPolygon
@@ -280,7 +279,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gymSpaceData.gym.id}/gym_spaces/${this.gymSpaceData.id}`)
         .then((resp) => {
-          const gymSpace = new GymSpace({ attributes: resp.data })
+          const gymSpace = resp.data
           this.gymSpaceData = gymSpace
           this.$root.$emit('ReFetchGymSpace', gymSpace)
         })

@@ -21,7 +21,7 @@
             outlined
             text
             color="primary"
-            :to="`${gym.adminPath}/space-groups/new`"
+            :to="`${gym.app_paths.admin}/space-groups/new`"
           >
             <v-icon left>
               {{ mdiCardPlusOutline }}
@@ -69,7 +69,7 @@
               <v-list>
                 <!-- Edit Space group -->
                 <v-list-item
-                  :to="`${gymSpaceGroup.gymPath}/admins/space-groups/${gymSpaceGroup.id}/edit?redirect_to=${$route.fullPath}`"
+                  :to="`${gymSpaceGroup.gym.app_path}/admins/space-groups/${gymSpaceGroup.id}/edit?redirect_to=${$route.fullPath}`"
                 >
                   <v-list-item-icon>
                     <v-icon>{{ mdiPencil }}</v-icon>
@@ -148,9 +148,6 @@
 <script>
 import { mdiCardPlusOutline, mdiGroup, mdiDotsVertical, mdiPencil, mdiDelete } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymSector from '~/models/GymSector'
-import GymSpace from '~/models/GymSpace'
-import GymSpaceGroup from '~/models/GymSpaceGroup'
 import GymSpaceTreeDetail from '~/components/gymSpaces/GymSpaceTreeDetail.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -190,7 +187,7 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
@@ -231,13 +228,13 @@ export default {
             for (const gymSpace of spaceGroup.gym_spaces) {
               const sectors = []
               for (const gymSector of gymSpace.gym_sectors) {
-                sectors.push(new GymSector({ attributes: gymSector }))
+                sectors.push(gymSector)
               }
-              const space = new GymSpace({ attributes: gymSpace })
+              const space = gymSpace
               space.sectors = sectors
               spaces.push(space)
             }
-            const group = new GymSpaceGroup({ attributes: spaceGroup })
+            const group = spaceGroup
             group.spaces = spaces
             this.spaceGroups.push(group)
           }
@@ -246,9 +243,9 @@ export default {
           for (const gymSpace of resp.data.gym.gym_spaces) {
             const sectors = []
             for (const gymSector of gymSpace.gym_sectors) {
-              sectors.push(new GymSector({ attributes: gymSector }))
+              sectors.push(gymSector)
             }
-            const space = new GymSpace({ attributes: gymSpace })
+            const space = gymSpace
             space.sectors = sectors
             this.spaces.push(space)
           }
@@ -257,9 +254,9 @@ export default {
           for (const gymSpace of resp.data.gym.archived_gym_spaces) {
             const sectors = []
             for (const gymSector of gymSpace.gym_sectors) {
-              sectors.push(new GymSector({ attributes: gymSector }))
+              sectors.push(gymSector)
             }
-            const space = new GymSpace({ attributes: gymSpace })
+            const space = gymSpace
             space.sectors = sectors
             this.archivedSpaces.push(space)
           }

@@ -21,7 +21,7 @@
           <v-btn
             text
             outlined
-            :to="`${gym.adminPath}/levels`"
+            :to="`${gym.app_paths.admin}/levels`"
           >
             {{ $t('components.gymAdmin.levelsAndGardes') }}
           </v-btn>
@@ -49,7 +49,7 @@
           <v-btn
             text
             outlined
-            :to="`${gym.adminPath}/ranking-systems`"
+            :to="`${gym.app_paths.admin}/ranking-systems`"
           >
             {{ $t('components.gymAdmin.rakingSystem') }}
           </v-btn>
@@ -77,7 +77,7 @@
           <v-btn
             text
             outlined
-            :to="`${gym.adminPath}/climbing-styles`"
+            :to="`${gym.app_paths.admin}/climbing-styles`"
           >
             {{ $t('components.gymAdmin.styles') }}
           </v-btn>
@@ -109,7 +109,7 @@
           <v-btn
             text
             outlined
-            :to="`${gym.adminPath}/label-templates`"
+            :to="`${gym.app_paths.admin}/label-templates`"
           >
             {{ $t('components.gymAdmin.labelTemplate') }}
           </v-btn>

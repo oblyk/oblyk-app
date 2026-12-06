@@ -57,7 +57,6 @@
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import CragRouteSmallLine from '@/components/cragRoutes/CragRouteSmallLine'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CragRoute from '@/models/CragRoute'
 import Spinner from '@/components/layouts/Spiner'
 import LoadingMore from '@/components/layouts/LoadingMore'
 import { GradeMixin } from '@/mixins/GradeMixin'
@@ -145,7 +144,7 @@ export default {
       promise
         .then((resp) => {
           for (const route of resp.data) {
-            this.cragRoutes.push(new CragRoute({ attributes: route }))
+            this.cragRoutes.push(route)
           }
           this.successLoadingMore(resp)
         })

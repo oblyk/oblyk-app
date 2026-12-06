@@ -2,18 +2,18 @@
   <v-card
     style="max-width: 290px"
     class="align-self-stretch"
-    :to="gymSpace.path"
+    :to="gymSpace.app_path"
   >
     <div class="d-flex flex-column" style="height: 100%">
       <div
-        v-if="gymSpace.pictureAttachment"
+        v-if="gymSpace.attachments.picture.attached"
         class="pa-4"
       >
         <v-img
           contain
           height="150"
-          :src="imageVariant(gymSpace.pictureAttachment, { fit: 'scale-down', height: 720, width: 720 })"
-          :lazy-src="imageVariant(gymSpace.pictureAttachment, { fit: 'scale-down', height: 100, width: 100 })"
+          :src="imageVariant(gymSpace.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })"
+          :lazy-src="imageVariant(gymSpace.attachments.picture, { fit: 'scale-down', height: 100, width: 100 })"
         >
           <template #placeholder>
             <v-row

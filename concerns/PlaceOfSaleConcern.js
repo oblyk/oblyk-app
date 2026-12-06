@@ -1,4 +1,4 @@
-import PlaceOfSale from '@/models/PlaceOfSale'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const PlaceOfSaleConcern = {
   data () {
@@ -15,13 +15,10 @@ export const PlaceOfSaleConcern = {
   methods: {
     getPlaceOfSale () {
       this.loadingPlaceOfSale = true
-      new PlaceOfSale({ axios: this.$axios, auth: this.$auth })
-        ._find(
-          this.$route.params.guideBookPaperId,
-          this.$route.params.placeOfSaleId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/guide_book_papers/${this.$route.params.guideBookPaperId}/place_of_sales/${this.$route.params.placeOfSaleId}`)
         .then((resp) => {
-          this.placeOfSale = resp
+          this.placeOfSale = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'placeOfSale')

@@ -57,7 +57,7 @@ export default {
 
   methods: {
     championshipPath () {
-      return this.publicPath ? this.championship.path : this.championship.adminPath
+      return this.publicPath ? this.championship.app_path : this.championship.app_admin_path
     }
   }
 }

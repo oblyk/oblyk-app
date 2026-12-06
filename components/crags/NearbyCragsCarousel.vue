@@ -68,7 +68,6 @@ import { mdiMapMarkerCheck, mdiMapMarkerRadius, mdiCog } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import CragCarousel from '~/components/crags/CragCarousel.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 
 export default {
   name: 'NearbyCragsCarousel',
@@ -127,7 +126,7 @@ export default {
         })
         .then((resp) => {
           for (const crag of resp.data) {
-            this.crags.push(new Crag({ attributes: crag }))
+            this.crags.push(crag)
           }
           this.successLoadingMore(resp, 5)
         })

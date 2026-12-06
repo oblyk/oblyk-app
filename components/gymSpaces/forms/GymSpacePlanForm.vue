@@ -21,7 +21,6 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import GymSpace from '@/models/GymSpace'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -59,8 +58,8 @@ export default {
           }
         )
         .then((resp) => {
-          const gymSpace = new GymSpace({ attributes: resp.data })
-          this.$router.push(gymSpace.path)
+          const gymSpace = resp.data
+          this.$router.push(gymSpace.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymSpace')

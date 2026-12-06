@@ -1,4 +1,4 @@
-import ClimbingSession from '~/models/ClimbingSession'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const ClimbingSessionConcern = {
   data () {
@@ -8,11 +8,8 @@ export const ClimbingSessionConcern = {
   },
 
   async fetch () {
-    this.climbingSession = await new ClimbingSession({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.sessionDate
-    )
+    this.climbingSession = await new OblykApi(this.$axios, this.$auth)
+      .get(`/current_users/climbing_sessions/${this.$route.params.sessionDate}`)
+      .then((resp) => { return resp.data })
   }
 }

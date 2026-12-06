@@ -8,7 +8,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymRoute from '~/models/GymRoute'
 
 export default {
   mounted () {
@@ -23,8 +22,8 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${gymId}/gym_routes/${gymRouteId}`)
         .then((resp) => {
-          const gymRoute = new GymRoute({ attributes: resp.data })
-          this.$router.push(gymRoute.pathInSpace)
+          const gymRoute = resp.data
+          this.$router.push(gymRoute.gym_space_app_path)
         })
     }
   }

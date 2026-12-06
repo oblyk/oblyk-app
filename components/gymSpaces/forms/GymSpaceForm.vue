@@ -88,7 +88,6 @@ import CloseForm from '@/components/forms/CloseForm'
 import SubmitForm from '@/components/forms/SubmitForm'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '@/models/GymSpace'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 
 export default {
@@ -156,11 +155,11 @@ export default {
 
       promise
         .then((resp) => {
-          const gymSpace = new GymSpace({ attributes: resp.data })
+          const gymSpace = resp.data
           if (this.redirectTo) {
             this.$router.push(this.redirectTo)
           } else {
-            this.$router.push(gymSpace.path)
+            this.$router.push(gymSpace.app_path)
           }
         })
         .catch((err) => {

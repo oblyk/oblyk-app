@@ -232,7 +232,7 @@ export default {
           if (this.redirectTo) {
             this.$router.push(this.redirectTo)
           } else if (this.submitMethode === 'post') {
-            this.$router.push(`${this.gym.adminPath}/three-d-assets/${resp.data.id}/edit`)
+            this.$router.push(`${this.gym.app_paths.admin}/three-d-assets/${resp.data.id}/edit`)
           } else {
             location.reload()
           }
@@ -253,7 +253,7 @@ export default {
             if (this.redirectTo) {
               this.$router.push(this.redirectTo)
             } else {
-              this.$router.push(`${this.gym.adminPath}/spaces/edit-three-d`)
+              this.$router.push(`${this.gym.app_paths.admin}/spaces/edit-three-d`)
             }
           })
           .finally(() => {

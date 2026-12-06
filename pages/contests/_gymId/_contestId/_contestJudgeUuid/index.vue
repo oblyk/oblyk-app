@@ -201,7 +201,6 @@
 import { mdiClose, mdiTrophy, mdiMagnify } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestParticipant from '~/models/ContestParticipant'
 import ContestJudgeStep from '~/components/contests/ContestJudgeStep'
 
 export default {
@@ -344,7 +343,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_participants/${participantId}`)
         .then((resp) => {
-          this.participant = new ContestParticipant({ attributes: resp.data })
+          this.participant = resp.data
         })
         .finally(() => {
           this.loadingParticipant = false

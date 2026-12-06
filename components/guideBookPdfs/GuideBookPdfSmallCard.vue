@@ -24,7 +24,7 @@
                 >
                   <v-btn
                     icon
-                    :to="`${guideBookPdf.path}/edit?redirect_to=${$route.fullPath}`"
+                    :to="`/guide-book-pdfs/${guideBookPdf.id}/edit?redirect_to=${$route.fullPath}`"
                   >
                     <v-icon small>{{ mdiPencil }}</v-icon>
                   </v-btn>
@@ -43,7 +43,7 @@
             <a
               class="text-decoration-none"
               style="color: #e53935"
-              :href="guideBookPdf.url"
+              :href="guideBookPdf.pdf_file"
             >
               <v-icon left small class="mb-1" color="red darken-1">
                 {{ mdiFilePdfBox }}

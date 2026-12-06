@@ -8,7 +8,7 @@
         {{ gymSector.name }}
       </div>
       <v-btn
-        v-if="sector && sector.hasPolygon && showPlanOptions"
+        v-if="sector && sector.polygon && showPlanOptions"
         icon
         :title="$t('components.gymSector.viewOnMap')"
         @click="setMapViewOnSector(gymSector.id)"
@@ -31,7 +31,7 @@
       <v-btn
         text
         small
-        :to="`${(sector || {}).path}/routes/new`"
+        :to="`${(sector || {}).sector_app_path}/routes/new`"
         :disabled="!sector"
       >
         <v-icon left>
@@ -52,7 +52,6 @@
 <script>
 import { mdiTextureBox, mdiImageFilterCenterFocusStrong, mdiSourceBranchPlus } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
-import GymSector from '~/models/GymSector'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSectorAdminMenu from '~/components/gymSectors/GymSectorAdminMenu'
 import SprayWallListItem from '~/components/sprayWalls/SprayWallListItem'
@@ -115,7 +114,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/gym_spaces/${this.gymSpace.id}/gym_sectors/${this.gymSector.id}`)
         .then((resp) => {
-          this.sector = new GymSector({ attributes: resp.data })
+          this.sector = resp.data
         })
         .finally(() => {
           this.loadingGymSector = false

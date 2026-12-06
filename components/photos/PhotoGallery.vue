@@ -85,7 +85,6 @@
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import PhotoThumbnail from '@/components/photos/PhotoThumbnail'
-import Photo from '@/models/Photo'
 import LoadingMore from '@/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 const LightBox = () => import('@/components/photos/LightBox')
@@ -177,7 +176,7 @@ export default {
         .get(urls[this.galleryType], { page: this.page })
         .then((resp) => {
           for (const photo of resp.data) {
-            this.photos.push(new Photo({ attributes: photo }))
+            this.photos.push(photo)
           }
           this.successLoadingMore(resp)
         })

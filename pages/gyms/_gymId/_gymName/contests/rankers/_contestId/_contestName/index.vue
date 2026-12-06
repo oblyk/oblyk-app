@@ -162,7 +162,7 @@
             <template #activator="{ on, attrs }">
               <v-btn
                 icon
-                :to="(contest || {}).adminPath"
+                :to="(contest || {}).app_admin_path"
                 v-bind="attrs"
                 v-on="on"
               >
@@ -337,7 +337,6 @@ import {
   mdiRecord
 } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import ContestRankerParticipant from '~/components/contests/ContestRankerParticipant'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -551,7 +550,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}`)
         .then((resp) => {
-          this.contest = new Contest({ attributes: resp.data })
+          this.contest = resp.data
         })
     },
 

@@ -20,7 +20,6 @@ import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymChain from '~/models/GymChain'
 
 export default {
   name: 'GymChainForm',
@@ -59,8 +58,8 @@ export default {
 
       promise
         .then((resp) => {
-          const gymChain = new GymChain({ attributes: resp.data })
-          this.$router.push(gymChain.path)
+          const gymChain = resp.data
+          this.$router.push(gymChain.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gym')

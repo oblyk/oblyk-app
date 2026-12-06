@@ -130,7 +130,7 @@
           link
           pill
           class="font-weight-bold"
-          :to="`${gymChain.path}?back_to=${gym.path}`"
+          :to="`${gymChain.app_path}?back_to=${gym.app_path}`"
         >
           <v-avatar
             v-if="gymChain.attachments.logo.attached"
@@ -162,7 +162,7 @@
             </v-btn>
           </template>
           <v-list>
-            <v-list-item :to="`${gym.path}/edit`">
+            <v-list-item :to="`${gym.app_path}/edit`">
               <v-list-item-icon>
                 <v-icon>{{ mdiPencil }}</v-icon>
               </v-list-item-icon>
@@ -170,7 +170,7 @@
                 {{ $t('actions.edit') }}
               </v-list-item-title>
             </v-list-item>
-            <v-list-item :to="`${gym.path}/logo`">
+            <v-list-item :to="`${gym.app_path}/logo`">
               <v-list-item-icon>
                 <v-icon>{{ mdiAlphaLCircle }}</v-icon>
               </v-list-item-icon>
@@ -178,7 +178,7 @@
                 {{ $t('actions.changeLogo') }}
               </v-list-item-title>
             </v-list-item>
-            <v-list-item :to="`${gym.path}/banner`">
+            <v-list-item :to="`${gym.app_path}/banner`">
               <v-list-item-icon>
                 <v-icon>{{ mdiPanorama }}</v-icon>
               </v-list-item-icon>
@@ -207,7 +207,6 @@ import {
   mdiLinkBoxVariantOutline
 } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
-import GymChain from '~/models/GymChain'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -243,7 +242,7 @@ export default {
       const chains = []
       for (const chain of this.gym.gym_chains) {
         if (chain.public_chain) {
-          chains.push(new GymChain({ attributes: chain }))
+          chains.push(chain)
         }
       }
       return chains

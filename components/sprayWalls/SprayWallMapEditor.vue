@@ -61,7 +61,7 @@
         :loading="savingHold"
       >
         <v-btn
-          :to="`${gym.adminPath}/spray-walls/${sprayWall.id}`"
+          :to="`${gym.app_paths.admin}/spray-walls/${sprayWall.id}`"
           icon
         >
           <v-icon color="primary">

@@ -51,7 +51,7 @@
                     })"
                   />
                   <v-btn
-                    :to="`${crag.path}/routes`"
+                    :to="`${crag.app_path}/routes`"
                     small
                     text
                     outlined
@@ -146,7 +146,7 @@
 
           <!-- Areas -->
           <v-col
-            v-if="crag.Areas.length > 0"
+            v-if="crag.areas?.length > 0"
             cols="12"
             md="6"
           >
@@ -175,7 +175,7 @@
                       icon
                       x-small
                       fab
-                      :to="`${crag.path}/add-on-area`"
+                      :to="`${crag.app_path}/add-on-area`"
                     >
                       <v-icon>
                         {{ mdiPlus }}
@@ -208,7 +208,7 @@
                 </span>
                 <v-btn
                   v-if="crag.approaches.min_time !== null"
-                  :to="`${crag.path}/maps`"
+                  :to="`${crag.app_path}/maps`"
                   text
                   small
                   outlined

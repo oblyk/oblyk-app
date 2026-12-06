@@ -33,7 +33,6 @@
 import { VueCropper } from 'vue-cropper'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GymRoute from '@/models/GymRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -89,7 +88,7 @@ export default {
             }
           )
           .then((resp) => {
-            const gymRoute = new GymRoute({ attributes: resp.data })
+            const gymRoute = resp.data
             this.$localforage.gymRoutes.removeItem(this.gymRoute.id)
             if (this.callback) {
               this.callback(gymRoute)
@@ -97,7 +96,7 @@ export default {
               setTimeout(() => {
                 this.$router.push(
                   {
-                    path: gymRoute.gymSpacePath,
+                    path: gymRoute.gym_space.app_path,
                     query: {
                       route: gymRoute.id
                     }

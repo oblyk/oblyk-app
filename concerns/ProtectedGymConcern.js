@@ -17,7 +17,7 @@ export const ProtectedGymConcern = {
         gymIds.push(gym.id)
       }
       if (!gymIds.includes(this.gym.id)) {
-        this.$router.push(`${this.gym.path}/administrator-required`)
+        this.$router.push(`${this.gym.app_path}/administrator-required`)
       }
     }
   }

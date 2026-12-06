@@ -58,7 +58,7 @@
           <v-tabs class="rounded mt-3">
             <v-tab
               exact-path
-              :to="contest.path"
+              :to="contest.app_path"
             >
               <v-icon left>
                 {{ mdiInformation }}
@@ -68,7 +68,7 @@
             <v-tab
               v-if="token"
               exact-path
-              :to="`${contest.path}/my-contest`"
+              :to="`${contest.app_path}/my-contest`"
             >
               <v-icon left>
                 {{ mdiHumanGreeting }}
@@ -78,7 +78,7 @@
             <v-tab
               v-if="!contest.hide_results"
               exact-path
-              :to="`${contest.path}/results`"
+              :to="`${contest.app_path}/results`"
             >
               <v-icon left>
                 {{ mdiPodium }}

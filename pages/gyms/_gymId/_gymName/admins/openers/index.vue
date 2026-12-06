@@ -32,7 +32,7 @@
                   size="32"
                   class="mr-2"
                 >
-                  <v-img :src="imageVariant(opener.User.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" />
+                  <v-img :src="imageVariant(opener.user.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" />
                 </v-avatar>
                 {{ opener.name }}
               </td>
@@ -56,7 +56,7 @@
                   </template>
                   <v-list>
                     <v-list-item
-                      :to="`${opener.path}/edit`"
+                      :to="`${opener.app_admin_path}/edit`"
                     >
                       <v-list-item-icon>
                         <v-icon>
@@ -93,7 +93,7 @@
         <v-btn
           icon
           left
-          :to="gym.adminPath"
+          :to="gym.app_paths.admin"
         >
           <v-icon>
             {{ mdiArrowLeft }}
@@ -105,7 +105,7 @@
           class="float-right"
           color="primary"
           outlined
-          :to="`${gym.adminPath}/openers/new`"
+          :to="`${gym.app_paths.admin}/openers/new`"
         >
           {{ $t('actions.addOpener') }}
         </v-btn>
@@ -119,7 +119,6 @@ import { mdiArrowLeft, mdiDotsVertical, mdiPencil, mdiPower } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
-import GymOpener from '~/models/GymOpener'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -167,12 +166,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.openers'),
-          to: `${this.gym?.adminPath}/openers`,
+          to: `${this.gym?.app_paths?.admin}/openers`,
           exact: true
         }
       ]
@@ -191,7 +190,7 @@ export default {
         .then((resp) => {
           this.openers = []
           for (const opener of resp.data) {
-            this.openers.push(new GymOpener({ attributes: opener }))
+            this.openers.push(opener)
           }
         })
         .catch((err) => {

@@ -34,7 +34,6 @@
 <script>
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymThreeDAssetForm from '~/components/gymThreeDAssets/forms/GymThreeDAssetForm'
-import GymThreeDAsset from '~/models/GymThreeDAsset'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 const GymAssetThreeD = () => import('~/components/gymThreeDAssets/GymAssetThreeD')
 
@@ -77,7 +76,7 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
@@ -102,7 +101,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_three_d_assets/${this.$route.params.threeDAssetId}`)
         .then((resp) => {
-          this.threeDAsset = new GymThreeDAsset({ attributes: resp.data })
+          this.threeDAsset = resp.data
         })
         .finally(() => {
           this.loadingAsset = false

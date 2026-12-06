@@ -7,7 +7,7 @@
       <v-list-item>
         <v-list-item-icon class="mr-3">
           <v-btn
-            :to="crag.path"
+            :to="crag.app_path"
             exact
             icon
           >

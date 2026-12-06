@@ -28,7 +28,6 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
-import GymSpace from '~/models/GymSpace'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -181,7 +180,7 @@ export default {
           { multipart: true }
         )
         .then((resp) => {
-          this.captureCallback(new GymSpace({ attributes: resp.data }))
+          this.captureCallback(resp.data)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymRoute')

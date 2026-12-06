@@ -9,7 +9,7 @@
           class="mb-3"
           text
           outlined
-          :to="`${gymSpace.Gym.adminPath}/spaces/edit-three-d`"
+          :to="`${gymSpace.gym.admin_app_path}/spaces/edit-three-d`"
         >
           <v-icon left>
             {{ mdiArrowLeft }}
@@ -43,7 +43,7 @@
           <v-list-item
             v-for="(space, spaceIndex) in gymSpaces"
             :key="`space-index-${spaceIndex}`"
-            :to="`${gymSpace.Gym.adminPath}/spaces/${space.id}/take-three-d-picture`"
+            :to="`${gymSpace.gym.admin_app_path}/spaces/${space.id}/take-three-d-picture`"
           >
             <v-list-item-avatar
               v-if="space.attachments.three_d_picture.attached"
@@ -80,7 +80,6 @@
 import { mdiArrowLeft } from '@mdi/js'
 import { GymSpaceConcern } from '~/concerns/GymSpaceConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '~/models/GymSpace'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 const GymSpaceThreeDPicture = () => import('~/components/gymSpaces/GymSpaceThreeDPicture')
 
@@ -108,7 +107,7 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gymSpace?.Gym?.adminPath}`,
+          to: `${this.gymSpace?.gym?.admin_app_path}`,
           exact: true
         },
         {
@@ -139,7 +138,7 @@ export default {
         .then((resp) => {
           this.gymSpaces = []
           for (const space of resp.data) {
-            this.gymSpaces.push(new GymSpace({ attributes: space }))
+            this.gymSpaces.push(space)
           }
         })
         .finally(() => {

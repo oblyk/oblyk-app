@@ -16,7 +16,7 @@
       <v-btn
         text
         outlined
-        :to="`${gym.adminPath}/administrators`"
+        :to="`${gym.app_paths.admin}/administrators`"
       >
         {{ $t('components.gymAdmin.team') }}
       </v-btn>

@@ -51,17 +51,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.championships'),
-          to: `${this.gym?.adminPath}/contests`,
+          to: `${this.gym?.app_paths?.admin}/contests`,
           exact: true
         },
         {
           text: this.$t('actions.new'),
-          to: `${this.gym?.adminPath}/championships/new`,
+          to: `${this.gym?.app_paths?.admin}/championships/new`,
           exact: true
         }
       ]

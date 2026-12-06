@@ -70,7 +70,7 @@
               v-if="video.creator.uuid === $auth.user.uuid"
               text
               outlined
-              :to="`${video.path}/edit?redirect_to=${$route.fullPath}`"
+              :to="`${video.app_path}/edit?redirect_to=${$route.fullPath}`"
             >
               {{ $t('actions.edit') }}
             </v-btn>

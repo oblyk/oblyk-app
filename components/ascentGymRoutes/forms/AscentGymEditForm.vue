@@ -3,14 +3,14 @@
     <v-form @submit.prevent="submit()">
       <!-- Climbing type -->
       <div
-        v-if="ascentGymRoute.Gym.climbableTypes.length > 1"
+        v-if="ascentGymRoute.gym.climbable_types.length > 1"
         class="mt-4 mb-5"
       >
         <p class="mb-1">
           {{ $t('components.logBook.climbingType') }} ?
         </p>
         <v-sheet
-          v-for="(climbingStyle, climbingStyleIndex) in ascentGymRoute.Gym.climbableTypes"
+          v-for="(climbingStyle, climbingStyleIndex) in ascentGymRoute.gym.climbable_types"
           :key="`climbing-style-index-${climbingStyleIndex}`"
           class="pa-2 rounded-sm activable-v-sheet d-inline-block mr-2"
           :class="data.climbing_type === climbingStyle ? '--active' : '--inactive'"
@@ -140,8 +140,6 @@ export default {
           this.$auth.fetchUser().then(() => {
             if (this.callback) {
               this.callback()
-            } else {
-              this.$router.push(this.gymRoute.path)
             }
           })
         })

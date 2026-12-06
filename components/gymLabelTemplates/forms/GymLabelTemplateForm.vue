@@ -706,7 +706,6 @@ import {
 import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
 import GymLabelFontInput from '~/components/forms/GymLabelFontInput'
 import BorderInput from '~/components/forms/BorderInput'
 import LayoutPageMarginInput from '~/components/forms/LayoutPageMarginInput'
@@ -881,12 +880,12 @@ export default {
 
       promise
         .then((resp) => {
-          const gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
+          const gymLabelTemplate = resp.data
           if (this.callback) {
             this.callback(gymLabelTemplate)
           } else {
             this.$router.push({
-              path: gymLabelTemplate.path,
+              path: gymLabelTemplate.app_admin_path,
               query: { start_editing: true }
             })
           }

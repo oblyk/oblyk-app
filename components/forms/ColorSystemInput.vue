@@ -88,7 +88,6 @@
 <script>
 import { mdiCircle } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ColorSystem from '~/models/ColorSystem'
 import ColorSystemForm from '~/components/colorSystems/forms/ColorSystemForm.vue'
 
 export default {
@@ -145,7 +144,7 @@ export default {
         .get(this.gymId !== null ? `/gyms/${this.gymId}/color_systems` : '/color_systems')
         .then((resp) => {
           for (const colorSystem of resp.data) {
-            this.colorsSystems.push(new ColorSystem({ attributes: colorSystem }))
+            this.colorsSystems.push(colorSystem)
           }
           if (colorSystem) {
             this.setColorSystem(colorSystem)

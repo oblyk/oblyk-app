@@ -67,7 +67,6 @@
 <script>
 import { mdiMapMarkerCheck, mdiMapMarkerRadius, mdiCog } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import Gym from '~/models/Gym'
 import GymCarousel from '~/components/gyms/GymCarousel'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -128,7 +127,7 @@ export default {
         })
         .then((resp) => {
           for (const gym of resp.data) {
-            this.gyms.push(new Gym({ attributes: gym }))
+            this.gyms.push(gym)
           }
           this.successLoadingMore(resp, 5)
         })

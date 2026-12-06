@@ -49,7 +49,7 @@
           color="primary"
           elevation="0"
           :disabled="gym.plan === 'free'"
-          :to="`${gym.adminPath}/contests/new`"
+          :to="`${gym.app_paths.admin}/contests/new`"
         >
           <v-icon
             v-if="gym.plan === 'free'"
@@ -76,7 +76,6 @@ import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import ContestItemList from '~/components/contests/ContestItemList'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
@@ -123,12 +122,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.contests'),
-          to: `${this.gym?.adminPath}/contests`,
+          to: `${this.gym?.app_paths?.admin}/contests`,
           exact: true
         }
       ]
@@ -147,7 +146,7 @@ export default {
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
-            this.contests.push(new Contest({ attributes: contest }))
+            this.contests.push(contest)
           }
         })
         .catch((err) => {

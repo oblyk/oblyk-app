@@ -15,7 +15,7 @@
           small
           text
           outlined
-          :to="`${guideBookPaper.path}/add-crag`"
+          :to="`${guideBookPaper.app_path}/add-crag`"
           color="primary"
         >
           <v-icon

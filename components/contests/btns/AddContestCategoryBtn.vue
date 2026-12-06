@@ -22,7 +22,7 @@
       <div class="pa-4">
         <contest-category-form
           :contest="contest"
-          :gym="contest.Gym"
+          :gym="contest.gym"
           submit-methode="post"
           :callback="addCallback"
           :show-category-name-tips="showCategoryNameTips"

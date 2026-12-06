@@ -1,4 +1,4 @@
-import CragSector from '@/models/CragSector'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const CragSectorConcern = {
@@ -15,7 +15,7 @@ export const CragSectorConcern = {
       if (this.cragSector) {
         return this.$t('metaTitle', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name
+          crag: this.cragSector.crag.name
         })
       }
     },
@@ -23,9 +23,9 @@ export const CragSectorConcern = {
       if (this.cragSector) {
         return this.$t('metaDescription', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name,
-          region: this.cragSector.Crag.region,
-          city: this.cragSector.Crag.city
+          crag: this.cragSector.crag.name,
+          region: this.cragSector.crag.region,
+          city: this.cragSector.crag.city
         })
       }
     },
@@ -38,7 +38,7 @@ export const CragSectorConcern = {
     },
     cragSectorMetaUrl () {
       if (this.cragSector) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.path}`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.app_path}`
       }
     }
   },
@@ -94,12 +94,9 @@ export const CragSectorConcern = {
 
   async fetch () {
     if (this.$route.params.cragSectorId) {
-      this.cragSector = await new CragSector({
-        axios: this.$axios,
-        auth: this.$auth
-      })._find(
-        this.$route.params.cragSectorId
-      )
+      this.cragSector = await new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crag_sectors/${this.$route.params.cragSectorId}`)
+        .then((resp) => { return resp.data })
     } else {
       this.cragSector = null
     }

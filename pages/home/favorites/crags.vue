@@ -33,7 +33,6 @@
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import Spinner from '~/components/layouts/Spiner.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 import CragSmallCard from '~/components/crags/CragSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 
@@ -85,7 +84,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.crags.push(new Crag({ attributes: follow.followable_object }))
+            this.crags.push(follow.followable_object)
           }
           this.successLoadingMore(resp)
         })

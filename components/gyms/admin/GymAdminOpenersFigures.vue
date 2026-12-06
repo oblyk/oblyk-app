@@ -16,7 +16,7 @@
       <v-btn
         text
         outlined
-        :to="`${gym.adminPath}/openers`"
+        :to="`${gym.app_paths.admin}/openers`"
       >
         {{ $t('components.gymAdmin.openers') }}
       </v-btn>

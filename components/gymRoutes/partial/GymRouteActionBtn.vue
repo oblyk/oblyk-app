@@ -1,7 +1,7 @@
 <template>
   <v-sheet class="pa-2" rounded>
     <v-btn
-      :to="`${gymRoute.path}/edit`"
+      :to="`${gymRoute.route_app_path}/edit`"
       elevation="0"
       color="primary"
       small
@@ -60,7 +60,7 @@
         <small>Photo</small>
       </p>
       <v-btn
-        :to="`${gymRoute.path}/picture`"
+        :to="`${gymRoute.route_app_path}/picture`"
         outlined
         text
       >
@@ -84,7 +84,7 @@
 
       <v-btn
         v-if="gymRoute.gym_route_cover.attachments.picture.attached"
-        :to="`${gymRoute.path}/thumbnail`"
+        :to="`${gymRoute.route_app_path}/thumbnail`"
         outlined
         text
       >

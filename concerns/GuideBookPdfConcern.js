@@ -1,4 +1,4 @@
-import GuideBookPdf from '@/models/GuideBookPdf'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GuideBookPdfConcern = {
   data () {
@@ -8,11 +8,8 @@ export const GuideBookPdfConcern = {
   },
 
   async fetch () {
-    this.guideBookPdf = await new GuideBookPdf({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.guideBookPdfId
-    )
+    this.guideBookPdf = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/guide_book_pdfs/${this.$route.params.guideBookPdfId}`)
+      .then((resp) => { return resp.data })
   }
 }

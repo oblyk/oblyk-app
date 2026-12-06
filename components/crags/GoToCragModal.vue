@@ -305,7 +305,6 @@ import {
   mdiCellphoneMarker
 } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import Park from '@/models/Park'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -368,9 +367,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.crag.id}/parks`)
         .then((resp) => {
-          for (const park of resp.data) {
-            this.parks.push(new Park({ attributes: park }))
-          }
+          this.parks.push(...resp.data)
         })
         .finally(() => {
           this.loadingPark = false

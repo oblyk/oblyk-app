@@ -322,7 +322,6 @@ import {
 import { DateHelpers } from '~/mixins/DateHelpers'
 import ContestRouteLine from '~/components/contests/ContestRouteLine.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestRouteGroup from '~/models/ContestRouteGroup'
 import ContestRouteGroupForm from '~/components/contests/forms/ContestRouteGroupForm'
 import GenderIcon from '~/components/ui/GenderIcon.vue'
 import ContestTreeRouteForm from '~/components/contests/forms/ContestTreeRouteForm'
@@ -390,7 +389,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.contestStageStep.id}/contest_route_groups/${this.contestRouteGroup.id}`)
         .then((resp) => {
-          this.routeGroup = new ContestRouteGroup({ attributes: resp.data })
+          this.routeGroup = resp.data
         })
         .finally(() => {
           this.loadingAction = false

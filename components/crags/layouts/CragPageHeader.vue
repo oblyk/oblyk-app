@@ -52,45 +52,45 @@ export default {
       const guidesCount = this.crag.guide_books.paper_count + this.crag.guide_books.web_count + this.crag.guide_books.pdf_count
       return [
         {
-          to: this.crag.path,
+          to: this.crag.app_path,
           title: null,
           icon: mdiInformationOutline
         },
         {
-          to: `${this.crag.path}/publications`,
+          to: `${this.crag.app_path}/publications`,
           title: null,
           badge: this.unreadPublicationCount,
           icon: oblykOutdoorPanel
         },
         {
-          to: `${this.crag.path}/routes`,
+          to: `${this.crag.app_path}/routes`,
           title: this.$t('components.crag.tabs.routes'),
           badge: this.crag.routes_figures.route_count > 0 ? this.crag.routes_figures.route_count : null
         },
         {
-          to: `${this.crag.path}/photos`,
+          to: `${this.crag.app_path}/photos`,
           title: this.$t('components.crag.tabs.media'),
           badge: mediaCount > 0 ? mediaCount : null
         },
         {
-          to: `${this.crag.path}/guide-books`,
+          to: `${this.crag.app_path}/guide-books`,
           title: this.$t('components.crag.tabs.guideBooks'),
           badge: guidesCount > 0 ? guidesCount : null
         },
         {
-          to: `${this.crag.path}/links`,
+          to: `${this.crag.app_path}/links`,
           title: this.$t('components.crag.tabs.links'),
           badge: this.crag.link_count > 0 ? this.crag.link_count : null
         },
         {
-          to: `${this.crag.path}/maps`,
+          to: `${this.crag.app_path}/maps`,
           title: this.$t('components.crag.tabs.map')
         }
       ]
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.crag.path)
+      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.crag.app_path)
     }
   },
 

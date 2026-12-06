@@ -27,7 +27,6 @@ import { mdiTrendingUp } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 import CragCoverCard from '~/components/crags/CragCoverCard'
 
 export default {
@@ -59,7 +58,7 @@ export default {
         })
         .then((resp) => {
           for (const crag of resp.data) {
-            this.crags.push(new Crag({ attributes: crag }))
+            this.crags.push(crag)
           }
           this.successLoadingMore(resp)
         })

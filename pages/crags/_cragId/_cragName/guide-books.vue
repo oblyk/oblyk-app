@@ -42,7 +42,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.crag.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.crag.app_path, page: this.$route.path })
   },
 
   i18n: {
@@ -80,7 +80,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.path}/guide-books`
+          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/guide-books`
         }
       ]
     }

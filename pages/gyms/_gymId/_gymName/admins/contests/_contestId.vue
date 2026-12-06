@@ -201,7 +201,7 @@
               <v-btn
                 outlined
                 text
-                :to="contest.path"
+                :to="contest.app_path"
               >
                 <v-icon left>
                   {{ mdiEarth }}
@@ -212,7 +212,7 @@
               <v-btn
                 outlined
                 text
-                :to="contest.rankersPath"
+                :to="contest.rankers_app_path"
               >
                 <v-icon
                   left
@@ -495,7 +495,7 @@
       >
         <v-tab
           exact-path
-          :to="contest.adminPath"
+          :to="contest.app_admin_path"
         >
           <v-icon left>
             {{ mdiDatabase }}
@@ -504,7 +504,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${contest.adminPath}/time-line`"
+          :to="`${contest.app_admin_path}/time-line`"
         >
           <v-icon left>
             {{ mdiTimelineClock }}
@@ -513,7 +513,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${contest.adminPath}/participants`"
+          :to="`${contest.app_admin_path}/participants`"
         >
           <v-icon left>
             {{ mdiAccountMultiple }}
@@ -523,7 +523,7 @@
         <v-tab
           v-if="contest.team_contest"
           exact-path
-          :to="`${contest.adminPath}/teams`"
+          :to="`${contest.app_admin_path}/teams`"
         >
           <v-icon left>
             {{ mdiAccountGroup }}
@@ -532,7 +532,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${contest.adminPath}/judges`"
+          :to="`${contest.app_admin_path}/judges`"
         >
           <v-icon left>
             {{ mdiGavel }}
@@ -541,7 +541,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${contest.adminPath}/results`"
+          :to="`${contest.app_admin_path}/results`"
         >
           <v-icon left>
             {{ mdiPodium }}
@@ -550,7 +550,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${contest.adminPath}/statistics`"
+          :to="`${contest.app_admin_path}/statistics`"
         >
           <v-icon left>
             {{ mdiChartLine }}
@@ -658,17 +658,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.contest?.Gym?.adminPath}`,
+          to: `${this.contest?.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.contests'),
-          to: `${this.contest?.Gym?.adminPath}/contests`,
+          to: `${this.contest?.gym?.app_paths?.admin}/contests`,
           exact: true
         },
         {
           text: this.contest?.name,
-          to: this.contest?.adminPath,
+          to: this.contest?.app_admin_path,
           exact: true
         }
       ]
@@ -713,7 +713,7 @@ export default {
           .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/${archived ? 'archived' : 'unarchived'}`)
           .then(() => {
             if (archived) {
-              this.$router.push(`${this.contest.Gym.adminPath}/contests`)
+              this.$router.push(`${this.contest.gym.app_paths.admin}/contests`)
             } else {
               window.location.reload()
             }
@@ -734,7 +734,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}`)
         .then(() => {
-          this.$router.push(`${this.contest.Gym.adminPath}/contests`)
+          this.$router.push(`${this.contest.gym.app_paths.admin}/contests`)
         })
         .catch(() => {
           this.loadingAction = false
@@ -743,7 +743,7 @@ export default {
 
     contestQrCode () {
       new OblykApi(this.$axios, this.$auth)
-        .get('/tools/qr_coder', { message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.path}` })
+        .get('/tools/qr_coder', { message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.app_path}` })
         .then((resp) => {
           const url = window.URL.createObjectURL(new Blob([resp.data]))
           const link = document.createElement('a')

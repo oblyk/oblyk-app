@@ -112,7 +112,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .post(`/public/areas/${area.id}/add_crag`, { area: { crag_id: this.crag.id } })
         .then(() => {
-          this.$router.push(this.crag.path)
+          this.$router.push(this.crag.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'area')

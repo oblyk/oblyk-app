@@ -63,7 +63,6 @@ import Spinner from '~/components/layouts/Spiner'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '~/models/User'
 
 export default {
   components: {
@@ -126,7 +125,7 @@ export default {
         .get('/follows/followers', { followable_type: 'Gym', followable_id: this.gym.id, page: this.page })
         .then((resp) => {
           for (const follower of resp.data) {
-            this.followers.push(new User({ attributes: follower }))
+            this.followers.push(follower)
           }
           this.successLoadingMore(resp)
         })

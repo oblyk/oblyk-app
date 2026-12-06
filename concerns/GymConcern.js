@@ -1,4 +1,4 @@
-import Gym from '@/models/Gym'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const GymConcern = {
@@ -33,7 +33,7 @@ export const GymConcern = {
       }
     },
     gymMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}`
     }
   },
 
@@ -67,11 +67,8 @@ export const GymConcern = {
   },
 
   async fetch () {
-    this.gym = await new Gym({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId
-    )
+    this.gym = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}`)
+      .then((resp) => { return resp.data })
   }
 }

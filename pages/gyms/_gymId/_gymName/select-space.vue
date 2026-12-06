@@ -9,12 +9,12 @@
           v-for="(space, spaceIndex) in gymSpaces"
           :key="`space-index-${spaceIndex}`"
           link
-          :to="`${space.path}/select-sector`"
+          :to="`${space.app_path}/select-sector`"
           class="mb-4 pt-4"
         >
           <v-img
-            v-if="space.pictureAttachment"
-            :src="imageVariant(space.pictureAttachment, { fit: 'scale-down', height: 720, width: 720 })"
+            v-if="space.attachments.picture.attached"
+            :src="imageVariant(space.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })"
             height="200"
             contain
           />
@@ -41,7 +41,6 @@
 <script>
 import { mdiMap } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
-import GymSpace from '~/models/GymSpace'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -75,7 +74,7 @@ export default {
     gymSpaces () {
       const spaces = []
       for (const space of this.gym.gym_spaces) {
-        spaces.push(new GymSpace({ attributes: space }))
+        spaces.push(space)
       }
       return spaces
     }

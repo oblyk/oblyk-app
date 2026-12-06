@@ -100,7 +100,7 @@
               elevation="0"
               text
               outlined
-              :to="`${sheet.path}/print`"
+              :to="`${sheet.app_admin_path}/print`"
               target="_blank"
             >
               <v-icon left>
@@ -261,7 +261,6 @@ import {
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymOpeningSheet from '~/models/GymOpeningSheet'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
@@ -316,12 +315,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: 'Planification des ouvertures',
-          to: `${this.gym?.adminPath}/opening-sheets`,
+          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
           exact: true
         },
         {
@@ -386,7 +385,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}`)
           .finally(() => {
-            this.$router.push(`${this.gym.adminPath}/opening-sheets`)
+            this.$router.push(`${this.gym.app_paths.admin}/opening-sheets`)
           })
       }
     },
@@ -397,14 +396,14 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}/unarchived`)
           .finally(() => {
-            this.$router.push(`${this.gym.adminPath}/opening-sheets`)
+            this.$router.push(`${this.gym.app_paths.admin}/opening-sheets`)
           })
       } else if (confirm('Êtes-vous sûr de vouloir archiver cette fiche ?')) {
         this.loadingAction = true
         new OblykApi(this.$axios, this.$auth)
           .put(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}/archived`)
           .finally(() => {
-            this.$router.push(`${this.gym.adminPath}/opening-sheets`)
+            this.$router.push(`${this.gym.app_paths.admin}/opening-sheets`)
           })
       }
     },
@@ -414,7 +413,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.$route.params.gymOpeningSheetId}`)
         .then((resp) => {
-          this.sheet = new GymOpeningSheet({ attributes: resp.data })
+          this.sheet = resp.data
           this.data.title = this.sheet.title
           this.data.description = this.sheet.description
         })

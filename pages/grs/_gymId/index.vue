@@ -29,7 +29,7 @@
             <v-btn
               elevation="0"
               color="primary"
-              :to="`${gym.path}/spaces`"
+              :to="`${gym.app_path}/spaces`"
             >
               Le topo
             </v-btn>
@@ -62,7 +62,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymRoute from '~/models/GymRoute'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo.vue'
@@ -103,7 +102,7 @@ export default {
         .then((resp) => {
           this.routes = []
           for (const route of resp.data) {
-            this.routes.push(new GymRoute({ attributes: route }))
+            this.routes.push(route)
           }
         })
         .finally(() => {
@@ -118,7 +117,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${route.gym.id}/gym_routes/${route.id}`)
         .then((resp) => {
-          this.gymRoute = new GymRoute({ attributes: resp.data })
+          this.gymRoute = resp.data
         })
         .finally(() => {
           this.loadingRoute = false

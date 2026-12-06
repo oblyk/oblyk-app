@@ -24,7 +24,7 @@
 
     <!-- Articles -->
     <guide-book-paper-articles
-      v-if="guideBookPaper.haveArticles"
+      v-if="guideBookPaper.articles_count > 0"
       :guide-book-paper="guideBookPaper"
       class="mb-4"
     />
@@ -94,7 +94,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.guideBookPaper.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.guideBookPaper.app_path, page: this.$route.path })
   }
 }
 </script>

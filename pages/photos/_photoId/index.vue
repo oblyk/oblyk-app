@@ -87,7 +87,7 @@
               v-if="photo.creator.uuid === $auth.user.uuid"
               text
               outlined
-              :to="`${photo.path}/edit?redirect_to=${$route.fullPath}`"
+              :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
             >
               {{ $t('actions.edit') }}
             </v-btn>

@@ -136,7 +136,7 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.path}/photos`
+          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag.app_path}/photos`
         }
       ]
     }

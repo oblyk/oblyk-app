@@ -376,11 +376,8 @@ import {
   mdiQrcode,
   mdiAutoFix
 } from '@mdi/js'
-import ContestParticipant from '~/models/ContestParticipant'
 import ContestParticipantForm from '~/components/contests/forms/ContestParticipantForm.vue'
 import ContestParticipantCard from '~/components/contests/ContestParticipantCard.vue'
-import ContestCategory from '~/models/ContestCategory'
-import ContestWave from '~/models/ContestWave'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -558,7 +555,7 @@ export default {
         .then((resp) => {
           this.participants = []
           for (const participant of resp.data) {
-            this.participants.push(new ContestParticipant({ attributes: participant }))
+            this.participants.push(participant)
           }
         })
         .finally(() => {
@@ -577,7 +574,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${participantId}`)
         .then((resp) => {
-          this.participant = new ContestParticipant({ attributes: resp.data })
+          this.participant = resp.data
         })
         .finally(() => {
           this.loadingParticipant = false
@@ -590,7 +587,7 @@ export default {
         .then((resp) => {
           this.contestCategories = []
           for (const category of resp.data) {
-            this.contestCategories.push(new ContestCategory({ attributes: category }))
+            this.contestCategories.push(category)
           }
         })
     },
@@ -601,7 +598,7 @@ export default {
         .then((resp) => {
           this.contestWaves = []
           for (const wave of resp.data) {
-            this.contestWaves.push(new ContestWave({ attributes: wave }))
+            this.contestWaves.push(wave)
           }
         })
     },
@@ -712,7 +709,7 @@ export default {
       this.qrCodeModal = true
       new OblykApi(this.$axios, this.$auth)
         .get('/tools/qr_coder', {
-          message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.path}?token=${participant.token}`
+          message: `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest.app_path}?token=${participant.token}`
         })
         .then((resp) => {
           this.participantQrCode = resp.data

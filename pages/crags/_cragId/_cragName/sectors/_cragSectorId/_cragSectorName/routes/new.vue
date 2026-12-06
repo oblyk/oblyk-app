@@ -19,7 +19,6 @@
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
 import { CragSectorConcern } from '~/concerns/CragSectorConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 
 export default {
   meta: { orphanRoute: true },
@@ -59,7 +58,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.$route.params.cragId}`)
         .then((resp) => {
-          this.crag = new Crag({ attributes: resp.data })
+          this.crag = resp.data
         })
     }
   }

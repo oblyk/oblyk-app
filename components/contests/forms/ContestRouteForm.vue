@@ -80,7 +80,6 @@ import { mdiShimmer } from '@mdi/js'
 import SubmitForm from '~/components/forms/SubmitForm'
 import { FormHelpers } from '~/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestRoute from '~/models/ContestRoute'
 
 export default {
   name: 'ContestRouteForm',
@@ -147,11 +146,9 @@ export default {
 
       promise
         .then((resp) => {
-          const contestRoute = new ContestRoute({ attributes: resp.data })
+          const contestRoute = resp.data
           if (this.callback) {
             this.callback(contestRoute)
-          } else {
-            this.$router.push(contestRoute.adminPath)
           }
         })
         .catch((err) => {

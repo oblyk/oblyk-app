@@ -154,8 +154,6 @@
 <script>
 import { mdiTerrain, mdiHomeRoof } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '@/models/Crag'
-import Gym from '@/models/Gym'
 import CragSmallCard from '@/components/crags/CragSmallCard'
 import GymSmallCard from '@/components/gyms/GymSmallCard'
 
@@ -230,7 +228,7 @@ export default {
         .then((resp) => {
           this.crags = []
           for (const crag of resp.data) {
-            this.crags.push(new Crag({ attributes: crag }))
+            this.crags.push(crag)
           }
         })
         .finally(() => {
@@ -249,7 +247,7 @@ export default {
         .then((resp) => {
           this.gyms = []
           for (const gym of resp.data) {
-            this.gyms.push(new Gym({ attributes: gym }))
+            this.gyms.push(gym)
           }
         })
         .finally(() => {

@@ -27,7 +27,7 @@
         </template>
         <v-list>
           <v-list-item
-            :to="`${gym.adminPath}/opening-sheets`"
+            :to="`${gym.app_paths.admin}/opening-sheets`"
           >
             <v-list-item-icon>
               <v-icon>
@@ -45,7 +45,7 @@
       <v-btn
         elevation="0"
         color="primary"
-        :to="`${gym.adminPath}/routes/tables`"
+        :to="`${gym.app_paths.admin}/routes/tables`"
       >
         <v-icon left>
           {{ mdiTable }}
@@ -75,7 +75,7 @@
           </v-btn>
         </template>
         <v-list>
-          <v-list-item :to="`${gym.adminPath}/routes/statistics`">
+          <v-list-item :to="`${gym.app_paths.admin}/routes/statistics`">
             <v-list-item-icon>
               <v-icon>
                 {{ mdiChartBar }}
@@ -87,7 +87,7 @@
               </v-list-item-title>
             </v-list-item-content>
           </v-list-item>
-          <v-list-item :to="`${gym.adminPath}/routes/cross-statistics`">
+          <v-list-item :to="`${gym.app_paths.admin}/routes/cross-statistics`">
             <v-list-item-icon>
               <v-icon>
                 {{ mdiTablePivot }}

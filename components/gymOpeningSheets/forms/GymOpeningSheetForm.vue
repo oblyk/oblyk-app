@@ -154,7 +154,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.gym.path}/admins/opening-sheets/${resp.data.id}`)
+            this.$router.push(`${this.gym.app_path}/admins/opening-sheets/${resp.data.id}`)
           }
         })
         .catch((err) => {

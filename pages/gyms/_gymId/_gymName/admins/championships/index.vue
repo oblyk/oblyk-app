@@ -42,7 +42,7 @@
           elevation="0"
           color="primary"
           :disabled="gym.plan === 'free'"
-          :to="`${gym.adminPath}/championships/new`"
+          :to="`${gym.app_paths.admin}/championships/new`"
         >
           <v-icon
             v-if="gym.plan === 'free'"
@@ -70,7 +70,6 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ChampionshipItemList from '~/components/championships/ChampionshipItemList.vue'
-import Championship from '~/models/Championship'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
 export default {
@@ -116,12 +115,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.championships'),
-          to: `${this.gym?.adminPath}/championships`,
+          to: `${this.gym?.app_paths?.admin}/championships`,
           exact: true
         }
       ]
@@ -140,7 +139,7 @@ export default {
         .then((resp) => {
           this.championships = []
           for (const championship of resp.data) {
-            this.championships.push(new Championship({ attributes: championship }))
+            this.championships.push(championship)
           }
         })
         .catch((err) => {

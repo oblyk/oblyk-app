@@ -75,12 +75,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.openingSheet'),
-          to: `${this.gym?.adminPath}/opening-sheets`,
+          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
           exact: true
         },
         {

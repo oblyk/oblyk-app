@@ -58,7 +58,6 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import GymRoute from '@/models/GymRoute'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -121,12 +120,12 @@ export default {
           }
         )
         .then((resp) => {
-          const gymRoute = new GymRoute({ attributes: resp.data })
+          const gymRoute = resp.data
           this.$localforage.gymRoutes.removeItem(this.gymRoute.id)
           if (this.callback) {
             this.callback(gymRoute)
           } else {
-            this.$router.push(`${gymRoute.path}/thumbnail`)
+            this.$router.push(`${gymRoute.route_app_path}/thumbnail`)
           }
         })
         .catch((err) => {
@@ -143,7 +142,7 @@ export default {
         .then((resp) => {
           this.lastGymRoutes = []
           for (const gymRoute of resp.data) {
-            this.lastGymRoutes.push(new GymRoute({ attributes: gymRoute }))
+            this.lastGymRoutes.push(gymRoute)
           }
         })
         .finally(() => {

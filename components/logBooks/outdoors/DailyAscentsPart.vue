@@ -1,7 +1,7 @@
 <template>
   <div class="daily-ascent-crag">
     <v-img
-      :src="imageVariant(Crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"
+      :src="imageVariant(part.crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"
       class="hoverable"
       width="250"
       height="160"
@@ -11,7 +11,7 @@
     >
       <div class="daily-ascent-crag-description">
         <p class="mb-n2">
-          {{ Crag.name }}
+          {{ part.crag.name }}
         </p>
         <p class="mb-0">
           <small class="font-italic">
@@ -33,12 +33,12 @@
         <v-img
           class="flex-grow-0"
           height="160"
-          :src="imageVariant(Crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"
+          :src="imageVariant(part.crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"
         />
         <div class="flex-grow-1 d-flex flex-column justify-space-between">
           <div class="flex-grow-0">
             <v-card-title>
-              {{ Crag.name }}
+              {{ part.crag.name }}
             </v-card-title>
             <v-card-subtitle
               v-html="$t('components.dailyCrosses.iMade', { count: part.ascents.length, ago: dateFromNow(part.date), date: humanizeDate(part.date) })"
@@ -51,7 +51,7 @@
             <crag-route-small-line
               v-for="(ascent, routeIndex) in part.ascents"
               :key="`route-index-${routeIndex}`"
-              :route="cragRouteToObject(ascent.crag_route)"
+              :route="ascent.crag_route"
             />
           </v-card-text>
 
@@ -74,10 +74,8 @@
 </template>
 
 <script>
-import Crag from '~/models/Crag'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import CragRoute from '~/models/CragRoute'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 
 export default {
@@ -99,12 +97,6 @@ export default {
     }
   },
 
-  computed: {
-    Crag () {
-      return new Crag({ attributes: this.part.crag })
-    }
-  },
-
   watch: {
     $route (newVal, oldVal) {
       if (oldVal.query?.dialog === 'true') {
@@ -118,10 +110,6 @@ export default {
   },
 
   methods: {
-    cragRouteToObject (route) {
-      return new CragRoute({ attributes: route })
-    },
-
     openDialogue () {
       this.dialog = true
       this.$router.push(

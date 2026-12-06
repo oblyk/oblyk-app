@@ -19,7 +19,7 @@
           <v-btn
             text
             class="ml-auto"
-            :to="`${gym.adminPath}/ranking-systems`"
+            :to="`${gym.app_paths.admin}/ranking-systems`"
           >
             {{ $t('components.gymAdmin.rakingSystem') }}
             <v-icon right>
@@ -39,7 +39,6 @@ import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '~/components/layouts/Spiner'
 import LevelsForm from '~/components/gyms/forms/LevelsForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLevel from '~/models/GymLevel'
 
 export default {
   components: { LevelsForm, Spinner },
@@ -82,12 +81,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.levelsAndGardes'),
-          to: `${this.gym?.adminPath}/levels`,
+          to: `${this.gym?.app_paths?.admin}/levels`,
           exact: true
         }
       ]
@@ -110,7 +109,7 @@ export default {
             pan: null
           }
           for (const gymLevel of resp.data) {
-            this.gymLevels[gymLevel.climbing_type] = new GymLevel({ attributes: gymLevel })
+            this.gymLevels[gymLevel.climbing_type] = gymLevel
           }
         })
         .finally(() => {

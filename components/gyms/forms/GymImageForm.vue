@@ -20,7 +20,6 @@
 </template>
 
 <script>
-import Gym from '@/models/Gym'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -64,8 +63,7 @@ export default {
           }
         )
         .then((resp) => {
-          const gym = new Gym({ attributes: this.gym })
-          this.$router.push(gym.path)
+          this.$router.push(this.gym.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gym')

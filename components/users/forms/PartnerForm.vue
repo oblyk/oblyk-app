@@ -115,7 +115,6 @@ import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import LocalityUser from '~/models/LocalityUser'
 import LocalityUserEditCard from '~/components/localityUsers/forms/LocalityUserEditCard.vue'
 import DateOfBirthInput from '~/components/forms/DateOfBirthInput.vue'
 import GenreInput from '~/components/forms/GenreInput.vue'
@@ -146,7 +145,7 @@ export default {
       newLocality: null,
       loadingLocalityUsers: true,
       localityUsers: [],
-      climbingTypes: this.user ? this.user.climbingTypes : [],
+      climbingTypes: this.user ? [...this.user.climbing_types] : [],
       gradesList: [
         { text: '3a', value: 13 },
         { text: '3b', value: 15 },
@@ -259,7 +258,7 @@ export default {
         .get('/locality_users', { only_active: false })
         .then((resp) => {
           for (const localityUser of resp.data) {
-            this.localityUsers.push(new LocalityUser({ attributes: localityUser }))
+            this.localityUsers.push(localityUser)
           }
         })
     },

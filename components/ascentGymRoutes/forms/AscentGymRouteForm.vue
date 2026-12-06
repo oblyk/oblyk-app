@@ -194,8 +194,6 @@ export default {
           this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
           if (this.callback) {
             this.callback()
-          } else {
-            this.$router.push(this.gymRoute.path)
           }
         })
         .catch((err) => {

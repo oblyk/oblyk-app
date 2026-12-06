@@ -29,14 +29,14 @@
         <contest-item-list
           v-for="(contest, contestIndex) in gym.upcoming_contests"
           :key="`contest-index-${contestIndex}`"
-          :contest="contestToObject(contest)"
+          :contest="contest"
           class="rounded-sm border"
         />
       </v-list>
     </div>
     <v-card-text>
       <v-chip
-        v-for="climb in gym.climbingTypes"
+        v-for="climb in gym.climbing_types"
         :key="climb"
         class="ma-1"
       >
@@ -49,7 +49,7 @@
     >
       <v-btn
         outlined
-        :to="`${gym.path}/administration-request?back_to=${gym.path}`"
+        :to="`${gym.app_path}/administration-request?back_to=${gym.app_path}`"
         color="deep-purple accent-3"
       >
         {{ $t('components.gym.IAmManager') }}
@@ -59,7 +59,7 @@
           text
           color="deep-purple accent-4"
           link
-          :to="`/about/indoor?back_to=${gym.path}`"
+          :to="`/about/indoor?back_to=${gym.app_path}`"
         >
           {{ $t('components.gym.createYourGuidebook') }}
         </v-btn>
@@ -90,7 +90,6 @@
 <script>
 import { mdiText, mdiTrophy, mdiSourceBranch } from '@mdi/js'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
-import Contest from '~/models/Contest'
 
 const MarkdownText = () => import('@/components/ui/MarkdownText')
 
@@ -109,12 +108,6 @@ export default {
       mdiText,
       mdiTrophy,
       mdiSourceBranch
-    }
-  },
-
-  methods: {
-    contestToObject (contest) {
-      return new Contest({ attributes: contest })
     }
   }
 }

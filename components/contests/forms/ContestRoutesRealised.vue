@@ -114,10 +114,7 @@
 <script>
 import ContestRouteAscentForm from '~/components/contests/forms/ContestRouteAscentForm.vue'
 import GymRouteSimpleItem from '~/components/gymRoutes/GymRouteItem.vue'
-import GymRoute from '~/models/GymRoute'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo.vue'
-import Gym from '~/models/Gym'
-import ContestRoute from '~/models/ContestRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -208,7 +205,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${route.gym_id}/gym_spaces/${route.gym_space_id}/gym_routes/${route.id}`)
         .then((resp) => {
-          this.gymRoute = new GymRoute({ attributes: resp.data })
+          this.gymRoute = resp.data
           this.routeModal = true
         })
         .finally(() => {
@@ -217,12 +214,8 @@ export default {
     },
 
     openPictureModal (route) {
-      this.contestRoute = this.contestRouteObject(route)
+      this.contestRoute = route
       this.pictureModal = true
-    },
-
-    contestRouteObject (route) {
-      return new ContestRoute({ attributes: route })
     },
 
     getGym (gymId) {
@@ -230,7 +223,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .get(`/gyms/${gymId}`)
           .then((resp) => {
-            this.gym = new Gym({ attributes: resp.data })
+            this.gym = resp.data
           })
           .finally(() => {
             resolve()

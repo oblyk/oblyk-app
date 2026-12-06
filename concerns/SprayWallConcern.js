@@ -28,7 +28,7 @@ export const SprayWallConcern = {
       }
     },
     sprayWallMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}`
     }
   },
 

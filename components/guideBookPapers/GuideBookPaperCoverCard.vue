@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="text-center mb-1">
-      <nuxt-link :to="guideBookPaper.path">
+      <nuxt-link :to="guideBookPaper.app_path">
         <v-img
           :src="imageVariant(guideBookPaper.attachments.cover, { fit: 'scale-down', height: 720, width: 720 })"
           contain

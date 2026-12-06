@@ -28,7 +28,6 @@ import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import GymCoverCard from '~/components/gyms/GymCoverCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 
 export default {
   name: 'GymsByPopularity',
@@ -59,7 +58,7 @@ export default {
         })
         .then((resp) => {
           for (const gym of resp.data) {
-            this.gyms.push(new Gym({ attributes: gym }))
+            this.gyms.push(gym)
           }
           this.successLoadingMore(resp)
         })

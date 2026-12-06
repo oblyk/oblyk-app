@@ -99,7 +99,7 @@ export default {
         })
         .then(() => {
           this.$auth.fetchUser().then(() => {
-            this.$router.push(`${this.user.currentUserPath}/settings/partner`)
+            this.$router.push('/home/settings/partner')
           })
         })
         .catch((err) => {

@@ -175,7 +175,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}/ascents/outdoor`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/ascents/outdoor`
       }
       return ''
     }

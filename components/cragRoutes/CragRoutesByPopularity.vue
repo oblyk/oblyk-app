@@ -29,7 +29,6 @@ import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import CragRouteSmallCard from '~/components/cragRoutes/CragRouteSmallCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CragRoute from '~/models/CragRoute'
 
 export default {
   name: 'CragRoutesByPopularity',
@@ -63,7 +62,7 @@ export default {
         })
         .then((resp) => {
           for (const cragRoute of resp.data) {
-            this.cragRoutes.push(new CragRoute({ attributes: cragRoute }))
+            this.cragRoutes.push(cragRoute)
           }
           this.successLoadingMore(resp)
         })

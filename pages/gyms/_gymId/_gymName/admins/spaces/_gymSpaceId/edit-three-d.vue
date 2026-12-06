@@ -26,7 +26,7 @@
             </template>
             <v-list>
               <v-list-item
-                :to="`${gymSpace.Gym.adminPath}/spaces/edit-three-d`"
+                :to="`${gymSpace.gym.admin_app_path}/spaces/edit-three-d`"
               >
                 <v-list-item-icon>
                   <v-icon>
@@ -38,7 +38,7 @@
                 </v-list-item-title>
               </v-list-item>
               <v-list-item
-                :to="gymSpace.path"
+                :to="gymSpace.app_path"
               >
                 <v-list-item-icon>
                   <v-icon>
@@ -69,7 +69,7 @@
               </v-btn>
             </template>
             <v-list>
-              <v-list-item :to="`${gymSpace.path}/edit`">
+              <v-list-item :to="`${gymSpace.app_path}/edit`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiPencil }}
@@ -79,7 +79,7 @@
                   {{ $t('actions.editSpace') }}
                 </v-list-item-content>
               </v-list-item>
-              <v-list-item :to="`${gymSpace.Gym.adminPath}/spaces/${gymSpace.id}/take-three-d-picture`">
+              <v-list-item :to="`${gymSpace.gym.admin_app_path}/spaces/${gymSpace.id}/take-three-d-picture`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiCamera }}
@@ -89,7 +89,7 @@
                   {{ $t('actions.takeCapture') }}
                 </v-list-item-content>
               </v-list-item>
-              <v-list-item :to="`${gymSpace.path}/upload-3d`">
+              <v-list-item :to="`${gymSpace.app_path}/upload-3d`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiCube }}
@@ -150,7 +150,7 @@
                     </template>
                     <v-list>
                       <v-list-item
-                        :to="`${sector.path}/edit?redirect_to=${$route.fullPath}`"
+                        :to="`${sector.sector_app_path}/edit?redirect_to=${$route.fullPath}`"
                       >
                         <v-list-item-icon>
                           <v-icon>{{ mdiPencil }}</v-icon>
@@ -195,7 +195,7 @@
               <div class="text-center">
                 <v-btn
                   text
-                  :to="`${gymSpace.path}/sectors/new?redirect_to=${$route.fullPath}`"
+                  :to="`${gymSpace.app_path}/sectors/new?redirect_to=${$route.fullPath}`"
                 >
                   <v-icon left>
                     {{ mdiVectorSquarePlus }}
@@ -395,7 +395,7 @@
         <gym-space-three-d-missing
           v-if="gymSpace && gymSpace.three_d_gltf_url === null"
           :gym-space="gymSpace"
-          :gym="gymSpace.Gym"
+          :gym="gymSpace.gym"
         />
       </client-only>
     </v-col>
@@ -420,7 +420,6 @@ import {
 import { GymSpaceConcern } from '~/concerns/GymSpaceConcern'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSector from '~/models/GymSector'
 import GymSpaceThreeDMissing from '~/components/gymSpaces/GymSpaceThreeDMissing.vue'
 const GymSpaceThreeDEditor = () => import('~/components/gymSpaces/GymSpaceThreeDEditor')
 
@@ -485,7 +484,7 @@ export default {
         .then((resp) => {
           this.gymSectors = []
           for (const sector of resp.data) {
-            this.gymSectors.push(new GymSector({ attributes: sector }))
+            this.gymSectors.push(sector)
           }
         })
         .finally(() => {

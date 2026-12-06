@@ -27,9 +27,6 @@
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import ClimbingSessionItem from '~/components/climbingSessions/ClimbingSessionItem'
-import ClimbingSession from '~/models/ClimbingSession'
-import Crag from '~/models/Crag'
-import Gym from '~/models/Gym'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -107,26 +104,20 @@ export default {
         .then((resp) => {
           // Parse climbing session
           for (const session of resp.data.sessions) {
-            this.sessions.push(
-              new ClimbingSession({ attributes: session })
-            )
+            this.sessions.push(session)
           }
 
           // Parse crags
           for (const crag of resp.data.references.crags) {
             if (this.cragsAdded.includes(crag.id)) { continue }
-            this.crags.push(
-              new Crag({ attributes: crag })
-            )
+            this.crags.push(crag)
             this.cragsAdded.push(crag.id)
           }
 
           // Parse gyms
           for (const gym of resp.data.references.gyms) {
             if (this.gymsAdded.includes(gym.id)) { continue }
-            this.gyms.push(
-              new Gym({ attributes: gym })
-            )
+            this.gyms.push(gym)
             this.gymsAdded.push(gym.id)
           }
           this.page++

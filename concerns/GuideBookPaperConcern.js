@@ -1,4 +1,4 @@
-import GuideBookPaper from '@/models/GuideBookPaper'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const GuideBookPaperConcern = {
@@ -25,7 +25,7 @@ export const GuideBookPaperConcern = {
       }
     },
     guideBookPaperMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper?.app_path}`
     }
   },
 
@@ -79,11 +79,8 @@ export const GuideBookPaperConcern = {
   },
 
   async fetch () {
-    this.guideBookPaper = await new GuideBookPaper({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.guideBookPaperId
-    )
+    this.guideBookPaper = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/guide_book_papers/${this.$route.params.guideBookPaperId}`)
+      .then((resp) => { return resp.data })
   }
 }

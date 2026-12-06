@@ -49,7 +49,6 @@ Configuration: copy `.env.example` to `.env`. All variables are prefixed with `V
 | `components/` | Components, organized by domain (`crags/`, `gymRoutes/`, `sprayWalls/`, `contests/`…). `forms/` = reusable inputs, `ui/` = small generic components, `layouts/` = header, footer, alerts, skeletons |
 | `concerns/` | **Page** mixins: resource loading (`fetch`), `head()`/SEO tags, specific i18n messages (e.g. `CragConcern`, `GymConcern`) |
 | `mixins/` | Utility mixins (`FormHelpers`, `DateHelpers`, `GradeMixin`, `ImageVariantHelpers`, `LoadingMoreHelpers`…) as named exports |
-| `models/` | Domain classes extending `ActiveData` (`path`, `className` getters, display helpers) |
 | `services/oblyk-api/` | Oblyk API access (see below) |
 | `services/osm-nominatim/` | OpenStreetMap geocoding |
 | `store/` | Vuex modules (`oblykEnvironment`, `notification`, `appSnackbarPusher`, `likes`, `theme`…); `persisted-state.client.js` persists part of it |
@@ -69,7 +68,7 @@ Configuration: copy `.env.example` to `.env`. All variables are prefixed with `V
 - `vue/no-v-html` is disabled (used for rendered Markdown).
 - Components in PascalCase in file names, kebab-case in templates (`<crag-page-header>`).
 - **No component auto-import** (`components: false`): every component must be explicitly imported and declared in `components: {}`.
-- Imports use the `~/` alias (sometimes `@/` in models), without the `.vue` extension.
+- Imports use the `~/` alias (some older files use `@/`), without the `.vue` extension.
 - Comments and commit messages in French.
 
 ### API calls
@@ -93,16 +92,15 @@ new OblykApi(this.$axios, this.$auth)
 - Query parameters go in the `data` argument of `.get` (never inline them in the URL: they would not be encoded).
 - Call `OblykApi` in place: do not create per-resource API classes or wrappers, and do not call `this.$axios` directly from a component.
 
-### Models
+### API data
 
-A migration is in progress; models are meant to be phased out.
+There are no front-end model classes: API responses are used as plain objects (`this.crag = resp.data`). Do not wrap them in classes or add getters.
 
-```js
-const crag = await new Crag({ axios: this.$axios, auth: this.$auth })._find(id)
-const gymRoute = new GymRoute({ attributes: resp.data })
-```
-
-API attributes are copied onto the instance; getters (`path`, `className`, etc.) hold the presentation logic. A model must implement `toJSON () { return this._buildJsonObject(Model) }`.
+- **Paths**: a resource's public page comes from the API (`app_path`, and `app_paths` for gyms: `base`, `admin`, `public_space`, `admin_space`; some resources also expose `app_admin_path`, `rankers_app_path`, `route_app_path`, `sector_app_path`, `gym_space_app_path`). Never rebuild a public path from `id`/`slug_name` in the front end.
+- **Edit/admin sub-routes** (`/edit`, `/picture`, `/print`…) are built in the component from the parent's `app_path` or from `gym.app_paths.admin` (e.g. `` `${crag.app_path}/edit` ``, `` `${gym.app_paths.admin}/openers` ``).
+- **Derived values** (`climbing_types`, `climbable_types`, `seasons`, `orientations`, `difficulty_appreciation_status`, `has_styles`, `attachments.picture`…) are computed by the API. If a field is missing, add it to the API JSON (`*_to_json` or serializer) rather than computing it in the front end.
+- Before reading a field, check that the JSON of the endpoint actually exposes it (the `*_to_json` method or the serializer used by the controller action), not only that the Rails model defines it.
+- When a component edits a list taken from a prop or `$auth.user`, copy it first (`[...this.crag.climbing_types]`).
 
 ### Pages
 

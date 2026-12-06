@@ -1,4 +1,4 @@
-import GymSector from '@/models/GymSector'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymSectorConcern = {
   data () {
@@ -25,14 +25,10 @@ export const GymSectorConcern = {
   methods: {
     getGymSector (gymId, gymSpaceId, gymSectorId) {
       this.loadingGymSector = true
-      new GymSector({ axios: this.$axios, auth: this.$auth })
-        ._find(
-          gymId,
-          gymSpaceId,
-          gymSectorId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${gymId}/gym_spaces/${gymSpaceId}/gym_sectors/${gymSectorId}`)
         .then((resp) => {
-          this.gymSector = resp
+          this.gymSector = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymSector')

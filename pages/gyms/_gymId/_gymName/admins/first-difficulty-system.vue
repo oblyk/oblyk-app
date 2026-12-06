@@ -20,7 +20,7 @@
           <v-btn
             elevation="0"
             color="primary"
-            :to="`${gym.adminPath}/grades/new`"
+            :to="`${gym.app_paths.admin}/grades/new`"
           >
             {{ $t('components.gym.createDifficultySystemSpace') }}
           </v-btn>

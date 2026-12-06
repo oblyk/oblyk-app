@@ -1,4 +1,4 @@
-import User from '@/models/User'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const UserConcern = {
@@ -26,7 +26,7 @@ export const UserConcern = {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}`
       }
     }
   },
@@ -61,11 +61,8 @@ export const UserConcern = {
   },
 
   async fetch () {
-    this.user = await new User({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.userName
-    )
+    this.user = await new OblykApi(this.$axios, this.$auth)
+      .get(`/users/${this.$route.params.userName}`)
+      .then((resp) => { return resp.data })
   }
 }

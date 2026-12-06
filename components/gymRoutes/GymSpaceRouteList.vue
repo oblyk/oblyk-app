@@ -46,7 +46,7 @@
           text
           icon
           color="primary"
-          :to="gymSpace ? `${gymSpace.path}/select-sector` : `${gym.path}/select-space`"
+          :to="gymSpace ? `${gymSpace.app_path}/select-sector` : `${gym.app_path}/select-space`"
           :title="$t('actions.addLine')"
         >
           <v-icon>
@@ -207,8 +207,6 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GymSpaceRouteSort from '@/components/gymRoutes/partial/GymSpaceRouteSort'
-import GymRoute from '@/models/GymRoute'
-import GymSector from '@/models/GymSector'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import GymSectorSeparator from '~/components/gymRoutes/listByGroup/GymSectorSeparator'
@@ -268,9 +266,6 @@ export default {
   },
 
   computed: {
-    GymSector () {
-      return GymSector
-    },
     filteredSector () {
       for (const filter of this.filters) {
         if (filter.type === 'sector') {
@@ -348,7 +343,7 @@ export default {
         .then((resp) => {
           for (const route of resp.data) {
             this.$localforage.gymRoutes.setItem(route.id, route)
-            this.gymRoutes.push(new GymRoute({ attributes: route }))
+            this.gymRoutes.push(route)
           }
           this.successLoadingMore(resp)
         })

@@ -82,7 +82,7 @@
             <!-- Edit -->
             <v-list-item
               v-if="photo.creator.uuid === $auth.user.uuid"
-              :to="`${photo.path}/edit?redirect_to=${$route.fullPath}`"
+              :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
               @click.stop=""
             >
               <v-list-item-icon>

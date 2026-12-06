@@ -225,13 +225,10 @@
 import { mdiRefresh, mdiRadioboxBlank, mdiRadioboxMarked } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestCategory from '~/models/ContestCategory'
 import AddContestCategoryBtn from '~/components/contests/btns/AddContestCategoryBtn'
 import ContestCategoryCard from '~/components/contests/ContestCategoryCard'
-import ContestStage from '~/models/ContestStage'
 import AddContestStageBtn from '~/components/contests/btns/AddContestStageBtn'
 import ContestStageCard from '~/components/contests/ContestStageCard'
-import ContestWave from '~/models/ContestWave'
 import ContestWaveCard from '~/components/contests/ContestWaveCard'
 import AddContestWaveBtn from '~/components/contests/btns/AddContestWaveBtn'
 
@@ -317,7 +314,7 @@ export default {
           this.stages = []
           this.stage = null
           for (const stage of resp.data) {
-            this.stages.push(new ContestStage({ attributes: stage }))
+            this.stages.push(stage)
           }
           if (this.firstLoad && this.stages.length > 0) {
             this.getStage(this.stages[0].id)
@@ -338,7 +335,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_stages/${stageId}`)
         .then((resp) => {
-          this.stage = new ContestStage({ attributes: resp.data })
+          this.stage = resp.data
         })
         .finally(() => {
           this.loadingStage = false
@@ -359,7 +356,7 @@ export default {
         .then((resp) => {
           this.categories = []
           for (const category of resp.data) {
-            this.categories.push(new ContestCategory({ attributes: category }))
+            this.categories.push(category)
           }
         })
         .finally(() => {
@@ -374,7 +371,7 @@ export default {
         .then((resp) => {
           this.waves = []
           for (const category of resp.data) {
-            this.waves.push(new ContestWave({ attributes: category }))
+            this.waves.push(category)
           }
         })
         .finally(() => {

@@ -14,7 +14,7 @@
           class="col-sm-12 col-md-6"
         >
           <user-accept-subscribes-card
-            :user="recordObject(waitingFollower)"
+            :user="waitingFollower"
             :callback="waitingCallback"
           />
         </v-col>
@@ -32,7 +32,7 @@
         >
           <user-small-card
             :small="true"
-            :user="recordObject(follower)"
+            :user="follower"
           />
         </v-col>
       </v-row>
@@ -56,7 +56,6 @@
 
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import User from '~/models/User'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
@@ -156,10 +155,6 @@ export default {
         this.resetLoadMorePageNumber()
         this.getSubscribes()
       }
-    },
-
-    recordObject (data) {
-      return new User({ attributes: data })
     }
   }
 }

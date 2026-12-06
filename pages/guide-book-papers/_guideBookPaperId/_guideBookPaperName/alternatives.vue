@@ -26,7 +26,7 @@
       :key="`alternative-crag-${cragIndex}`"
     >
       <crag-small-card
-        :crag="cragObject(alternative.crag)"
+        :crag="alternative.crag"
         small
       />
       <div class="row mt-1 mb-10">
@@ -44,7 +44,7 @@
           class="col-12 col-md-4 col-lg-2"
         >
           <guide-book-paper-cover-card
-            :guide-book-paper="guideBookPaperObject(guide)"
+            :guide-book-paper="guide"
             cover-height="100px"
           />
         </div>
@@ -57,8 +57,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSmallCard from '~/components/crags/CragSmallCard'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
-import GuideBookPaper from '~/models/GuideBookPaper'
-import Crag from '~/models/Crag'
 
 export default {
   components: { GuideBookPaperCoverCard, CragSmallCard },
@@ -121,24 +119,14 @@ export default {
         {
           hid: 'og:url',
           property: 'og:url',
-          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.path}/alternatives`
+          content: `${process.env.VUE_APP_OBLYK_APP_URL}${this.guideBookPaper.app_path}/alternatives`
         }
       ]
     }
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.guideBookPaper.path, page: this.$route.path })
-  },
-
-  methods: {
-    guideBookPaperObject (object) {
-      return new GuideBookPaper({ attributes: object })
-    },
-
-    cragObject (object) {
-      return new Crag({ attributes: object })
-    }
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.guideBookPaper.app_path, page: this.$route.path })
   }
 }
 </script>

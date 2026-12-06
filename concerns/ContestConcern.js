@@ -1,4 +1,4 @@
-import Contest from '~/models/Contest'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const ContestConcern = {
@@ -33,7 +33,7 @@ export const ContestConcern = {
       }
     },
     contestMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.contest?.app_path}`
     }
   },
 
@@ -67,12 +67,8 @@ export const ContestConcern = {
   },
 
   async fetch () {
-    this.contest = await new Contest({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId,
-      this.$route.params.contestId
-    )
+    this.contest = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}`)
+      .then((resp) => { return resp.data })
   }
 }

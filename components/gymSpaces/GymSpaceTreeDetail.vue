@@ -20,9 +20,9 @@
       >
         <v-avatar tile>
           <v-img
-            v-if="gymSpace.pictureAttachment"
+            v-if="gymSpace.attachments.picture.attached"
             contain
-            :src="imageVariant(gymSpace.pictureAttachment, { fit: 'scale-down', height: 100, width: 100 })"
+            :src="imageVariant(gymSpace.attachments.picture, { fit: 'scale-down', height: 100, width: 100 })"
           />
         </v-avatar>
       </v-list-item-avatar>
@@ -61,7 +61,7 @@
           <v-list>
             <!-- Edit article -->
             <v-list-item
-              :to="`${gymSpace.path}/edit?redirect_to=${$route.fullPath}`"
+              :to="`${gymSpace.app_path}/edit?redirect_to=${$route.fullPath}`"
             >
               <v-list-item-icon>
                 <v-icon>{{ mdiPencil }}</v-icon>

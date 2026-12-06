@@ -20,8 +20,6 @@ import { mdiTerrain, mdiOfficeBuildingMarker } from '@mdi/js'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
-import Crag from '~/models/Crag'
 import PageHeader from '~/components/layouts/PageHeader'
 
 export default {
@@ -85,7 +83,7 @@ export default {
         })
         .then((resp) => {
           for (const gym of resp.data) {
-            this.gyms = new Gym({ attributes: gym })
+            this.gyms = gym
           }
         })
         .catch((err) => {
@@ -104,7 +102,7 @@ export default {
         })
         .then((resp) => {
           for (const crag of resp.data) {
-            this.crags = new Crag({ attributes: crag })
+            this.crags = crag
           }
         })
         .catch((err) => {

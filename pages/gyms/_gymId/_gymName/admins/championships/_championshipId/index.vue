@@ -57,7 +57,7 @@
         <championship-add-contest-form
           ref="championshipAddContestFrom"
           :championship="championship"
-          :gym="championship.Gym"
+          :gym="championship.gym"
           :get-contests="getContests"
         />
       </v-card>
@@ -173,9 +173,7 @@ import { mdiTrashCan, mdiPlus, mdiLinkPlus, mdiPencil } from '@mdi/js'
 import ChampionshipAddContestForm from '~/components/championships/forms/ChampionshipAddContestForm.vue'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import ChampionshipCategoryForm from '~/components/championships/forms/ChampionshipCategoryForm.vue'
-import ChampionshipCategory from '~/models/ChampionshipCategory'
 
 export default {
   components: {
@@ -235,7 +233,7 @@ export default {
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
-            this.contests.push(new Contest({ attributes: contest }))
+            this.contests.push(contest)
           }
           this.getChampionshipCategories()
         })
@@ -252,7 +250,7 @@ export default {
         .then((resp) => {
           this.championshipCategories = []
           for (const category of resp.data) {
-            this.championshipCategories.push(new ChampionshipCategory({ attributes: category }))
+            this.championshipCategories.push(category)
           }
         })
         .finally(() => {

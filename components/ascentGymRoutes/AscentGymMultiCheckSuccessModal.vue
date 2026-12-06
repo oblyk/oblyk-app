@@ -32,7 +32,7 @@
         </v-col>
         <v-col v-if="gym.display_ranking">
           <v-card
-            :to="`${gym.path}/ranking?back_to=${$route.fullPath}`"
+            :to="`${gym.app_path}/ranking?back_to=${$route.fullPath}`"
             class="back-app-color py-2 text-center"
           >
             <v-icon large>

@@ -115,7 +115,7 @@
           <v-btn
             elevation="0"
             color="primary"
-            :to="`${gym.adminPath}/label-templates`"
+            :to="`${gym.app_paths.admin}/label-templates`"
           >
             Créer une étiquette
           </v-btn>
@@ -169,7 +169,6 @@
 
 <script>
 import { mdiPrinter, mdiClose, mdiFlask, mdiDotsCircle, mdiDownload } from '@mdi/js'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -216,12 +215,7 @@ export default {
 
   computed: {
     gymLabelTemplates () {
-      const labels = []
-      for (const label of this.gym.gym_label_templates) {
-        label.gym = this.gym
-        labels.push(new GymLabelTemplate({ attributes: label }))
-      }
-      return labels
+      return this.gym.gym_label_templates
     }
   },
 
@@ -254,7 +248,7 @@ export default {
         this.reference = labelOptions.reference
       }
       if (this.fastPrinting && this.gym.gym_label_templates.length === 1) {
-        this.print(new GymLabelTemplate({ attributes: this.gym.gym_label_templates[0] }))
+        this.print(this.gym.gym_label_templates[0])
       } else {
         this.dialog = true
       }
@@ -273,7 +267,7 @@ export default {
       localStorage.setItem('printGymLabelRoutesByPage', this.routesByPage)
       localStorage.setItem('printGymLabelSortBy', this.sortBy)
 
-      const route = this.$router.resolve({ path: `${label.path}/print`, query })
+      const route = this.$router.resolve({ path: `${this.gym.app_paths.admin}/label-templates/${label.id}/print`, query })
       window.open(route.href, '_blank')
       this.dialog = false
     },

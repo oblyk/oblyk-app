@@ -60,7 +60,6 @@
 <script>
 import { mdiFilter } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CragRoute from '~/models/CragRoute'
 
 export default {
   name: 'CragRouteFigures',
@@ -151,7 +150,7 @@ export default {
         .then((resp) => {
           const cragRoutes = []
           for (const route of resp.data) {
-            cragRoutes.push(new CragRoute({ attributes: route }))
+            cragRoutes.push(route)
           }
           this.$root.$emit(this.eventTrigger, cragRoutes)
         })

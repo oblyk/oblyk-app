@@ -171,7 +171,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.cragRoute.path)
+            this.$router.push(this.cragRoute.app_path)
           }
         })
         .catch((err) => {

@@ -32,44 +32,44 @@ export default {
     headerLinks () {
       return [
         {
-          to: this.guideBookPaper.path,
+          to: this.guideBookPaper.app_path,
           title: null,
           icon: mdiInformation
         },
         {
-          to: `${this.guideBookPaper.path}/publications`,
+          to: `${this.guideBookPaper.app_path}/publications`,
           title: null,
           badge: this.unreadPublicationCount,
           icon: oblykOutdoorPanel
         },
         {
-          to: `${this.guideBookPaper.path}/points-of-sale`,
+          to: `${this.guideBookPaper.app_path}/points-of-sale`,
           title: this.$t('components.guideBookPaper.tabs.pointsOfSale'),
           badge: this.guideBookPaper.place_of_sales_count > 0 ? this.guideBookPaper.place_of_sales_count : null
         },
         {
-          to: `${this.guideBookPaper.path}/photos`,
+          to: `${this.guideBookPaper.app_path}/photos`,
           title: this.$t('components.guideBookPaper.tabs.photos'),
           badge: this.guideBookPaper.photos_count > 0 ? this.guideBookPaper.photos_count : null
         },
         {
-          to: `${this.guideBookPaper.path}/links`,
+          to: `${this.guideBookPaper.app_path}/links`,
           title: this.$t('components.guideBookPaper.tabs.links'),
           badge: this.guideBookPaper.links_count > 0 ? this.guideBookPaper.links_count : null
         },
         {
-          to: `${this.guideBookPaper.path}/map`,
+          to: `${this.guideBookPaper.app_path}/map`,
           title: this.$t('components.guideBookPaper.tabs.map')
         },
         {
-          to: `${this.guideBookPaper.path}/alternatives`,
+          to: `${this.guideBookPaper.app_path}/alternatives`,
           title: this.$t('components.guideBookPaper.tabs.alternatives')
         }
       ]
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.guideBookPaper.path)
+      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.guideBookPaper.app_path)
     }
   },
 

@@ -142,7 +142,7 @@ export default {
 
       promise
         .then(() => {
-          this.$router.push(`${this.gym.adminPath}/administrators`)
+          this.$router.push(`${this.gym.app_paths.admin}/administrators`)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymAdministrator')

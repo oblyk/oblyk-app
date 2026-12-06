@@ -29,7 +29,6 @@
 <script>
 import { mdiBookCheck } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import AscentGymRoute from '@/models/AscentGymRoute'
 import AscentGymRouteSmallCard from '@/components/ascentGymRoutes/AscentGymRouteSmallCard'
 
 export default {
@@ -83,7 +82,7 @@ export default {
         .then((resp) => {
           this.ascents = []
           for (const ascent of resp.data) {
-            this.ascents.push(new AscentGymRoute({ attributes: ascent }))
+            this.ascents.push(ascent)
           }
         })
         .catch((err) => {

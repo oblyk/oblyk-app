@@ -6,12 +6,12 @@
           <v-alert
             text
             :icon="fundingIcon()"
-            :color="guideBookPaper.fundingAttributes.color"
+            :color="fundingAttributes.color"
           >
-            {{ $t(guideBookPaper.fundingAttributes.labelKey) }}
-            <div v-if="guideBookPaper.proposeAlternatives">
+            {{ $t(fundingAttributes.labelKey) }}
+            <div v-if="guideBookPaper.funding_status === 'not_contributes_to_financing'">
               {{ $t('components.guideBookPaper.showAlternativeListe') }}
-              <nuxt-link :to="`${guideBookPaper.path}/alternatives`">
+              <nuxt-link :to="`${guideBookPaper.app_path}/alternatives`">
                 {{ $t('components.guideBookPaper.alternativeGuides') }}
               </nuxt-link>
             </div>
@@ -86,7 +86,7 @@
             <v-col cols="6">
               <share-btn
                 :title="guideBookPaper.name"
-                :url="guideBookPaper.path"
+                :url="guideBookPaper.app_path"
                 :icon="false"
               />
             </v-col>
@@ -123,7 +123,7 @@
                 small
                 outlined
                 color="primary"
-                :to="`${guideBookPaper.path}/edit`"
+                :to="`${guideBookPaper.app_path}/edit`"
               >
                 <v-icon
                   small
@@ -134,7 +134,7 @@
                 {{ $t('actions.edit') }}
               </v-btn>
               <v-btn
-                :to="`${guideBookPaper.path}/cover`"
+                :to="`${guideBookPaper.app_path}/cover`"
                 text
                 outlined
                 small
@@ -199,6 +199,19 @@ export default {
       mdiHandCoin,
       mdiHelpCircleOutline,
       mdiImageAlbum
+    }
+  },
+
+  computed: {
+    fundingAttributes () {
+      const colors = { contributes_to_financing: 'green', not_contributes_to_financing: 'red' }
+      const status = this.guideBookPaper.funding_status
+      const known = colors[status] !== undefined
+      return {
+        displayed: known,
+        color: known ? colors[status] : 'gray',
+        labelKey: `components.guideBookPaper.fundingStatusExplain.${known ? status : 'undefined'}`
+      }
     }
   },
 

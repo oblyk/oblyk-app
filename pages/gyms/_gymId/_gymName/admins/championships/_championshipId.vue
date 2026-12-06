@@ -64,7 +64,7 @@
               <v-btn
                 outlined
                 text
-                :to="championship.path"
+                :to="championship.app_path"
               >
                 <v-icon left>
                   {{ mdiEarth }}
@@ -261,7 +261,7 @@
       >
         <v-tab
           exact-path
-          :to="championship.adminPath"
+          :to="championship.app_admin_path"
         >
           <v-icon left>
             {{ mdiDatabase }}
@@ -270,7 +270,7 @@
         </v-tab>
         <v-tab
           exact-path
-          :to="`${championship.adminPath}/results`"
+          :to="`${championship.app_admin_path}/results`"
         >
           <v-icon left>
             {{ mdiPodium }}
@@ -345,17 +345,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.championship?.Gym?.adminPath}`,
+          to: `${this.championship?.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.championships'),
-          to: `${this.championship?.Gym?.adminPath}/championships`,
+          to: `${this.championship?.gym?.app_paths?.admin}/championships`,
           exact: true
         },
         {
           text: this.championship?.name,
-          to: this.championship?.adminPath,
+          to: this.championship?.app_admin_path,
           exact: true
         }
       ]
@@ -378,7 +378,7 @@ export default {
           .put(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}/${archived ? 'archived' : 'unarchived'}`)
           .then(() => {
             if (archived) {
-              this.$router.push(`${this.championship.Gym.adminPath}/championships`)
+              this.$router.push(`${this.championship.gym.app_paths.admin}/championships`)
             } else {
               window.location.reload()
             }
@@ -399,7 +399,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .delete(`/gyms/${this.championship.gym_id}/championships/${this.championship.id}`)
         .then(() => {
-          this.$router.push(`${this.championship.Gym.adminPath}/championships`)
+          this.$router.push(`${this.championship.gym.app_paths.admin}/championships`)
         })
         .catch(() => {
           this.loadingAction = false

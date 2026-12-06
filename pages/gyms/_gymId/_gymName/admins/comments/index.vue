@@ -87,7 +87,6 @@ import { mdiCommentMultipleOutline } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import GymRoute from '~/models/GymRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import CommentCard from '~/components/comments/CommentCard'
@@ -155,12 +154,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.comments'),
-          to: `${this.gym?.adminPath}/comments`,
+          to: `${this.gym?.app_paths?.admin}/comments`,
           exact: true
         }
       ]
@@ -208,7 +207,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
-          this.gymRoute = new GymRoute({ attributes: resp.data })
+          this.gymRoute = resp.data
           this.$refs.RouteDialog?.signal()
         })
         .finally(() => {

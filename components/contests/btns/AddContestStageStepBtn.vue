@@ -27,7 +27,7 @@
           <contest-stage-step-form
             :contest="contest"
             :contest-stage="contestStage"
-            :gym="contest.Gym"
+            :gym="contest.gym"
             submit-methode="post"
             :callback="addCallback"
           />

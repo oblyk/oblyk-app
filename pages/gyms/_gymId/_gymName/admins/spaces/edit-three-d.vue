@@ -31,7 +31,7 @@
           <v-btn
             large
             icon
-            :to="`${gym.path}/spaces`"
+            :to="`${gym.app_path}/spaces`"
           >
             <v-icon>
               {{ mdiArrowLeft }}
@@ -89,7 +89,7 @@
                         small
                         color="amber darken-2"
                         outlined
-                        :to="`${space.path}/upload-3d?redirect_to=${$route.fullPath}`"
+                        :to="`${space.app_path}/upload-3d?redirect_to=${$route.fullPath}`"
                       >
                         <v-icon left x-small>
                           {{ mdiCubeOutline }}
@@ -101,7 +101,7 @@
                         small
                         color="amber darken-2"
                         outlined
-                        :to="`${gym.adminPath}/spaces/${space.id}/take-three-d-picture`"
+                        :to="`${gym.app_paths.admin}/spaces/${space.id}/take-three-d-picture`"
                       >
                         <v-icon left x-small>
                           {{ mdiCamera }}
@@ -114,7 +114,7 @@
                         color="amber darken-2"
                         outlined
                         title="Ce secteur est représenté en 2D sur les pages dédiées aux grimpeurs et grimpeuses"
-                        :to="`${space.path}/edit?redirect_to=${$route.fullPath}`"
+                        :to="`${space.app_path}/edit?redirect_to=${$route.fullPath}`"
                       >
                         2D
                       </v-chip>
@@ -147,7 +147,7 @@
                         </v-list-item>
                         <v-list-item
                           v-if="space.have_three_d"
-                          :to="`${gym.adminPath}/spaces/${space.id}/take-three-d-picture`"
+                          :to="`${gym.app_paths.admin}/spaces/${space.id}/take-three-d-picture`"
                         >
                           <v-list-item-icon>
                             <v-icon>{{ mdiCamera }}</v-icon>
@@ -158,7 +158,7 @@
                         </v-list-item>
                         <v-list-item
                           v-if="space.have_three_d"
-                          :to="`${gym.adminPath}/spaces/${space.id}/edit-three-d?redirect_to=${$route.fullPath}`"
+                          :to="`${gym.app_paths.admin}/spaces/${space.id}/edit-three-d?redirect_to=${$route.fullPath}`"
                         >
                           <v-list-item-icon>
                             <v-icon>{{ mdiVectorDifferenceAb }}</v-icon>
@@ -168,7 +168,7 @@
                           </v-list-item-title>
                         </v-list-item>
                         <v-list-item
-                          :to="`${space.path}/upload-3d?redirect_to=${$route.fullPath}`"
+                          :to="`${space.app_path}/upload-3d?redirect_to=${$route.fullPath}`"
                         >
                           <v-list-item-icon>
                             <v-icon>
@@ -180,7 +180,7 @@
                           </v-list-item-title>
                         </v-list-item>
                         <v-list-item
-                          :to="`${space.path}/edit?redirect_to=${$route.fullPath}`"
+                          :to="`${space.app_path}/edit?redirect_to=${$route.fullPath}`"
                         >
                           <v-list-item-icon>
                             <v-icon>
@@ -210,7 +210,7 @@
               <div class="text-center mt-4">
                 <v-btn
                   text
-                  :to="`${gym.path}/spaces/new?redirect_to=${$route.fullPath}`"
+                  :to="`${gym.app_path}/spaces/new?redirect_to=${$route.fullPath}`"
                 >
                   <v-icon left>
                     {{ mdiShapeSquarePlus }}
@@ -419,7 +419,7 @@
                                 </template>
                                 <v-list>
                                   <v-list-item
-                                    :to="`${gym.adminPath}/three-d-assets/${asset.id}/edit`"
+                                    :to="`${gym.app_paths.admin}/three-d-assets/${asset.id}/edit`"
                                   >
                                     <v-list-item-icon>
                                       <v-icon>{{ mdiPencil }}</v-icon>
@@ -436,7 +436,7 @@
                         <div class="text-center mt-4">
                           <v-btn
                             text
-                            :to="`${gym.adminPath}/three-d-assets/new`"
+                            :to="`${gym.app_paths.admin}/three-d-assets/new`"
                           >
                             <v-icon left>
                               {{ mdiImport }}
@@ -662,9 +662,6 @@ import {
 } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '~/models/GymSpace'
-import GymThreeDElement from '~/models/GymThreeDElement'
-import GymThreeDAsset from '~/models/GymThreeDAsset'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 const GymThreeDEditor = () => import('~/components/gyms/GymThreeDEditor')
 
@@ -761,7 +758,7 @@ export default {
         .then((resp) => {
           this.gymSpaces = []
           for (const space of resp.data) {
-            this.gymSpaces.push(new GymSpace({ attributes: space }))
+            this.gymSpaces.push(space)
           }
         })
         .finally(() => {
@@ -776,7 +773,7 @@ export default {
         .then((resp) => {
           this.threeDElements = []
           for (const space of resp.data) {
-            this.threeDElements.push(new GymThreeDElement({ attributes: space }))
+            this.threeDElements.push(space)
           }
         })
         .finally(() => {
@@ -891,7 +888,7 @@ export default {
         .then((resp) => {
           this.threeDAssets = []
           for (const space of resp.data) {
-            this.threeDAssets.push(new GymThreeDAsset({ attributes: space }))
+            this.threeDAssets.push(space)
           }
         })
         .finally(() => {

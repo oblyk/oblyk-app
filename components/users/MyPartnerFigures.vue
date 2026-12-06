@@ -65,7 +65,7 @@
               :key="`around-climber-${index}`"
               class="d-inline-block text-center mb-2 pa-1 pt-2 text-center light-primary-hoverable"
               style="width: 100px"
-              :to="climber.path"
+              :to="climber.app_path"
               elevation="0"
             >
               <v-avatar size="60">
@@ -146,7 +146,6 @@
 <script>
 import { mdiAccountMultipleCheckOutline, mdiArrowRight, mdiMap, mdiCogOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '~/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -182,7 +181,7 @@ export default {
           const figures = resp.data
           const climbers = []
           for (const climber of figures.last_partners) {
-            climbers.push(new User({ attributes: climber }))
+            climbers.push(climber)
           }
           this.figures = {
             count: figures.count,

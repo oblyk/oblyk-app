@@ -3,7 +3,7 @@
     class="rounded"
     height="100%"
     width="100%"
-    :src="imageVariant(cragSector.Crag.attachments.static_map, { fit: 'scale-down', height: 1920, width: 1920 })"
+    :src="imageVariant(cragSector.crag.attachments.static_map, { fit: 'scale-down', height: 1920, width: 1920 })"
   >
     <v-row
       class="fill-height ma-0"
@@ -102,7 +102,7 @@ export default {
       if (this.cragSector) {
         return this.$t('metaTitle', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name
+          crag: this.cragSector.crag.name
         })
       }
       return ''
@@ -111,16 +111,16 @@ export default {
       if (this.cragSector) {
         return this.$t('metaDescription', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name,
-          region: this.cragSector.Crag.region,
-          city: this.cragSector.Crag.city
+          crag: this.cragSector.crag.name,
+          region: this.cragSector.crag.region,
+          city: this.cragSector.crag.city
         })
       }
       return ''
     },
     cragSectorMetaUrl () {
       if (this.cragSector) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.path}/maps`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.app_path}/maps`
       }
       return ''
     }

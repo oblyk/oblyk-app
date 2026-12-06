@@ -9,7 +9,7 @@
     <v-card-text class="text-center pt-5 pb-7">
       <v-chip
         outlined
-        :to="`${gym.adminPath}/indoor-subscriptions`"
+        :to="`${gym.app_paths.admin}/indoor-subscriptions`"
       >
         <v-icon
           left
@@ -27,7 +27,7 @@
       <v-btn
         text
         outlined
-        :to="`${gym.adminPath}/indoor-subscriptions`"
+        :to="`${gym.app_paths.admin}/indoor-subscriptions`"
       >
         {{ $t('components.gymAdmin.subscriptions') }}
       </v-btn>

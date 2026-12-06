@@ -49,7 +49,6 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
-import CragSector from '@/models/CragSector'
 import RainInput from '@/components/forms/RainInput'
 import SunInput from '@/components/forms/SunInput'
 import OrientationInput from '@/components/forms/OrientationInput'
@@ -88,7 +87,7 @@ export default {
         latitude: (this.cragSector || {}).latitude,
         longitude: (this.cragSector || {}).longitude
       },
-      orientations: this.cragSector ? this.cragSector.orientations : [],
+      orientations: this.cragSector ? [...this.cragSector.orientations] : [],
       data: {
         id: (this.cragSector || {}).id,
         name: (this.cragSector || {}).name,
@@ -150,8 +149,7 @@ export default {
 
       promise
         .then((resp) => {
-          const cragSector = new CragSector({ attributes: resp.data })
-          this.$router.push(cragSector.path)
+          this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'cragSector')

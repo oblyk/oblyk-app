@@ -45,8 +45,6 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
-import Crag from '~/models/Crag'
-import Park from '~/models/Park'
 const MapInput = () => import('@/components/forms/MapInput')
 
 export default {
@@ -126,11 +124,9 @@ export default {
       promise
         .then((resp) => {
           if (this.callback) {
-            const park = new Park({ attributes: resp.data })
-            this.callback(park)
+            this.callback(resp.data)
           } else {
-            const crag = new Crag({ attributes: this.crag })
-            this.$router.push(`${crag.path}/maps`)
+            this.$router.push(`${this.crag.app_path}/maps`)
           }
         })
         .catch((err) => {

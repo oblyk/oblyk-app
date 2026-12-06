@@ -50,7 +50,7 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: this.gym?.adminPath,
+          to: this.gym?.app_paths?.admin,
           exact: true
         },
         {
@@ -59,7 +59,7 @@ export default {
         },
         {
           text: this.$t('components.gym.tabs.tables'),
-          to: `${this.gym?.adminPath}/routes/tables`,
+          to: `${this.gym?.app_paths?.admin}/routes/tables`,
           exact: true
         }
       ]

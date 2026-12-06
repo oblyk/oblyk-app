@@ -53,7 +53,7 @@
             />
             <share-btn
               :title="gym.name"
-              :url="gym.path"
+              :url="gym.app_path"
               :icon="false"
             />
           </client-only>

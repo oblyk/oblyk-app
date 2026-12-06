@@ -192,7 +192,7 @@
               <v-list>
                 <!-- Edit article -->
                 <v-list-item
-                  :to="`${sector.path}/edit?redirect_to=${$route.fullPath}`"
+                  :to="`${sector.sector_app_path}/edit?redirect_to=${$route.fullPath}`"
                 >
                   <v-list-item-icon>
                     <v-icon>{{ mdiPencil }}</v-icon>

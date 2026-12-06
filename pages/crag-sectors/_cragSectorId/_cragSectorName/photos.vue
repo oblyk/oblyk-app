@@ -119,7 +119,7 @@ export default {
       if (this.cragSector) {
         return this.$t('metaTitle', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name
+          crag: this.cragSector.crag.name
         })
       }
       return ''
@@ -128,16 +128,16 @@ export default {
       if (this.cragSector) {
         return this.$t('metaDescription', {
           name: this.cragSector.name,
-          crag: this.cragSector.Crag.name,
-          region: this.cragSector.Crag.region,
-          city: this.cragSector.Crag.city
+          crag: this.cragSector.crag.name,
+          region: this.cragSector.crag.region,
+          city: this.cragSector.crag.city
         })
       }
       return ''
     },
     cragSectorMetaUrl () {
       if (this.cragSector) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.path}/photos`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragSector.app_path}/photos`
       }
       return ''
     }

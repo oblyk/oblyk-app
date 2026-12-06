@@ -4,7 +4,7 @@
     <div v-else>
       <page-header
         :title="$t('components.gymRoute.addNew')"
-        :back-to="gymSector.spacePath"
+        :back-to="gymSector.gym_space.app_path"
       />
       <v-container>
         <gym-route-form

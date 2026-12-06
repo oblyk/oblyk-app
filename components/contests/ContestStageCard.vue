@@ -95,7 +95,7 @@
         <div class="pa-4">
           <contest-stage-form
             :key="`contest-stage-id-${contestStage.id}`"
-            :gym="contest.Gym"
+            :gym="contest.gym"
             :contest="contest"
             :contest-stage="contestStage"
             submit-methode="put"
@@ -111,7 +111,6 @@
 import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestStageForm from '~/components/contests/forms/ContestStageForm'
-import ContestStageStep from '~/models/ContestStageStep'
 import AddContestStageStepBtn from '~/components/contests/btns/AddContestStageStepBtn'
 import ContestStageStepCard from '~/components/contests/ContestStageStepCard'
 
@@ -177,7 +176,7 @@ export default {
         .then((resp) => {
           this.steps = []
           for (const step of resp.data) {
-            this.steps.push(new ContestStageStep({ attributes: step }))
+            this.steps.push(step)
           }
         })
         .finally(() => {

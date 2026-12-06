@@ -13,7 +13,7 @@
         />
         <p class="text-center">
           <v-btn
-            :to="`${gymSpace.path}/upload-plan`"
+            :to="`${gymSpace.app_path}/upload-plan`"
             outlined
           >
             {{ $t('actions.uploadMap') }}

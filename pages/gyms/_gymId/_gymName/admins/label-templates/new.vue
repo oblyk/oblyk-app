@@ -27,7 +27,6 @@
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymLabelTemplateForm from '~/components/gymLabelTemplates/forms/GymLabelTemplateForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
 export default {
@@ -58,17 +57,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.labelTemplate'),
-          to: `${this.gym?.adminPath}/label-templates`,
+          to: `${this.gym?.app_paths?.admin}/label-templates`,
           exact: true
         },
         {
           text: this.$t('actions.new'),
-          to: `${this.gym?.adminPath}/label-templates/new`,
+          to: `${this.gym?.app_paths?.admin}/label-templates/new`,
           exact: true
         }
       ]
@@ -96,7 +95,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_label_templates/model`)
         .then((resp) => {
-          this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
+          this.gymLabelTemplate = resp.data
         })
         .finally(() => {
           this.loadingModel = false

@@ -62,7 +62,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.userPath, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.app_path, page: this.$route.path })
   },
 
   mounted () {

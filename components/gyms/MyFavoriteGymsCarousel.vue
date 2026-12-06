@@ -34,7 +34,6 @@
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 import GymCarousel from '~/components/gyms/GymCarousel.vue'
 
 export default {
@@ -63,7 +62,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.favoriteGyms.push(new Gym({ attributes: follow.followable_object }))
+            this.favoriteGyms.push(follow.followable_object)
           }
           this.successLoadingMore(resp, 5)
         })

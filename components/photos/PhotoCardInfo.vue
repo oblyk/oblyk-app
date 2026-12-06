@@ -32,7 +32,7 @@
         <v-tab-item>
           <photo-description
             :photo="photo"
-            :illustrable-object="illustrableObject()"
+            :illustrable-object="photo.illustrable"
           />
         </v-tab-item>
         <v-tab-item>
@@ -48,9 +48,6 @@
 <script>
 import { mdiInformation, mdiMap } from '@mdi/js'
 import PhotoDescription from '@/components/photos/PhotoDescription'
-import Crag from '@/models/Crag'
-import CragSector from '@/models/CragSector'
-import CragRoute from '@/models/CragRoute'
 const PhotoMap = () => import('@/components/photos/PhotoMap')
 
 export default {
@@ -76,17 +73,6 @@ export default {
   methods: {
     closeInfo () {
       this.info = false
-    },
-
-    illustrableObject () {
-      const object = this.photo.illustrable
-      if (object.type === 'Crag') {
-        return new Crag({ attributes: object })
-      } else if (object.type === 'CragSector') {
-        return new CragSector({ attributes: object })
-      } else if (object.type === 'CragRoute') {
-        return new CragRoute({ attributes: object })
-      }
     }
   }
 }

@@ -90,7 +90,6 @@ import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import ContestRankingInput from '~/components/forms/ContestRankingInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestStageStep from '~/models/ContestStageStep'
 import { DateHelpers } from '~/mixins/DateHelpers'
 
 export default {
@@ -157,11 +156,9 @@ export default {
         })
       promise
         .then((resp) => {
-          const contestStageStep = new ContestStageStep({ attributes: resp.data })
+          const contestStageStep = resp.data
           if (this.callback) {
             this.callback(contestStageStep)
-          } else {
-            this.$router.push(contestStageStep.adminPath)
           }
         })
         .catch((err) => {

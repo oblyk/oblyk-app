@@ -3,7 +3,7 @@
     <div class="flex-shrink-0">
       <page-header
         :title="crag ? crag.name : $t('components.layout.appDrawer.mapCrags')"
-        :back-to="crag ? crag.path : '/outdoor'"
+        :back-to="crag ? crag.app_path : '/outdoor'"
         fluid-container
       />
     </div>
@@ -29,7 +29,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 import PageHeader from '~/components/layouts/PageHeader'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
@@ -109,7 +108,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.cragId}`)
         .then((resp) => {
-          this.crag = new Crag({ attributes: resp.data })
+          this.crag = resp.data
         })
         .finally(() => {
           this.loadingCrag = false

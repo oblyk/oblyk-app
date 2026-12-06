@@ -5,12 +5,12 @@
       class="transparent-tabs"
     >
       <v-tab
-        :to="`${user.userPath}/ascents/outdoor`"
+        :to="`${user.app_path}/ascents/outdoor`"
       >
         Outdoor
       </v-tab>
       <v-tab
-        :to="`${user.userPath}/ascents/indoor`"
+        :to="`${user.app_path}/ascents/indoor`"
       >
         Indoor
       </v-tab>

@@ -300,14 +300,14 @@ export default {
     },
 
     goToSpace (space) {
-      this.$router.push(space.path)
+      this.$router.push(space.app_path)
     },
 
     onChange () {
       if (this.loadingGymSpaces) { return }
 
       if (this.selectedGymSpaceId === 0) {
-        this.$router.push(`${this.gymSpace.gymPath}/spaces/new`)
+        this.$router.push(`${this.gymSpace.gym.app_path}/spaces/new`)
       } else {
         let selectedGymSpace = null
 

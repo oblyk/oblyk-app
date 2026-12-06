@@ -11,7 +11,7 @@
         >
           <user-small-card
             class="mb-2"
-            :user="userToObject(follower)"
+            :user="follower"
             small
           />
         </v-col>
@@ -39,7 +39,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import Spinner from '~/components/layouts/Spiner'
 import LoadingMore from '~/components/layouts/LoadingMore'
-import User from '~/models/User'
 
 export default {
   components: { LoadingMore, Spinner, UserSmallCard },
@@ -93,14 +92,14 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}/followers`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/followers`
       }
       return ''
     }
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.userPath, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -128,10 +127,6 @@ export default {
           this.loadingFollowers = false
           this.finallyMoreIsLoaded()
         })
-    },
-
-    userToObject (user) {
-      return new User({ attributes: user })
     }
   }
 }

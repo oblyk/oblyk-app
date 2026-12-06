@@ -23,7 +23,7 @@
       <v-btn
         elevation="0"
         color="primary"
-        :to="`${gym.adminPath}/spray-walls`"
+        :to="`${gym.app_paths.admin}/spray-walls`"
       >
         {{ $t('components.gymAdmin.sprayWalls') }}
       </v-btn>

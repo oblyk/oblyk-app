@@ -49,7 +49,7 @@
         </v-card-text>
         <v-card-actions>
           <v-btn
-            :to="gym.path"
+            :to="gym.app_path"
             text
             outlined
             exact-path
@@ -86,7 +86,7 @@
               </v-btn>
             </template>
             <v-list>
-              <v-list-item :to="`${gym.path}/edit`">
+              <v-list-item :to="`${gym.app_path}/edit`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiPencil }}
@@ -109,7 +109,7 @@
                   </v-icon>
                 </v-list-item-action>
               </v-list-item>
-              <v-list-item :to="`${gym.path}/logo`">
+              <v-list-item :to="`${gym.app_path}/logo`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiAlphaLCircleOutline }}
@@ -130,7 +130,7 @@
                   </v-icon>
                 </v-list-item-action>
               </v-list-item>
-              <v-list-item :to="`${gym.path}/banner`">
+              <v-list-item :to="`${gym.app_path}/banner`">
                 <v-list-item-icon>
                   <v-icon>
                     {{ mdiImageArea }}

@@ -11,16 +11,16 @@
         >
           <template #content>
             <v-btn
-              :to="cragSector.Crag.path"
+              :to="cragSector.crag.app_path"
               elevation="0"
               text
               outlined
               class="pl-1"
             >
               <v-avatar size="28" class="mr-2">
-                <v-img :src="imageVariant(cragSector.Crag.attachments.cover, { fit: 'scale-down', width: 100, height: 100 })" />
+                <v-img :src="imageVariant(cragSector.crag.attachments.cover, { fit: 'scale-down', width: 100, height: 100 })" />
               </v-avatar>
-              {{ cragSector.Crag.name }}
+              {{ cragSector.crag.name }}
             </v-btn>
           </template>
         </description-line>
@@ -90,7 +90,7 @@
           <client-only>
             <v-btn
               v-if="$auth.loggedIn"
-              :to="`${cragSector.aPath}/edit`"
+              :to="`${cragSector.crag.app_path}/sectors/${cragSector.id}/${cragSector.slug_name}/edit`"
               text
               outlined
               class="ml-4"

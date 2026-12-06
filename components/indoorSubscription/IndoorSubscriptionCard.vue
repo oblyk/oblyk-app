@@ -182,7 +182,6 @@ import {
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import IndoorSubscription from '~/models/IndoorSubscription'
 
 export default {
   name: 'IndoorSubscriptionCard',
@@ -227,7 +226,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/indoor_subscriptions/${this.indoorSubscription.id}`)
         .then((resp) => {
-          this.subscription = new IndoorSubscription({ attributes: resp.data })
+          this.subscription = resp.data
         })
         .finally(() => {
           this.loading = false

@@ -15,7 +15,7 @@
         <v-btn
           text
           color="deep-purple accent-4"
-          :to="`${gym.adminPath}/indoor-subscriptions`"
+          :to="`${gym.app_paths.admin}/indoor-subscriptions`"
         >
           {{ $t('actions.subscribeNow') }} !
         </v-btn>

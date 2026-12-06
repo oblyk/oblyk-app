@@ -11,25 +11,25 @@
         >
           <gym-small-card
             v-if="subscribe.followable_type === 'Gym'"
-            :gym="subscribeToObject('Gym', subscribe.followable_object)"
+            :gym="subscribe.followable_object"
             small
           />
 
           <crag-small-card
             v-if="subscribe.followable_type === 'Crag'"
-            :crag="subscribeToObject('Crag', subscribe.followable_object)"
+            :crag="subscribe.followable_object"
             small
           />
 
           <guide-book-paper-small-card
             v-if="subscribe.followable_type === 'GuideBookPaper'"
-            :guide-book-paper="subscribeToObject('GuideBookPaper', subscribe.followable_object)"
+            :guide-book-paper="subscribe.followable_object"
             small
           />
 
           <user-small-card
             v-if="subscribe.followable_type === 'User'"
-            :user="subscribeToObject('User', subscribe.followable_object)"
+            :user="subscribe.followable_object"
             small
           />
         </v-col>
@@ -53,10 +53,6 @@ import Spinner from '~/components/layouts/Spiner.vue'
 import GuideBookPaperSmallCard from '~/components/guideBookPapers/GuideBookPaperSmallCard.vue'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
-import Gym from '~/models/Gym'
-import Crag from '~/models/Crag'
-import GuideBookPaper from '~/models/GuideBookPaper'
-import User from '~/models/User'
 
 export default {
   components: {
@@ -117,14 +113,14 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user.path}/subscribes`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user.app_path}/subscribes`
       }
       return ''
     }
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.userPath, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.user.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -152,18 +148,6 @@ export default {
           this.loadingSubscribes = false
           this.finallyMoreIsLoaded()
         })
-    },
-
-    subscribeToObject (type, object) {
-      if (type === 'Gym') {
-        return new Gym({ attributes: object })
-      } else if (type === 'Crag') {
-        return new Crag({ attributes: object })
-      } else if (type === 'GuideBookPaper') {
-        return new GuideBookPaper({ attributes: object })
-      } else if (type === 'User') {
-        return new User({ attributes: object })
-      }
     }
   }
 }

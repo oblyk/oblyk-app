@@ -70,15 +70,15 @@
         >
           <nuxt-link
             class="discrete-link"
-            :to="similarRoute.path"
+            :to="similarRoute.app_path"
           >
             {{ similarRoute.grade_to_s }} -
             {{ similarRoute.name }}
             <cite
-              v-if="similarRoute.CragSector && similarRoute.CragSector.name"
+              v-if="similarRoute.crag_sector && similarRoute.crag_sector.name"
               class="text--disabled"
             >
-              ({{ $t('models.cragRoute.crag_sector') }} : {{ similarRoute.CragSector.name }})
+              ({{ $t('models.cragRoute.crag_sector') }} : {{ similarRoute.crag_sector.name }})
             </cite>
           </nuxt-link>
         </li>
@@ -333,7 +333,6 @@ import { CragRouteHelpers } from '~/mixins/CragRouteHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
-import CragRoute from '@/models/CragRoute'
 import AnchorInput from '@/components/forms/AnchorInput'
 import BoltInput from '@/components/forms/BoltInput'
 import ReceptionInput from '@/components/forms/ReceptionInput'
@@ -482,9 +481,9 @@ export default {
 
       promise
         .then((resp) => {
-          const route = new CragRoute({ attributes: resp.data })
+          const route = resp.data
           if (this.isEditingForm() || continueToCreate === false) {
-            this.$router.push(route.path)
+            this.$router.push(route.app_path)
           } else {
             this.data.name = null
             if (this.sectionnable()) {

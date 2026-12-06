@@ -26,7 +26,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import ContestItemList from '~/components/contests/ContestItemList'
 
 export default {
@@ -64,7 +63,7 @@ export default {
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
-            this.contests.push(new Contest({ attributes: contest }))
+            this.contests.push(contest)
           }
         })
         .finally(() => {

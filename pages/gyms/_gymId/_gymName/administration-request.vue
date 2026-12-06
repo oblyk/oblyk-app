@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('components.gym.IAmManager')"
-      :back-to="gym?.path || '/about/indoor'"
+      :back-to="gym?.app_path || '/about/indoor'"
     />
     <v-container
       v-if="gym"
@@ -113,7 +113,7 @@ export default {
     },
 
     adminRequestMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.path}/administration-request`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gym?.app_path}/administration-request`
     }
   }
 }

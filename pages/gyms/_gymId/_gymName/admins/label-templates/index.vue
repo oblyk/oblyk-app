@@ -19,7 +19,7 @@
         <v-list-item
           v-for="(labelTemplate, labelTemplateIndex) in labelTemplates"
           :key="`label-template-index-${labelTemplateIndex}`"
-          :to="labelTemplate.path"
+          :to="labelTemplate.app_admin_path"
           class="rounded border mb-2"
         >
           <v-list-item-icon>
@@ -52,7 +52,7 @@
             outlined
             text
             :disabled="gym.plan === 'free'"
-            :to="`${gym.adminPath}/label-templates/new`"
+            :to="`${gym.app_paths.admin}/label-templates/new`"
           >
             <v-icon left>
               {{ gym.plan === 'free' ? mdiLock : mdiPlus }}
@@ -78,7 +78,7 @@
         <div class="border-top mt-6 pt-4">
           <v-btn
             text
-            :to="`${gym.adminPath}/climbing-styles`"
+            :to="`${gym.app_paths.admin}/climbing-styles`"
           >
             <v-icon left>
               {{ mdiArrowLeft }}
@@ -95,7 +95,6 @@
 import { mdiPlus, mdiFileDocumentOutline, mdiArrowLeft, mdiLock, mdiArrowUpBoldHexagonOutline } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
 import Spinner from '~/components/layouts/Spiner.vue'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
 
@@ -144,12 +143,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.labelTemplate'),
-          to: `${this.gym?.adminPath}/label-templates`,
+          to: `${this.gym?.app_paths?.admin}/label-templates`,
           exact: true
         }
       ]
@@ -168,7 +167,7 @@ export default {
         .then((resp) => {
           this.labelTemplates = []
           for (const labelTemplate of resp.data) {
-            this.labelTemplates.push(new GymLabelTemplate({ attributes: labelTemplate }))
+            this.labelTemplates.push(labelTemplate)
           }
         })
         .finally(() => {

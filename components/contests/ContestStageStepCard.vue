@@ -123,7 +123,7 @@
         </v-card-title>
         <div class="pa-4">
           <contest-stage-step-form
-            :gym="contest.Gym"
+            :gym="contest.gym"
             :contest="contest"
             :contest-stage="contestStage"
             :contest-stage-step="stageStep"
@@ -143,7 +143,6 @@ import ContestStageStepForm from '~/components/contests/forms/ContestStageStepFo
 import { DateHelpers } from '~/mixins/DateHelpers'
 import AddContestRouteGroupBtn from '~/components/contests/btns/AddContestRouteGroupBtn.vue'
 import ContestRouteGroupCard from '~/components/contests/ContestRouteGroupCard.vue'
-import ContestStageStep from '~/models/ContestStageStep'
 
 export default {
   name: 'ContestStageStepCard',
@@ -201,7 +200,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps/${this.stageStep.id}`)
         .then((resp) => {
-          this.stageStep = new ContestStageStep({ attributes: resp.data })
+          this.stageStep = resp.data
         })
         .finally(() => {
           this.loadingAction = false

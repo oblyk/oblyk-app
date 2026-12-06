@@ -36,7 +36,7 @@
           <v-btn
             text
             x-small
-            :to="itsMe ? `${user.currentUserPath}/community/followers` : `${user.userPath}/followers`"
+            :to="itsMe ? '/home/community/followers' : `${user.app_path}/followers`"
           >
             {{ $tc('common.followerCount', user.followers_count, { count: user.followers_count }) }}
           </v-btn>

@@ -10,7 +10,7 @@
         :key="index"
       >
         <conversation-item-list
-          :conversation="conversationObject(conversation)"
+          :conversation="conversation"
         />
       </div>
     </v-list>
@@ -19,7 +19,7 @@
     <div class="conversation-add-btn">
       <v-btn
         fab
-        :to="`${user.currentUserPath}/messenger/new`"
+        to="/home/messenger/new"
         :title="$t('actions.newConversation')"
         dark
         elevation="0"
@@ -36,7 +36,6 @@
 <script>
 import { mdiPencil } from '@mdi/js'
 import ConversationItemList from '@/components/messengers/ConversationItemList'
-import Conversation from '@/models/Conversation'
 
 export default {
   name: 'ConversationList',
@@ -59,10 +58,6 @@ export default {
   },
 
   methods: {
-    conversationObject (conversation) {
-      return new Conversation({ attributes: conversation })
-    },
-
     showMessengerMessageList () {
       this.$root.$emit('showMessengerMessageList')
     }

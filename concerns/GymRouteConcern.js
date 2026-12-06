@@ -1,4 +1,4 @@
-import GymRoute from '@/models/GymRoute'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymRouteConcern = {
   data () {
@@ -21,14 +21,11 @@ export const GymRouteConcern = {
   methods: {
     getGymRoute () {
       this.loadingGymRoute = true
-      new GymRoute({ axios: this.$axios, auth: this.$auth })
-        ._find(
-          this.$route.params.gymId,
-          this.$route.params.gymSpaceId,
-          this.$route.params.gymRouteId
-        )
+      const { gymId, gymSpaceId, gymRouteId } = this.$route.params
+      new OblykApi(this.$axios, this.$auth)
+        .get(gymSpaceId ? `/gyms/${gymId}/gym_spaces/${gymSpaceId}/gym_routes/${gymRouteId}` : `/gyms/${gymId}/gym_routes/${gymRouteId}`)
         .then((resp) => {
-          this.gymRoute = resp
+          this.gymRoute = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymRoute')

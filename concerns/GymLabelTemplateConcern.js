@@ -1,4 +1,4 @@
-import GymLabelTemplate from '@/models/GymLabelTemplate'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymLabelTemplateConcern = {
   data () {
@@ -15,13 +15,10 @@ export const GymLabelTemplateConcern = {
   methods: {
     getGymLabelTemplate () {
       this.loadingGymLabelTemplate = true
-      new GymLabelTemplate({ axios: this.$axios, auth: this.$auth })
-        ._find(
-          this.$route.params.gymId,
-          this.$route.params.gymLabelTemplateId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_label_templates/${this.$route.params.gymLabelTemplateId}`)
         .then((resp) => {
-          this.gymLabelTemplate = resp
+          this.gymLabelTemplate = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymLabelTemplate')

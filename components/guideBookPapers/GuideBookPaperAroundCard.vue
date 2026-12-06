@@ -23,15 +23,15 @@
               <v-col cols="10" class="text-truncate pr-0">
                 <span class="vertical-align-middle">
                   <v-chip
-                    v-if="guideBookPaper.fundingAttributes.displayed"
+                    v-if="fundingAttributes.displayed"
                     outlined
                     class="pr-1 pl-1 mr-1 mb-1"
                     small
-                    :color="guideBookPaper.fundingAttributes.color"
+                    :color="fundingAttributes.color"
                   >
                     <v-icon
                       small
-                      :title="$t(guideBookPaper.fundingAttributes.labelKey)"
+                      :title="$t(fundingAttributes.labelKey)"
                     >
                       {{ fundingIcon() }}
                     </v-icon>
@@ -84,7 +84,7 @@
                 >
                   <div v-if="index < cragListLimite">
                     <crag-small-card
-                      :crag="cragObject(crag)"
+                      :crag="crag"
                       :small="true"
                     />
                   </div>
@@ -130,7 +130,7 @@
             <v-btn
               outlined
               color="primary"
-              :to="guideBookPaper.path"
+              :to="guideBookPaper.app_path"
             >
               {{ $t('common.moreInformation') }}
             </v-btn>
@@ -146,7 +146,6 @@ import { mdiBookshelf, mdiCurrencyUsdOff, mdiHandCoin, mdiHelpCircleOutline } fr
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SubscribeBtn from '@/components/forms/SubscribeBtn'
 import CragSmallCard from '@/components/crags/CragSmallCard'
-import Crag from '~/models/Crag'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -194,6 +193,17 @@ export default {
   },
 
   computed: {
+    fundingAttributes () {
+      const colors = { contributes_to_financing: 'green', not_contributes_to_financing: 'red' }
+      const status = this.guideBookPaper.funding_status
+      const known = colors[status] !== undefined
+      return {
+        displayed: known,
+        color: known ? colors[status] : 'gray',
+        labelKey: `components.guideBookPaper.fundingStatusExplain.${known ? status : 'undefined'}`
+      }
+    },
+
     circleProperties () {
       return {
         radius: this.dist * 1000,
@@ -226,15 +236,11 @@ export default {
     fundingIcon () {
       if (this.guideBookPaper.funding_status === 'contributes_to_financing') {
         return mdiHandCoin
-      } else if (this.funding_status === 'not_contributes_to_financing') {
+      } else if (this.guideBookPaper.funding_status === 'not_contributes_to_financing') {
         return mdiCurrencyUsdOff
       } else {
         return mdiHelpCircleOutline
       }
-    },
-
-    cragObject (object) {
-      return new Crag({ attributes: object })
     }
   }
 }

@@ -101,7 +101,6 @@ import { mdiMovieOpen } from '@mdi/js'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import GymRoute from '~/models/GymRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
@@ -169,12 +168,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.videos'),
-          to: `${this.gym?.adminPath}/videos`,
+          to: `${this.gym?.app_paths?.admin}/videos`,
           exact: true
         }
       ]
@@ -206,7 +205,7 @@ export default {
     },
 
     gymRouteToObject (route) {
-      return new GymRoute({ attributes: route })
+      return route
     },
 
     closeRouteModal () {
@@ -223,7 +222,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
-          this.gymRoute = new GymRoute({ attributes: resp.data })
+          this.gymRoute = resp.data
           this.$refs.RouteDialog?.signal()
         })
         .finally(() => {

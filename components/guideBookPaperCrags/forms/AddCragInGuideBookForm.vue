@@ -39,7 +39,7 @@ export default {
           }
         })
         .then(() => {
-          this.$router.push(`${this.guideBookPaper.path}/crags`)
+          this.$router.push(`${this.guideBookPaper.app_path}/crags`)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'guideBookPaper')

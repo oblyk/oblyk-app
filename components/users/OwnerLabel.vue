@@ -10,7 +10,7 @@
     <div>
       <nuxt-link
         class="owner-label-link text-decoration-none font-weight-bold"
-        :to="user.userPath"
+        :to="user.app_path"
         v-text="user.full_name"
       />
       <p class="mt-n3 mb-0">
@@ -84,7 +84,6 @@
 <script>
 import { mdiPencil, mdiDelete, mdiFlag, mdiDotsVertical } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
-import User from '@/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -116,7 +115,7 @@ export default {
 
   data () {
     return {
-      user: new User({ attributes: this.owner }),
+      user: this.owner,
 
       mdiPencil,
       mdiDelete,

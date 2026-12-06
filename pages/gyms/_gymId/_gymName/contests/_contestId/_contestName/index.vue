@@ -75,7 +75,7 @@
           {{ $t('components.contest.where') }}
         </p>
         <gym-small-card
-          :gym="contest.Gym"
+          :gym="contest.gym"
           bordered
           small
         />
@@ -362,7 +362,7 @@ export default {
         top: 0,
         behavior: 'smooth'
       })
-      this.$router.push(`${this.contest.path}/my-contest`)
+      this.$router.push(`${this.contest.app_path}/my-contest`)
     },
 
     getMyParticipant () {

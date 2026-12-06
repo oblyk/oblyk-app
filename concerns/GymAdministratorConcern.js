@@ -1,4 +1,4 @@
-import GymAdministrator from '~/models/GymAdministrator'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymAdministratorConcern = {
   data () {
@@ -8,12 +8,8 @@ export const GymAdministratorConcern = {
   },
 
   async fetch () {
-    this.gymAdministrator = await new GymAdministrator({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId,
-      this.$route.params.gymAdministratorId
-    )
+    this.gymAdministrator = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}/gym_administrators/${this.$route.params.gymAdministratorId}`)
+      .then((resp) => { return resp.data })
   }
 }

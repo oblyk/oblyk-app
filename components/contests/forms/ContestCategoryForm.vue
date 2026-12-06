@@ -135,7 +135,6 @@
 import SubmitForm from '~/components/forms/SubmitForm'
 import { FormHelpers } from '~/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestCategory from '~/models/ContestCategory'
 import ContestCategoryObligationInput from '~/components/forms/ContestCategoryObligationInput.vue'
 
 export default {
@@ -221,11 +220,9 @@ export default {
 
       promise
         .then((resp) => {
-          const contestCategory = new ContestCategory({ attributes: resp.data })
+          const contestCategory = resp.data
           if (this.callback) {
             this.callback(contestCategory)
-          } else {
-            this.$router.push(contestCategory.adminPath)
           }
         })
         .catch((err) => {

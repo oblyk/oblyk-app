@@ -30,7 +30,7 @@
                   </v-btn>
                 </template>
                 <v-list>
-                  <v-list-item :to="`${gymChain.path}/edit`">
+                  <v-list-item :to="`${gymChain.app_path}/edit`">
                     <v-list-item-icon>
                       <v-icon>{{ mdiPencil }}</v-icon>
                     </v-list-item-icon>
@@ -38,7 +38,7 @@
                       {{ $t('actions.edit') }}
                     </v-list-item-title>
                   </v-list-item>
-                  <v-list-item :to="`${gymChain.path}/logo`">
+                  <v-list-item :to="`${gymChain.app_path}/logo`">
                     <v-list-item-icon>
                       <v-icon>{{ mdiAlphaLCircle }}</v-icon>
                     </v-list-item-icon>
@@ -46,7 +46,7 @@
                       {{ $t('actions.changeLogo') }}
                     </v-list-item-title>
                   </v-list-item>
-                  <v-list-item :to="`${gymChain.path}/banner`">
+                  <v-list-item :to="`${gymChain.app_path}/banner`">
                     <v-list-item-icon>
                       <v-icon>{{ mdiPanorama }}</v-icon>
                     </v-list-item-icon>
@@ -96,7 +96,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gymChain.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gymChain.app_path, page: this.$route.path })
   }
 }
 </script>

@@ -10,7 +10,7 @@
         <v-btn
           outlined
           color="primary"
-          :to="gym.path"
+          :to="gym.app_path"
         >
           {{ $t('actions.backToName', { name: gym.name }) }}
         </v-btn>

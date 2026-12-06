@@ -11,7 +11,7 @@
             "{{ gymAdministrator.user?.first_name || gymAdministrator.requested_email }}"
           </h2>
           <gym-administrator-form
-            :gym="gymAdministrator.Gym"
+            :gym="gymAdministrator.gym"
             :gym-administrator="gymAdministrator"
             submit-methode="put"
           />
@@ -58,12 +58,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: this.gymAdministrator?.Gym?.adminPath,
+          to: this.gymAdministrator?.gym?.app_paths?.admin,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.team'),
-          to: `${this.gymAdministrator?.Gym?.adminPath}/administrators`,
+          to: `${this.gymAdministrator?.gym?.app_paths?.admin}/administrators`,
           exact: true
         },
         {
@@ -72,7 +72,7 @@ export default {
         },
         {
           text: this.$t('actions.edit'),
-          to: `${this.gymAdministrator?.Gym?.adminPath}/administrators/${this.gymAdministrator.id}/edit`,
+          to: `${this.gymAdministrator?.gym?.app_paths?.admin}/administrators/${this.gymAdministrator.id}/edit`,
           exact: true
         }
       ]

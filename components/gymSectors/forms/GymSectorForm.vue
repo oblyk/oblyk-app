@@ -156,12 +156,12 @@ export default {
         .then((resp) => {
           if (this.redirectTo) {
             if (this.redirectTo === 'add-route') {
-              this.$router.push(`${this.gymSpace.path}/sectors/${resp.data.id}/routes/new`)
+              this.$router.push(`${this.gymSpace.app_path}/sectors/${resp.data.id}/routes/new`)
             } else {
               this.$router.push(this.redirectTo)
             }
           } else {
-            this.$router.push(this.gymSpace.path)
+            this.$router.push(this.gymSpace.app_path)
           }
         })
         .catch((err) => {

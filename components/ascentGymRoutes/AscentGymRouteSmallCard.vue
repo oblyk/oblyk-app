@@ -43,12 +43,12 @@
       </div>
     </div>
 
-    <div v-if="ascentGymRoute.GymRoute.sections_count > 1">
+    <div v-if="ascentGymRoute.gym_route.sections_count > 1">
       <p
-        v-if="ascentGymRoute.GymRoute.sections_count === ascentGymRoute.sections.length"
+        v-if="ascentGymRoute.gym_route.sections_count === ascentGymRoute.sections.length"
         class="text-decoration-underline mb-0"
       >
-        {{ $t('components.ascentGymRoute.iMadeCountPitch', { count: ascentGymRoute.GymRoute.sections_count }) }}
+        {{ $t('components.ascentGymRoute.iMadeCountPitch', { count: ascentGymRoute.gym_route.sections_count }) }}
       </p>
       <div v-else>
         <p class="mb-0 text-decoration-underline">

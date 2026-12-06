@@ -15,16 +15,16 @@
         :key="`guide-${index}`"
         class="guide-box mb-2"
       >
-        <div v-if="guide.className === 'GuideBookPaper'">
-          <guide-book-paper-small-card :guide-book-paper="guide" />
+        <div v-if="guide.guide_type === 'GuideBookPaper'">
+          <guide-book-paper-small-card :guide-book-paper="guide.guide" />
         </div>
 
-        <div v-if="guide.className === 'GuideBookWeb'">
-          <guide-book-web-small-card :guide-book-web="guide" />
+        <div v-if="guide.guide_type === 'GuideBookWeb'">
+          <guide-book-web-small-card :guide-book-web="guide.guide" />
         </div>
 
-        <div v-if="guide.className === 'GuideBookPdf'">
-          <guide-book-pdf-small-card :guide-book-pdf="guide" :delete-callback="getGuides" />
+        <div v-if="guide.guide_type === 'GuideBookPdf'">
+          <guide-book-pdf-small-card :guide-book-pdf="guide.guide" :delete-callback="getGuides" />
         </div>
       </div>
 
@@ -57,9 +57,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GuideBookPaper from '@/models/GuideBookPaper'
-import GuideBookPdf from '@/models/GuideBookPdf'
-import GuideBookWeb from '@/models/GuideBookWeb'
 import GuideBookPaperSmallCard from '@/components/guideBookPapers/GuideBookPaperSmallCard'
 import GuideBookWebSmallCard from '@/components/guideBookWebs/GuideBookWebSmallCard'
 import GuideBookPdfSmallCard from '@/components/guideBookPdfs/GuideBookPdfSmallCard'
@@ -112,9 +109,7 @@ export default {
           for (const guide of resp.data) {
             if (this.limite && this.limite === loop) { break }
 
-            if (guide.guide_type === 'GuideBookPaper') { this.guides.push(new GuideBookPaper({ attributes: guide.guide })) }
-            if (guide.guide_type === 'GuideBookPdf') { this.guides.push(new GuideBookPdf({ attributes: guide.guide })) }
-            if (guide.guide_type === 'GuideBookWeb') { this.guides.push(new GuideBookWeb({ attributes: guide.guide })) }
+            this.guides.push(guide)
             loop++
           }
         })

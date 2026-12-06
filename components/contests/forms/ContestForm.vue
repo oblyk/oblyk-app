@@ -157,7 +157,6 @@ import CloseForm from '~/components/forms/CloseForm'
 import MarkdownInput from '~/components/forms/MarkdownInput'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import DatePickerInput from '~/components/forms/DatePickerInput'
 import ContestCategoriesInput from '~/components/forms/ContestCategoriesInput'
 
@@ -227,11 +226,11 @@ export default {
 
       promise
         .then((resp) => {
-          const contest = new Contest({ attributes: resp.data })
+          const contest = resp.data
           if (this.callback) {
             this.callback(contest)
           } else {
-            this.$router.push(contest.adminPath)
+            this.$router.push(contest.app_admin_path)
           }
         })
         .catch((err) => {

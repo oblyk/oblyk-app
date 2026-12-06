@@ -18,12 +18,12 @@
               @click="getRoutes(space.id)"
             >
               <v-img
-                v-if="spaceToObject(space).pictureAttachment"
+                v-if="space.attachments.picture.attached"
                 contain
                 height="40"
                 width="40"
                 class="mr-3"
-                :src="imageVariant(spaceToObject(space).pictureAttachment, { fit: 'scale-down', height: 50, width: 50 })"
+                :src="imageVariant(space.attachments.picture, { fit: 'scale-down', height: 50, width: 50 })"
               />
               {{ space.name }}
             </v-tab>
@@ -463,12 +463,9 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymRoute from '@/models/GymRoute'
 import GymRouteTagAndHold from '@/components/gymRoutes/partial/GymRouteTagAndHold'
-import AscentGymRoute from '~/models/AscentGymRoute'
 import Note from '~/components/notes/Note'
 import PrintLabelDialog from '~/components/gymLabelTemplates/PrintLabelDialog'
-import GymSpace from '~/models/GymSpace'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
 import OpeningSheetDialog from '~/components/gymOpeningSheets/OpeningSheetDialog'
@@ -753,7 +750,7 @@ export default {
         })
         .then((resp) => {
           for (const route of resp.data) {
-            this.routes.push(new GymRoute({ attributes: route }))
+            this.routes.push(route)
           }
           this.showSpaceColumn = !gymSpaceId
           this.formatRoutes()
@@ -951,7 +948,7 @@ export default {
         .then((resp) => {
           for (const routeAscent of resp.data) {
             if (routeAscent.ascent_status === 'project') { continue }
-            this.routeAscents.push(new AscentGymRoute({ attributes: routeAscent }))
+            this.routeAscents.push(routeAscent)
           }
         })
         .finally(() => {
@@ -984,17 +981,13 @@ export default {
       }
     },
 
-    spaceToObject (space) {
-      return new GymSpace({ attributes: space })
-    },
-
     getGymRoute (route) {
       this.loadingGymRoute = true
       this.gymRouteDialog = true
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
-          this.gymRoute = new GymRoute({ attributes: resp.data })
+          this.gymRoute = resp.data
           this.$refs.GymRouteDialog?.signal()
         })
         .finally(() => {

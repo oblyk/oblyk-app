@@ -178,7 +178,6 @@
 import { mdiCircle, mdiClose } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { GradeMixin } from '~/mixins/GradeMixin'
-import ClimbingSession from '~/models/ClimbingSession'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import MarkdownText from '~/components/ui/MarkdownText'
 import CragSmallCard from '~/components/crags/CragSmallCard'
@@ -255,7 +254,7 @@ export default {
           { user_id: this.climbingSession.user_id }
         )
         .then((resp) => {
-          this.sessionDetail = new ClimbingSession({ attributes: resp.data })
+          this.sessionDetail = resp.data
         })
         .finally(() => {
           this.loadingSessionDetail = false

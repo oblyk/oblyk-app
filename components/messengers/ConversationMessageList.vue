@@ -5,8 +5,8 @@
       :key="message.id"
     >
       <conversation-message-item-list
-        :previous-message="index !== 0 ? messageObject(conversationMessages[index - 1]) : null"
-        :conversation-message="messageObject(message)"
+        :previous-message="index !== 0 ? conversationMessages[index - 1] : null"
+        :conversation-message="message"
       />
     </div>
   </div>
@@ -14,7 +14,6 @@
 
 <script>
 import ConversationMessageItemList from '@/components/messengers/ConversationMessageItemList'
-import ConversationMessage from '@/models/ConversationMessage'
 
 export default {
   name: 'ConversationMessageList',
@@ -44,10 +43,6 @@ export default {
   },
 
   methods: {
-    messageObject (message) {
-      return new ConversationMessage({ attributes: message })
-    },
-
     receivedConversationMessage (data) {
       this.messages.push(data)
       if (data.message_status === 'new_message') {

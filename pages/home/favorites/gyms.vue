@@ -33,7 +33,6 @@
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import Spinner from '~/components/layouts/Spiner.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 
@@ -86,7 +85,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.gyms.push(new Gym({ attributes: follow.followable_object }))
+            this.gyms.push(follow.followable_object)
           }
           this.successLoadingMore(resp)
         })

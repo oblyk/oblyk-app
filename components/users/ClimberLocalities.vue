@@ -8,7 +8,7 @@
     </h4>
     <v-sheet class="pa-4 mb-2" rounded>
       <v-chip
-        v-for="(climbingType, climbingTypeIndex) in user.climbingTypes"
+        v-for="(climbingType, climbingTypeIndex) in user.climbing_types"
         :key="`climbing-type-${climbingTypeIndex}`"
         class="mr-1"
         small
@@ -58,7 +58,6 @@
 <script>
 import { mdiMap, mdiCircle } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import LocalityUser from '~/models/LocalityUser'
 import { ClimbingTypeMixin } from '~/mixins/ClimbingTypeMixin'
 import { GradeMixin } from '~/mixins/GradeMixin'
 
@@ -104,7 +103,7 @@ export default {
         .get(`/users/${this.user.slug_name}/localities`)
         .then((resp) => {
           for (const locality of resp.data) {
-            this.localities.push(new LocalityUser({ attributes: locality }))
+            this.localities.push(locality)
           }
         })
         .finally(() => {

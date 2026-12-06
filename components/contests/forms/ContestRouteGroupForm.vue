@@ -197,9 +197,6 @@ import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestRouteGroup from '~/models/ContestRouteGroup'
-import ContestWave from '~/models/ContestWave'
-import ContestCategory from '~/models/ContestCategory'
 import DatePickerMenuInput from '~/components/forms/DatePickerMenuInput.vue'
 
 export default {
@@ -324,11 +321,9 @@ export default {
         })
       promise
         .then((resp) => {
-          const contestRouteGroup = new ContestRouteGroup({ attributes: resp.data })
+          const contestRouteGroup = resp.data
           if (this.callback) {
             this.callback(contestRouteGroup)
-          } else {
-            this.$router.push(contestRouteGroup.adminPath)
           }
         })
         .catch((err) => {
@@ -344,7 +339,7 @@ export default {
         .then((resp) => {
           this.waves = []
           for (const wave of resp.data) {
-            this.waves.push(new ContestWave({ attributes: wave }))
+            this.waves.push(wave)
           }
         })
     },
@@ -355,7 +350,7 @@ export default {
         .then((resp) => {
           this.categories = []
           for (const category of resp.data) {
-            this.categories.push(new ContestCategory({ attributes: category }))
+            this.categories.push(category)
           }
         })
     },

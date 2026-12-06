@@ -178,10 +178,7 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
-import GymRoute from '~/models/GymRoute'
 import GymLabelRoute from '~/components/gymLabelTemplates/GymLabelRoute'
-import Gym from '~/models/Gym'
 import FooterHeaderSidePart from '~/components/gymLabelTemplates/FooterHeaderSidePart.vue'
 
 export default {
@@ -258,8 +255,8 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_label_templates/${this.$route.params.gymLabelTemplateId}/print`, params)
         .then((resp) => {
-          this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data.gym_label_template })
-          this.gym = new Gym({ attributes: resp.data.gym })
+          this.gymLabelTemplate = resp.data.gym_label_template
+          this.gym = resp.data.gym
           this.pages = resp.data.pages
           this.initCss()
           if (!this.preview) {
@@ -282,7 +279,7 @@ export default {
     },
 
     gymRouteToObject (route) {
-      return new GymRoute({ attributes: route })
+      return route
     },
 
     initCss () {

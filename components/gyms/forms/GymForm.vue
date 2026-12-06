@@ -110,7 +110,6 @@
 import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '@/models/Gym'
 import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import MarkdownInput from '@/components/forms/MarkdownInput'
@@ -150,7 +149,7 @@ export default {
         region: (this.gym || {}).region,
         address: (this.gym || {}).address
       },
-      climbingTypes: this.gym ? this.gym.climbingTypes : [],
+      climbingTypes: this.gym ? [...this.gym.climbing_types] : [],
       data: {
         id: (this.gym || {}).id,
         name: (this.gym || {}).name,
@@ -235,7 +234,7 @@ export default {
         }).then((resp) => {
           this.gymsAround = []
           for (const gym of resp.data) {
-            this.gymsAround.push(new Gym({ attributes: gym }))
+            this.gymsAround.push(gym)
           }
         })
     },
@@ -252,11 +251,11 @@ export default {
 
       promise
         .then((resp) => {
-          const gym = new Gym({ attributes: resp.data })
+          const gym = resp.data
           if (this.redirectTo) {
             this.$router.push(`${this.redirectTo}?gym_id=${gym.id}`)
           } else {
-            this.$router.push(gym.path)
+            this.$router.push(gym.app_path)
           }
         })
         .catch((err) => {

@@ -320,7 +320,6 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '~/models/User'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import ContestUpComing from '~/components/gyms/ContestUpComing'
 import Sparkbar from '~/components/ui/Sparkbar'
@@ -471,7 +470,7 @@ export default {
               rank: score.rank,
               points: score.points,
               charts: score.charts,
-              user: new User({ attributes: score.user })
+              user: score.user
             }
             this.scores.push(scoreDate)
 

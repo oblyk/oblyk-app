@@ -15,9 +15,9 @@
                 </th>
                 <td>
                   <nuxt-link
-                    :to="cragRoute.Crag.path"
+                    :to="cragRoute.crag.app_path"
                   >
-                    {{ cragRoute.Crag.name }}
+                    {{ cragRoute.crag.name }}
                   </nuxt-link>
                 </td>
               </tr>
@@ -178,9 +178,9 @@
                 <td>
                   <nuxt-link
                     v-if="cragRoute.crag_sector.id"
-                    :to="cragRoute.CragSector.path"
+                    :to="cragRoute.crag_sector.app_path"
                   >
-                    {{ cragRoute.CragSector.name }}
+                    {{ cragRoute.crag_sector.name }}
                   </nuxt-link>
                   <cite
                     v-else

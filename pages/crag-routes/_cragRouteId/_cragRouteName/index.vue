@@ -162,7 +162,7 @@ export default {
       }
     },
     cragMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragRoute?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.cragRoute?.app_path}`
     }
   }
 }

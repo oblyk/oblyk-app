@@ -1984,12 +1984,6 @@ export default {
       tips: 'You can export your crosses before deleting your account.',
       connectToDelete: 'Login to delete your account.'
     },
-    subscribesAscents: {
-      nextAscents: 'next ascents',
-      noAscents: 'Your friends have not yet completed their logbook',
-      followYourFriends: 'Follow your friends to see their latest achievements.',
-      addSubscribesBtn: 'My Subscriptions'
-    },
     friendAscents: {
       title: 'The latest posts from friends!',
       followYourMates: 'Follow your mates',

@@ -1,4 +1,4 @@
-import Conversation from '@/models/Conversation'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const ConversationConcern = {
   data () {
@@ -15,10 +15,10 @@ export const ConversationConcern = {
   methods: {
     getConversation () {
       this.loadingConversation = true
-      new Conversation({ axios: this.$axios, auth: this.$auth })
-        ._find(this.$route.params.conversationId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/conversations/${this.$route.params.conversationId}`)
         .then((resp) => {
-          this.conversation = resp
+          this.conversation = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'conversation')

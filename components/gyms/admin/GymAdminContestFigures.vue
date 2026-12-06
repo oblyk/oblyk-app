@@ -34,14 +34,14 @@
         elevation="0"
         text
         outlined
-        :to="`${gym.adminPath}/championships`"
+        :to="`${gym.app_paths.admin}/championships`"
       >
         {{ $t('components.gymAdmin.championships') }}
       </v-btn>
       <v-btn
         elevation="0"
         color="primary"
-        :to="`${gym.adminPath}/contests`"
+        :to="`${gym.app_paths.admin}/contests`"
       >
         {{ $t('components.gymAdmin.contests') }}
       </v-btn>

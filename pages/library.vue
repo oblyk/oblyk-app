@@ -75,7 +75,7 @@
             class="col-12 col-md-6 col-lg-4"
           >
             <guide-book-paper-cover-card
-              :guide-book-paper="toGuideObject(guide)"
+              :guide-book-paper="guide"
             />
           </div>
         </div>
@@ -88,7 +88,6 @@
 <script>
 import AppFooter from '@/components/layouts/AppFooter'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GuideBookPaper from '~/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
 import PageHeader from '~/components/layouts/PageHeader'
 
@@ -151,10 +150,6 @@ export default {
   },
 
   methods: {
-    toGuideObject (guide) {
-      return new GuideBookPaper({ attributes: guide })
-    },
-
     getGuideBook () {
       const direction = this.orderBy === 'publication_year' ? 'desc' : 'asc'
       this.loading = true

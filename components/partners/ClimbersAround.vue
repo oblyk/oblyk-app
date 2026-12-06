@@ -36,7 +36,7 @@
             :key="`around-climber-${index}`"
             class="d-inline-block text-center mb-2 pa-1 pt-2 text-center light-primary-hoverable"
             style="width: 80px"
-            :to="climber.path"
+            :to="climber.app_path"
             elevation="0"
           >
             <v-avatar size="40">
@@ -88,7 +88,6 @@
 <script>
 import { mdiAccountGroup, mdiMap } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '@/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -147,7 +146,7 @@ export default {
         .then((resp) => {
           this.climbers = []
           for (const user of resp.data) {
-            this.climbers.push(new User({ attributes: user }))
+            this.climbers.push(user)
           }
         })
         .finally(() => {

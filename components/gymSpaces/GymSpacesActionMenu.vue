@@ -16,7 +16,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        :to="`${gym.adminPath}/spaces/edit-three-d`"
+        :to="`${gym.app_paths.admin}/spaces/edit-three-d`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiCube }}</v-icon>

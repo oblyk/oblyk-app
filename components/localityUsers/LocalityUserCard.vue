@@ -6,12 +6,12 @@
       <v-list-item>
         <v-list-item-avatar size="55">
           <v-avatar>
-            <v-img :src="imageVariant(climberLocality.User.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" />
+            <v-img :src="imageVariant(climberLocality.user.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" />
           </v-avatar>
         </v-list-item-avatar>
         <v-list-item-content>
           <v-list-item-title class="font-weight-bold">
-            {{ climberLocality.User.first_name }}
+            {{ climberLocality.user.first_name }}
             <v-chip
               v-if="climberLocality.new"
               color="red"
@@ -23,7 +23,7 @@
             </v-chip>
           </v-list-item-title>
           <v-list-item-subtitle>
-            {{ genderAndAge }}, {{ $t('date.lastActivity', { date: dateFromNow(climberLocality.User.last_activity_at) }) }}
+            {{ genderAndAge }}, {{ $t('date.lastActivity', { date: dateFromNow(climberLocality.user.last_activity_at) }) }}
           </v-list-item-subtitle>
         </v-list-item-content>
         <v-list-item-action>
@@ -32,7 +32,7 @@
             text
             primary
             color="primary"
-            :to="climberLocality.User.path"
+            :to="climberLocality.user.app_path"
           >
             {{ $t('actions.see') }}
           </v-btn>
@@ -42,14 +42,14 @@
     <v-card-text
       class="pt-0"
     >
-      <div v-html="climberLocality.User.description" />
+      <div v-html="climberLocality.user.description" />
       <div v-if="climberLocality.locality_user.description">
         <u>Note par rapport à {{ climberLocality.locality.name }}</u>
         <div v-html="climberLocality.locality_user.description" />
       </div>
-      <div v-if="climberLocality.User.partner_search">
+      <div v-if="climberLocality.user.partner_search">
         <v-chip
-          v-for="(climbingType, climbingTypeIndex) in climberLocality.User.climbingTypes"
+          v-for="(climbingType, climbingTypeIndex) in climberLocality.user.climbing_types"
           :key="`climbing-type-${climbingTypeIndex}`"
           class="mr-1"
           small
@@ -97,12 +97,12 @@ export default {
   computed: {
     genderAndAge () {
       const genreAndAge = []
-      if (this.climberLocality.User.genre) {
-        genreAndAge.push(this.$t(`models.genres.climbers.${this.climberLocality.User.genre}`))
+      if (this.climberLocality.user.genre) {
+        genreAndAge.push(this.$t(`models.genres.climbers.${this.climberLocality.user.genre}`))
       }
 
-      if (this.climberLocality.User.age) {
-        genreAndAge.push(`${this.climberLocality.User.age} ans`)
+      if (this.climberLocality.user.age) {
+        genreAndAge.push(`${this.climberLocality.user.age} ans`)
       }
       return genreAndAge.join(', ')
     },
@@ -110,14 +110,14 @@ export default {
     level () {
       return `
       ${this.$t('common.from').toLowerCase()}
-      ${this.gradeToHtml(this.climberLocality.User.grade_min, this.gradeValueToText(this.climberLocality.User.grade_min) || '1a')}
+      ${this.gradeToHtml(this.climberLocality.user.grade_min, this.gradeValueToText(this.climberLocality.user.grade_min) || '1a')}
       ${this.$t('common.to').toLowerCase()}
-      ${this.gradeToHtml(this.climberLocality.User.grade_max, this.gradeValueToText(this.climberLocality.User.grade_max) || '∞')}
+      ${this.gradeToHtml(this.climberLocality.user.grade_max, this.gradeValueToText(this.climberLocality.user.grade_max) || '∞')}
       `
     },
 
     climbingTypes () {
-      return this.climberLocality.User.climbingTypes.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')
+      return this.climberLocality.user.climbing_types.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')
     }
   }
 }

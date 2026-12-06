@@ -16,7 +16,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        :to="`${gymSpace.path}/edit`"
+        :to="`${gymSpace.app_path}/edit`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiPencil }}</v-icon>
@@ -32,7 +32,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space') && gymSpace.representation_type === '2d_picture'"
         link
-        :to="`${gymSpace.path}/upload-plan`"
+        :to="`${gymSpace.app_path}/upload-plan`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiMap }}</v-icon>
@@ -48,7 +48,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        :to="`${gym.adminPath}/spaces/${gymSpace.id}/edit-three-d`"
+        :to="`${gym.app_paths.admin}/spaces/${gymSpace.id}/edit-three-d`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiCube }}</v-icon>
@@ -85,7 +85,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_opening')"
         link
-        :to="`${gymSpace.path}/select-sector`"
+        :to="`${gymSpace.app_path}/select-sector`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiSourceBranchPlus }}</v-icon>
@@ -101,7 +101,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        :to="`${gymSpace.path}/sectors/new`"
+        :to="`${gymSpace.app_path}/sectors/new`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiShapeSquarePlus }}</v-icon>
@@ -117,7 +117,7 @@
       <v-list-item
         v-if="gymAuthCan(gym, 'manage_space')"
         link
-        :to="`${gymSpace.gymPath}/spaces/new`"
+        :to="`${gymSpace.gym.app_path}/spaces/new`"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiMapPlus }}</v-icon>
@@ -133,7 +133,7 @@
 
       <v-list-item
         link
-        :to="gym.adminPath"
+        :to="gym.app_paths.admin"
       >
         <v-list-item-icon>
           <v-icon>{{ mdiViewDashboard }}</v-icon>

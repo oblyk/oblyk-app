@@ -48,7 +48,7 @@
                 </p>
                 <share-btn
                   title="Partager la page publique"
-                  :url="contest.path"
+                  :url="contest.app_path"
                   :icon="false"
                 />
                 <v-btn

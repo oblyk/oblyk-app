@@ -11,7 +11,7 @@
         <v-icon left>
           {{ mdiTerrain }}
         </v-icon>
-        {{ cragRoute.Crag.name }}
+        {{ cragRoute.crag.name }}
       </div>
       <div>
         <crag-route-small-line :route="cragRoute" />

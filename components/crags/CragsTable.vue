@@ -54,13 +54,13 @@
         >
           <td class="text-no-wrap">
             <nuxt-link
-              :to="toCragObject(cragData.crag).path"
+              :to="cragData.crag.app_path"
               class="mr-2"
             >
               {{ cragData.crag.name }}
             </nuxt-link>
             <climbing-style-icon
-              v-for="(climbingType, typeIndex) in toCragObject(cragData.crag).climbingTypes"
+              v-for="(climbingType, typeIndex) in cragData.crag.climbing_types"
               :key="`climbing-type-${index}-${typeIndex}`"
               :climbing-style="climbingType"
               small
@@ -69,7 +69,7 @@
             />
           </td>
           <td class="text-center">
-            <compass :orientations="toCragObject(cragData.crag).orientations" />
+            <compass :orientations="cragData.crag.orientations" />
           </td>
           <td
             v-if="havingCenter"
@@ -82,7 +82,7 @@
             {{ walkTime(cragData.crag) }}
           </td>
           <td class="text-center">
-            <season-icon :seasons="toCragObject(cragData.crag).seasons" />
+            <season-icon :seasons="cragData.crag.seasons" />
           </td>
           <td
             v-for="(grade, gradeIndex) in reduceGradeWithoutWeightings"
@@ -118,7 +118,6 @@
 <script>
 import { mdiCompass, mdiWalk, mdiLeafMaple, mdiMapMarkerDistance } from '@mdi/js'
 import { GradeMixin } from '~/mixins/GradeMixin'
-import Crag from '~/models/Crag'
 import Compass from '~/components/ui/Compass'
 import SeasonIcon from '~/components/ui/SeasonIcon'
 import { LocalizationHelpers } from '~/mixins/LocalizationHelpers'
@@ -181,10 +180,6 @@ export default {
   },
 
   methods: {
-    toCragObject (crag) {
-      return new Crag({ attributes: crag })
-    },
-
     countGradeInLevel (levels, value) {
       const exactMatch = (levels[value] || {}).count || 0
       const matchSup = (levels[value + 1] || {}).count || 0
@@ -201,9 +196,9 @@ export default {
     },
 
     walkTime (crag) {
-      if (!crag.min_approach_time) { return '' }
-      const minAndMax = `${crag.min_approach_time}" / ${crag.max_approach_time}"`
-      return crag.min_approach_time !== crag.max_approach_time ? minAndMax : `${crag.min_approach_time}"`
+      const { min_time: minTime, max_time: maxTime } = crag.approaches || {}
+      if (!minTime) { return '' }
+      return minTime !== maxTime ? `${minTime}" / ${maxTime}"` : `${minTime}"`
     },
 
     getDistance (crag) {

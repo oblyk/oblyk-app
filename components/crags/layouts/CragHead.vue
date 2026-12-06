@@ -83,7 +83,7 @@
           <client-only>
             <share-btn
               :title="crag.name"
-              :url="crag.path"
+              :url="crag.app_path"
               :icon="false"
             />
             <v-menu
@@ -105,7 +105,7 @@
               </template>
               <v-list>
                 <v-list-item
-                  :to="`${crag.path}/edit`"
+                  :to="`${crag.app_path}/edit`"
                 >
                   <v-list-item-icon>
                     <v-icon>{{ mdiPencil }}</v-icon>

@@ -30,7 +30,6 @@
 </template>
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymAdministrator from '~/models/GymAdministrator'
 
 export default {
   name: 'GymEmailingReportForm',
@@ -63,7 +62,7 @@ export default {
         .get('/current_users/gym_administrators')
         .then((resp) => {
           for (const gymAdministrator of resp.data) {
-            this.gymAdministrators.push(new GymAdministrator({ attributes: gymAdministrator }))
+            this.gymAdministrators.push(gymAdministrator)
           }
         })
         .finally(() => {

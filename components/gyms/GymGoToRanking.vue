@@ -8,7 +8,7 @@
       text
       outlined
       color="primary"
-      :to="`${gym.path}/ranking`"
+      :to="`${gym.app_path}/ranking`"
     >
       <v-icon left>
         {{ mdiTrophy }}

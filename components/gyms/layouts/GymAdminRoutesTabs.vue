@@ -1,6 +1,6 @@
 <template>
   <v-tabs show-arrows class="rounded">
-    <v-tab :to="gym.adminPath">
+    <v-tab :to="gym.app_paths.admin">
       <v-icon>{{ mdiArrowLeft }}</v-icon>
     </v-tab>
     <v-tab to="tables">

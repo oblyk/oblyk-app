@@ -69,7 +69,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.contest.adminPath)
+            this.$router.push(this.contest.app_admin_path)
           }
         })
         .catch((err) => {

@@ -139,7 +139,7 @@
         <div class="mb-0">
           Par:
           <nuxt-link
-            :to="userObject(requestedGym.user).path"
+            :to="requestedGym.user.app_path"
           >
             {{ requestedGym.first_name }} {{ requestedGym.last_name }}
           </nuxt-link>
@@ -194,10 +194,8 @@ import {
   mdiMagnify
 } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import User from '~/models/User'
 
 export default {
   components: { GymSmallCard },
@@ -256,7 +254,7 @@ export default {
         .then((resp) => {
           this.assignedGyms = []
           for (const gym of resp.data) {
-            this.assignedGyms.push(new Gym({ attributes: gym }))
+            this.assignedGyms.push(gym)
           }
         })
         .finally(() => {
@@ -272,17 +270,13 @@ export default {
           this.requestedGyms = []
           for (const request of resp.data) {
             const requestAndGym = request
-            requestAndGym.gym = new Gym({ attributes: request.gym })
+            requestAndGym.gym = request.gym
             this.requestedGyms.push(requestAndGym)
           }
         })
         .finally(() => {
           this.loadingRequested = false
         })
-    },
-
-    userObject (user) {
-      return new User({ attributes: user })
     },
 
     acceptRequest (request, gymType) {

@@ -38,7 +38,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '~/models/GymSpace'
 import Spinner from '~/components/layouts/Spiner.vue'
 import GymSpaceCard from '~/components/gymSpaces/GymSpaceCard.vue'
 
@@ -76,7 +75,7 @@ export default {
           for (const group of resp.data.grouped_spaces) {
             const spaces = []
             for (const space of group.gym_spaces) {
-              spaces.push(new GymSpace({ attributes: space }))
+              spaces.push(space)
             }
             this.groups.push({
               name: group.name,
@@ -86,7 +85,7 @@ export default {
             })
           }
           for (const space of resp.data.ungrouped_spaces) {
-            this.ungroupedSpaces.push(new GymSpace({ attributes: space }))
+            this.ungroupedSpaces.push(space)
           }
         }).catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymSpace')

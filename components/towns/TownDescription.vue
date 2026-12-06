@@ -2,7 +2,7 @@
   <div>
     <p class="mb-0">
       <strong>{{ town.name }}</strong> ({{ town.zipcode }}) est une ville située dans le département de
-      <nuxt-link :to="toDepartmentObject(town.department).path">
+      <nuxt-link :to="town.department.app_path">
         {{ $t(`components.department.namePrefixType.${town.department.name_prefix_type}`).toLocaleLowerCase() }}{{ town.department.name }}
       </nuxt-link>,
       <span v-if="town.crags.crag_count_around > 0">
@@ -50,11 +50,11 @@
       </span>
       <span v-if="town.crags.route_figures.grade.max.crag_route !== null">
         la ligne la plus dure est
-        <nuxt-link :to="toCragRouteObject(town.crags.route_figures.grade.max.crag_route).path">
+        <nuxt-link :to="town.crags.route_figures.grade.max.crag_route.app_path">
           {{ town.crags.route_figures.grade.max.crag_route.name }}, {{ town.crags.route_figures.grade.max.text }}
         </nuxt-link>
         à
-        <nuxt-link :to="toCragObject(town.crags.route_figures.grade.max.crag_route.crag).path">
+        <nuxt-link :to="town.crags.route_figures.grade.max.crag_route.crag.app_path">
           {{ town.crags.route_figures.grade.max.crag_route.crag.name }}
         </nuxt-link>.
       </span>
@@ -63,7 +63,7 @@
     <!-- No crag around -->
     <p v-if="town.crags.crag_count_around === 0">
       Le site d’escalade le plus proche de {{ town.name }} est
-      <nuxt-link :to="toCragObject(town.crags.nearest).path">
+      <nuxt-link :to="town.crags.nearest.app_path">
         {{ town.crags.nearest.name }}
       </nuxt-link>
       situé à {{ town.crags.nearest.city }}, à {{ town.crags.nearest_dist }}km de distance.
@@ -117,10 +117,6 @@
 </template>
 
 <script>
-import Crag from '~/models/Crag'
-import Department from '~/models/Department'
-import CragRoute from '~/models/CragRoute'
-
 export default {
   name: 'TownDescription',
 
@@ -159,20 +155,6 @@ export default {
 
     havingClimbingTypes () {
       return Object.values(this.town.crags.crag_count_by_climbing_types).reduce((a, b) => a + b, 0)
-    }
-  },
-
-  methods: {
-    toCragObject (crag) {
-      return new Crag({ attributes: crag })
-    },
-
-    toCragRouteObject (cragRoute) {
-      return new CragRoute({ attributes: cragRoute })
-    },
-
-    toDepartmentObject (department) {
-      return new Department({ attributes: department })
     }
   }
 }

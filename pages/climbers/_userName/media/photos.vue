@@ -52,7 +52,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}/media/photos`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/media/photos`
       }
       return ''
     }

@@ -149,7 +149,6 @@
 <script>
 import { mdiSourceBranch, mdiMagnify } from '@mdi/js'
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
-import CragRoute from '@/models/CragRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRouteListItem from '@/components/cragRoutes/CragRouteListItem'
 import LoadingMore from '@/components/layouts/LoadingMore'
@@ -297,7 +296,7 @@ export default {
       promise
         .then((resp) => {
           for (const route of resp.data) {
-            this.routes.push(new CragRoute({ attributes: route }))
+            this.routes.push(route)
           }
           this.successLoadingMore(resp)
         })

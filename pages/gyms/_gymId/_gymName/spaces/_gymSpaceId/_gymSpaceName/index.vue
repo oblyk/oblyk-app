@@ -94,9 +94,7 @@
 <script>
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import GymSpaceInfoAndRoutes from '~/components/gymSpaces/GymSpaceInfoAndRoutes'
-import GymRoute from '~/models/GymRoute'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
-import GymSpace from '~/models/GymSpace'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 const GymSpaceThreeDMissing = () => import('~/components/gymSpaces/GymSpaceThreeDMissing')
 const GymSpaceThreeD = () => import('~/components/gymSpaces/GymSpaceThreeD')
@@ -179,7 +177,7 @@ export default {
       }
     },
     gymSpaceMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.app_path}`
     }
   },
 
@@ -213,7 +211,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -242,7 +240,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}`)
         .then((resp) => {
-          this.gymSpace = new GymSpace({ attributes: resp.data })
+          this.gymSpace = resp.data
         })
         .finally(() => {
           this.loadingGymSpace = false
@@ -258,14 +256,14 @@ export default {
       // Get route in indexDb first and get in API if it does not exist
       const localRoute = await this.$localforage.gymRoutes.getItem(routeId)
       if (localRoute) {
-        this.gymRoute = new GymRoute({ attributes: localRoute })
+        this.gymRoute = localRoute
         this.$refs.GymRouteDialog?.signal()
         this.loadingGymRoute = false
       } else {
         new OblykApi(this.$axios, this.$auth)
           .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_routes/${routeId}`)
           .then((resp) => {
-            this.gymRoute = new GymRoute({ attributes: resp.data })
+            this.gymRoute = resp.data
             this.$refs.GymRouteDialog?.signal()
           }).finally(() => {
             this.loadingGymRoute = false

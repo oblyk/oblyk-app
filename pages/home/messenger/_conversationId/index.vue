@@ -32,7 +32,7 @@
         <v-chip
           v-for="(conversationUser, userIndex) in conversationUsers"
           :key="`user-index-${userIndex}`"
-          :to="conversationUser.path"
+          :to="conversationUser.app_path"
           class="discrete-link mr-1"
         >
           <v-avatar
@@ -99,7 +99,6 @@ import ConversationMessageForm from '~/components/messengers/forms/ConversationM
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ConversationMessageList from '~/components/messengers/ConversationMessageList.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
-import User from '~/models/User'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -167,7 +166,7 @@ export default {
       const users = []
       for (const user of this.conversation?.conversation_users || []) {
         if (this.$auth.user.uuid !== user.uuid) {
-          users.push(new User({ attributes: user }))
+          users.push(user)
         }
       }
       return users

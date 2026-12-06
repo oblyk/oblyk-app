@@ -97,7 +97,6 @@
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import GymSpaceRouteList from '~/components/gymRoutes/GymSpaceRouteList'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymRoute from '~/models/GymRoute'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymSpaceSelector from '~/components/gymSpaces/GymSpaceSelector'
@@ -164,7 +163,7 @@ export default {
   },
 
   created () {
-    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.path, page: this.$route.path })
+    this.$store.dispatch('oblykEnvironment/pushHubs', { hub: this.gym.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -185,14 +184,14 @@ export default {
       // Get route in indexDb first and get in API if it does not exist
       const localRoute = await this.$localforage.gymRoutes.getItem(routeId)
       if (localRoute) {
-        this.gymRoute = new GymRoute({ attributes: localRoute })
+        this.gymRoute = localRoute
         this.$refs.GymRouteDialog?.signal()
         this.loadingGymRoute = false
       } else {
         new OblykApi(this.$axios, this.$auth)
           .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_routes/${routeId}`)
           .then((resp) => {
-            this.gymRoute = new GymRoute({ attributes: resp.data })
+            this.gymRoute = resp.data
             this.$refs.GymRouteDialog?.signal()
           }).finally(() => {
             this.loadingGymRoute = false

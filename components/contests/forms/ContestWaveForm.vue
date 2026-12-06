@@ -55,7 +55,6 @@
 import { FormHelpers } from '~/mixins/FormHelpers'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ContestStage from '~/models/ContestStage'
 
 export default {
   name: 'ContestWaveForm',
@@ -105,11 +104,9 @@ export default {
 
       promise
         .then((resp) => {
-          const contestWave = new ContestStage({ attributes: resp.data })
+          const contestWave = resp.data
           if (this.callback) {
             this.callback(contestWave)
-          } else {
-            this.$router.push(contestWave.adminPath)
           }
         })
         .catch((err) => {

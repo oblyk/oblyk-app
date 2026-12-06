@@ -14,7 +14,7 @@
           class="mr-2"
           :crag-route="cragRoute"
         />
-        {{ $t(`components.difficulty.${cragRoute.difficultyAppreciationStatus}`) }}
+        {{ $t(`components.difficulty.${cragRoute.difficulty_appreciation_status}`) }}
         <small class="text--disabled ml-1">
           ({{ countVote() }})
         </small>

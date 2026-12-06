@@ -51,7 +51,7 @@ export default {
 
   computed: {
     gym () {
-      return this.gymOpener?.Gym
+      return this.gymOpener?.gym
     },
 
     breadcrumbs () {
@@ -62,17 +62,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: this.gym?.adminPath,
+          to: this.gym?.app_paths?.admin,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.openers'),
-          to: `${this.gym?.adminPath}/openers`,
+          to: `${this.gym?.app_paths?.admin}/openers`,
           exact: true
         },
         {
           text: this.gymOpener.name,
-          to: `${this.gym?.adminPath}/openers/${this.gymOpener.id}`,
+          to: `${this.gym?.app_paths?.admin}/openers/${this.gymOpener.id}`,
           exact: true
         }
       ]

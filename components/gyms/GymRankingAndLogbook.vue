@@ -31,7 +31,7 @@
         class="pa-4"
         :small="$vuetify.breakpoint.mobile"
         outlined
-        :to="`${gym.path}/ranking`"
+        :to="`${gym.app_path}/ranking`"
       >
         <v-icon left>
           {{ mdiTrophy }}

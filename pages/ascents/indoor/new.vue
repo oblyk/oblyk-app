@@ -146,7 +146,6 @@ import GymSearchForm from '~/components/gyms/forms/GymSearchForm'
 import GymSmallCard from '~/components/gyms/GymSmallCard'
 import AscentGymBulkForm from '~/components/ascentGymRoutes/forms/AscentGymBulkForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Gym from '~/models/Gym'
 import MyFollowedGyms from '~/components/users/MyFollowedGyms'
 import PageHeader from '~/components/layouts/PageHeader'
 
@@ -183,7 +182,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gymId}`)
         .then((resp) => {
-          this.selectedGym = new Gym({ attributes: resp.data })
+          this.selectedGym = resp.data
         })
         .finally(() => {
           this.loadingGymFromQuery = false
@@ -192,7 +191,7 @@ export default {
 
     selectFollowedGym (gym) {
       if (gym.gym_spaces_count > 0) {
-        this.$router.push(`${gym.path}/spaces`)
+        this.$router.push(`${gym.app_path}/spaces`)
       } else {
         this.selectedGym = gym
       }

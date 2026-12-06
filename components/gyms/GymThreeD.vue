@@ -82,7 +82,7 @@
         @mousemove.stop="glossySpace(space.id)"
       >
         <nuxt-link
-          :to="spaceToObject(space).path"
+          :to="space.app_path"
           class="discrete-link px-2 py-2"
         >
           {{ space.name }}
@@ -106,7 +106,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymSpace from '~/models/GymSpace'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 
@@ -398,9 +397,8 @@ export default {
       let intersects = this.raycaster.intersectObjects(this.spaces)
       intersects = intersects.filter(intersect => intersect.object.isMesh)
       if (intersects.length > 0) {
-        let gymSpace = this.gym.gym_spaces.find(space => space.id === intersects[0].object.userData.space.id)
-        gymSpace = new GymSpace({ attributes: gymSpace })
-        this.$router.push(gymSpace.path)
+        const gymSpace = this.gym.gym_spaces.find(space => space.id === intersects[0].object.userData.space.id)
+        this.$router.push(gymSpace.app_path)
         this.renderScene()
       }
     },
@@ -455,10 +453,6 @@ export default {
           space.userData.space.domElement.style.zIndex = (-tempV.z * 0.5 + 0.5) | 0
         }
       })
-    },
-
-    spaceToObject (space) {
-      return new GymSpace({ attributes: space })
     }
   }
 }

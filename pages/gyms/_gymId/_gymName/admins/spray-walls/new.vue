@@ -46,17 +46,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.sprayWalls'),
-          to: `${this.gym?.adminPath}/spray-walls`,
+          to: `${this.gym?.app_paths?.admin}/spray-walls`,
           exact: true
         },
         {
           text: this.$t('actions.new'),
-          to: `${this.gym?.adminPath}/spray-walls/new`,
+          to: `${this.gym?.app_paths?.admin}/spray-walls/new`,
           exact: true
         }
       ]

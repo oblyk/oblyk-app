@@ -213,7 +213,7 @@
                 class="rounded-sm py-1"
               >
                 <template #content>
-                  <nuxt-link :to="route.gymSpacePath">
+                  <nuxt-link :to="route.gym_space.app_path">
                     {{ route.gym_space.name }}
                   </nuxt-link>
                 </template>
@@ -295,7 +295,7 @@
 
           <!-- Route tags -->
           <description-line
-            v-if="gym && route.hasStyles"
+            v-if="gym && route.has_styles"
             :icon="mdiPound"
             :item-title="$t('models.gymRoute.styles')"
             class="rounded-sm pb-2 pt-1"
@@ -405,7 +405,6 @@ import LikeBtn from '@/components/forms/LikeBtn'
 import GymRoutePicture from '@/components/gymRoutes/GymRoutePicture'
 import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymRoute from '~/models/GymRoute'
 import GymRouteTagAndHoldV2 from '~/components/gymRoutes/partial/GymRouteTagAndHoldV2'
 import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
 import AscentsDialog from '~/components/gyms/AscentsDialog'
@@ -540,7 +539,7 @@ export default {
         .get(`/gyms/${this.route.gym.id}/gym_spaces/${this.route.gym_space.id}/gym_routes/${this.route.id}`)
         .then((resp) => {
           this.$localforage.gymRoutes.setItem(resp.data.id, resp.data)
-          this.route = new GymRoute({ attributes: resp.data })
+          this.route = resp.data
         })
     }
   }

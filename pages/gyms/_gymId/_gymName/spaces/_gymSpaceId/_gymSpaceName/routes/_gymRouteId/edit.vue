@@ -4,11 +4,11 @@
     <div v-else>
       <page-header
         :title="$t('components.gymRoute.editRoute')"
-        :back-to="gymRoute.pathInSpace"
+        :back-to="gymRoute.gym_space_app_path"
       />
       <v-container>
         <gym-route-form
-          :gym-sector="gymRoute.GymSector"
+          :gym-sector="gymRoute.gym_sector"
           :gym-route="gymRoute"
           submit-methode="put"
         />

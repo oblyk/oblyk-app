@@ -1,4 +1,4 @@
-import GuideBookWeb from '@/models/GuideBookWeb'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GuideBookWebConcern = {
   data () {
@@ -8,11 +8,8 @@ export const GuideBookWebConcern = {
   },
 
   async fetch () {
-    this.guideBookWeb = await new GuideBookWeb({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.guideBookWebId
-    )
+    this.guideBookWeb = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/guide_book_webs/${this.$route.params.guideBookWebId}`)
+      .then((resp) => { return resp.data })
   }
 }

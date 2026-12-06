@@ -77,7 +77,6 @@ import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '@/models/Crag'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import RockInput from '@/components/forms/RockInput'
 import RainInput from '@/components/forms/RainInput'
@@ -120,9 +119,9 @@ export default {
         city: this.crag?.city,
         region: this.crag?.region
       },
-      climbingTypes: this.crag ? this.crag.climbingTypes : [],
-      seasons: this.crag ? this.crag.seasons : [],
-      orientations: this.crag ? this.crag.orientations : [],
+      climbingTypes: this.crag ? [...this.crag.climbing_types] : [],
+      seasons: this.crag ? [...this.crag.seasons] : [],
+      orientations: this.crag ? [...this.crag.orientations] : [],
       data: {
         id: this.crag?.id,
         name: this.crag?.name,
@@ -243,7 +242,7 @@ export default {
         }).then((resp) => {
           this.cragsAround = []
           for (const crag of resp.data) {
-            this.cragsAround.push(new Crag({ attributes: crag }))
+            this.cragsAround.push(crag)
           }
         })
     },
@@ -260,11 +259,10 @@ export default {
 
       promise
         .then((resp) => {
-          const crag = new Crag({ attributes: resp.data })
           if (this.redirectTo) {
-            this.$router.push(`${this.redirectTo}?crag_id=${crag.id}`)
+            this.$router.push(`${this.redirectTo}?crag_id=${resp.data.id}`)
           } else {
-            this.$router.push(crag.path)
+            this.$router.push(resp.data.app_path)
           }
         })
         .catch((err) => {

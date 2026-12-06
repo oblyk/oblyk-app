@@ -43,7 +43,6 @@
 <script>
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CragRoute from '@/models/CragRoute'
 import CragRouteHead from '@/components/cragRoutes/layout/CragRouteHead'
 import CragRouteDescription from '@/components/cragRoutes/CragRouteDescription'
 import CragRouteComments from '@/components/cragRoutes/CragRouteComments'
@@ -99,7 +98,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.cragId}/crag_routes/${this.cragRouteId}`)
         .then((resp) => {
-          this.cragRoute = new CragRoute({ attributes: resp.data })
+          this.cragRoute = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'cragRoute')

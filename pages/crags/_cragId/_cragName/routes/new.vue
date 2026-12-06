@@ -20,8 +20,7 @@
 
 <script>
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
-import Crag from '~/models/Crag'
-import CragSector from '~/models/CragSector'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   meta: { orphanRoute: true },
@@ -36,20 +35,14 @@ export default {
   },
 
   async fetch () {
-    this.crag = await new Crag({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.cragId
-    )
+    this.crag = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/crags/${this.$route.params.cragId}`)
+      .then((resp) => { return resp.data })
 
     if (this.$route.params.cragSectorId) {
-      this.cragSector = await new CragSector({
-        axios: this.$axios,
-        auth: this.$auth
-      })._find(
-        this.$route.params.cragSectorId
-      )
+      this.cragSector = await new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crag_sectors/${this.$route.params.cragSectorId}`)
+        .then((resp) => { return resp.data })
     } else {
       this.cragSector = null
     }

@@ -42,7 +42,7 @@
           <client-only>
             <share-btn
               :title="gymChain.name"
-              :url="gymChain.path"
+              :url="gymChain.app_path"
               :icon="false"
             />
           </client-only>

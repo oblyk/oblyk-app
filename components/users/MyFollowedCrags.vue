@@ -45,7 +45,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import CragSmallCard from '~/components/crags/CragSmallCard'
-import Crag from '~/models/Crag'
 
 export default {
   name: 'MyFollowedCrags',
@@ -81,7 +80,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.crags.push(new Crag({ attributes: follow.followable_object }))
+            this.crags.push(follow.followable_object)
           }
           this.successLoadingMore(resp)
         })

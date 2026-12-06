@@ -10,7 +10,7 @@
           class="col-sm-12 col-md-6 col-lg-3"
         >
           <user-small-card
-            :user="recordObject(subscribe.followable_object)"
+            :user="subscribe.followable_object"
             :small="true"
           />
         </v-col>
@@ -35,7 +35,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '~/models/User'
 import UserSmallCard from '~/components/users/UserSmallCard.vue'
 import Spinner from '~/components/layouts/Spiner.vue'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
@@ -103,10 +102,6 @@ export default {
           this.loadingSubscribes = false
           this.finallyMoreIsLoaded()
         })
-    },
-
-    recordObject (data) {
-      return new User({ attributes: data })
     }
   }
 }

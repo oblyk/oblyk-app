@@ -96,7 +96,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.gym.path}/admins/tree-structures`)
+            this.$router.push(`${this.gym.app_path}/admins/tree-structures`)
           }
         })
         .catch((err) => {

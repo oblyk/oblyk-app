@@ -13,7 +13,7 @@
       <v-card
         v-for="(user, userIndex) in users"
         :key="`user-index-${userIndex}`"
-        :to="user.path"
+        :to="user.app_path"
         class="mr-2 rounded-sm"
       >
         <v-img
@@ -69,7 +69,6 @@ import { mdiSourceBranch, mdiHandshake } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import User from '~/models/User'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
 
 export default {
@@ -100,7 +99,7 @@ export default {
         })
         .then((resp) => {
           for (const user of resp.data) {
-            this.users.push(new User({ attributes: user }))
+            this.users.push(user)
           }
           this.successLoadingMore(resp)
         })

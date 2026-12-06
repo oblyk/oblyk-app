@@ -99,7 +99,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymOpeningSheet from '~/models/GymOpeningSheet'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
@@ -214,7 +213,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.$route.params.gymOpeningSheetId}`)
         .then((resp) => {
-          this.sheet = new GymOpeningSheet({ attributes: resp.data })
+          this.sheet = resp.data
           setTimeout(() => {
             window.print()
           }, 500)

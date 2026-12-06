@@ -1,4 +1,4 @@
-import Park from '@/models/Park'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const ParkConcern = {
   data () {
@@ -8,12 +8,8 @@ export const ParkConcern = {
   },
 
   async fetch () {
-    this.park = await new Park({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.cragId,
-      this.$route.params.parkId
-    )
+    this.park = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/crags/${this.$route.params.cragId}/parks/${this.$route.params.parkId}`)
+      .then((resp) => { return resp.data })
   }
 }

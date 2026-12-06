@@ -111,10 +111,8 @@
 import { mdiClose, mdiMagnify, mdiFilterOff } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Locality from '~/models/Locality'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 import LocalityUserCard from '~/components/localityUsers/LocalityUserCard.vue'
-import LocalityUser from '~/models/LocalityUser'
 import LocalityUserFilter from '~/components/localityUsers/LocalityUserFilter.vue'
 
 export default {
@@ -188,7 +186,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/localities/${this.localityId}`)
         .then((resp) => {
-          this.locality = new Locality({ attributes: resp.data })
+          this.locality = resp.data
           if (this.$auth.loggedIn) {
             this.getClimbers(true)
           }
@@ -209,7 +207,7 @@ export default {
         .get(`/localities/${this.localityId}/climbers`, { level: this.filters.level, climbing_type: this.filters.climbingType, partner_search: true, page: this.page })
         .then((resp) => {
           for (const climberLocality of resp.data) {
-            const localityUser = new LocalityUser({ attributes: climberLocality })
+            const localityUser = climberLocality
             this.climbers.push(localityUser)
           }
           this.successLoadingMore(resp)

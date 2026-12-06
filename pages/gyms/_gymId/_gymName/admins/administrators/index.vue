@@ -90,7 +90,7 @@
                 <v-btn
                   icon
                   :title="$t('actions.edit')"
-                  :to="`${gym.adminPath}/administrators/${gymAdministrator.id}/edit`"
+                  :to="`${gym.app_paths.admin}/administrators/${gymAdministrator.id}/edit`"
                 >
                   <v-icon>{{ mdiPencil }}</v-icon>
                 </v-btn>
@@ -117,7 +117,7 @@
         <v-btn
           icon
           left
-          :to="gym.adminPath"
+          :to="gym.app_paths.admin"
         >
           <v-icon>
             {{ mdiArrowLeft }}
@@ -128,7 +128,7 @@
           class="float-right"
           color="primary"
           outlined
-          :to="`${gym.adminPath}/administrators/new`"
+          :to="`${gym.app_paths.admin}/administrators/new`"
         >
           {{ $t('actions.addMember') }}
         </v-btn>
@@ -150,7 +150,6 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymAdministrator from '~/models/GymAdministrator'
 import GymAdministratorRightsCard from '~/components/gymAdministrators/GymAdministratorRightsCard'
 
 export default {
@@ -207,12 +206,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.team'),
-          to: `${this.gym?.adminPath}/administrators`,
+          to: `${this.gym?.app_paths?.admin}/administrators`,
           exact: true
         }
       ]
@@ -230,7 +229,7 @@ export default {
         .get(`/gyms/${this.$route.params.gymId}/gym_administrators`)
         .then((resp) => {
           for (const member of resp.data) {
-            this.gymAdministrators.push(new GymAdministrator({ attributes: member }))
+            this.gymAdministrators.push(member)
           }
         })
         .catch((err) => {

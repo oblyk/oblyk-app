@@ -34,7 +34,6 @@
 </template>
 
 <script>
-import User from '@/models/User'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
@@ -72,14 +71,10 @@ export default {
   },
 
   methods: {
-    user () {
-      return new User({ attributes: this.conversation.conversation_users[0] })
-    },
-
     userAvatarSources () {
       const avatarSources = []
       for (const conversationUser of this.conversation.conversation_users) {
-        const user = new User({ attributes: conversationUser })
+        const user = conversationUser
         if (user.uuid !== this.$auth.user.uuid) { avatarSources.push(this.imageVariant(user.attachments.avatar, { fit: 'crop', width: 100, height: 100 })) }
         if (avatarSources.length === 2) { break }
       }

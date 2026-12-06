@@ -9,7 +9,7 @@
     <v-card-title class="caption pb-0">
       <nuxt-link
         :title="illustrableObject.name"
-        :to="illustrableObject.path"
+        :to="illustrableObject.app_path"
         class="discrete-link text-truncate"
       >
         <v-icon left small>

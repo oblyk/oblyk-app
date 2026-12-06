@@ -20,7 +20,6 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
-import CragRoute from '~/models/CragRoute'
 import CragRouteByCragList from '~/components/cragRoutes/CragRouteByCragList.vue'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
 
@@ -85,7 +84,7 @@ export default {
         .then((resp) => {
           const routes = []
           for (const route of resp.data) {
-            routes.push(new CragRoute({ attributes: route }))
+            routes.push(route)
           }
           this.projects = routes
         })

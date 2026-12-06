@@ -71,7 +71,6 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
-import GuideBookPaper from '@/models/GuideBookPaper'
 import FundingStatusInput from '@/components/forms/FundingStatusInput'
 
 export default {
@@ -134,8 +133,7 @@ export default {
 
       promise
         .then((resp) => {
-          const guideBookPaper = new GuideBookPaper({ attributes: resp.data })
-          this.$router.push(guideBookPaper.path)
+          this.$router.push(resp.data.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'guideBookPaper')

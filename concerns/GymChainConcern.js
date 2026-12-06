@@ -1,4 +1,4 @@
-import GymChain from '@/models/GymChain'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const GymChainConcern = {
@@ -25,7 +25,7 @@ export const GymChainConcern = {
       }
     },
     gymChainMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymChain?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymChain?.app_path}`
     }
   },
 
@@ -57,11 +57,8 @@ export const GymChainConcern = {
   },
 
   async fetch () {
-    this.gymChain = await new GymChain({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymChainId
-    )
+    this.gymChain = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gym_chains/${this.$route.params.gymChainId}`)
+      .then((resp) => { return resp.data })
   }
 }

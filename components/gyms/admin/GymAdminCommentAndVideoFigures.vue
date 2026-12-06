@@ -47,7 +47,7 @@
         elevation="0"
         color="primary"
         class="ml-auto"
-        :to="`${gym.adminPath}/comments`"
+        :to="`${gym.app_paths.admin}/comments`"
       >
         <v-icon left>
           {{ mdiComment }}
@@ -57,7 +57,7 @@
       <v-btn
         elevation="0"
         color="primary"
-        :to="`${gym.adminPath}/videos`"
+        :to="`${gym.app_paths.admin}/videos`"
       >
         <v-icon left>
           {{ mdiMovieOpen }}

@@ -46,7 +46,6 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
-import LocalityUser from '~/models/LocalityUser'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import LocalityUserCard from '~/components/localityUsers/LocalityUserCard'
 import LocalityUserFilter from '~/components/localityUsers/LocalityUserFilter'
@@ -132,7 +131,7 @@ export default {
         })
         .then((resp) => {
           for (const climberLocality of resp.data) {
-            this.climberLocalities.push(new LocalityUser({ attributes: climberLocality }))
+            this.climberLocalities.push(climberLocality)
           }
           this.successLoadingMore(resp)
         })

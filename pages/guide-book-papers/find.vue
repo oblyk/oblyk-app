@@ -38,7 +38,7 @@
             <div>
               <guide-book-paper-around-card
                 class="mt-3"
-                :guide-book-paper="guideBookObject(guideAndCrags.guide)"
+                :guide-book-paper="guideAndCrags.guide"
                 :crag-in="guideAndCrags.crags_in_area"
                 :dist="dist"
                 :place="place"
@@ -70,7 +70,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
 import GuideBookPaperAroundCard from '@/components/guideBookPapers/GuideBookPaperAroundCard'
 import AppFooter from '@/components/layouts/AppFooter'
-import GuideBookPaper from '~/models/GuideBookPaper'
 import PageHeader from '~/components/layouts/PageHeader'
 
 export default {
@@ -169,10 +168,6 @@ export default {
         .finally(() => {
           this.loadGuidesAround = false
         })
-    },
-
-    guideBookObject (guideBook) {
-      return new GuideBookPaper({ attributes: guideBook })
     }
   }
 }

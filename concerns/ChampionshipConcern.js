@@ -1,4 +1,4 @@
-import Championship from '~/models/Championship'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const ChampionshipConcern = {
@@ -33,7 +33,7 @@ export const ChampionshipConcern = {
       }
     },
     championshipMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.championship?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.championship?.app_path}`
     }
   },
 
@@ -67,12 +67,8 @@ export const ChampionshipConcern = {
   },
 
   async fetch () {
-    this.championship = await new Championship({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId,
-      this.$route.params.championshipId
-    )
+    this.championship = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}/championships/${this.$route.params.championshipId}`)
+      .then((resp) => { return resp.data })
   }
 }

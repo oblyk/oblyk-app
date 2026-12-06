@@ -128,7 +128,7 @@ export default {
       if (this.goToSpaces) {
         return gym.app_paths.public_space
       } else {
-        return gym.path
+        return gym.app_path
       }
     },
 

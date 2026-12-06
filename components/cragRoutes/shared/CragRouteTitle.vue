@@ -10,13 +10,13 @@
       {{ cragRoute.name }}
       <share-btn
         :title="cragRoute.name"
-        :url="cragRoute.path"
+        :url="cragRoute.app_path"
       />
     </h1>
     <div>
       <nuxt-link
         class="discrete-link"
-        :to="cragRoute.Crag.path"
+        :to="cragRoute.crag.app_path"
       >
         <v-icon small>
           {{ mdiTerrain }}
@@ -29,7 +29,7 @@
       <client-only>
         <v-btn
           v-if="$auth.loggedIn"
-          :to="`${cragRoute.aPath}/edit`"
+          :to="`${cragRoute.crag.app_path}/routes/${cragRoute.id}/${cragRoute.slug_name}/edit`"
           small
           icon
           :title="$t('actions.edit')"

@@ -23,7 +23,7 @@
               md="6"
               lg="4"
             >
-              <crag-route-small-line :route="ascent.CragRoute" />
+              <crag-route-small-line :route="ascent.crag_route" />
             </v-col>
           </v-row>
           <div
@@ -60,7 +60,6 @@
 <script>
 import { mdiFormatListChecks, mdiPlusBoxOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import AscentCragRoute from '~/models/AscentCragRoute'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer')
 
@@ -99,7 +98,7 @@ export default {
         .then((resp) => {
           this.ascents = []
           for (const ascent of resp.data) {
-            this.ascents.push(new AscentCragRoute({ attributes: ascent }))
+            this.ascents.push(ascent)
           }
         })
         .finally(() => {

@@ -99,7 +99,6 @@ import {
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
-import IndoorSubscription from '~/models/IndoorSubscription'
 import IndoorSubscriptionCard from '~/components/indoorSubscription/IndoorSubscriptionCard.vue'
 import GetIndoorSubscriptionCard from '~/components/indoorSubscription/GetIndoorSubscriptionCard.vue'
 import IndoorSubscriptionBenefits from '~/components/indoorSubscription/IndoorSubscriptionBenefits.vue'
@@ -158,12 +157,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: this.gym?.adminPath,
+          to: this.gym?.app_paths?.admin,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.subscriptions'),
-          to: `${this.gym?.adminPath}/indoor-subscriptions`,
+          to: `${this.gym?.app_paths?.admin}/indoor-subscriptions`,
           exact: true
         }
       ]
@@ -191,7 +190,7 @@ export default {
         .then((resp) => {
           this.subscriptions = []
           for (const subscription of resp.data) {
-            this.subscriptions.push(new IndoorSubscription({ attributes: subscription }))
+            this.subscriptions.push(subscription)
           }
         })
         .finally(() => {

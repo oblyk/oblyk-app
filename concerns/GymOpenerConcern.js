@@ -1,4 +1,4 @@
-import GymOpener from '@/models/GymOpener'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const GymOpenerConcern = {
   data () {
@@ -15,13 +15,10 @@ export const GymOpenerConcern = {
   methods: {
     getGymOpener () {
       this.loadingGymOpener = true
-      new GymOpener({ axios: this.$axios, auth: this.$auth })
-        ._find(
-          this.$route.params.gymId,
-          this.$route.params.gymOpenerId
-        )
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.$route.params.gymId}/gym_openers/${this.$route.params.gymOpenerId}`)
         .then((resp) => {
-          this.gymOpener = resp
+          this.gymOpener = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gymOpener')

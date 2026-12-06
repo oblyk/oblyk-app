@@ -89,7 +89,7 @@ export default {
     },
     userMetaUrl () {
       if (this.user) {
-        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.path}/videos`
+        return `${process.env.VUE_APP_OBLYK_APP_URL}${this.user?.app_path}/videos`
       }
       return ''
     }

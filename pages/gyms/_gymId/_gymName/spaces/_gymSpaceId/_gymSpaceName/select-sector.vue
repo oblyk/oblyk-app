@@ -9,7 +9,7 @@
           v-for="sector in gymSpace.gym_sectors"
           :key="sector.id"
           link
-          :to="`${gymSpace.path}/sectors/${sector.id}/routes/new`"
+          :to="`${gymSpace.app_path}/sectors/${sector.id}/routes/new`"
           class="mb-4"
         >
           <v-card-title>
@@ -32,7 +32,7 @@
             outlined
             text
             color="primary"
-            :to="`${gymSpace.path}/sectors/new?redirect_to=add-route`"
+            :to="`${gymSpace.app_path}/sectors/new?redirect_to=add-route`"
           >
             <v-icon left>
               {{ mdiPlus }}

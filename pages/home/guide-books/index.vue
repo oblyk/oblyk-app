@@ -57,7 +57,6 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GuideBookPaper from '~/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
 import GuideBookStoreHeader from '~/components/guideBookPapers/GuideBookStoreHeader'
 import PageHeader from '~/components/layouts/PageHeader'
@@ -98,7 +97,7 @@ export default {
     filteredGuideBooks () {
       const guideBooks = []
       for (const subscribe of this.subscribes) {
-        const guideBook = this.recordObject(subscribe.followable_object)
+        const guideBook = subscribe.followable_object
         const guideName = this.removeAccented(guideBook.name.toLowerCase())
         const query = this.removeAccented(this.filtre.toLowerCase())
         if (this.filtre === '' || guideName.includes(query)) {
@@ -139,10 +138,6 @@ export default {
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'user')
         })
-    },
-
-    recordObject (data) {
-      return new GuideBookPaper({ attributes: data })
     }
   }
 }

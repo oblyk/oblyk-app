@@ -3,7 +3,7 @@
     <div class="flex-shrink-0">
       <page-header
         :title="gym ? gym.name : $t('components.layout.appDrawer.mapGyms')"
-        :back-to=" gym ? gym.path : '/indoor'"
+        :back-to=" gym ? gym.app_path : '/indoor'"
         fluid-container
       />
     </div>
@@ -28,7 +28,6 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
-import Gym from '~/models/Gym'
 const LeafletMap = () => import('@/components/maps/LeafletMap')
 
 export default {
@@ -100,7 +99,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gymId}`)
         .then((resp) => {
-          this.gym = new Gym({ attributes: resp.data })
+          this.gym = resp.data
         })
     }
   }

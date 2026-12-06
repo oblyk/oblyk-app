@@ -130,7 +130,7 @@
 
         <!-- Note -->
         <div v-if="ascentCragRoute.note" class="mt-2">
-          <note :note="ascentCragRoute.note" /> {{ $t(`models.note.${noteText(ascentCragRoute.note)}`) }}
+          <note :note="ascentCragRoute.note" /> {{ noteLabel(ascentCragRoute.note) }}
         </div>
 
         <!-- Public or private comment -->
@@ -161,7 +161,7 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import { CragRouteHelpers } from '~/mixins/CragRouteHelpers'
 import AscentCragRouteStatusIcon from '@/components/ascentCragRoutes/AscentCragRouteStatusIcon'
 import Note from '@/components/notes/Note'
-import NoteClass from '@/models/Note'
+import { NoteHelpers } from '~/mixins/NoteHelpers'
 import EditCragAscentBtn from '@/components/ascentCragRoutes/EditCragAscentBtn'
 import UserSmallCard from '@/components/users/UserSmallCard'
 import Spinner from '@/components/layouts/Spiner'
@@ -180,7 +180,8 @@ export default {
   },
   mixins: [
     DateHelpers,
-    CragRouteHelpers
+    CragRouteHelpers,
+    NoteHelpers
   ],
   props: {
     ascentCragRoute: {
@@ -207,10 +208,6 @@ export default {
   },
 
   methods: {
-    noteText () {
-      return new NoteClass().valueToText(this.ascentCragRoute.note)
-    },
-
     deleteAscent () {
       if (confirm(this.$t('actions.areYouSur'))) {
         new OblykApi(this.$axios, this.$auth)

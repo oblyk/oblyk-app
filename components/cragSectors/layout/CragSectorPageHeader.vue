@@ -1,7 +1,7 @@
 <template>
   <page-header
     :title="cragSector.name"
-    :back-to="$route.path === cragSector.path ? `${cragSector.Crag.path}/routes` : cragSector.path"
+    :back-to="$route.path === cragSector.app_path ? `${cragSector.crag.app_path}/routes` : cragSector.app_path"
     :links="headerLinks"
   >
     <template #title>
@@ -31,16 +31,16 @@ export default {
     headerLinks () {
       return [
         {
-          to: this.cragSector.path,
+          to: this.cragSector.app_path,
           title: this.$t('components.crag.tabs.info')
         },
         {
-          to: `${this.cragSector.path}/photos`,
+          to: `${this.cragSector.app_path}/photos`,
           title: this.$t('components.crag.tabs.media'),
           badge: this.cragSector.photo_count > 0 ? this.cragSector.photo_count : null
         },
         {
-          to: `${this.cragSector.path}/maps`,
+          to: `${this.cragSector.app_path}/maps`,
           title: this.$t('components.crag.tabs.map')
         }
       ]

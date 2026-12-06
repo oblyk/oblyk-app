@@ -14,7 +14,7 @@
     </h2>
     <guide-book-paper-small-card
       v-if="guideBookPaper"
-      :guide-book-paper="GuideBookPaper"
+      :guide-book-paper="guideBookPaper"
     />
   </div>
 </template>
@@ -22,7 +22,6 @@
 <script>
 import { mdiShimmer } from '@mdi/js'
 import GuideBookPaperSmallCard from '@/components/guideBookPapers/GuideBookPaperSmallCard'
-import GuideBookPaper from '~/models/GuideBookPaper'
 
 export default {
   name: 'GuideBookPaperNextVersion',
@@ -37,12 +36,6 @@ export default {
   data () {
     return {
       mdiShimmer
-    }
-  },
-
-  computed: {
-    GuideBookPaper () {
-      return new GuideBookPaper({ attributes: this.guideBookPaper })
     }
   }
 }

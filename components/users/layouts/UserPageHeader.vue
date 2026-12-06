@@ -33,7 +33,7 @@ export default {
       const mediaCount = this.user.photos_count + this.user.videos_count
       return [
         {
-          to: this.user.userPath,
+          to: this.user.app_path,
           title: null,
           icon: mdiInformation
         },
@@ -44,21 +44,21 @@ export default {
           icon: oblykOutdoorPanel
         },
         {
-          to: `${this.user.userPath}/ascents/outdoor`,
+          to: `${this.user.app_path}/ascents/outdoor`,
           title: this.$t('components.user.ascentTabs.sendList')
         },
         {
-          to: `${this.user.userPath}/media/photos`,
+          to: `${this.user.app_path}/media/photos`,
           title: this.$t('components.user.tabs.photos'),
           badge: mediaCount > 0 ? mediaCount : null
         },
         {
-          to: `${this.user.userPath}/subscribes`,
+          to: `${this.user.app_path}/subscribes`,
           title: this.$t('components.user.tabs.subscribes'),
           badge: this.user.subscribes_count > 0 ? this.user.subscribes_count : null
         },
         {
-          to: `${this.user.userPath}/followers`,
+          to: `${this.user.app_path}/followers`,
           title: this.$t('components.user.tabs.followers'),
           badge: this.user.followers_count > 0 ? this.user.followers_count : null
         }
@@ -66,7 +66,7 @@ export default {
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.user.userPath)
+      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.user.app_path)
     }
   },
 

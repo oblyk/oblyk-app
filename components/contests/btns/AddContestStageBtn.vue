@@ -23,7 +23,7 @@
       <div class="pa-4">
         <contest-stage-form
           :contest="contest"
-          :gym="contest.Gym"
+          :gym="contest.gym"
           submit-methode="post"
           :callback="addCallback"
         />

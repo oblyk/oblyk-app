@@ -81,7 +81,6 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CloseForm from '@/components/forms/CloseForm'
-import Organization from '@/models/Organization'
 import UsageTypeInput from '@/components/forms/UsageTypeInput'
 
 export default {
@@ -119,8 +118,8 @@ export default {
 
       promise
         .then((resp) => {
-          const organization = new Organization({ attributes: resp.data })
-          this.$router.push(organization.path)
+          const organization = resp.data
+          this.$router.push(organization.app_path)
           this.$auth.fetchUser()
         })
         .catch((err) => {

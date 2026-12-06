@@ -43,7 +43,6 @@
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GuideBookPaper from '@/models/GuideBookPaper'
 import GuideBookPaperCoverCard from '@/components/guideBookPapers/GuideBookPaperCoverCard'
 import Spinner from '@/components/layouts/Spiner'
 import AppFooter from '@/components/layouts/AppFooter'
@@ -98,8 +97,8 @@ export default {
           this.guides = []
           for (const version of resp.data) {
             this.guides.push({
-              old_version: new GuideBookPaper({ attributes: version.old_guide }),
-              new_version: new GuideBookPaper({ attributes: version.new_guide })
+              old_version: version.old_guide,
+              new_version: version.new_guide
             })
           }
         })

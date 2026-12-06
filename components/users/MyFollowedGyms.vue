@@ -44,7 +44,6 @@
 import { mdiOfficeBuilding } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
-import Gym from '~/models/Gym'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 
@@ -83,7 +82,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.gyms.push(new Gym({ attributes: follow.followable_object }))
+            this.gyms.push(follow.followable_object)
           }
           this.successLoadingMore(resp)
         })

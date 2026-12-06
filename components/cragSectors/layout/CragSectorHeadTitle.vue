@@ -9,7 +9,7 @@
     <div>
       <nuxt-link
         class="discrete-link"
-        :to="cragSector.Crag.path"
+        :to="cragSector.crag.app_path"
       >
         <v-icon small>
           {{ mdiTerrain }}
@@ -22,7 +22,7 @@
       <client-only>
         <v-btn
           v-if="$auth.loggedIn"
-          :to="`${cragSector.Crag.path}/sectors/${cragSector.id}/${cragSector.slug_name}/edit`"
+          :to="`${cragSector.crag.app_path}/sectors/${cragSector.id}/${cragSector.slug_name}/edit`"
           small
           icon
           :title="$t('actions.edit')"

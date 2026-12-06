@@ -53,7 +53,6 @@
 </template>
 
 <script>
-import Contest from '~/models/Contest'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -93,7 +92,7 @@ export default {
         .then((resp) => {
           this.contests = []
           for (const contest of resp.data) {
-            this.contests.push(new Contest({ attributes: contest }))
+            this.contests.push(contest)
           }
         })
         .finally(() => {

@@ -1,7 +1,7 @@
 <template>
   <span
     v-if="note !== null"
-    :title="noteLabel()"
+    :title="noteLabel(note)"
     class="route-note"
   >
     <span v-if="note === 0">
@@ -44,10 +44,11 @@
 
 <script>
 import { mdiStarOutline, mdiStarHalfFull, mdiStar } from '@mdi/js'
-import Note from '@/models/Note'
+import { NoteHelpers } from '~/mixins/NoteHelpers'
 
 export default {
   name: 'Note',
+  mixins: [NoteHelpers],
   props: {
     note: {
       type: Number,
@@ -64,13 +65,6 @@ export default {
       mdiStarOutline,
       mdiStarHalfFull,
       mdiStar
-    }
-  },
-
-  methods: {
-    noteLabel () {
-      const noteText = new Note().valueToText(this.note)
-      return this.$t(`models.note.${noteText}`)
     }
   }
 }

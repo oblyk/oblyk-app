@@ -60,7 +60,6 @@
 <script>
 import { mdiFileRefreshOutline, mdiClose } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymOpeningSheet from '~/models/GymOpeningSheet'
 
 export default {
   name: 'OpeningSheetDialog',
@@ -102,8 +101,8 @@ export default {
           gym_opening_sheet: this.data
         })
         .then((resp) => {
-          const openingSheet = new GymOpeningSheet({ attributes: resp.data })
-          this.$router.push(openingSheet.path)
+          const openingSheet = resp.data
+          this.$router.push(openingSheet.app_admin_path)
         })
     }
   }

@@ -22,7 +22,6 @@
 <script>
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
-import GymChain from '~/models/GymChain'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
@@ -64,8 +63,8 @@ export default {
           }
         )
         .then((resp) => {
-          const gymChain = new GymChain({ attributes: this.gymChain })
-          this.$router.push(gymChain.path)
+          const gymChain = this.gymChain
+          this.$router.push(gymChain.app_path)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'gym')

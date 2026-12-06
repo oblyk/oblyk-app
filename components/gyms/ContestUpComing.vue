@@ -13,7 +13,7 @@
       <contest-item-list
         v-for="(contest, contestIndex) in gym.upcoming_contests"
         :key="`contest-index-${contestIndex}`"
-        :contest="contestToObject(contest)"
+        :contest="contest"
         class="rounded-sm border"
       />
     </v-list>
@@ -22,7 +22,6 @@
 <script>
 import { mdiTrophy } from '@mdi/js'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
-import Contest from '~/models/Contest'
 
 export default {
   name: 'ContestUpComing',
@@ -37,12 +36,6 @@ export default {
   data () {
     return {
       mdiTrophy
-    }
-  },
-
-  methods: {
-    contestToObject (contest) {
-      return new Contest({ attributes: contest })
     }
   }
 }

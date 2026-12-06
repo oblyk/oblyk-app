@@ -1,4 +1,4 @@
-import Photo from '@/models/Photo'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const PhotoConcern = {
   data () {
@@ -8,11 +8,8 @@ export const PhotoConcern = {
   },
 
   async fetch () {
-    this.photo = await new Photo({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.photoId
-    )
+    this.photo = await new OblykApi(this.$axios, this.$auth)
+      .get(`/photos/${this.$route.params.photoId}`)
+      .then((resp) => { return resp.data })
   }
 }

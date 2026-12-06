@@ -54,7 +54,7 @@
                     </v-avatar>
                   </div>
                   <div class="ml-auto flex-grow-1 text-center">
-                    <nuxt-link :to="contest.path">
+                    <nuxt-link :to="contest.app_path">
                       {{ contest.name }}
                     </nuxt-link><br>
                     <small>
@@ -110,7 +110,6 @@
 <script>
 import { mdiRefresh } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Contest from '~/models/Contest'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -137,11 +136,7 @@ export default {
 
   computed: {
     contests () {
-      const contests = []
-      for (const contest of this.championship.contests) {
-        contests.push(new Contest({ attributes: contest }))
-      }
-      return contests
+      return this.championship.contests
     }
   },
 

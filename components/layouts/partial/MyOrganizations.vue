@@ -11,7 +11,7 @@
       <v-list-item
         v-for="(organization, index) in organizations"
         :key="`my-organization-${index}`"
-        :to="organization.path"
+        :to="organization.app_path"
         link
       >
         <v-list-item-icon>
@@ -29,7 +29,6 @@
 
 <script>
 import { mdiCodeBrackets } from '@mdi/js'
-import Organization from '@/models/Organization'
 
 export default {
   name: 'MyOrganizations',
@@ -44,7 +43,7 @@ export default {
     organizations () {
       const organizations = []
       for (const organization of this.$auth.user.organizations) {
-        organizations.push(new Organization({ attributes: organization }))
+        organizations.push(organization)
       }
       return organizations
     }

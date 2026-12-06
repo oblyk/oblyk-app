@@ -26,7 +26,6 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import UserApplication from '~/models/UserApplication'
 import ApplicationMyCompet from '~/components/userApplication/ApplicationMyCompet'
 
 export default {
@@ -58,7 +57,7 @@ export default {
         .then((resp) => {
           this.applications = []
           for (const application of resp.data) {
-            this.applications.push(new UserApplication({ attributes: application }))
+            this.applications.push(application)
           }
         })
         .finally(() => {

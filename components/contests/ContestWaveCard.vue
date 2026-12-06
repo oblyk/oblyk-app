@@ -61,7 +61,7 @@
         <div class="pa-4">
           <contest-wave-form
             :key="`contest-wave-id-${contestWave.id}`"
-            :gym="contest.Gym"
+            :gym="contest.gym"
             :contest="contest"
             :contest-wave="contestWave"
             submit-methode="put"

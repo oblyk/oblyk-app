@@ -36,7 +36,6 @@
 
 <script>
 import GymRouteTagAndHold from '~/components/gymRoutes/partial/GymRouteTagAndHold'
-import GymRoute from '~/models/GymRoute'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -59,7 +58,7 @@ export default {
 
   data () {
     return {
-      route: new GymRoute({ attributes: this.gymRoute })
+      route: { ...this.gymRoute }
     }
   },
 

@@ -14,7 +14,7 @@
       <div class="border-top d-flex mt-4 pt-4">
         <v-btn
           text
-          :to="`${gym.adminPath}/levels`"
+          :to="`${gym.app_paths.admin}/levels`"
         >
           <v-icon left>
             {{ mdiArrowLeft }}
@@ -24,7 +24,7 @@
         <v-btn
           text
           class="ml-auto"
-          :to="`${gym.adminPath}/climbing-styles`"
+          :to="`${gym.app_paths.admin}/climbing-styles`"
         >
           {{ $t('components.gymAdmin.styles') }}
           <v-icon right>
@@ -81,12 +81,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.rakingSystem'),
-          to: `${this.gym?.adminPath}/ranking-systems`,
+          to: `${this.gym?.app_paths?.admin}/ranking-systems`,
           exact: true
         }
       ]

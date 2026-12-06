@@ -283,7 +283,6 @@ import {
 } from '@mdi/js'
 import { MoneyHelpers } from '~/mixins/MoneyHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymBillingAccount from '~/models/GymBillingAccount'
 
 export default {
   name: 'GetIndoorSubscriptionCard',
@@ -382,7 +381,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.gym.id}/gym_billing_accounts/${this.gym.gym_billing_account_id}`)
         .then((resp) => {
-          this.gymBillingAccount = new GymBillingAccount({ attributes: resp.data })
+          this.gymBillingAccount = resp.data
           this.data.billing_account_email = this.gymBillingAccount.email || this.gym.email
         })
         .finally(() => {

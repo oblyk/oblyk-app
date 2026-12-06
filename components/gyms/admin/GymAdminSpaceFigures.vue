@@ -8,7 +8,7 @@
       <v-spacer v-if="gymAuthCan(gym, 'manage_space')" />
       <v-btn
         v-if="gymAuthCan(gym, 'manage_space')"
-        :to="`${gym.adminPath}/tree-structures`"
+        :to="`${gym.app_paths.admin}/tree-structures`"
         icon
       >
         <v-icon>
@@ -37,7 +37,7 @@
       </v-btn>
       <v-btn
         v-if="gym.gym_spaces.length > 0"
-        :to="gym.spacePath"
+        :to="gym.app_paths.public_space"
         elevation="0"
         color="primary"
       >
@@ -77,7 +77,7 @@ export default {
 
   computed: {
     newSpacePath () {
-      return this.gym.gym_spaces.length === 0 ? `${this.gym.adminPath}/first-space` : `${this.gym.path}/spaces/new`
+      return this.gym.gym_spaces.length === 0 ? `${this.gym.app_paths.admin}/first-space` : `${this.gym.app_path}/spaces/new`
     }
   }
 }

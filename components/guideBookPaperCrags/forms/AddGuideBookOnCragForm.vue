@@ -61,7 +61,6 @@
 import { mdiPlus } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GuideBookPaper from '@/models/GuideBookPaper'
 import GuideBookPaperSmallCard from '@/components/guideBookPapers/GuideBookPaperSmallCard'
 import Spinner from '@/components/layouts/Spiner'
 import CloseForm from '@/components/forms/CloseForm'
@@ -97,9 +96,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/crags/${this.crag.id}/guide_books_around`)
         .then((resp) => {
-          for (const guideBook of resp.data) {
-            this.aroundGuideBooks.push(new GuideBookPaper({ attributes: guideBook }))
-          }
+          this.aroundGuideBooks.push(...resp.data)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'guideBookPaper')
@@ -117,7 +114,7 @@ export default {
           }
         })
         .then(() => {
-          this.$router.push(`${this.crag.path}/guide-books`)
+          this.$router.push(`${this.crag.app_path}/guide-books`)
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'guideBookPaper')

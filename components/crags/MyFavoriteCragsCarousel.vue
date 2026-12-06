@@ -34,7 +34,6 @@
 <script>
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Crag from '~/models/Crag'
 import CragCarousel from '~/components/crags/CragCarousel'
 
 export default {
@@ -62,7 +61,7 @@ export default {
         })
         .then((resp) => {
           for (const follow of resp.data) {
-            this.favoriteCrags.push(new Crag({ attributes: follow.followable_object }))
+            this.favoriteCrags.push(follow.followable_object)
           }
           this.successLoadingMore(resp, 5)
         })

@@ -119,7 +119,7 @@
               class="text--disabled text-center"
             >
               {{ $t('components.levelAndGrades.climbingTypeDisabled', { gym: gym.name, type: $t(`models.climbs.sport_climbing`) }) }}<br>
-              <nuxt-link :to="`${gym.adminPath}/levels`">
+              <nuxt-link :to="`${gym.app_paths.admin}/levels`">
                 {{ $t('components.gymAdmin.levelsAndGardes') }}
               </nuxt-link>
             </p>
@@ -224,7 +224,7 @@
               class="text--disabled text-center"
             >
               {{ $t('components.levelAndGrades.climbingTypeDisabled', { gym: gym.name, type: $t(`models.climbs.bouldering`) }) }}<br>
-              <nuxt-link :to="`${gym.adminPath}/levels`">
+              <nuxt-link :to="`${gym.app_paths.admin}/levels`">
                 {{ $t('components.gymAdmin.levelsAndGardes') }}
               </nuxt-link>
             </p>
@@ -329,7 +329,7 @@
               class="text--disabled text-center"
             >
               {{ $t('components.levelAndGrades.climbingTypeDisabled', { gym: gym.name, type: $t(`models.climbs.pan`) }) }}<br>
-              <nuxt-link :to="`${gym.adminPath}/levels`">
+              <nuxt-link :to="`${gym.app_paths.admin}/levels`">
                 {{ $t('components.gymAdmin.levelsAndGardes') }}
               </nuxt-link>
             </p>
@@ -362,7 +362,6 @@
 import { mdiCircle } from '@mdi/js'
 import RankingSystemInput from '~/components/forms/RankingSystemInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLevel from '~/models/GymLevel'
 
 export default {
   name: 'RankingSystemForm',
@@ -447,7 +446,7 @@ export default {
             sport_climbing: null
           }
           for (const level of resp.data) {
-            this.levels[level.climbing_type] = new GymLevel({ attributes: level })
+            this.levels[level.climbing_type] = level
           }
         })
         .finally(() => {

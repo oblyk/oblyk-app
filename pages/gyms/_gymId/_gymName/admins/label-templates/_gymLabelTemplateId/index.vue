@@ -197,7 +197,7 @@
                 <v-btn
                   target="_blank"
                   title="Voir en plein page"
-                  :to="`${gymLabelTemplate.path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&preview=true&construction_line=${construction_line ? 'true' : 'false'}`"
+                  :to="`${gymLabelTemplate.app_admin_path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&preview=true&construction_line=${construction_line ? 'true' : 'false'}`"
                   icon
                 >
                   <v-icon>
@@ -207,7 +207,7 @@
                 <v-btn
                   target="_blank"
                   title="Faire un test d'impression"
-                  :to="`${gymLabelTemplate.path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
+                  :to="`${gymLabelTemplate.app_admin_path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
                   icon
                 >
                   <v-icon>
@@ -240,7 +240,7 @@
             </v-card-title>
             <iframe
               :ref="`preview-refresh-${iframeRefreshKey}`"
-              :src="`${gymLabelTemplate.path}/print?preview=true&preview_index=${iframeRefreshKey}&preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
+              :src="`${gymLabelTemplate.app_admin_path}/print?preview=true&preview_index=${iframeRefreshKey}&preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
               class="label-template-viewer"
             />
           </v-card>
@@ -276,7 +276,6 @@ import Spinner from '~/components/layouts/Spiner'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import GymLabelTemplateForm from '~/components/gymLabelTemplates/forms/GymLabelTemplateForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import GymLabelTemplate from '~/models/GymLabelTemplate'
 
 export default {
   components: { GymLabelTemplateForm, DescriptionLine, Spinner },
@@ -356,17 +355,17 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.labelTemplate'),
-          to: `${this.gym?.adminPath}/label-templates`,
+          to: `${this.gym?.app_paths?.admin}/label-templates`,
           exact: true
         },
         {
           text: this.gymLabelTemplate?.name,
-          to: `${this.gym?.adminPath}/label-templates/${this.gymLabelTemplate?.id}`,
+          to: `${this.gym?.app_paths?.admin}/label-templates/${this.gymLabelTemplate?.id}`,
           exact: true
         }
       ]
@@ -403,7 +402,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/archived`)
           .then((resp) => {
-            this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
+            this.gymLabelTemplate = resp.data
           })
           .finally(() => {
             this.loadingAction = false
@@ -416,7 +415,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .put(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/unarchived`)
         .then((resp) => {
-          this.gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
+          this.gymLabelTemplate = resp.data
         })
         .finally(() => {
           this.loadingAction = false
@@ -429,7 +428,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}`)
           .then(() => {
-            this.$router.push(`${this.gym.adminPath}/label-templates`)
+            this.$router.push(`${this.gym.app_paths.admin}/label-templates`)
           })
           .finally(() => {
             this.loadingAction = false
@@ -442,8 +441,8 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .post(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}/copy`)
         .then((resp) => {
-          const gymLabelTemplate = new GymLabelTemplate({ attributes: resp.data })
-          this.$router.push(gymLabelTemplate.path)
+          const gymLabelTemplate = resp.data
+          this.$router.push(gymLabelTemplate.app_admin_path)
         })
         .finally(() => {
           this.loadingCopy = false

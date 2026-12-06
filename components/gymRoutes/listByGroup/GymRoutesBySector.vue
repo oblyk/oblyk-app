@@ -20,7 +20,7 @@
           {{ item.sector.name }}
           <v-spacer />
           <v-btn
-            v-if="item.sector.hasPolygon && showPlanOptions"
+            v-if="item.sector.polygon && showPlanOptions"
             icon
             :title="$t('components.gymSector.viewOnMap')"
             @click="setMapViewOnSector(item.sector.id)"
@@ -60,7 +60,7 @@
           text
           color="primary"
           small
-          :to="`${item.sector.path}/routes/new`"
+          :to="`${item.sector.sector_app_path}/routes/new`"
         >
           <v-icon left>
             {{ mdiSourceBranchPlus }}

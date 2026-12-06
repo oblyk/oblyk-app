@@ -11,7 +11,7 @@
       <v-list-item
         v-for="gym in gyms"
         :key="gym.id"
-        :to="gym.adminPath"
+        :to="gym.app_paths.admin"
         link
       >
         <v-list-item-icon>
@@ -35,7 +35,6 @@
 </template>
 
 <script>
-import Gym from '@/models/Gym'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {
@@ -46,7 +45,7 @@ export default {
     gyms () {
       const gymList = []
       for (const gym of this.$auth.user.administered_gyms) {
-        gymList.push(new Gym({ attributes: gym }))
+        gymList.push(gym)
       }
       return gymList
     }

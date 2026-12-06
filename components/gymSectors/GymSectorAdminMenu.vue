@@ -17,7 +17,7 @@
         <v-list-item
           v-if="gymAuthCan(gym, 'manage_space')"
           link
-          :to="`${gymSector.path}/edit`"
+          :to="`${gymSector.sector_app_path}/edit`"
         >
           <v-list-item-icon>
             <v-icon>{{ mdiPencil }}</v-icon>
@@ -31,7 +31,7 @@
         <v-list-item
           v-if="gymAuthCan(gym, 'manage_opening')"
           link
-          :to="`${gymSector.path}/routes/new`"
+          :to="`${gymSector.sector_app_path}/routes/new`"
         >
           <v-list-item-icon>
             <v-icon>{{ mdiSourceBranchPlus }}</v-icon>
@@ -63,7 +63,7 @@
 
         <v-list-item
           link
-          :to="`${gymSector.path}/add-to-publication`"
+          :to="`${gymSector.sector_app_path}/add-to-publication`"
         >
           <v-list-item-icon>
             <v-icon>{{ oblykArdoisePlus }}</v-icon>
@@ -83,12 +83,12 @@
             <v-icon>{{ mdiVectorPolygon }}</v-icon>
           </v-list-item-icon>
           <v-list-item-title
-            v-text="gymSector.hasPolygon ? $t('components.gymSector.editSectorPolygon') : $t('components.gymSector.createSectorPolygon')"
+            v-text="gymSector.polygon ? $t('components.gymSector.editSectorPolygon') : $t('components.gymSector.createSectorPolygon')"
           />
         </v-list-item>
 
         <v-divider
-          v-if="gymSector.hasPolygon && showPlanOptions && gymAuthCan(gym, 'manage_space')"
+          v-if="gymSector.polygon && showPlanOptions && gymAuthCan(gym, 'manage_space')"
         />
 
         <!-- Dismount all routes in sector -->
@@ -107,7 +107,7 @@
 
         <!-- Remove sector polygone -->
         <v-list-item
-          v-if="gymSector.hasPolygon && showPlanOptions && gymAuthCan(gym, 'manage_space')"
+          v-if="gymSector.polygon && showPlanOptions && gymAuthCan(gym, 'manage_space')"
           link
           @click="removeSectorPolygon()"
         >

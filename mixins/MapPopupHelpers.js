@@ -1,13 +1,6 @@
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { GradeMixin } from '@/mixins/GradeMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import Crag from '@/models/Crag'
-import Gym from '@/models/Gym'
-import PlaceOfSale from '@/models/PlaceOfSale'
-import CragSector from '@/models/CragSector'
-import Park from '@/models/Park'
-import RockBar from '~/models/RockBar'
-import GuideBookPaper from '~/models/GuideBookPaper'
 
 export const MapPopupHelpers = {
   mixins: [DateHelpers, GradeMixin, ImageVariantHelpers],
@@ -33,7 +26,7 @@ export const MapPopupHelpers = {
     },
 
     cragPopup (data) {
-      const crag = new Crag({ attributes: data })
+      const crag = data
 
       let linePart = ''
       if (crag.routes_figures.route_count > 0) {
@@ -67,7 +60,7 @@ export const MapPopupHelpers = {
           </tr>
           <tr>
             <th>${this.$t('components.map.type')}</th>
-            <td>${crag.climbingTypes.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')}</td>
+            <td>${crag.climbing_types.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')}</td>
           </tr>
           ${linePart}
         </table>
@@ -77,9 +70,9 @@ export const MapPopupHelpers = {
       `
       popup.querySelector('button').addEventListener('click', (e) => {
         if (e.ctrlKey || (this.options && this.options.openOnNewTab === true)) {
-          window.open(crag.path, '_blank')
+          window.open(crag.app_path, '_blank')
         } else {
-          this.$router.push(crag.path)
+          this.$router.push(crag.app_path)
         }
       })
 
@@ -87,7 +80,7 @@ export const MapPopupHelpers = {
     },
 
     rockBarPopup (data) {
-      const rockBar = new RockBar({ attributes: data })
+      const rockBar = data
 
       let linePart = ''
       let routeCount = 0
@@ -117,10 +110,10 @@ export const MapPopupHelpers = {
 
       let banner = ''
       if (rockBar.crag_sector && rockBar.crag_sector.photo.attachments.picture.attached) {
-        banner = `<div class="map-popup-cover" style="background-image: url(${this.imageVariant(rockBar.CragSector.photo.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })})"></div>`
+        banner = `<div class="map-popup-cover" style="background-image: url(${this.imageVariant(rockBar.crag_sector.photo.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })})"></div>`
       }
       if (!rockBar.crag_sector && rockBar.crag.photo.attachments.picture.attached) {
-        banner = `<div class="map-popup-cover" style="background-image: url(${this.imageVariant(rockBar.Crag.photo.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })})"></div>`
+        banner = `<div class="map-popup-cover" style="background-image: url(${this.imageVariant(rockBar.crag.photo.attachments.picture, { fit: 'scale-down', height: 720, width: 720 })})"></div>`
       }
 
       let type = ''
@@ -142,7 +135,7 @@ export const MapPopupHelpers = {
         </div>
       `
       popup.querySelector('button').addEventListener('click', (e) => {
-        const path = rockBar.crag_sector ? rockBar.CragSector.path : rockBar.Crag.path
+        const path = rockBar.crag_sector ? rockBar.crag_sector.app_path : rockBar.crag.app_path
         if (e.ctrlKey || (this.options && this.options.openOnNewTab === true)) {
           window.open(path, '_blank')
         } else {
@@ -154,7 +147,7 @@ export const MapPopupHelpers = {
     },
 
     cragSectorPopup (data) {
-      const cragSector = new CragSector({ attributes: data })
+      const cragSector = data
       const popup = document.createElement('div')
       let mapCover = ''
       if (cragSector.photo.attachments.picture.attached) {
@@ -173,9 +166,9 @@ export const MapPopupHelpers = {
       `
       popup.querySelector('button').addEventListener('click', (e) => {
         if (e.ctrlKey || (this.options && this.options.openOnNewTab === true)) {
-          window.open(cragSector.path, '_blank')
+          window.open(cragSector.app_path, '_blank')
         } else {
-          this.$router.push(cragSector.path)
+          this.$router.push(cragSector.app_path)
         }
       })
 
@@ -183,7 +176,7 @@ export const MapPopupHelpers = {
     },
 
     gymPopup (data) {
-      const gym = new Gym({ attributes: data })
+      const gym = data
 
       const popup = document.createElement('div')
       popup.innerHTML = `
@@ -198,7 +191,7 @@ export const MapPopupHelpers = {
           </tr>
           <tr>
             <th>${this.$t('components.map.type')}</th>
-            <td>${gym.climbingTypes.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')}</td>
+            <td>${gym.climbing_types.map((climb) => { return this.$t(`models.climbs.${climb}`) }).join(', ')}</td>
           </tr>
         </table>
         <div class="map-popup-link-area">
@@ -207,9 +200,9 @@ export const MapPopupHelpers = {
       `
       popup.querySelector('button').addEventListener('click', (e) => {
         if (e.ctrlKey || (this.options && this.options.openOnNewTab === true)) {
-          window.open(gym.path, '_blank')
+          window.open(gym.app_path, '_blank')
         } else {
-          this.$router.push(gym.path)
+          this.$router.push(gym.app_path)
         }
       })
 
@@ -217,7 +210,7 @@ export const MapPopupHelpers = {
     },
 
     guideBookPaperPopup (data) {
-      const guideBookPaper = new GuideBookPaper({ attributes: data })
+      const guideBookPaper = data
       let author = null
       let publicationYear = null
       if (guideBookPaper.publication_year) {
@@ -253,9 +246,9 @@ export const MapPopupHelpers = {
       `
       popup.querySelector('button').addEventListener('click', (e) => {
         if (e.ctrlKey || (this.options && this.options.openOnNewTab === true)) {
-          window.open(guideBookPaper.path, '_blank')
+          window.open(guideBookPaper.app_path, '_blank')
         } else {
-          this.$router.push(guideBookPaper.path)
+          this.$router.push(guideBookPaper.app_path)
         }
       })
 
@@ -263,7 +256,7 @@ export const MapPopupHelpers = {
     },
 
     placeOfSalePopup (data) {
-      const placeOfSale = new PlaceOfSale({ attributes: data })
+      const placeOfSale = data
 
       let urlPart = ''
       if (placeOfSale.url) {
@@ -294,7 +287,7 @@ export const MapPopupHelpers = {
     },
 
     parkPopup (data) {
-      const park = new Park({ attributes: data })
+      const park = data
 
       const popup = document.createElement('div')
       popup.innerHTML = `
@@ -308,7 +301,7 @@ export const MapPopupHelpers = {
           <button>${this.$t('actions.edit')}</button>
         </div>
       `
-      popup.querySelector('button').addEventListener('click', () => { this.$router.push(`${park.path}/edit`) })
+      popup.querySelector('button').addEventListener('click', () => { this.$router.push(`${park.app_path}/edit`) })
 
       return popup
     },
@@ -348,7 +341,7 @@ export const MapPopupHelpers = {
           <button>${this.$t('actions.edit')}</button>
         </div>
       `
-      popup.querySelector('button').addEventListener('click', () => { this.$router.push(`${approach.path}/edit`) })
+      popup.querySelector('button').addEventListener('click', () => { this.$router.push(`${approach.app_path}/edit`) })
 
       return popup
     }

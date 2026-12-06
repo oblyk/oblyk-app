@@ -1,4 +1,4 @@
-import Crag from '@/models/Crag'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export const CragConcern = {
@@ -26,7 +26,7 @@ export const CragConcern = {
       }
     },
     cragMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.crag?.app_path}`
     }
   },
 
@@ -60,11 +60,8 @@ export const CragConcern = {
   },
 
   async fetch () {
-    this.crag = await new Crag({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.cragId
-    )
+    this.crag = await new OblykApi(this.$axios, this.$auth)
+      .get(`/public/crags/${this.$route.params.cragId}`)
+      .then((resp) => { return resp.data })
   }
 }

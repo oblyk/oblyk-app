@@ -61,7 +61,7 @@
               color="deep-purple accent-3 white--text"
               elevation="0"
               :disabled="gym.plan === 'free'"
-              :to="`${gym.adminPath}/spray-walls/new`"
+              :to="`${gym.app_paths.admin}/spray-walls/new`"
             >
               <v-icon left>
                 {{ mdiPlus }}
@@ -155,12 +155,12 @@ export default {
         },
         {
           text: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.adminPath}`,
+          to: `${this.gym?.app_paths?.admin}`,
           exact: true
         },
         {
           text: this.$t('components.gymAdmin.sprayWalls'),
-          to: `${this.gym?.adminPath}/spray-walls`,
+          to: `${this.gym?.app_paths?.admin}/spray-walls`,
           exact: true
         }
       ]

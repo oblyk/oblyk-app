@@ -1,4 +1,4 @@
-import Link from '@/models/Link'
+import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export const LinkConcern = {
   data () {
@@ -15,10 +15,10 @@ export const LinkConcern = {
   methods: {
     getLink () {
       this.loadingLink = true
-      new Link({ axios: this.$axios, auth: this.$auth })
-        ._find(this.$route.params.linkId)
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/links/${this.$route.params.linkId}`)
         .then((resp) => {
-          this.link = resp
+          this.link = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'link')

@@ -1,4 +1,3 @@
-import GymSpace from '@/models/GymSpace'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
@@ -36,7 +35,7 @@ export const GymSpaceConcern = {
       }
     },
     gymSpaceMetaUrl () {
-      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.path}`
+      return `${process.env.VUE_APP_OBLYK_APP_URL}${this.gymSpace?.app_path}`
     }
   },
 
@@ -70,13 +69,9 @@ export const GymSpaceConcern = {
   },
 
   async fetch () {
-    this.gymSpace = await new GymSpace({
-      axios: this.$axios,
-      auth: this.$auth
-    })._find(
-      this.$route.params.gymId,
-      this.$route.params.gymSpaceId
-    )
+    this.gymSpace = await new OblykApi(this.$axios, this.$auth)
+      .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}`)
+      .then((resp) => { return resp.data })
   },
 
   methods: {
@@ -87,7 +82,7 @@ export const GymSpaceConcern = {
         new OblykApi(this.$axios, this.$auth)
           .get(`/gyms/${this.gymSpace.gym.id}/gym_spaces/${this.gymSpace.id}`)
           .then((resp) => {
-            this.gymSpace = new GymSpace({ attributes: resp.data })
+            this.gymSpace = resp.data
           })
       }
     }

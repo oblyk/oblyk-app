@@ -50,7 +50,7 @@
         :class="ascent.comment ? 'px-2 pt-2 border' : 'pa-2 border'"
       >
         <crag-route-small-line
-          :route="ascent.CragRoute"
+          :route="ascent.crag_route"
         />
         <markdown-text
           v-if="ascent.comment"
@@ -71,7 +71,7 @@
           class="border"
         >
           <gym-route-list-item
-            :gym-route="ascent.GymRoute"
+            :gym-route="ascent.gym_route"
             :relative-path="false"
           />
           <markdown-text
@@ -182,13 +182,7 @@ import MarkdownText from '~/components/ui/MarkdownText'
 import AscentGymRouteLine from '~/components/ascentGymRoutes/AscentGymRouteLine'
 import EditClimbingSessionBtn from '~/components/climbingSessions/EditClimbingSessionBtn'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
-import Crag from '~/models/Crag'
-import Gym from '~/models/Gym'
-import User from '~/models/User'
-import AscentCragRoute from '~/models/AscentCragRoute'
-import AscentGymRoute from '~/models/AscentGymRoute'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import ClimbingSession from '~/models/ClimbingSession'
 import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
 const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
 
@@ -228,41 +222,29 @@ export default {
 
   computed: {
     crags () {
-      const crags = []
-      for (const crag of this.sessionDetail.crags) {
-        crags.push(new Crag({ attributes: crag }))
-      }
-      return crags
+      return this.sessionDetail.crags
     },
 
     gyms () {
       const gyms = []
       for (const gym of this.sessionDetail.gyms) {
-        gyms.push(new Gym({ attributes: gym }))
+        gyms.push(gym)
       }
       return gyms
     },
 
     users () {
-      const users = []
-      for (const user of this.sessionDetail.users) {
-        users.push(new User({ attributes: user }))
-      }
-      return users
+      return this.sessionDetail.users
     },
 
     cragAscents () {
-      const ascents = []
-      for (const ascent of this.sessionDetail.crag_ascents) {
-        ascents.push(new AscentCragRoute({ attributes: ascent }))
-      }
-      return ascents
+      return this.sessionDetail.crag_ascents
     },
 
     gymAscents () {
       const ascents = []
       for (const ascent of this.sessionDetail.gym_ascents) {
-        ascents.push(new AscentGymRoute({ attributes: ascent }))
+        ascents.push(ascent)
       }
       return ascents
     }
@@ -274,7 +256,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/current_users/climbing_sessions/${sessionDate}`)
         .then((resp) => {
-          this.sessionDetail = new ClimbingSession({ attributes: resp.data })
+          this.sessionDetail = resp.data
         })
     }
   }

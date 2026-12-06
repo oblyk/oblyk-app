@@ -31,7 +31,6 @@ import CloseForm from '~/components/forms/CloseForm'
 import MarkdownInput from '~/components/forms/MarkdownInput'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import Championship from '~/models/Championship'
 import CombinedRankingTypeInput from '~/components/forms/CombinedRakingTypeInput.vue'
 
 export default {
@@ -83,11 +82,11 @@ export default {
 
       promise
         .then((resp) => {
-          const championship = new Championship({ attributes: resp.data })
+          const championship = resp.data
           if (this.callback) {
             this.callback(championship)
           } else {
-            this.$router.push(championship.adminPath)
+            this.$router.push(championship.app_admin_path)
           }
         })
         .catch((err) => {

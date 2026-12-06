@@ -30,7 +30,7 @@
             class="text-right mt-3"
           >
             <v-btn
-              :to="`${guideBookPaper.path}/place-of-sales/new?redirect_to=${$route.fullPath}`"
+              :to="`${guideBookPaper.app_path}/place-of-sales/new?redirect_to=${$route.fullPath}`"
               text
               small
               color="primary"
@@ -50,7 +50,6 @@
 <script>
 import { mdiStore, mdiStorePlus } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import PlaceOfSale from '@/models/PlaceOfSale'
 import PlaceOfSaleCard from '@/components/placeOfSales/PlaceOfSaleCard'
 import Spinner from '@/components/layouts/Spiner'
 
@@ -83,10 +82,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/guide_book_papers/${this.guideBookPaper.id}/place_of_sales`)
         .then((resp) => {
-          this.placeOfSales = []
-          for (const placeOfSale of resp.data) {
-            this.placeOfSales.push(new PlaceOfSale({ attributes: placeOfSale }))
-          }
+          this.placeOfSales = resp.data
         })
         .catch((err) => {
           this.$root.$emit('alertFromApiError', err, 'placeOfSale')
