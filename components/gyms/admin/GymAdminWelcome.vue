@@ -117,8 +117,9 @@
                 </v-list-item-icon>
                 <v-list-item-content>
                   <v-list-item-title
-                    v-text="missingLogo ? $t('components.gymAdmin.addYourLogo') : $t('components.gymAdmin.updateYourLogo')"
-                  />
+                  >
+                    <span v-text="missingLogo ? $t('components.gymAdmin.addYourLogo') : $t('components.gymAdmin.updateYourLogo')" />
+                  </v-list-item-title>
                 </v-list-item-content>
                 <v-list-item-action v-if="missingLogo">
                   <v-icon
@@ -138,8 +139,9 @@
                 </v-list-item-icon>
                 <v-list-item-content>
                   <v-list-item-title
-                    v-text="missingBanner ? $t('components.gymAdmin.addYourBanner') : $t('components.gymAdmin.updateYourBanner')"
-                  />
+                  >
+                    <span v-text="missingBanner ? $t('components.gymAdmin.addYourBanner') : $t('components.gymAdmin.updateYourBanner')" />
+                  </v-list-item-title>
                 </v-list-item-content>
                 <v-list-item-action v-if="missingBanner">
                   <v-icon

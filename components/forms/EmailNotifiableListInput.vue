@@ -19,8 +19,6 @@
 <script>
 export default {
   name: 'EmailNotifiableListInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

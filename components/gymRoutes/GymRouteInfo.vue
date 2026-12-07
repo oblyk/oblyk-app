@@ -139,7 +139,7 @@
               <v-icon small left color="red" class="vertical-align-text-top">
                 {{ mdiHeart }}
               </v-icon>
-              {{ $tc('common.realFavoriteCount', route.likes_count, { count: route.likes_count }) }}
+              {{ $t('common.realFavoriteCount', { count: route.likes_count }, route.likes_count) }}
             </v-col>
             <v-col
               v-if="route.ascents_count || 0 > 0"
@@ -149,7 +149,7 @@
                 <v-icon small left>
                   {{ mdiCheckAll }}
                 </v-icon>
-                {{ $tc('components.gymRoute.ascents', route.ascents_count, { count: route.ascents_count }) }}
+                {{ $t('components.gymRoute.ascents', { count: route.ascents_count }, route.ascents_count) }}
               </v-btn>
             </v-col>
           </v-row>
@@ -409,9 +409,9 @@ import GymRouteTagAndHoldV2 from '~/components/gymRoutes/partial/GymRouteTagAndH
 import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
 import AscentsDialog from '~/components/gyms/AscentsDialog'
 
-const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
-const CommentList = () => import('@/components/comments/CommentList')
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const GymRoutesVideoList = defineAsyncComponent(() => import('@/components/gyms/GymRoutesVideoList'))
+const CommentList = defineAsyncComponent(() => import('@/components/comments/CommentList'))
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'GymRouteInfo',
@@ -518,14 +518,14 @@ export default {
       this.activeSector(this.route.gym_sector_id)
     },
 
-    loadCommentsList (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadCommentsList (isIntersecting) {
+      if (isIntersecting) {
         this.commentList = true
       }
     },
 
-    loadVideosList (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadVideosList (isIntersecting) {
+      if (isIntersecting) {
         this.videoList = true
       }
     },

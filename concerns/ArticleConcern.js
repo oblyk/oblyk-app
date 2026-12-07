@@ -1,16 +1,15 @@
+import { useApiResource } from '~/composables/useApiResource'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
+
+// Chargement de `article` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useArticleConcern () {
+  return useApiResource('article', params => `/articles/${params.articleId}`)
+}
 
 export const ArticleConcern = {
   mixins: [DateHelpers, ImageVariantHelpers],
-
-  data () {
-    return {
-      article: null
-    }
-  },
 
   computed: {
     articleMetaImage () {
@@ -96,13 +95,5 @@ export const ArticleConcern = {
         { rel: 'preload', href: this.articleMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/articles/${this.$route.params.articleId}`)
-      .then((resp) => {
-        this.article = resp.data
-      })
   }
 }

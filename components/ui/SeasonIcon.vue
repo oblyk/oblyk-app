@@ -98,14 +98,14 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .season-container .svg-season-container svg {
     .inactive-season {
       fill: rgba(0, 0, 0, 0)
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .season-container .svg-season-container svg {
     .inactive-season {
       fill: rgba(255, 255, 255, 0)

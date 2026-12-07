@@ -127,8 +127,6 @@ export default {
     LikeBtn,
     GymRouteAvatar
   },
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

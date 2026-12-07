@@ -16,7 +16,7 @@
         <div class="text-right">
           <small
             class="text--disabled"
-            v-html="$tc('components.search.count.crag', cragsCount, { count: cragsCount.toLocaleString() })"
+            v-html="$t('components.search.count.crag', { count: cragsCount.toLocaleString() }, cragsCount)"
           />
         </div>
 
@@ -74,7 +74,7 @@
           class="mt-n3 mb-2 font-weight-medium"
         >
           <small>
-            {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count.toLocaleString() }) }}
+            {{ $t('common.resultsCount', { count: resultsMeta.total_count.toLocaleString() }, resultsMeta.total_count) }}
           </small>
         </p>
         <crag-cover-card

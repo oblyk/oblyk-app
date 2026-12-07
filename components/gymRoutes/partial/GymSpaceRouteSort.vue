@@ -165,8 +165,6 @@ import {
 
 export default {
   name: 'GymSpaceRouteSort',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

@@ -263,8 +263,9 @@ import CragRouteDrawer from '~/components/cragRoutes/CragRouteDrawer'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
+definePageMeta({ orphanRoute: true })
+
 export default {
-  meta: { orphanRoute: true },
   components: {
     PageHeader,
     CragRouteDrawer,
@@ -330,7 +331,7 @@ export default {
     this.$bus.on('searchCragRoutesResults', this.haveCragRoutesResults)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('searchCragRoutesResults', this.haveCragRoutesResults)
   },
 

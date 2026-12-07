@@ -49,8 +49,6 @@
 <script>
 export default {
   name: 'DateOfBirthInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

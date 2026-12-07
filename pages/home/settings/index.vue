@@ -199,10 +199,11 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import Spinner from '~/components/layouts/Spiner'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, Spinner },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

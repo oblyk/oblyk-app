@@ -48,8 +48,6 @@ export default {
   },
   mixins: [MapMarkerHelpers, MapPopupHelpers],
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,
@@ -169,7 +167,7 @@ export default {
     this.draggableMarker.on('dragend', this.onMarkerDragEnd)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     destroyMap(this.map)
     this.map = null
     this.tileLayer = null

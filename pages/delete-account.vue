@@ -77,9 +77,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  meta: {
-    test: true
-  },
   components: { AppFooter },
 
   data () {

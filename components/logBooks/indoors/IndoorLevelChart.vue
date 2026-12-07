@@ -37,7 +37,7 @@
 <script>
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 
-const BarChart = () => import('~/components/charts/BarChart')
+const BarChart = defineAsyncComponent(() => import('~/components/charts/BarChart'))
 
 export default {
   name: 'IndoorLevelChart',

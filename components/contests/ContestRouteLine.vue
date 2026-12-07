@@ -150,8 +150,9 @@
               </v-icon>
             </v-list-item-icon>
             <v-list-item-title
-              v-text="route.attachments.picture.attached ? 'Changer la photo' : 'Ajouter une photo'"
-            />
+            >
+              <span v-text="route.attachments.picture.attached ? 'Changer la photo' : 'Ajouter une photo'" />
+            </v-list-item-title>
           </v-list-item>
           <v-list-item
             v-if="route.disabled_at !== null"
@@ -299,8 +300,6 @@ export default {
   name: 'ContestRouteLine',
   components: { ContestRoutePictureForm, GymRouteSimpleItem, ContestRouteForm },
   mixins: [ImageVariantHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

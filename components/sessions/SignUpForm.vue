@@ -300,7 +300,7 @@ export default {
         last_name: null,
         first_name: null,
         remember_me: null,
-        language: this.$vuetify.lang.current,
+        language: this.$vuetify.locale.current,
         newsletter_subscribe: false,
         oblyk_full_name: null,
         public_profile: true,
@@ -342,7 +342,7 @@ export default {
 
   methods: {
     changeLanguage () {
-      this.$vuetify.lang.current = this.language
+      this.$vuetify.locale.current = this.language
       this.$i18n.setLocaleCookie(this.language)
       this.$i18n.setLocale(this.language)
     },

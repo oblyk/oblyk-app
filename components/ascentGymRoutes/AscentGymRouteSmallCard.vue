@@ -73,6 +73,8 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import EditGymAscentBtn from '@/components/ascentGymRoutes/EditGymAscentBtn'
 import AscentGymRouteIcon from '~/components/ascentGymRoutes/AscentGymRouteIcon'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'AscentGymRouteSmallCard',
@@ -101,6 +103,10 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useAscentsPusherStore)
+  },
+
   methods: {
     deleteAscent () {
       if (confirm(this.$t('actions.areYouSur'))) {
@@ -108,7 +114,7 @@ export default {
           .delete(`/ascent_gym_routes/${this.ascentGymRoute.id}`)
           .then((resp) => {
             this.$localforage.gymRoutes.removeItem(this.gymRoute.id)
-            this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
+            this.ascentsPusherStore.updateGymAscents(resp.data)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'ascentGymRoute')

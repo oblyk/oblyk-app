@@ -38,10 +38,11 @@ import EmailNotificationForm from '~/components/users/forms/EmailNotificationFor
 import GymEmailingReportForm from '~/components/users/forms/GymEmailingReportForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, GymEmailingReportForm, EmailNotificationForm, NewsletterSubscribeSwitchForm },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

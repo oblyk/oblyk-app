@@ -16,10 +16,10 @@
 <script>
 import GuideBookPaperForm from '~/components/guideBookPapers/forms/GuideBookPaperForm'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { GuideBookPaperForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

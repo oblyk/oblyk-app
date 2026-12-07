@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `gym` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGymConcern () {
+  return useApiResource('gym', params => `/gyms/${params.gymId}`)
+}
+
 export const GymConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      gym: null
-    }
-  },
 
   computed: {
     gymMetaTitle () {
@@ -65,11 +64,5 @@ export const GymConcern = {
         { rel: 'preload', href: this.gymMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.gym = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}`)
-      .then((resp) => { return resp.data })
   }
 }

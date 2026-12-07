@@ -38,7 +38,7 @@ export default {
     this.$bus.emit('scrollToBottomConversation')
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('receivedConversationMessage')
   },
 

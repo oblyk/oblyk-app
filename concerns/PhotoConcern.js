@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `photo` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function usePhotoConcern () {
+  return useApiResource('photo', params => `/photos/${params.photoId}`)
+}
 
 export const PhotoConcern = {
-  data () {
-    return {
-      photo: null
-    }
-  },
-
-  async fetch () {
-    this.photo = await new OblykApi(this.$axios, this.$auth)
-      .get(`/photos/${this.$route.params.photoId}`)
-      .then((resp) => { return resp.data })
-  }
 }

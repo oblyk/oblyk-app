@@ -1,4 +1,4 @@
-import * as panzoom from 'panzoom'
+import panzoom from 'panzoom'
 import { computeHoldMarkers } from '~/mixins/SprayWallHoldMarkersHelpers'
 
 const MARKER_WIDTH = 6
@@ -105,7 +105,7 @@ export const SprayWallPanzoomMixin = {
     this.recenter()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.resizeObserver && this.resizeObserver.disconnect()
     this.panzoom && this.panzoom.dispose()
   },

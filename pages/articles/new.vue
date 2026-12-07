@@ -14,10 +14,10 @@
 <script>
 import ArticleForm from '~/components/articles/forms/ArticleForm'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { ArticleForm },
-  middleware: ['auth'],
 
   head () {
     return {

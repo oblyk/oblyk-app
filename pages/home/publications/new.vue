@@ -23,10 +23,11 @@ import { mdiPen } from '@mdi/js'
 import PublicationForm from '~/components/publications/forms/PublicationForm'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PublicationForm },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

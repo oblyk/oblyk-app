@@ -2,8 +2,11 @@
   <div>
     <v-list class="rounded">
       <v-slide-y-transition group>
-        <template v-for="participant in participantsList">
-          <div :key="`participant-index-${participant.participant_id}`">
+        <template
+          v-for="participant in participantsList"
+          :key="`participant-index-${participant.participant_id}`"
+        >
+          <div>
             <v-list-item
               v-if="byTeam && !participant.same_team"
               class="mt-2 pl-4 mb-n3"

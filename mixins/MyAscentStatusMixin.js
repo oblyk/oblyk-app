@@ -7,7 +7,9 @@ import {
   mdiFlash,
   mdiRecordCircle
 } from '@mdi/js'
+import { mapStores } from 'pinia'
 import { oblykRopingStatusLeadClimb, oblykRopingStatusTopRope } from '~/assets/oblyk-icons'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 const MDMyAscentStatusAttributes = {
   project: { value: 'project', icon: mdiCropSquare, colors: [244, 143, 177] },
@@ -41,6 +43,8 @@ export const MyAscentStatusMixin = {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     MC_route () {
       return this.gymRoute || this.sprayWallRoute || null
     },
@@ -54,9 +58,9 @@ export const MyAscentStatusMixin = {
 
     MD_ascentsStore () {
       if (this.gymRoute) {
-        return 'ascentsPusher/gymRoutesAscents'
+        return 'gymRoutesAscents'
       } else if (this.sprayWallRoute) {
-        return 'ascentsPusher/sprayWallRoutesAscents'
+        return 'sprayWallRoutesAscents'
       } else {
         return null
       }
@@ -64,7 +68,7 @@ export const MyAscentStatusMixin = {
 
     MC_storeAscents () {
       if (this.gymRoute || this.sprayWallRoute) {
-        return this.$store.getters[this.MD_ascentsStore]
+        return this.ascentsPusherStore[this.MD_ascentsStore]
       } else {
         return null
       }

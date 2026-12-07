@@ -24,8 +24,9 @@
 
     <v-card>
       <v-card-title
-        v-text="climbingSession.description ? $t('components.climbingSession.editComment') : $t('components.climbingSession.addComment')"
-      />
+      >
+        <div v-text="climbingSession.description ? $t('components.climbingSession.editComment') : $t('components.climbingSession.addComment')" />
+      </v-card-title>
       <v-card-text>
         <climbing-session-form
           :climbing-session="climbingSession"

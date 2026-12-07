@@ -138,9 +138,9 @@
 <script>
 import { mdiTrashCan, mdiArrowLeft, mdiChevronRight, mdiChevronDown } from '@mdi/js'
 
-export default {
-  layout: 'blank',
+definePageMeta({ layout: 'blank' })
 
+export default {
   data () {
     return {
       showCookies: false,

@@ -16,7 +16,7 @@
         <div class="crag-header-banner-spinner">
           <v-progress-circular
             indeterminate
-            :color="$vuetify.theme.dark ? 'white' : 'blue-grey'"
+            :color="$vuetify.theme.current.dark ? 'white' : 'blue-grey'"
           />
         </div>
       </template>
@@ -178,7 +178,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('updateCragBannerSrc')
   }
 }

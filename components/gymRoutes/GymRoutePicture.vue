@@ -1,7 +1,7 @@
 <template>
   <div
     class="gym-route-picture-container"
-    :class="$vuetify.breakpoint.mobile ? 'mobile-interface' : 'desktop-interface'"
+    :class="$vuetify.display.mobile ? 'mobile-interface' : 'desktop-interface'"
   >
     <div
       class="panzoom-container rounded"
@@ -69,7 +69,7 @@
 
 <script>
 import { mdiArrowExpand, mdiArrowCollapse } from '@mdi/js'
-import * as panzoom from 'panzoom'
+import panzoom from 'panzoom'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {

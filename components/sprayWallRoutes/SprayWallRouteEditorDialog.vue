@@ -2,7 +2,7 @@
   <v-dialog
     v-model="dialog"
     max-width="500"
-    :fullscreen="$vuetify.breakpoint.mobile"
+    :fullscreen="$vuetify.display.mobile"
   >
     <v-card class="d-flex flex-column">
       <v-card-title class="d-flex">
@@ -34,7 +34,7 @@
       </v-card-text>
       <v-sheet
         class="pa-4 mt-auto d-flex"
-        :class="$vuetify.breakpoint.mobile ? 'border-top' : null"
+        :class="$vuetify.display.mobile ? 'border-top' : null"
         style="position: sticky; bottom: 0"
       >
         <v-btn

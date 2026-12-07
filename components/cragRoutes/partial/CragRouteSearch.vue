@@ -14,7 +14,7 @@
     />
     <div v-if="searchResults.length > 0">
       <p class="mt-1 mb-0">
-        {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count }) }}
+        {{ $t('common.resultsCount', { count: resultsMeta.total_count }, resultsMeta.total_count) }}
       </p>
       <div
         v-for="(cragRoute, cragRouteIndex) in searchResults"
@@ -50,8 +50,6 @@ export default {
     LoadingMore
   },
   mixins: [LoadingMoreHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,
@@ -129,7 +127,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('clearRouteSearchGiveFocus')
   },
 

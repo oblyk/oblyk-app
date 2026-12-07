@@ -57,7 +57,7 @@
 <script>
 import { mdiPencil, mdiImageEdit, mdiFountainPenTip } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'AboutAuthorCard',

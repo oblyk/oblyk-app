@@ -27,7 +27,7 @@
       <p class="mb-2">
         <u>
           <v-icon color="warning" left>{{ mdiAlert }}</v-icon>
-          {{ $tc('components.crag.cragAroundInCreate', cragsAround.length, { count: cragsAround.length }) }}
+          {{ $t('components.crag.cragAroundInCreate', { count: cragsAround.length }, cragsAround.length) }}
         </u>
       </p>
       <crag-small-card
@@ -84,7 +84,7 @@ import SunInput from '@/components/forms/SunInput'
 import SeasonInput from '@/components/forms/SeasonInput'
 import OrientationInput from '@/components/forms/OrientationInput'
 import CragSmallCard from '@/components/crags/CragSmallCard'
-const MapInput = () => import('@/components/forms/MapInput')
+const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'CragForm',

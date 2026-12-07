@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `user` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useUserConcern () {
+  return useApiResource('user', params => `/users/${params.userName}`)
+}
+
 export const UserConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      user: null
-    }
-  },
 
   computed: {
     userMetaTitle () {
@@ -59,11 +58,5 @@ export const UserConcern = {
         { rel: 'preload', href: this.userMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.user = await new OblykApi(this.$axios, this.$auth)
-      .get(`/users/${this.$route.params.userName}`)
-      .then((resp) => { return resp.data })
   }
 }

@@ -70,8 +70,9 @@
               </v-list-item-title>
               <v-list-item-subtitle
                 class="text-wrap"
-                v-html="$t('components.navigation.goToWithTrainAndBike', { name: crag.name })"
-              />
+              >
+                <span v-html="$t('components.navigation.goToWithTrainAndBike', { name: crag.name })" />
+              </v-list-item-subtitle>
             </v-list-item-content>
             <v-list-item-action>
               <v-btn
@@ -141,7 +142,9 @@
         >
           <template #item="data">
             <template v-if="typeof data.item !== 'object'">
-              <v-list-item-content v-text="data.item" />
+              <v-list-item-content>
+                <div v-text="data.item" />
+              </v-list-item-content>
             </template>
             <template v-else>
               <v-list-item-content>
@@ -176,7 +179,7 @@
           <v-icon left>
             {{ mdiAlphaPBox }}
           </v-icon>
-          {{ $tc('components.navigation.parkList', parks.length) }}
+          {{ $t('components.navigation.parkList', parks.length) }}
         </p>
         <div
           v-if="loadingPark"

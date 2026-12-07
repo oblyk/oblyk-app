@@ -29,11 +29,12 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
-const LeafletMap = () => import('~/components/maps/LeafletMap')
+const LeafletMap = defineAsyncComponent(() => import('~/components/maps/LeafletMap'))
+
+definePageMeta({ layout: 'blank' })
 
 export default {
   components: { LeafletMap },
-  layout: 'blank',
 
   data () {
     return {

@@ -41,8 +41,9 @@
               {{ part.crag.name }}
             </v-card-title>
             <v-card-subtitle
-              v-html="$t('components.dailyCrosses.iMade', { count: part.ascents.length, ago: dateFromNow(part.date), date: humanizeDate(part.date) })"
-            />
+            >
+              <div v-html="$t('components.dailyCrosses.iMade', { count: part.ascents.length, ago: dateFromNow(part.date), date: humanizeDate(part.date) })" />
+            </v-card-subtitle>
           </div>
 
           <v-card-text

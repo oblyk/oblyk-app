@@ -35,7 +35,7 @@
               small
               @click="getReplyComments"
             >
-              {{ $tc('components.comment.seeReplies', dataComment.comments_count, { count: dataComment.comments_count - comments.length }) }}
+              {{ $t('components.comment.seeReplies', { count: dataComment.comments_count - comments.length }, dataComment.comments_count) }}
             </v-chip>
           </div>
           <div v-if="dataComment.comments_count && comments.length > 0">
@@ -130,7 +130,7 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 import OwnerLabel from '@/components/users/OwnerLabel'
 import LikeBtn from '~/components/forms/LikeBtn'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'CommentCard',

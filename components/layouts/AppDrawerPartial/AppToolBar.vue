@@ -22,9 +22,8 @@
           </template>
 
           <v-list>
-            <lazy-hydrate on-interaction>
-              <app-bar-profil />
-            </lazy-hydrate>
+            <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate on-interaction>) -->
+            <app-bar-profil hydrate-on-interaction />
             <login-logout-btn />
           </v-list>
         </v-menu>
@@ -94,11 +93,12 @@ import {
   mdiWeatherNight,
   mdiAccountCircleOutline
 } from '@mdi/js'
-import LazyHydrate from 'vue-lazy-hydration'
 import NotificationAppBar from '~/components/layouts/partial/NotificationAppBar'
-import AppBarProfil from '~/components/layouts/partial/AppBarProfile'
 import LoginLogoutBtn from '~/components/layouts/partial/LoginLogoutBtn'
 import LocalizationBtn from '~/components/layouts/partial/LocalizationBtn'
+import { mapStores } from 'pinia'
+import { useThemeStore } from '~/stores/theme'
+const AppBarProfil = defineLazyHydrationComponent('interaction', () => import('~/components/layouts/partial/AppBarProfile'))
 
 export default {
   name: 'AppToolBar',
@@ -106,8 +106,7 @@ export default {
     LocalizationBtn,
     LoginLogoutBtn,
     AppBarProfil,
-    NotificationAppBar,
-    LazyHydrate
+    NotificationAppBar
   },
   data () {
     return {
@@ -130,22 +129,26 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useThemeStore)
+  },
+
   watch: {
     dark () {
-      this.$vuetify.theme.dark = this.dark
-      this.$store.dispatch('theme/changeTheme', this.dark ? 'dark' : 'light')
+      this.$vuetify.theme.change(this.dark ? 'dark' : 'light')
+      this.themeStore.changeTheme(this.dark ? 'dark' : 'light')
     }
   },
 
   mounted () {
-    this.dark = this.$store.getters['theme/getTheme'] === 'dark'
+    this.dark = this.themeStore.getTheme === 'dark'
     this.lang = this.$i18n.locale
   },
 
   methods: {
     changeLocale (lang) {
       this.lang = lang
-      this.$vuetify.lang.current = this.lang
+      this.$vuetify.locale.current = this.lang
       this.$i18n.setLocaleCookie(this.lang)
       this.$i18n.setLocale(this.lang)
     }
@@ -162,7 +165,7 @@ export default {
     width: 100%;
   }
 }
-.theme--light {
+.v-theme--light {
   .oblyk-app-drawer-actions .oblyk-app-drawer-actions-area{
     background-color: rgb(240, 240, 245);
     .v-icon:not(.primary--text) {
@@ -172,7 +175,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .oblyk-app-drawer-actions .oblyk-app-drawer-actions-area {
     background-color: rgb(37, 37, 37);
     .v-icon:not(.primary--text) {

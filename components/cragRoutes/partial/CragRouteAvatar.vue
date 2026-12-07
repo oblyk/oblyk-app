@@ -122,7 +122,7 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .back-border-color-grade .content-border-color-grade {
     background-color: white;
     .route-with-tow-grade .top-grade-container {
@@ -130,7 +130,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .back-border-color-grade .content-border-color-grade {
     background-color: rgb(30, 30, 30);
     .route-with-tow-grade .top-grade-container {

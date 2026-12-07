@@ -134,7 +134,7 @@
                   <v-icon>{{ mdiCheckAll }}</v-icon>
                 </th>
                 <td>
-                  {{ $tc('components.ascent.countInfos', cragRoute.ascents_count, { count: cragRoute.ascents_count }) }}
+                  {{ $t('components.ascent.countInfos', { count: cragRoute.ascents_count }, cragRoute.ascents_count) }}
                 </td>
               </tr>
             </tbody>
@@ -261,7 +261,7 @@
                 </th>
                 <td>
                   <span v-if="cragRoute.sections[0].bolt_count">
-                    {{ $tc('components.cragRoute.pointCount', cragRoute.sections[0].bolt_count, { count: cragRoute.sections[0].bolt_count }) }}
+                    {{ $t('components.cragRoute.pointCount', { count: cragRoute.sections[0].bolt_count }, cragRoute.sections[0].bolt_count) }}
                   </span>
                   <cite
                     v-else

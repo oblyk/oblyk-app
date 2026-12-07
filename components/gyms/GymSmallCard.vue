@@ -69,6 +69,8 @@ import { mdiSourceBranch } from '@mdi/js'
 import { LocalizationHelpers } from '@/mixins/LocalizationHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SubscribeBtn from '@/components/forms/SubscribeBtn'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 
 export default {
   name: 'GymSmallCard',
@@ -112,16 +114,18 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     },
 
     distance () {
       if (!this.IAmGeolocated) { return false }
 
       return this.geoDistance(
-        this.$store.state.geolocation.latitude,
-        this.$store.state.geolocation.longitude,
+        this.geolocationStore.latitude,
+        this.geolocationStore.longitude,
         this.gym.latitude,
         this.gym.longitude
       )

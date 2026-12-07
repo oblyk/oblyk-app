@@ -24,7 +24,7 @@
             <p
               v-if="!loadingCrags"
               class="mt-2 mb-0 text-truncate"
-              v-html="$tc('components.crag.cragCount', crags.length, { count: crags.length })"
+              v-html="$t('components.crag.cragCount', { count: crags.length }, crags.length)"
             />
             <p
               v-else
@@ -54,7 +54,7 @@
             <p
               v-if="!loadingGyms"
               class="mt-2 mb-0 text-truncate"
-              v-html="$tc('components.gym.gymCount', gyms.length, { count: gyms.length })"
+              v-html="$t('components.gym.gymCount', { count: gyms.length }, gyms.length)"
             />
             <p
               v-else
@@ -73,7 +73,7 @@
       >
         <v-card>
           <v-card-title class="headline">
-            {{ $tc('components.crag.cragAround', crags.length, { count: crags.length }) }}
+            {{ $t('components.crag.cragAround', { count: crags.length }, crags.length) }}
           </v-card-title>
           <v-card-text>
             <crag-small-card
@@ -104,7 +104,7 @@
       >
         <v-card>
           <v-card-title class="headline">
-            {{ $tc('components.gym.gymAround', gyms.length, { count: gyms.length }) }}
+            {{ $t('components.gym.gymAround', { count: gyms.length }, gyms.length) }}
           </v-card-title>
           <v-card-text>
             <gym-small-card
@@ -156,6 +156,8 @@ import { mdiTerrain, mdiHomeRoof } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSmallCard from '@/components/crags/CragSmallCard'
 import GymSmallCard from '@/components/gyms/GymSmallCard'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 
 export default {
   name: 'AroundCard',
@@ -183,16 +185,18 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     },
 
     latitude () {
-      return this.$store.state.geolocation.latitude
+      return this.geolocationStore.latitude
     },
 
     longitude () {
-      return this.$store.state.geolocation.longitude
+      return this.geolocationStore.longitude
     }
   },
 

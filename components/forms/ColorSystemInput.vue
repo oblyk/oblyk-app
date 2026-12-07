@@ -93,8 +93,6 @@ import ColorSystemForm from '~/components/colorSystems/forms/ColorSystemForm.vue
 export default {
   name: 'ColorSystemInput',
   components: { ColorSystemForm },
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [String, Number],

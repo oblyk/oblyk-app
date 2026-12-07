@@ -61,10 +61,11 @@ import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaper
 import GuideBookStoreHeader from '~/components/guideBookPapers/GuideBookStoreHeader'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, GuideBookStoreHeader, GuideBookPaperCoverCard, Spinner },
   mixins: [CurrentUserConcern, TextHelpers],
-  middleware: ['auth'],
 
   data () {
     return {

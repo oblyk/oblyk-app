@@ -38,7 +38,7 @@
             x-small
             :to="itsMe ? '/home/community/followers' : `${user.app_path}/followers`"
           >
-            {{ $tc('common.followerCount', user.followers_count, { count: user.followers_count }) }}
+            {{ $t('common.followerCount', { count: user.followers_count }, user.followers_count) }}
           </v-btn>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .user-header-title .user-header-avatar-area .user-header-avatar {
     border-color: rgb(240, 240, 245);
     background-color: rgb(225, 225, 225);
@@ -147,7 +147,7 @@ export default {
     border-color: white;
   }
 }
-.theme--dark {
+.v-theme--dark {
   .user-header-title .user-header-avatar-area .user-header-avatar {
     border-color: rgb(18, 18, 18);
     background-color: rgb(30, 30, 30);

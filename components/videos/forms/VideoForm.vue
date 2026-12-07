@@ -42,7 +42,7 @@
             <v-icon left>
               {{ mdiUpload }}
             </v-icon>
-            <span v-html="$vuetify.breakpoint.mobile ? $t('components.video.addFromMobile') : $t('components.video.addFromComputer')" />
+            <span v-html="$vuetify.display.mobile ? $t('components.video.addFromMobile') : $t('components.video.addFromComputer')" />
           </div>
         </v-expansion-panel-header>
         <v-expansion-panel-content>

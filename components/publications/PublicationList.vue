@@ -12,7 +12,7 @@
         >
           {{ mdiPen }}
         </v-icon>
-        {{ $tc('components.publication.draftInProgress', drafts.length, { count: drafts.length }) }}
+        {{ $t('components.publication.draftInProgress', { count: drafts.length }, drafts.length) }}
       </p>
       <publication-card
         v-for="(publication, publicationIndex) in drafts"
@@ -60,7 +60,7 @@
             color="blue"
             outlined
           >
-            {{ $tc('common.new', unreadCount, { count: unreadCount }) }}
+            {{ $t('common.new', { count: unreadCount }, unreadCount) }}
           </v-chip>
         </v-badge>
       </div>

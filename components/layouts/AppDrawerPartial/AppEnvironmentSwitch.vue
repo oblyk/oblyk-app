@@ -53,6 +53,8 @@
 <script>
 import { mdiTerrain } from '@mdi/js'
 import { oblykIndoor, oblykPartner } from '~/assets/oblyk-icons'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'AppEnvironmentSwitch',
@@ -66,8 +68,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     oblykEnvironment () {
-      return this.$store.getters['oblykEnvironment/getOblykEnvironment']
+      return this.oblykEnvironmentStore.getOblykEnvironment
     }
   }
 }

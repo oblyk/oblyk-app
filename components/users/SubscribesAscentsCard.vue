@@ -44,12 +44,12 @@ export default {
     display: none;
   }
 }
-.theme--dark {
+.v-theme--dark {
   .subscribes-ascents-collapsed .show-more-subscribes-ascents {
     background: linear-gradient(rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.8) 50%, rgba(30, 30, 30, 1) 100%);
   }
 }
-.theme--light {
+.v-theme--light {
   .subscribes-ascents-collapsed .show-more-subscribes-ascents {
     background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 1) 100%);
   }

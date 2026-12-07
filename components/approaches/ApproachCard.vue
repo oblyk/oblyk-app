@@ -93,8 +93,8 @@
 
 <script>
 import { mdiText, mdiChartLineVariant, mdiWalk, mdiArrowExpand, mdiTimerOutline } from '@mdi/js'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
-const ApproachElevationChart = () => import('@/components/approaches/ApproachElevationChart')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
+const ApproachElevationChart = defineAsyncComponent(() => import('@/components/approaches/ApproachElevationChart'))
 
 export default {
   name: 'ApproachCard',

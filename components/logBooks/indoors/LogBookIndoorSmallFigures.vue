@@ -31,23 +31,23 @@
             </p>
             <p class="mb-0">
               <v-chip small>
-                {{ $tc('components.climbingSession.count', 2, { count: '...' }) }}
+                {{ $t('components.climbingSession.count', { count: '...' }, 2) }}
               </v-chip>
             </p>
           </div>
           <div v-else>
             <p class="mb-0">
-              {{ $tc('common.figures.additionalAscents', figures.last_28_days.ascents, { count: figures.last_28_days.ascents }) }}
+              {{ $t('common.figures.additionalAscents', { count: figures.last_28_days.ascents }, figures.last_28_days.ascents) }}
             </p>
             <p class="mb-0">
-              {{ $tc('common.figures.gyms', figures.last_28_days.gyms, { count: figures.last_28_days.gyms }) }}
+              {{ $t('common.figures.gyms', { count: figures.last_28_days.gyms }, figures.last_28_days.gyms) }}
             </p>
             <p class="mb-0">
               <v-chip
                 to="/home/climbing-sessions?only-indoor=true&back_to=/indoor"
                 small
               >
-                {{ $tc('components.climbingSession.count', figures.last_28_days.sessions, { count: figures.last_28_days.sessions }) }}
+                {{ $t('components.climbingSession.count', { count: figures.last_28_days.sessions }, figures.last_28_days.sessions) }}
               </v-chip>
             </p>
           </div>

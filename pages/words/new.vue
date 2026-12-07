@@ -15,10 +15,10 @@
 <script>
 import WordForm from '~/components/words/forms/WordForm'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { WordForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

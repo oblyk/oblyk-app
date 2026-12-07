@@ -1,21 +1,21 @@
+import { useApiResource } from '~/composables/useApiResource'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `gymSpace` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGymSpaceConcern () {
+  return useApiResource('gymSpace', params => `/gyms/${params.gymId}/gym_spaces/${params.gymSpaceId}`)
+}
+
 export const GymSpaceConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      gymSpace: null
-    }
-  },
 
   mounted () {
     this.$bus.on('ReFetchGymSpace', this.reFetchGymSpace)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('ReFetchGymSpace', this.reFetchGymSpace)
   },
 
@@ -65,12 +65,6 @@ export const GymSpaceConcern = {
         { rel: 'preload', href: this.gymSpaceMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.gymSpace = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}`)
-      .then((resp) => { return resp.data })
   },
 
   methods: {

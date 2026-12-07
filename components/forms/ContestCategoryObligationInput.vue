@@ -16,8 +16,6 @@
 <script>
 export default {
   name: 'ContestCategoryObligationInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

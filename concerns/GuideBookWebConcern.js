@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `guideBookWeb` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGuideBookWebConcern () {
+  return useApiResource('guideBookWeb', params => `/public/guide_book_webs/${params.guideBookWebId}`)
+}
 
 export const GuideBookWebConcern = {
-  data () {
-    return {
-      guideBookWeb: null
-    }
-  },
-
-  async fetch () {
-    this.guideBookWeb = await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/guide_book_webs/${this.$route.params.guideBookWebId}`)
-      .then((resp) => { return resp.data })
-  }
 }

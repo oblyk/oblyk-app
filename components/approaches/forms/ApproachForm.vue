@@ -166,7 +166,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     destroyMap(this.approachMap)
     this.approachMap = null
     this.tileLayer = null

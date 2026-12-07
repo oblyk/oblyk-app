@@ -246,7 +246,7 @@
     <v-scale-transition>
       <div
         v-show="routeSelected.length > 0"
-        :style="`position: fixed; bottom: ${$vuetify.breakpoint.mobile ? 55 : 10}px; right: 10px`"
+        :style="`position: fixed; bottom: ${$vuetify.display.mobile ? 55 : 10}px; right: 10px`"
       >
         <v-menu offset-y>
           <template #activator="{ on, attrs }">
@@ -260,7 +260,7 @@
               <v-icon left>
                 {{ mdiDotsVertical }}
               </v-icon>
-              {{ $tc('components.gymAdmin.selectedCount', routeSelected.length, { count: routeSelected.length }) }}
+              {{ $t('components.gymAdmin.selectedCount', { count: routeSelected.length }, routeSelected.length) }}
             </v-btn>
           </template>
           <v-list>
@@ -269,7 +269,7 @@
                 <v-icon>{{ mdiBackburger }}</v-icon>
               </v-list-item-icon>
               <v-list-item-title>
-                {{ $tc('components.gymAdmin.dismountRoutes', routeSelected.length, { count: routeSelected.length }) }}
+                {{ $t('components.gymAdmin.dismountRoutes', { count: routeSelected.length }, routeSelected.length) }}
               </v-list-item-title>
             </v-list-item>
             <v-list-item @click="mountCollection()">
@@ -277,7 +277,7 @@
                 <v-icon>{{ mdiForwardburger }}</v-icon>
               </v-list-item-icon>
               <v-list-item-title>
-                {{ $tc('components.gymAdmin.mountRoutes', routeSelected.length, { count: routeSelected.length }) }}
+                {{ $t('components.gymAdmin.mountRoutes', { count: routeSelected.length }, routeSelected.length) }}
               </v-list-item-title>
             </v-list-item>
             <v-list-item
@@ -297,7 +297,7 @@
                 >
                   {{ mdiArrowUpBoldHexagonOutline }}
                 </v-icon>
-                {{ $tc('components.gymAdmin.printRoutes', routeSelected.length, { count: routeSelected.length }) }}
+                {{ $t('components.gymAdmin.printRoutes', { count: routeSelected.length }, routeSelected.length) }}
               </v-list-item-title>
             </v-list-item>
             <v-list-item @click="addToPublicationCollection">
@@ -313,7 +313,7 @@
                 <v-icon>{{ mdiTableArrowRight }}</v-icon>
               </v-list-item-icon>
               <v-list-item-title>
-                {{ $tc('components.gymAdmin.exportRoutes', routeSelected.length, { count: routeSelected.length }) }}
+                {{ $t('components.gymAdmin.exportRoutes', { count: routeSelected.length }, routeSelected.length) }}
               </v-list-item-title>
             </v-list-item>
             <v-list-item

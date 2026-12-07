@@ -116,14 +116,14 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .compass-container .svg-compass-container svg {
     .inactive-orientation {
       fill: rgba(0, 0, 0, 0.3)
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .compass-container .svg-compass-container svg {
     .inactive-orientation {
       fill: rgba(255, 255, 255, 0.3)

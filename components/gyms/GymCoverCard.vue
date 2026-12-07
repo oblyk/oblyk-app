@@ -32,7 +32,7 @@
               {{ $t('components.gym.tabs.guideBook') }}
             </v-btn>
             <small v-if="gym.follows_count">
-              {{ $tc('common.followerCount', gym.follows_count, { count: gym.follows_count }) }}
+              {{ $t('common.followerCount', { count: gym.follows_count }, gym.follows_count) }}
             </small>
           </p>
         </div>

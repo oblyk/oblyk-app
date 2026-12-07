@@ -28,7 +28,7 @@
           <strong class="d-block mb-2">
             {{ appreciationFigures.like.likes_count }}
             <small class="text--disabled">
-              {{ $tc('components.like.likesCount', appreciationFigures.like.likes_count) }}
+              {{ $t('components.like.likesCount', appreciationFigures.like.likes_count) }}
             </small>
           </strong>
           <small>
@@ -39,7 +39,7 @@
           <strong class="d-block mb-2">
             {{ Math.round(appreciationFigures.like.average_like * 10) / 10 }}
             <small class="text--disabled">
-              {{ $tc('components.like.likesCount', appreciationFigures.like.average_like) }}
+              {{ $t('components.like.likesCount', appreciationFigures.like.average_like) }}
             </small>
           </strong>
           <small>

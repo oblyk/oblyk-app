@@ -21,7 +21,7 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
 import CragRouteByCragList from '~/components/cragRoutes/CragRouteByCragList.vue'
-const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
+const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   components: { CragRouteByCragList, CragRouteDrawer, Spinner },

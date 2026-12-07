@@ -63,8 +63,6 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'LabelByRowInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

@@ -1,8 +1,8 @@
 <template>
   <div v-if="publication.attachables_count > 0 && videos.length > 0">
     <oblyk-carousel
-      :show-arrow="$vuetify.breakpoint.mobile"
-      :show-arrows-on-hover="!$vuetify.breakpoint.mobile"
+      :show-arrow="$vuetify.display.mobile"
+      :show-arrows-on-hover="!$vuetify.display.mobile"
     >
       <oblyk-carousel-item
         v-for="(video, videoIndex) in videos"

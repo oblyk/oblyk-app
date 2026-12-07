@@ -7,6 +7,8 @@
 </template>
 <script>
 import PageHeader from '~/components/layouts/PageHeader'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'AreaPageHeader',
@@ -19,6 +21,8 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     headerLinks () {
       return [
         {
@@ -38,7 +42,7 @@ export default {
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.area.app_path)
+      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.area.app_path)
     }
   }
 }

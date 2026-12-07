@@ -1,13 +1,12 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-export const WordConcern = {
-  data () {
-    return {
-      word: null
-    }
-  },
+// Chargement de `word` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useWordConcern () {
+  return useApiResource('word', params => `/public/words/${params.wordId}`)
+}
 
+export const WordConcern = {
   i18n: {
     messages: {
       fr: {
@@ -29,13 +28,5 @@ export const WordConcern = {
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/words/${this.$route.params.wordId}`)
-      .then((resp) => {
-        this.word = resp.data
-      })
   }
 }

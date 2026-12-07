@@ -38,7 +38,7 @@
           {{ $t('components.country.france.departmentList') }}
         </h2>
 
-        <div v-if="$fetchState.pending" class="mt-10">
+        <div v-if="departmentsPending" class="mt-10">
           <v-row>
             <v-col cols="4">
               <v-skeleton-loader class="mx-auto" type="chip" width="100" />
@@ -91,10 +91,10 @@
 </template>
 
 <script>
+import { useApiResource } from '~/composables/useApiResource'
 import { mdiMagnify, mdiHomeSearchOutline, mdiMap, mdiFormatListText } from '@mdi/js'
 import { LocalizationHelpers } from '~/mixins/LocalizationHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
-import OblykApi from '~/services/oblyk-api/OblykApi'
 import AppFooter from '~/components/layouts/AppFooter'
 import TownSearchForm from '~/components/towns/forms/TownSearchForm'
 import FraneSvg from '~/components/Countries/FranceSvg'
@@ -105,10 +105,13 @@ export default {
   components: { PageHeader, FraneSvg, TownSearchForm, AppFooter },
   mixins: [LocalizationHelpers, TextHelpers],
 
+  setup () {
+    return useApiResource('departments', () => '/public/countries/fr/departments', { initial: () => [] })
+  },
+
   data () {
     return {
       towns: [],
-      departments: [],
       departmentFiltre: '',
 
       mdiMagnify,
@@ -116,14 +119,6 @@ export default {
       mdiMap,
       mdiFormatListText
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get('/public/countries/fr/departments')
-      .then((resp) => {
-        this.departments = resp.data
-      })
   },
 
   i18n: {

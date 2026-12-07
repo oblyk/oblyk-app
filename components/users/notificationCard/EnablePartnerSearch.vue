@@ -21,7 +21,7 @@
       </p>
       <div class="mt-2 mb-3 text-right text-md-left">
         <v-btn
-          :block="$vuetify.breakpoint.mobile"
+          :block="$vuetify.display.mobile"
           outlined
           text
           to="/about/partner-search"

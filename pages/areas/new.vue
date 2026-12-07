@@ -16,10 +16,10 @@
 <script>
 import AreaForm from '@/components/areas/forms/AreaForm'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { AreaForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

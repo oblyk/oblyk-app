@@ -13,7 +13,7 @@
       />
       <v-sheet
         v-if="dialog"
-        :light="!$vuetify.theme.dark"
+        :light="!$vuetify.theme.current.dark"
         rounded
         class="pb-4 rounded-bl-0 rounded-br-0 mx-auto down-to-close-sheet"
         :class="paddingX"
@@ -57,8 +57,6 @@ const ENVIRONMENT_COLORS = {
 export default {
   name: 'DownToCloseDialog',
   components: { AnimateOblykLogo },
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Boolean,
@@ -112,7 +110,7 @@ export default {
     this.pendingSignal = false
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.runId++
   },
 
@@ -230,7 +228,7 @@ export default {
       if (emit) { this.emitClose() }
     },
 
-    topClose (entries, observer, isIntersecting) {
+    topClose (isIntersecting, entries) {
       const visible = entries && entries.length
         ? entries[entries.length - 1].isIntersecting
         : isIntersecting
@@ -276,7 +274,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .down-to-close-overlay {
     .close-indicator {
       div {

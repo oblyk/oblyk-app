@@ -238,6 +238,8 @@ import DailyAscents from '~/components/logBooks/outdoors/DailyAscents'
 import NearbyCragsCarousel from '~/components/crags/NearbyCragsCarousel'
 import OutdoorGlobalSearch from '~/components/outdoor/OutdoorGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: { OutdoorGlobalSearch, NearbyCragsCarousel, DailyAscents, MyFavoriteCragsCarousel },
@@ -282,8 +284,12 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
   mounted () {
-    this.$store.dispatch('oblykEnvironment/clearHubs')
+    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>
@@ -316,14 +322,14 @@ export default {
     font-size: 32px;
   }
 }
-.theme--light {
+.v-theme--light {
   .outdoor-join-us {
     strong {
       color: #31994e;
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .outdoor-join-us {
     strong {
       color: #51fd8b;

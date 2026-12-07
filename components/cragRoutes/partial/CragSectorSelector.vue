@@ -26,8 +26,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'CragSectorSelector',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [String, Number],

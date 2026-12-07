@@ -5,6 +5,8 @@
 <script>
 import Home from '~/components/homes/Home'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: {
@@ -23,9 +25,13 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
   beforeCreate () {
     if (this.$auth.loggedIn) {
-      const environment = this.$store.getters['oblykEnvironment/getOblykEnvironment']
+      const environment = this.oblykEnvironmentStore.getOblykEnvironment
       if (environment === 'outdoor') {
         this.$router.replace('/outdoor')
       } else if (environment === 'indoor') {
@@ -39,7 +45,7 @@ export default {
   },
 
   mounted () {
-    this.$store.dispatch('oblykEnvironment/clearHubs')
+    this.oblykEnvironmentStore.clearHubs()
   },
 
   i18n: {

@@ -22,9 +22,10 @@
 import { mdiBookshelf } from '@mdi/js'
 import AddGuideBookOnLibraryForm from '~/components/guideBookPaperCrags/forms/AddGuideBookOnLibraryForm.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { AddGuideBookOnLibraryForm },
-  middleware: ['auth'],
 
   data () {
     return {

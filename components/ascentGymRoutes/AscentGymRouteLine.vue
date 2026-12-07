@@ -24,7 +24,7 @@
     </v-list-item-avatar>
     <v-list-item-content>
       <v-list-item-title>
-        {{ $tc('common.count', ascentGymRoute.quantity, { count: ascentGymRoute.quantity }) }}
+        {{ $t('common.count', { count: ascentGymRoute.quantity }, ascentGymRoute.quantity) }}
         <strong v-if="!ascentGymRoute.color_system_line">{{ ascentGymRoute.max_grade_text }}</strong>
         <strong v-if="ascentGymRoute.color_system_line">{{ hexColorToName(ascentGymRoute.color_system_line.hex_color) }}</strong>
         <span v-if="['red_point', 'flash', 'onsight'].includes(ascentGymRoute.ascent_status)">

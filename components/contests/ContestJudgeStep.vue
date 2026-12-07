@@ -50,10 +50,10 @@
 
 <script>
 import { mdiPlayBoxOutline, mdiCloseBoxOutline, mdiClose, mdiTimerSand } from '@mdi/js'
+import { DateTime } from 'luxon'
 import ContestRoutesRealised from '~/components/contests/forms/ContestRoutesRealised'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
-const { DateTime } = require('luxon')
 
 export default {
   name: 'ContestJudgeStep',
@@ -126,7 +126,7 @@ export default {
     }, 5000)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     clearInterval(this.interval)
   }
 }

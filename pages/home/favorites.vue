@@ -22,13 +22,14 @@ import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     PageHeader,
     Spinner
   },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   data () {
     return {

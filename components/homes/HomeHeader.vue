@@ -7,7 +7,7 @@
       height="75vh"
       alt="photo de la falaise de Bellecombe Tarendol"
       src="/images/oblyk-home-baume-rousse-small.webp"
-      srcset="/images/home-bellecombe-tarendol-portrait-800.webp 800w, /images/home-bellecombe-tarendol-1980.webp 1640w, /images/home-bellecombe-tarendol-4000.webp 1980w"
+      :srcset="'/images/home-bellecombe-tarendol-portrait-800.webp 800w, /images/home-bellecombe-tarendol-1980.webp 1640w, /images/home-bellecombe-tarendol-4000.webp 1980w'"
       class="mx-2 mw-lg-4 mt-2 mt-lg-4 rounded"
     >
       <v-row class="full-height">

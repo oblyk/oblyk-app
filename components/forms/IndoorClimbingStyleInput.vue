@@ -37,7 +37,7 @@
       v-model="styleModal"
       max-width="450"
       persistent
-      :fullscreen="$vuetify.breakpoint.mobile"
+      :fullscreen="$vuetify.display.mobile"
     >
       <v-card class="d-flex flex-column">
         <v-sheet
@@ -109,8 +109,6 @@ export default {
   name: 'IndoorClimbingStylesInput',
   components: { ClimbingStyleBtn },
   mixins: [ClimbingStylesMixin],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

@@ -125,8 +125,6 @@ export default {
   name: 'ColorOrderInput',
   components: { ColorInput },
   mixins: [HoldColorsHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

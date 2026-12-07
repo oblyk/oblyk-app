@@ -2,7 +2,7 @@
   <div class="border rounded pt-2" style="border-color: #ffc107">
     <h2
       class="text-h6 amber--text pl-2"
-      :class="$vuetify.theme.dark ? '' : 'text--darken-3'"
+      :class="$vuetify.theme.current.dark ? '' : 'text--darken-3'"
     >
       <v-icon
         color="amber"

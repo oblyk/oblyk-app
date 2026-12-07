@@ -77,8 +77,9 @@
                 </v-list-item-icon>
                 <v-list-item-content
                   :class="copied ? 'green--text font-weight-bold' : null"
-                  v-text="copied ? `${$t('common.copiedLink')} !` : $t('actions.share')"
-                />
+                >
+                  <div v-text="copied ? `${$t('common.copiedLink')} !` : $t('actions.share')" />
+                </v-list-item-content>
               </v-list-item>
               <v-list-item
                 :disabled="!published"

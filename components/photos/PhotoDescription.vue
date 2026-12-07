@@ -68,7 +68,7 @@
 
 <script>
 import { mdiTerrain, mdiLink, mdiCopyright, mdiCamera, mdiAccount } from '@mdi/js'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'PhotoDescription',

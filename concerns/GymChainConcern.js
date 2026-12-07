@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `gymChain` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGymChainConcern () {
+  return useApiResource('gymChain', params => `/gym_chains/${params.gymChainId}`)
+}
+
 export const GymChainConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      gymChain: null
-    }
-  },
 
   computed: {
     gymChainMetaTitle () {
@@ -55,11 +54,5 @@ export const GymChainConcern = {
         { rel: 'preload', href: this.gymChainMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.gymChain = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gym_chains/${this.$route.params.gymChainId}`)
-      .then((resp) => { return resp.data })
   }
 }

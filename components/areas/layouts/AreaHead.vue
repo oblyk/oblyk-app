@@ -100,7 +100,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('updateAreaBannerSrc')
   }
 }

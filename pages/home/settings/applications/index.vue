@@ -26,10 +26,11 @@ import UserApplicationUserList from '~/components/userApplication/UserApplicatio
 import AddUserApplication from '~/components/userApplication/AddUserApplication'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, AddUserApplication, UserApplicationUserList },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

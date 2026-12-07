@@ -16,8 +16,6 @@
 import { mdiSortAscending } from '@mdi/js'
 export default {
   name: 'CragRouteSort',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

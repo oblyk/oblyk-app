@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `championship` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useChampionshipConcern () {
+  return useApiResource('championship', params => `/gyms/${params.gymId}/championships/${params.championshipId}`)
+}
+
 export const ChampionshipConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      championship: null
-    }
-  },
 
   computed: {
     championshipMetaTitle () {
@@ -65,11 +64,5 @@ export const ChampionshipConcern = {
         { rel: 'preload', href: this.championshipMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.championship = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}/championships/${this.$route.params.championshipId}`)
-      .then((resp) => { return resp.data })
   }
 }

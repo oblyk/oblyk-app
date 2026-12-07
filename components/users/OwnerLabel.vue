@@ -11,8 +11,9 @@
       <nuxt-link
         class="owner-label-link text-decoration-none font-weight-bold"
         :to="user.app_path"
-        v-text="user.full_name"
-      />
+      >
+        <span v-text="user.full_name" />
+      </nuxt-link>
       <p class="mt-n3 mb-0">
         <small>
           {{ $t('common.at') }} {{ humanizeDate(history.created_at) }}

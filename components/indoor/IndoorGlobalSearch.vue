@@ -70,7 +70,7 @@
 <script>
 import { mdiClose } from '@mdi/js'
 import { oblykIndoor } from '~/assets/oblyk-icons'
-const IndoorSearchOverview = () => import('~/components/indoor/IndoorSearchOverview')
+const IndoorSearchOverview = defineAsyncComponent(() => import('~/components/indoor/IndoorSearchOverview'))
 
 export default {
   name: 'IndoorGlobalSearch',

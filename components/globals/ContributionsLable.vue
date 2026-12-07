@@ -4,7 +4,7 @@
     :to="versionPath"
   >
     <strong>{{ versionsCount || 0 }}</strong>
-    {{ $tc(translateKey, versionsCount) }}
+    {{ $t(translateKey, versionsCount) }}
   </nuxt-link>
 </template>
 

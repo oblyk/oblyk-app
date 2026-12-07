@@ -31,7 +31,8 @@
 </template>
 
 <script>
+definePageMeta({ layout: 'blank' })
+
 export default {
-  layout: 'blank'
 }
 </script>

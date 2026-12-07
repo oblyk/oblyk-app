@@ -17,6 +17,8 @@
 
 <script>
 import { mdiMapMarkerOff, mdiMapMarker } from '@mdi/js'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 
 export default {
   name: 'LocalizationBtn',
@@ -29,8 +31,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     localizationActivated () {
-      return this.$store.state.geolocation.status === 'activate'
+      return this.geolocationStore.status === 'activate'
     }
   },
 

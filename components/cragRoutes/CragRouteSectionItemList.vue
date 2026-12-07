@@ -20,7 +20,7 @@
             {{ $t(`models.boltType.${section.bolt_type}`) }}
           </span>
           <span v-if="section.bolt_count">
-            {{ $tc('components.cragRoute.pointCount', section.bolt_count, { count: section.bolt_count }) }}
+            {{ $t('components.cragRoute.pointCount', { count: section.bolt_count }, section.bolt_count) }}
           </span>
           <span v-if="section.anchor_type">
             <strong>{{ $t('models.cragRoute.anchor') }} :</strong>

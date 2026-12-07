@@ -89,7 +89,7 @@ export default {
     },
 
     darkTheme () {
-      let dark = this.$vuetify.theme.dark
+      let dark = this.$vuetify.theme.current.dark
       if (this.theme) {
         dark = this.theme === 'dark'
       }

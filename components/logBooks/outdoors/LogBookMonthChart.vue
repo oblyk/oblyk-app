@@ -28,7 +28,7 @@
 
 <script>
 import { DateHelpers } from '@/mixins/DateHelpers'
-const BarChart = () => import('~/components/charts/BarChart')
+const BarChart = defineAsyncComponent(() => import('~/components/charts/BarChart'))
 
 export default {
   name: 'LogBookMonthChart',

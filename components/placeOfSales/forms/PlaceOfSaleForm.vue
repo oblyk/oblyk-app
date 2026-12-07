@@ -62,7 +62,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
 import CloseForm from '@/components/forms/CloseForm'
 import { FormHelpers } from '@/mixins/FormHelpers'
-const MapInput = () => import('@/components/forms/MapInput')
+const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'PlaceOfSaleForm',

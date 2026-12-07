@@ -83,7 +83,7 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CommentCard from '@/components/comments/CommentCard'
 import Note from '@/components/notes/Note'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'CragRouteComments',

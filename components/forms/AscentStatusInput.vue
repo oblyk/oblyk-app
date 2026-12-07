@@ -118,8 +118,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'AscentStatusInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [String, Array], // array if multipleChoices true

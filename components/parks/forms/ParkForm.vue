@@ -45,7 +45,7 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '@/components/layouts/Spiner'
-const MapInput = () => import('@/components/forms/MapInput')
+const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'ParkForm',

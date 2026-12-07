@@ -66,7 +66,7 @@ import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart.
 import LogBookList from '~/components/logBooks/outdoors/LogBookList.vue'
 import ClimbingTypeLegend from '~/components/ui/ClimbingTypeLegend.vue'
 
-const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
+const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   name: 'CurrentUserSendListView',

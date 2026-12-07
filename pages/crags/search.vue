@@ -99,7 +99,9 @@
         </v-card-title>
         <v-card-text>
           <v-row>
-            <v-col cols="8" md="3" class="pt-5 text-right" v-html="$t('common.pages.cragSearch.cragMustContain')" />
+            <v-col cols="8" md="3" class="pt-5 text-right">
+              <div v-html="$t('common.pages.cragSearch.cragMustContain')" />
+            </v-col>
             <v-col cols="4" md="2">
               <v-select
                 v-model="minGrade"
@@ -204,7 +206,9 @@
                 hide-details
               />
             </v-col>
-            <v-col cols="9" md="10" class="pt-lg-5" v-html="$t('common.pages.cragSearch.minutesToReach')" />
+            <v-col cols="9" md="10" class="pt-lg-5">
+              <div v-html="$t('common.pages.cragSearch.minutesToReach')" />
+            </v-col>
           </v-row>
         </v-card-text>
       </v-card>

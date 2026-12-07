@@ -29,7 +29,7 @@
         <div v-if="guidesAndCrags.length > 0 && place !== null">
           <p
             class="mt-4 mb-6"
-            v-html="$tc('components.guideBookPaperFind.findGuideInRay', guidesAndCrags.length, { count: guidesAndCrags.length, dist: dist, city: place.city } )"
+            v-html="$t('components.guideBookPaperFind.findGuideInRay', { count: guidesAndCrags.length, dist: dist, city: place.city }, guidesAndCrags.length)"
           />
           <div
             v-for="(guideAndCrags, index) in guidesAndCrags"

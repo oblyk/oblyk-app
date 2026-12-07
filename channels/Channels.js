@@ -1,10 +1,12 @@
+import { useNotificationStore } from '~/stores/notification'
+
 export const Channels = {
   channels: {
     // Listen to new notifications
     NotificationChannel: {
       connected () { },
       received (data) {
-        this.$store.dispatch('notification/changeNotificationStatus', data)
+        useNotificationStore().changeNotificationStatus(data)
       },
       disconnected () { }
     },

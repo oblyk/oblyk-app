@@ -14,14 +14,16 @@
   >
     <template #item="data">
       <template v-if="typeof data.item !== 'object'">
-        <v-list-item-content v-text="data.item" />
+        <v-list-item-content>
+          <div v-text="data.item" />
+        </v-list-item-content>
       </template>
       <template v-else>
         <v-list-item-content>
           <v-list-item-title>
             <div
               style="height: 16px;"
-              :style="$vuetify.theme.dark ? 'fill: white' : 'fill: black'"
+              :style="$vuetify.theme.current.dark ? 'fill: white' : 'fill: black'"
               class="svg-container --full-height"
               v-html="data.item.svg"
             />
@@ -37,8 +39,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymLabelFontInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

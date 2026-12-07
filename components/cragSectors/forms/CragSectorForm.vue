@@ -53,7 +53,7 @@ import RainInput from '@/components/forms/RainInput'
 import SunInput from '@/components/forms/SunInput'
 import OrientationInput from '@/components/forms/OrientationInput'
 import Spinner from '@/components/layouts/Spiner'
-const MapInput = () => import('@/components/forms/MapInput')
+const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'CragSectorForm',

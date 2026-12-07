@@ -169,8 +169,6 @@ export default {
   },
   mixins: [ImageVariantHelpers, MyAscentStatusMixin],
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

@@ -1,17 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `ascentCragRoute` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useAscentCragRouteConcern () {
+  return useApiResource('ascentCragRoute', params => `/ascent_crag_routes/${params.ascentCragRouteId}`)
+}
 
 export const AscentCragRouteConcern = {
-  data () {
-    return {
-      ascentCragRoute: null
-    }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/ascent_crag_routes/${this.$route.params.ascentCragRouteId}`)
-      .then((resp) => {
-        this.ascentCragRoute = resp.data
-      })
-  }
 }

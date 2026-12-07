@@ -112,6 +112,9 @@ import LikeBtn from '~/components/forms/LikeBtn'
 import HardnessStatusInput from '~/components/forms/HardnessStatusInput'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 import RopingStatusInput from '~/components/forms/RopingStatusInput'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
+import { useLikesStore } from '~/stores/likes'
 
 export default {
   name: 'AscentGymRouteForm',
@@ -172,8 +175,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore, useLikesStore),
+
     iLikeIt () {
-      return this.$store.getters['likes/storedLikes'].GymRoute?.includes(this.gymRoute.id)
+      return this.likesStore.storedLikes.GymRoute?.includes(this.gymRoute.id)
     }
   },
 
@@ -191,7 +196,7 @@ export default {
       promise
         .then((resp) => {
           localStorage.setItem('defaultAscentGymRouteRopingStatus', this.data.roping_status)
-          this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
+          this.ascentsPusherStore.updateGymAscents(resp.data)
           if (this.callback) {
             this.callback()
           }

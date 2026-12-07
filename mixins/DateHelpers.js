@@ -1,4 +1,4 @@
-const { DateTime } = require('luxon')
+import { DateTime } from 'luxon'
 
 export const DateHelpers = {
   methods: {
@@ -19,7 +19,7 @@ export const DateHelpers = {
     },
 
     humanizeDate (date, format = 'DATE_FULL') {
-      const dateParsed = DateTime.fromISO(date).setLocale(this.$vuetify.lang.current)
+      const dateParsed = DateTime.fromISO(date).setLocale(this.$vuetify.locale.current)
       if (['DATE', 'TIME'].includes(format.substring(0, 4))) {
         return dateParsed.toLocaleString(DateTime[format])
       } else {
@@ -29,7 +29,7 @@ export const DateHelpers = {
 
     dateFromNow (date) {
       return DateTime.fromISO(date)
-        .setLocale(this.$vuetify.lang.current)
+        .setLocale(this.$vuetify.locale.current)
         .toRelative()
     },
 

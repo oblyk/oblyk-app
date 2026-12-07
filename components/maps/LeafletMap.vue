@@ -1,572 +1,573 @@
+<!-- Pas de <client-only> racine (comme dans le PoC, étape 0.d) : en Vue 3, quand <client-only> affiche son
+     contenu après le montage, le hook `updated` de ce composant n'est pas appelé et la carte n'était jamais
+     créée. Les composants et pages qui utilisent la carte l'entourent déjà de <client-only>. -->
 <template>
-  <client-only>
+  <div
+    class="leaflet-map"
+    :class="additionalClass"
+  >
     <div
-      class="leaflet-map"
-      :class="additionalClass"
+      v-if="magicCard || cragMapFilter || gymMapFilter"
+      class="leaflet-map-search-card pa-2"
     >
-      <div
-        v-if="magicCard || cragMapFilter || gymMapFilter"
-        class="leaflet-map-search-card pa-2"
-      >
-        <!-- CRAG MAP FILTER -->
-        <div v-if="cragMapFilter" class="mb-1">
-          <v-card
-            rounded
-            :loading="loadingFilter"
-          >
-            <div>
-              <v-btn
-                text
-                @click="showMapFilter = !showMapFilter"
-              >
-                <v-icon left class="vertical-align-top">
-                  {{ mdiFilter }}
-                </v-icon>
-                {{ $t('common.pages.find.crags.map.filter.btnTile') }}
-              </v-btn>
-              <v-btn
-                v-if="haveCragFilter"
-                outlined
+      <!-- CRAG MAP FILTER -->
+      <div v-if="cragMapFilter" class="mb-1">
+        <v-card
+          rounded
+          :loading="loadingFilter"
+        >
+          <div>
+            <v-btn
+              text
+              @click="showMapFilter = !showMapFilter"
+            >
+              <v-icon left class="vertical-align-top">
+                {{ mdiFilter }}
+              </v-icon>
+              {{ $t('common.pages.find.crags.map.filter.btnTile') }}
+            </v-btn>
+            <v-btn
+              v-if="haveCragFilter"
+              outlined
+              small
+              color="red"
+              class="mr-1"
+              @click="resetFilter('crag')"
+            >
+              <v-icon
+                left
                 small
-                color="red"
-                class="mr-1"
-                @click="resetFilter('crag')"
               >
-                <v-icon
-                  left
+                {{ mdiFilterOff }}
+              </v-icon>
+              {{ $t('actions.reset') }}
+            </v-btn>
+          </div>
+          <div
+            v-if="showMapFilter"
+            class="pa-2"
+          >
+            <v-select
+              v-model="cragFilter.climbing_style"
+              outlined
+              dense
+              hide-details
+              :label="$t('common.pages.find.crags.map.filter.styleLabel')"
+              class="mb-2"
+              chips
+              clearable
+              :items="climbingStyles.filter((style) => style.crag === true)"
+            >
+              <template #selection="data">
+                <v-chip
                   small
+                  v-bind="data.attrs"
+                  :input-value="data.selected"
                 >
-                  {{ mdiFilterOff }}
+                  <span
+                    class="vertical-align-middle"
+                    :class="`climbs-pastille ${data.item.value}`"
+                  >
+                    {{ data.item.text }}
+                  </span>
+                </v-chip>
+              </template>
+            </v-select>
+            <v-row>
+              <v-col
+                cols="5"
+                md="4"
+                class="pr-0"
+              >
+                <v-select
+                  v-model="cragFilter.altitudeSwitch"
+                  outlined
+                  hide-details
+                  dense
+                  :label="$t('common.pages.find.crags.map.filter.upOrDow')"
+                  :items="moreOrLess"
+                />
+              </v-col>
+              <v-col>
+                <v-text-field
+                  v-model="cragFilter.altitude"
+                  outlined
+                  hide-details
+                  dense
+                  clearable
+                  step="50"
+                  type="number"
+                  :label="$t('common.pages.find.crags.map.filter.elevation')"
+                />
+              </v-col>
+            </v-row>
+            <p class="mb-0 mt-2">
+              {{ $t('common.pages.find.crags.map.filter.orientation') }}
+            </p>
+            <v-row
+              class="mt-0 mb-3"
+              no-gutters
+            >
+              <v-col>
+                <v-checkbox
+                  v-model="cragFilter.orientations"
+                  class="mt-0"
+                  :label="$t('models.orientations.east')"
+                  hide-details
+                  value="east"
+                />
+              </v-col>
+              <v-col>
+                <v-checkbox
+                  v-model="cragFilter.orientations"
+                  class="mt-0"
+                  :label="$t('models.orientations.north')"
+                  hide-details
+                  value="north"
+                />
+              </v-col>
+              <v-col>
+                <v-checkbox
+                  v-model="cragFilter.orientations"
+                  class="mt-0"
+                  :label="$t('models.orientations.west')"
+                  hide-details
+                  value="west"
+                />
+              </v-col>
+              <v-col>
+                <v-checkbox
+                  v-model="cragFilter.orientations"
+                  class="mt-0"
+                  :label="$t('models.orientations.south')"
+                  hide-details
+                  value="south"
+                />
+              </v-col>
+            </v-row>
+            <p class="mb-n1 pl-2">
+              {{ gradeRangeLabel }}
+            </p>
+            <v-range-slider
+              v-model="cragFilter.gradeRange"
+              min="0"
+              max="52"
+              step="2"
+              hide-details
+              class="mb-2"
+            />
+            <div class="text-center">
+              <v-btn
+                icon
+                @click="showMapFilter = false"
+              >
+                <v-icon>
+                  {{ mdiChevronUp }}
                 </v-icon>
-                {{ $t('actions.reset') }}
               </v-btn>
             </div>
-            <div
-              v-if="showMapFilter"
-              class="pa-2"
+          </div>
+        </v-card>
+      </div>
+
+      <!-- GYM MAP FILTER -->
+      <div v-if="gymMapFilter" class="mb-1">
+        <v-card
+          rounded
+          :loading="loadingFilter"
+        >
+          <div>
+            <v-btn
+              text
+              @click="showMapFilter = !showMapFilter"
             >
-              <v-select
-                v-model="cragFilter.climbing_style"
-                outlined
-                dense
-                hide-details
-                :label="$t('common.pages.find.crags.map.filter.styleLabel')"
-                class="mb-2"
-                chips
-                clearable
-                :items="climbingStyles.filter((style) => style.crag === true)"
+              <v-icon left class="vertical-align-top">
+                {{ mdiFilter }}
+              </v-icon>
+              {{ $t('common.pages.find.gyms.map.filter.btnTile') }}
+            </v-btn>
+            <v-btn
+              v-if="haveGymFilter"
+              outlined
+              small
+              color="red"
+              class="mr-1"
+              @click="resetFilter('gym')"
+            >
+              <v-icon
+                left
+                small
               >
-                <template #selection="data">
-                  <v-chip
-                    small
-                    v-bind="data.attrs"
-                    :input-value="data.selected"
-                  >
-                    <span
-                      class="vertical-align-middle"
-                      :class="`climbs-pastille ${data.item.value}`"
-                    >
-                      {{ data.item.text }}
-                    </span>
-                  </v-chip>
-                </template>
-              </v-select>
-              <v-row>
-                <v-col
-                  cols="5"
-                  md="4"
-                  class="pr-0"
-                >
-                  <v-select
-                    v-model="cragFilter.altitudeSwitch"
-                    outlined
-                    hide-details
-                    dense
-                    :label="$t('common.pages.find.crags.map.filter.upOrDow')"
-                    :items="moreOrLess"
-                  />
-                </v-col>
-                <v-col>
-                  <v-text-field
-                    v-model="cragFilter.altitude"
-                    outlined
-                    hide-details
-                    dense
-                    clearable
-                    step="50"
-                    type="number"
-                    :label="$t('common.pages.find.crags.map.filter.elevation')"
-                  />
-                </v-col>
-              </v-row>
-              <p class="mb-0 mt-2">
-                {{ $t('common.pages.find.crags.map.filter.orientation') }}
-              </p>
-              <v-row
-                class="mt-0 mb-3"
-                no-gutters
+                {{ mdiFilterOff }}
+              </v-icon>
+              {{ $t('actions.reset') }}
+            </v-btn>
+          </div>
+          <div
+            v-if="showMapFilter"
+            class="pa-2"
+          >
+            <v-select
+              v-model="gymFilter.climbing_style"
+              outlined
+              dense
+              hide-details
+              :label="$t('common.pages.find.gyms.map.filter.styleLabel')"
+              class="mb-2"
+              clearable
+              :items="climbingStyles.filter((style) => style.gym === true)"
+            />
+            <v-select
+              v-model="gymFilter.gym_type"
+              outlined
+              dense
+              hide-details
+              :label="$t('common.pages.find.gyms.map.filter.gymType')"
+              class="mb-2"
+              clearable
+              :items="gymTypes"
+            />
+            <v-checkbox
+              v-model="gymFilter.with_guide_book"
+              class="mt-0"
+              :label="$t('common.pages.find.gyms.map.filter.withGuideBook')"
+              hide-details
+            />
+            <div class="text-center">
+              <v-btn
+                icon
+                @click="showMapFilter = false"
               >
-                <v-col>
-                  <v-checkbox
-                    v-model="cragFilter.orientations"
-                    class="mt-0"
-                    :label="$t('models.orientations.east')"
-                    hide-details
-                    value="east"
-                  />
-                </v-col>
-                <v-col>
-                  <v-checkbox
-                    v-model="cragFilter.orientations"
-                    class="mt-0"
-                    :label="$t('models.orientations.north')"
-                    hide-details
-                    value="north"
-                  />
-                </v-col>
-                <v-col>
-                  <v-checkbox
-                    v-model="cragFilter.orientations"
-                    class="mt-0"
-                    :label="$t('models.orientations.west')"
-                    hide-details
-                    value="west"
-                  />
-                </v-col>
-                <v-col>
-                  <v-checkbox
-                    v-model="cragFilter.orientations"
-                    class="mt-0"
-                    :label="$t('models.orientations.south')"
-                    hide-details
-                    value="south"
-                  />
-                </v-col>
-              </v-row>
-              <p class="mb-n1 pl-2">
-                {{ gradeRangeLabel }}
-              </p>
-              <v-range-slider
-                v-model="cragFilter.gradeRange"
-                min="0"
-                max="52"
-                step="2"
-                hide-details
-                class="mb-2"
-              />
-              <div class="text-center">
+                <v-icon>
+                  {{ mdiChevronUp }}
+                </v-icon>
+              </v-btn>
+            </div>
+          </div>
+        </v-card>
+      </div>
+
+      <!-- MAGIC CARD -->
+      <div v-if="magicCard">
+        <small
+          v-if="!magicPlace"
+          class="d-block pl-1"
+          style="color: black"
+        >
+          {{ $t('components.map.magicCard.clicForTool') }} ...
+        </small>
+        <v-card
+          v-if="magicPlace"
+          :loading="loadingMagicPlace"
+          class="border"
+        >
+          <div v-if="!sunController">
+            <v-list-item>
+              <v-list-item-icon class="mr-4">
+                <v-icon>
+                  {{ mdiAutoFix }}
+                </v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="py-1">
+                <v-list-item-title>
+                  {{ $t('components.map.magicCard.title') }}
+                </v-list-item-title>
+                <v-list-item-subtitle>
+                  {{ magicPlace.lat.toFixed(6) }}, {{ magicPlace.lng.toFixed(6) }}
+                </v-list-item-subtitle>
+              </v-list-item-content>
+              <v-list-item-action>
                 <v-btn
                   icon
-                  @click="showMapFilter = false"
+                  @click="closeMagicCard"
                 >
                   <v-icon>
-                    {{ mdiChevronUp }}
+                    {{ mdiClose }}
                   </v-icon>
                 </v-btn>
-              </div>
-            </div>
-          </v-card>
-        </div>
-
-        <!-- GYM MAP FILTER -->
-        <div v-if="gymMapFilter" class="mb-1">
-          <v-card
-            rounded
-            :loading="loadingFilter"
-          >
-            <div>
-              <v-btn
-                text
-                @click="showMapFilter = !showMapFilter"
+              </v-list-item-action>
+            </v-list-item>
+            <v-card-text class="px-2 py-0">
+              <p
+                v-if="loadingMagicPlace"
+                class="text--disabled text-center my-2"
               >
-                <v-icon left class="vertical-align-top">
-                  {{ mdiFilter }}
-                </v-icon>
-                {{ $t('common.pages.find.gyms.map.filter.btnTile') }}
-              </v-btn>
-              <v-btn
-                v-if="haveGymFilter"
-                outlined
-                small
-                color="red"
-                class="mr-1"
-                @click="resetFilter('gym')"
-              >
-                <v-icon
-                  left
-                  small
-                >
-                  {{ mdiFilterOff }}
-                </v-icon>
-                {{ $t('actions.reset') }}
-              </v-btn>
-            </div>
-            <div
-              v-if="showMapFilter"
-              class="pa-2"
-            >
-              <v-select
-                v-model="gymFilter.climbing_style"
-                outlined
-                dense
-                hide-details
-                :label="$t('common.pages.find.gyms.map.filter.styleLabel')"
-                class="mb-2"
-                clearable
-                :items="climbingStyles.filter((style) => style.gym === true)"
-              />
-              <v-select
-                v-model="gymFilter.gym_type"
-                outlined
-                dense
-                hide-details
-                :label="$t('common.pages.find.gyms.map.filter.gymType')"
-                class="mb-2"
-                clearable
-                :items="gymTypes"
-              />
-              <v-checkbox
-                v-model="gymFilter.with_guide_book"
-                class="mt-0"
-                :label="$t('common.pages.find.gyms.map.filter.withGuideBook')"
-                hide-details
-              />
-              <div class="text-center">
-                <v-btn
-                  icon
-                  @click="showMapFilter = false"
-                >
-                  <v-icon>
-                    {{ mdiChevronUp }}
-                  </v-icon>
-                </v-btn>
-              </div>
-            </div>
-          </v-card>
-        </div>
-
-        <!-- MAGIC CARD -->
-        <div v-if="magicCard">
-          <small
-            v-if="!magicPlace"
-            class="d-block pl-1"
-            style="color: black"
-          >
-            {{ $t('components.map.magicCard.clicForTool') }} ...
-          </small>
-          <v-card
-            v-if="magicPlace"
-            :loading="loadingMagicPlace"
-            class="border"
-          >
-            <div v-if="!sunController">
-              <v-list-item>
-                <v-list-item-icon class="mr-4">
-                  <v-icon>
-                    {{ mdiAutoFix }}
-                  </v-icon>
-                </v-list-item-icon>
-                <v-list-item-content class="py-1">
-                  <v-list-item-title>
-                    {{ $t('components.map.magicCard.title') }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle>
-                    {{ magicPlace.lat.toFixed(6) }}, {{ magicPlace.lng.toFixed(6) }}
-                  </v-list-item-subtitle>
-                </v-list-item-content>
-                <v-list-item-action>
-                  <v-btn
-                    icon
-                    @click="closeMagicCard"
-                  >
-                    <v-icon>
-                      {{ mdiClose }}
-                    </v-icon>
-                  </v-btn>
-                </v-list-item-action>
-              </v-list-item>
-              <v-card-text class="px-2 py-0">
-                <p
-                  v-if="loadingMagicPlace"
-                  class="text--disabled text-center my-2"
-                >
-                  {{ $t('components.map.magicCard.fetchData') }} ...
+                {{ $t('components.map.magicCard.fetchData') }} ...
+              </p>
+              <div v-if="!loadingMagicPlace && showMagicActions">
+                <p class="mx-2 mb-2">
+                  {{ magicPlace.city }}, {{ magicPlace.address }}, {{ magicPlace.region }} <cite>({{ magicPlace.code_country }})</cite>
                 </p>
-                <div v-if="!loadingMagicPlace && showMagicActions">
-                  <p class="mx-2 mb-2">
-                    {{ magicPlace.city }}, {{ magicPlace.address }}, {{ magicPlace.region }} <cite>({{ magicPlace.code_country }})</cite>
-                  </p>
-                  <v-row
-                    no-gutters
-                  >
-                    <v-col class="mr-1">
-                      <v-sheet
-                        rounded
-                        class="activable-v-sheet pa-2 text-center border"
-                        @click="openSunController"
-                      >
-                        <v-icon
-                          color="#ffcc00"
-                          size="30"
-                        >
-                          {{ mdiSunCompass }}
-                        </v-icon>
-                        <p class="mb-0 mt-1 font-weight-bold">
-                          {{ $t('components.map.magicCard.sun') }}
-                        </p>
-                      </v-sheet>
-                    </v-col>
-                    <v-col class="mx-1">
-                      <v-menu>
-                        <template #activator="{ on, attrs }">
-                          <v-sheet
-                            rounded
-                            class="activable-v-sheet pa-2 text-center border"
-                            v-bind="attrs"
-                            v-on="on"
-                          >
-                            <v-icon
-                              color="primary"
-                              size="30"
-                            >
-                              {{ mdiMagnifyPlusOutline }}
-                            </v-icon>
-                            <p class="mb-0 mt-1 font-weight-bold">
-                              {{ $t('actions.search') }}
-                            </p>
-                          </v-sheet>
-                        </template>
-                        <v-list>
-                          <v-list-item
-                            :to="`/crags/search${addQueryParams}`"
-                          >
-                            <v-list-item-icon>
-                              <v-icon>
-                                {{ mdiTerrain }}
-                              </v-icon>
-                            </v-list-item-icon>
-                            <v-list-item-title>
-                              {{ $t('common.pages.find.somethingElse.crag') }}
-                            </v-list-item-title>
-                          </v-list-item>
-                          <v-list-item
-                            :to="`/guide-book-papers/find${addQueryParams}`"
-                          >
-                            <v-list-item-icon>
-                              <v-icon>
-                                {{ mdiBookshelf }}
-                              </v-icon>
-                            </v-list-item-icon>
-                            <v-list-item-title>
-                              {{ $t('common.pages.find.somethingElse.guideBook') }}
-                            </v-list-item-title>
-                          </v-list-item>
-                        </v-list>
-                      </v-menu>
-                    </v-col>
-                    <v-col
-                      v-if="$auth.loggedIn"
-                      class="ml-1"
-                    >
-                      <v-menu>
-                        <template #activator="{ on, attrs }">
-                          <v-sheet
-                            rounded
-                            class="activable-v-sheet pa-2 text-center border"
-                            v-bind="attrs"
-                            v-on="on"
-                          >
-                            <v-icon size="30">
-                              {{ mdiPlus }}
-                            </v-icon>
-                            <p class="mb-0 mt-1 font-weight-bold">
-                              {{ $t('actions.add') }}
-                            </p>
-                          </v-sheet>
-                        </template>
-                        <v-list>
-                          <v-list-item
-                            :to="`/crags/new${addQueryParams}`"
-                          >
-                            <v-list-item-icon>
-                              <v-icon>
-                                {{ mdiTerrain }}
-                              </v-icon>
-                            </v-list-item-icon>
-                            <v-list-item-title>
-                              {{ $t('actions.addCrag') }}
-                            </v-list-item-title>
-                          </v-list-item>
-                          <v-list-item
-                            :to="`/gyms/new${addQueryParams}`"
-                          >
-                            <v-list-item-icon>
-                              <v-icon>
-                                {{ mdiOfficeBuilding }}
-                              </v-icon>
-                            </v-list-item-icon>
-                            <v-list-item-title>
-                              {{ $t('actions.addGym') }}
-                            </v-list-item-title>
-                          </v-list-item>
-                        </v-list>
-                      </v-menu>
-                    </v-col>
-                  </v-row>
-                </div>
-              </v-card-text>
-            </div>
-            <div v-if="sunController">
-              <v-list-item>
-                <v-list-item-icon class="mr-4">
-                  <v-icon>
-                    {{ mdiSunCompass }}
-                  </v-icon>
-                </v-list-item-icon>
-                <v-list-item-content class="py-1">
-                  <v-list-item-title>
-                    {{ $t('components.map.magicCard.sunshineAt') }} :
-                  </v-list-item-title>
-                </v-list-item-content>
-                <v-list-item-action>
-                  <v-btn
-                    icon
-                    @click="closeSunController"
-                  >
-                    <v-icon>
-                      {{ mdiClose }}
-                    </v-icon>
-                  </v-btn>
-                </v-list-item-action>
-              </v-list-item>
-              <v-card-text
-                v-if="showMagicActions"
-                class="px-2 py-0"
-              >
-                <v-row no-gutters>
-                  <v-col cols="9">
+                <v-row
+                  no-gutters
+                >
+                  <v-col class="mr-1">
                     <v-sheet
                       rounded
-                      class="border activable-v-sheet text-center pa-2 mr-1"
-                      @click="timeModal = true; dateTimeModalType = 'date'"
+                      class="activable-v-sheet pa-2 text-center border"
+                      @click="openSunController"
                     >
-                      {{ sunData.date.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                      <v-icon
+                        color="#ffcc00"
+                        size="30"
+                      >
+                        {{ mdiSunCompass }}
+                      </v-icon>
+                      <p class="mb-0 mt-1 font-weight-bold">
+                        {{ $t('components.map.magicCard.sun') }}
+                      </p>
                     </v-sheet>
                   </v-col>
-                  <v-col cols="3">
-                    <v-sheet
-                      rounded
-                      class="border activable-v-sheet text-center pa-2 ml-1"
-                      @click="timeModal = true; dateTimeModalType = 'time'"
-                    >
-                      {{ sunData.date.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' }) }}
-                    </v-sheet>
+                  <v-col class="mx-1">
+                    <v-menu>
+                      <template #activator="{ on, attrs }">
+                        <v-sheet
+                          rounded
+                          class="activable-v-sheet pa-2 text-center border"
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          <v-icon
+                            color="primary"
+                            size="30"
+                          >
+                            {{ mdiMagnifyPlusOutline }}
+                          </v-icon>
+                          <p class="mb-0 mt-1 font-weight-bold">
+                            {{ $t('actions.search') }}
+                          </p>
+                        </v-sheet>
+                      </template>
+                      <v-list>
+                        <v-list-item
+                          :to="`/crags/search${addQueryParams}`"
+                        >
+                          <v-list-item-icon>
+                            <v-icon>
+                              {{ mdiTerrain }}
+                            </v-icon>
+                          </v-list-item-icon>
+                          <v-list-item-title>
+                            {{ $t('common.pages.find.somethingElse.crag') }}
+                          </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item
+                          :to="`/guide-book-papers/find${addQueryParams}`"
+                        >
+                          <v-list-item-icon>
+                            <v-icon>
+                              {{ mdiBookshelf }}
+                            </v-icon>
+                          </v-list-item-icon>
+                          <v-list-item-title>
+                            {{ $t('common.pages.find.somethingElse.guideBook') }}
+                          </v-list-item-title>
+                        </v-list-item>
+                      </v-list>
+                    </v-menu>
+                  </v-col>
+                  <v-col
+                    v-if="$auth.loggedIn"
+                    class="ml-1"
+                  >
+                    <v-menu>
+                      <template #activator="{ on, attrs }">
+                        <v-sheet
+                          rounded
+                          class="activable-v-sheet pa-2 text-center border"
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          <v-icon size="30">
+                            {{ mdiPlus }}
+                          </v-icon>
+                          <p class="mb-0 mt-1 font-weight-bold">
+                            {{ $t('actions.add') }}
+                          </p>
+                        </v-sheet>
+                      </template>
+                      <v-list>
+                        <v-list-item
+                          :to="`/crags/new${addQueryParams}`"
+                        >
+                          <v-list-item-icon>
+                            <v-icon>
+                              {{ mdiTerrain }}
+                            </v-icon>
+                          </v-list-item-icon>
+                          <v-list-item-title>
+                            {{ $t('actions.addCrag') }}
+                          </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item
+                          :to="`/gyms/new${addQueryParams}`"
+                        >
+                          <v-list-item-icon>
+                            <v-icon>
+                              {{ mdiOfficeBuilding }}
+                            </v-icon>
+                          </v-list-item-icon>
+                          <v-list-item-title>
+                            {{ $t('actions.addGym') }}
+                          </v-list-item-title>
+                        </v-list-item>
+                      </v-list>
+                    </v-menu>
                   </v-col>
                 </v-row>
-                <v-dialog
-                  v-model="timeModal"
-                  width="290"
-                >
-                  <v-card>
-                    <v-date-picker
-                      v-if="dateTimeModalType === 'date'"
-                      v-model="dateTimeModalDate"
-                    />
-                    <v-time-picker
-                      v-if="dateTimeModalType === 'time'"
-                      v-model="dateTimeModalTime"
-                      format="24hr"
-                    />
-                    <v-card-actions>
-                      <v-spacer />
-                      <v-btn
-                        text
-                        @click="timeModal = false"
-                      >
-                        {{ $t('actions.close') }}
-                      </v-btn>
-                      <v-btn
-                        elevation="0"
-                        color="primary"
-                        @click="selectDateTime"
-                      >
-                        {{ $t('actions.valid') }}
-                      </v-btn>
-                    </v-card-actions>
-                  </v-card>
-                </v-dialog>
-              </v-card-text>
-            </div>
-            <div
-              class="text-center py-0 collapse-magic-card"
-              @click="showMagicActions = !showMagicActions"
-            >
-              <v-icon :class="showMagicActions ? '' : '--animate-arrow'">
-                {{ showMagicActions ? mdiChevronUp : mdiChevronDown }}
-              </v-icon>
-            </div>
-          </v-card>
-        </div>
-      </div>
-
-      <!-- SUN CONTROLLER -->
-      <v-sheet
-        v-if="magicCard && sunController"
-        class="leaflet-sun-time-line pa-1 border-top"
-      >
-        <div class="slide-and-times-bar">
-          <div class="times-bar">
-            <div
-              v-if="sunData.durations.beforeSunrise !== 0"
-              style="background-color: #162d50"
-              :style="`width: ${sunData.durations.beforeSunrise / 1440 * 100}%;`"
-              title="Nuit"
-            /><div
-              v-if="sunData.durations.day !== 0"
-              style="background-color: #ffcc00"
-              :style="`width: ${sunData.durations.day / 1440 * 100}%;`"
-              title="Jour"
-            /><div
-              v-if="sunData.durations.afterSunset !== 0"
-              style="background-color: #162d50"
-              :style="`width: ${sunData.durations.afterSunset / 1440 * 100}%;`"
-              title="Nuit"
-            />
+              </div>
+            </v-card-text>
           </div>
-          <v-slider
-            v-model="minute"
-            class="hours-slide"
-            color="rgba(255,255,255,0)"
-            track-color="rgba(255,255,255,0)"
-            thumb-color="white"
-            :max="1440"
-            :min="0"
-            hide-details
-          />
-        </div>
-      </v-sheet>
-
-      <!-- MAP : carte Leaflet créée dans initMap -->
-      <div
-        ref="leafletMap"
-        class="leaflet-map-container"
-      />
-
-      <!-- Contrôles déplacés dans la carte à sa création (voir addVueControl) -->
-      <div class="d-none">
-        <leaflet-layer-selector
-          ref="leafletLayerSelector"
-          v-model="layerIndex"
-          :layers="layers"
-        />
-        <leaflet-localization-center
-          ref="leafletLocalizationCenter"
-          :set-map-view="setView"
-        />
-        <leaflet-legend ref="leafletLegend" />
+          <div v-if="sunController">
+            <v-list-item>
+              <v-list-item-icon class="mr-4">
+                <v-icon>
+                  {{ mdiSunCompass }}
+                </v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="py-1">
+                <v-list-item-title>
+                  {{ $t('components.map.magicCard.sunshineAt') }} :
+                </v-list-item-title>
+              </v-list-item-content>
+              <v-list-item-action>
+                <v-btn
+                  icon
+                  @click="closeSunController"
+                >
+                  <v-icon>
+                    {{ mdiClose }}
+                  </v-icon>
+                </v-btn>
+              </v-list-item-action>
+            </v-list-item>
+            <v-card-text
+              v-if="showMagicActions"
+              class="px-2 py-0"
+            >
+              <v-row no-gutters>
+                <v-col cols="9">
+                  <v-sheet
+                    rounded
+                    class="border activable-v-sheet text-center pa-2 mr-1"
+                    @click="timeModal = true; dateTimeModalType = 'date'"
+                  >
+                    {{ sunData.date.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                  </v-sheet>
+                </v-col>
+                <v-col cols="3">
+                  <v-sheet
+                    rounded
+                    class="border activable-v-sheet text-center pa-2 ml-1"
+                    @click="timeModal = true; dateTimeModalType = 'time'"
+                  >
+                    {{ sunData.date.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' }) }}
+                  </v-sheet>
+                </v-col>
+              </v-row>
+              <v-dialog
+                v-model="timeModal"
+                width="290"
+              >
+                <v-card>
+                  <v-date-picker
+                    v-if="dateTimeModalType === 'date'"
+                    v-model="dateTimeModalDate"
+                  />
+                  <v-time-picker
+                    v-if="dateTimeModalType === 'time'"
+                    v-model="dateTimeModalTime"
+                    format="24hr"
+                  />
+                  <v-card-actions>
+                    <v-spacer />
+                    <v-btn
+                      text
+                      @click="timeModal = false"
+                    >
+                      {{ $t('actions.close') }}
+                    </v-btn>
+                    <v-btn
+                      elevation="0"
+                      color="primary"
+                      @click="selectDateTime"
+                    >
+                      {{ $t('actions.valid') }}
+                    </v-btn>
+                  </v-card-actions>
+                </v-card>
+              </v-dialog>
+            </v-card-text>
+          </div>
+          <div
+            class="text-center py-0 collapse-magic-card"
+            @click="showMagicActions = !showMagicActions"
+          >
+            <v-icon :class="showMagicActions ? '' : '--animate-arrow'">
+              {{ showMagicActions ? mdiChevronUp : mdiChevronDown }}
+            </v-icon>
+          </div>
+        </v-card>
       </div>
     </div>
-  </client-only>
+
+    <!-- SUN CONTROLLER -->
+    <v-sheet
+      v-if="magicCard && sunController"
+      class="leaflet-sun-time-line pa-1 border-top"
+    >
+      <div class="slide-and-times-bar">
+        <div class="times-bar">
+          <div
+            v-if="sunData.durations.beforeSunrise !== 0"
+            style="background-color: #162d50"
+            :style="`width: ${sunData.durations.beforeSunrise / 1440 * 100}%;`"
+            title="Nuit"
+          /><div
+            v-if="sunData.durations.day !== 0"
+            style="background-color: #ffcc00"
+            :style="`width: ${sunData.durations.day / 1440 * 100}%;`"
+            title="Jour"
+          /><div
+            v-if="sunData.durations.afterSunset !== 0"
+            style="background-color: #162d50"
+            :style="`width: ${sunData.durations.afterSunset / 1440 * 100}%;`"
+            title="Nuit"
+          />
+        </div>
+        <v-slider
+          v-model="minute"
+          class="hours-slide"
+          color="rgba(255,255,255,0)"
+          track-color="rgba(255,255,255,0)"
+          thumb-color="white"
+          :max="1440"
+          :min="0"
+          hide-details
+        />
+      </div>
+    </v-sheet>
+
+    <!-- MAP : carte Leaflet créée dans initMap -->
+    <div
+      ref="leafletMap"
+      class="leaflet-map-container"
+    />
+
+    <!-- Contrôles déplacés dans la carte à sa création (voir addVueControl) -->
+    <div class="d-none">
+      <leaflet-layer-selector
+        ref="leafletLayerSelector"
+        v-model="layerIndex"
+        :layers="layers"
+      />
+      <leaflet-localization-center
+        ref="leafletLocalizationCenter"
+        :set-map-view="setView"
+      />
+      <leaflet-legend ref="leafletLegend" />
+    </div>
+  </div>
 </template>
 
 <script>
@@ -599,6 +600,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import OsmNominatim from '~/services/osm-nominatim'
 import { AppEnv } from '~/services/app-env/AppEnv'
 import { switchTileLayer, addVueControl, destroyMap } from '~/services/leaflet/LeafletHelpers'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
 
@@ -786,16 +789,18 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     layer () {
       return this.layers[this.layerIndex]
     },
 
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     },
 
     myLatLng () {
-      return [this.$store.state.geolocation.latitude, this.$store.state.geolocation.longitude]
+      return [this.geolocationStore.latitude, this.geolocationStore.longitude]
     },
 
     layers () {
@@ -1111,7 +1116,6 @@ export default {
   },
 
   mounted () {
-    // <client-only> n'affiche son contenu qu'après le mounted : la carte est alors créée au rendu suivant (updated)
     this.initMap()
     if (this.filterCallback) {
       let callbackSend = false
@@ -1144,7 +1148,7 @@ export default {
     if (!this.map) { this.initMap() }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('fitMapOnGeoJsonBounds')
     destroyMap(this.map)
     this.map = null
@@ -1967,7 +1971,7 @@ export default {
     padding-top: 0;
   }
 }
-.theme--light {
+.v-theme--light {
   .leaflet-map-search-card {
     .leaflet-search-in-map {
       .v-input__slot {
@@ -1981,7 +1985,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .leaflet-map-search-card {
     .leaflet-search-in-map {
       .v-input__slot {

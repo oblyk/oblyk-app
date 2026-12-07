@@ -2,7 +2,7 @@
   <v-dialog
     v-model="ascentModal"
     width="500"
-    :fullscreen="$vuetify.breakpoint.mobile"
+    :fullscreen="$vuetify.display.mobile"
   >
     <template #activator="{ on, attrs }">
       <v-btn
@@ -43,6 +43,8 @@
 <script>
 import { mdiPlusBoxOutline } from '@mdi/js'
 import AscentSprayWallRouteForm from '~/components/ascentSprayWallRoutes/forms/AscentSprayWallRouteForm'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'AddSprayWallRouteAscentBtn',
@@ -66,15 +68,17 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     storeAscents () {
-      return this.$store.getters['ascentsPusher/sprayWallRoutesAscents']
+      return this.ascentsPusherStore.sprayWallRoutesAscents
     }
   },
 
   watch: {
     storeAscents: {
       handler () {
-        const storeAscents = this.$store.getters['ascentsPusher/sprayWallRoutesAscents']
+        const storeAscents = this.ascentsPusherStore.sprayWallRoutesAscents
         if (storeAscents && storeAscents[this.sprayWallRoute.id]) {
           this.myAscents = storeAscents[this.sprayWallRoute.id]
           this.setInMyLogBook()

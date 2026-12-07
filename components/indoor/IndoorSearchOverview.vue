@@ -63,7 +63,7 @@
         <div class="text-right">
           <small
             class="text--disabled"
-            v-html="$tc('components.gym.gymCount', gymsCount, { count: gymsCount })"
+            v-html="$t('components.gym.gymCount', { count: gymsCount }, gymsCount)"
           />
         </div>
         <gyms-by-popularity />
@@ -77,7 +77,7 @@
           class="mt-n3 mb-2 font-weight-medium"
         >
           <small>
-            {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count.toLocaleString() }) }}
+            {{ $t('common.resultsCount', { count: resultsMeta.total_count.toLocaleString() }, resultsMeta.total_count) }}
           </small>
         </p>
         <gym-cover-card

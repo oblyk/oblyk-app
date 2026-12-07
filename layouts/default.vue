@@ -2,7 +2,7 @@
   <v-app>
     <!-- Top app bar -->
     <app-bar
-      v-if="!$vuetify.breakpoint.mobile"
+      v-if="!$vuetify.display.mobile"
       :inverse-drawer="inverseDrawer"
     />
 
@@ -14,21 +14,17 @@
       :touchless="!drawer"
       width="300"
     >
-      <lazy-hydrate
-        never
-        :trigger-hydration="drawer"
-      >
-        <app-drawer />
-      </lazy-hydrate>
+      <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate never :trigger-hydration="drawer">) -->
+      <app-drawer :hydrate-when="drawer" />
     </v-navigation-drawer>
 
     <v-main>
-      <Nuxt />
+      <slot />
     </v-main>
 
     <client-only>
       <app-bottom-navigation
-        v-if="$vuetify.breakpoint.mobile"
+        v-if="$vuetify.display.mobile"
         :inverse-drawer="inverseDrawer"
       />
 
@@ -102,7 +98,7 @@
 
 <script>
 import { mdiGift } from '@mdi/js'
-import LazyHydrate from 'vue-lazy-hydration'
+import { mapStores } from 'pinia'
 import { Cable } from '~/channels/Cable'
 import { Channels } from '~/channels/Channels'
 import { ThemeColorMixin } from '~/mixins/ThemeColorMixin'
@@ -110,8 +106,14 @@ import AppBar from '~/components/layouts/AppBar'
 import AppAlert from '~/components/layouts/AppAlert'
 import AppBottomNavigation from '~/components/layouts/AppBottomNavigation'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const AppDrawer = () => import('@/components/layouts/AppDrawer')
-const LocalizationPopup = () => import('~/components/maps/LocalizationPopup')
+import { useGeolocationStore } from '~/stores/geolocation'
+import { useAppSnackbarPusherStore } from '~/stores/appSnackbarPusher'
+import { useThemeStore } from '~/stores/theme'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+import { useNotificationStore } from '~/stores/notification'
+import { useLikesStore } from '~/stores/likes'
+const AppDrawer = defineLazyHydrationComponent('if', () => import('~/components/layouts/AppDrawer'))
+const LocalizationPopup = defineAsyncComponent(() => import('~/components/maps/LocalizationPopup'))
 
 export default {
   components: {
@@ -119,14 +121,17 @@ export default {
     AppDrawer,
     LocalizationPopup,
     AppAlert,
-    AppBar,
-    LazyHydrate
+    AppBar
   },
   mixins: [
     Cable,
-    Channels,
     ThemeColorMixin
   ],
+  // actioncable-vue 3.1.2 détecte les canaux dans les options fusionnées ($options.channels) mais les
+  // lit sur la définition du composant seule ($.type.channels) : déclarés par un mixin, ils valent
+  // undefined et le layout plante (« Cannot convert undefined or null to object »). Ils sont donc
+  // déclarés ici, sur le composant.
+  channels: Channels.channels,
 
   data () {
     return {
@@ -145,17 +150,26 @@ export default {
   },
 
   computed: {
+    ...mapStores(
+      useGeolocationStore,
+      useAppSnackbarPusherStore,
+      useThemeStore,
+      useOblykEnvironmentStore,
+      useNotificationStore,
+      useLikesStore
+    ),
+
     localizationActivated () {
-      return this.$store.getters['geolocation/localizationActivated']
+      return this.geolocationStore.localizationActivated
     },
 
     appSnackbar () {
-      return this.$store.getters['appSnackbarPusher/appSnackbar']
+      return this.appSnackbarPusherStore.appSnackbar
     }
   },
 
   watch: {
-    '$store.state.geolocation.status' () {
+    'geolocationStore.status' () {
       if (this.localizationActivated) {
         this.activateWatchGeolocation()
       } else if (this.watchLocationId !== null) {
@@ -163,33 +177,34 @@ export default {
       }
     },
 
-    '$store.state.appSnackbarPusher.pushKey' () {
+    'appSnackbarPusherStore.pushKey' () {
       this.showAppSnackbar = true
     },
 
     '$route' () {
       this.setEnvironnement()
+    },
+
+    // Remplace $vuetify.theme.current.dark = … (Vuetify 2, beforeCreate et setTimeout dans mounted) :
+    // le thème enregistré est appliqué après l'hydratation par plugins/05.persisted-state.client.js
+    'themeStore.theme' (theme) {
+      this.$vuetify.theme.change(theme === 'dark' ? 'dark' : 'light')
     }
   },
 
-  beforeCreate () {
-    this.$vuetify.theme.dark = this.$store.getters['theme/getTheme'] === 'dark'
-  },
-
   created () {
-    if (process.client) {
-      this.$store.dispatch('oblykEnvironment/clearHubs')
+    // L'environnement (indoor, outdoor, communauté) ne dépend que de l'URL : calculé aussi côté serveur,
+    // sinon les couleurs et classes qui en dépendent diffèrent à l'hydratation (Vue 3 le signale)
+    this.setEnvironnement()
+    if (import.meta.client) {
+      this.oblykEnvironmentStore.clearHubs()
       this.connectCable()
-      this.setEnvironnement()
     }
   },
 
   mounted () {
-    setTimeout(() => {
-      this.$vuetify.theme.dark = this.$store.getters['theme/getTheme'] === 'dark'
-    }, 300)
     this.updateWorkbox()
-    if (this.$store.state.geolocation.status === 'activate') {
+    if (this.geolocationStore.status === 'activate') {
       this.activateWatchGeolocation()
     }
     if (this.$auth.loggedIn) {
@@ -201,7 +216,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.disconnectChannel()
   },
 
@@ -231,7 +246,7 @@ export default {
         .get('/notifications/unread_count')
         .then((resp) => {
           if (resp?.data) {
-            this.$store.dispatch('notification/changeNotificationStatus', resp.data > 0)
+            this.notificationStore.changeNotificationStatus(resp.data > 0)
           }
         })
     },
@@ -241,7 +256,7 @@ export default {
         .get('/current_users/likes')
         .then((resp) => {
           if (resp?.data) {
-            this.$store.dispatch('likes/storeLikes', resp.data)
+            this.likesStore.storeLikes(resp.data)
           }
         })
     },
@@ -259,7 +274,7 @@ export default {
       if (navigator.geolocation) {
         this.watchLocationId = navigator.geolocation.watchPosition(
           (position) => {
-            this.$store.dispatch('geolocation/setLocation', {
+            this.geolocationStore.setLocation({
               latitude: position.coords.latitude,
               longitude: position.coords.longitude
             })
@@ -267,7 +282,7 @@ export default {
           (err) => {
             if (err.code !== 3) {
               // Disable localization if the error is not a timeout
-              this.$store.dispatch('geolocation/deactivateLocation')
+              this.geolocationStore.deactivateLocation()
             }
           },
           {
@@ -283,7 +298,7 @@ export default {
       if (navigator.geolocation) {
         if (this.watchLocationId) {
           navigator.geolocation.clearWatch(this.watchLocationId)
-          this.$store.dispatch('geolocation/deactivateLocation')
+          this.geolocationStore.deactivateLocation()
         }
       }
     },
@@ -341,7 +356,7 @@ export default {
       } else {
         environnement = null
       }
-      this.$store.dispatch('oblykEnvironment/changeOblykEnvironment', environnement)
+      this.oblykEnvironmentStore.changeOblykEnvironment(environnement)
     },
 
     goToAppSnackbarTo () {
@@ -353,7 +368,7 @@ export default {
 </script>
 
 <style lang="scss">
-.theme--dark {
+.v-theme--dark {
   .oblyk-navigation-drawer {
     .v-navigation-drawer__content {
       background-color: #121212;

@@ -32,7 +32,7 @@
       <p class="mb-2">
         <u>
           <v-icon color="warning" left>{{ mdiAlert }}</v-icon>
-          {{ $tc('components.gym.gymAroundInCreate', gymsAround.length, { count: gymsAround.length }) }}
+          {{ $t('components.gym.gymAroundInCreate', { count: gymsAround.length }, gymsAround.length) }}
         </u>
       </p>
       <gym-small-card
@@ -114,7 +114,7 @@ import SubmitForm from '@/components/forms/SubmitForm'
 import ClimbingTypeInput from '@/components/forms/ClimbingTypeInput'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import GymSmallCard from '@/components/gyms/GymSmallCard'
-const MapInput = () => import('@/components/forms/MapInput')
+const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'GymForm',

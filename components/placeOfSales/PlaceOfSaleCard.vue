@@ -81,13 +81,13 @@ export default {
   padding: 10px;
 }
 
-.theme--light {
+.v-theme--light {
   .place-of-sale-card {
     background-color: #f5f5f5;
   }
 }
 
-.theme--dark {
+.v-theme--dark {
   .place-of-sale-card {
     background-color: #121212;
   }

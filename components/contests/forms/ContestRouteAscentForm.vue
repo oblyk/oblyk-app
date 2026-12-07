@@ -201,8 +201,6 @@
 export default {
   name: 'ContestRouteAscentForm',
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

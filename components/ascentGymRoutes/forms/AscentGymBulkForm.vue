@@ -9,14 +9,16 @@
         class="pa-2 rounded-sm activable-v-sheet d-inline-block mr-2"
         :class="data.ascentsBy === 'grade' ? '--active' : '--inactive'"
         @click="data.ascentsBy = 'grade'"
-        v-html="$t('components.ascentGymBulk.byGrade')"
-      />
+      >
+        <div v-html="$t('components.ascentGymBulk.byGrade')" />
+      </v-sheet>
       <v-sheet
         class="pa-2 rounded-sm activable-v-sheet d-inline-block mr-2"
         :class="data.ascentsBy === 'color' ? '--active' : '--inactive'"
         @click="data.ascentsBy = 'color'"
-        v-html="$t('components.ascentGymBulk.byColor')"
-      />
+      >
+        <div v-html="$t('components.ascentGymBulk.byColor')" />
+      </v-sheet>
     </div>
 
     <div

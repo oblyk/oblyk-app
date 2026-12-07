@@ -47,7 +47,7 @@
 
 <script>
 import { mdiMagnify } from '@mdi/js'
-const GlobalSearch = () => import('~/components/searches/GlobalSearch')
+const GlobalSearch = defineAsyncComponent(() => import('~/components/searches/GlobalSearch'))
 
 export default {
   name: 'GlobalSearchDialog',
@@ -105,7 +105,7 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .search-on-oblyk-field {
     .v-input__control {
       border-color: rgb(215, 215, 225);
@@ -118,7 +118,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .search-on-oblyk-field {
     .v-input__control {
       border-color: rgb(50, 50, 50);

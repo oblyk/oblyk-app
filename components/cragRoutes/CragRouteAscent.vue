@@ -69,7 +69,7 @@ export default {
     this.getAscents()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('reloadAscentCragRoute')
   },
 

@@ -47,7 +47,7 @@ export default {
     this.setGeoJson()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     destroyMap(this.map)
     this.map = null
     this.geoJsonLayer = null

@@ -15,8 +15,6 @@
 <script>
 export default {
   name: 'SeasonInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

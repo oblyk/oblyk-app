@@ -58,7 +58,7 @@ import { mdiTextAccount, mdiAccountOutline, mdiAccount } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import StartConversationBtn from '@/components/messengers/forms/StartConversationBtn'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'UserBio',

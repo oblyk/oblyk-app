@@ -48,8 +48,6 @@ import MarkdownExplain from '@/components/ui/MarkdownExplain'
 export default {
   name: 'MarkdownInput',
   components: { MarkdownExplain },
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

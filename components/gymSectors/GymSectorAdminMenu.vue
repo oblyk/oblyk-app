@@ -83,8 +83,9 @@
             <v-icon>{{ mdiVectorPolygon }}</v-icon>
           </v-list-item-icon>
           <v-list-item-title
-            v-text="gymSector.polygon ? $t('components.gymSector.editSectorPolygon') : $t('components.gymSector.createSectorPolygon')"
-          />
+          >
+            <span v-text="gymSector.polygon ? $t('components.gymSector.editSectorPolygon') : $t('components.gymSector.createSectorPolygon')" />
+          </v-list-item-title>
         </v-list-item>
 
         <v-divider

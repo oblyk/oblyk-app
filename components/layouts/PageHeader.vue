@@ -74,6 +74,8 @@
 
 <script>
 import { mdiArrowLeft } from '@mdi/js'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 export default {
   name: 'PageHeader',
   props: {
@@ -113,12 +115,14 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     hasTitleSlot () {
       return !!this.$slots.title
     },
 
     oblykEnvironment () {
-      return this.$store.getters['oblykEnvironment/getOblykEnvironment'] || 'no-environment'
+      return this.oblykEnvironmentStore.getOblykEnvironment || 'no-environment'
     }
   },
 

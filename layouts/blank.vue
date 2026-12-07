@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-main>
-      <Nuxt />
+      <slot />
     </v-main>
   </v-app>
 </template>

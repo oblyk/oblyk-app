@@ -36,6 +36,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragSmallCard from '~/components/crags/CragSmallCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     LoadingMore,
@@ -45,7 +47,6 @@ export default {
   mixins: [
     LoadingMoreHelpers
   ],
-  middleware: ['auth'],
 
   data () {
     return {

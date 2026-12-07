@@ -16,7 +16,7 @@
         <div class="text-right">
           <small
             class="text--disabled"
-            v-html="$tc('components.search.count.guideBookPaper', guideBooksCount, { count: guideBooksCount.toLocaleString() })"
+            v-html="$t('components.search.count.guideBookPaper', { count: guideBooksCount.toLocaleString() }, guideBooksCount)"
           />
         </div>
 
@@ -88,7 +88,7 @@
           class="mt-n3 mb-2 font-weight-medium"
         >
           <small>
-            {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count.toLocaleString() }) }}
+            {{ $t('common.resultsCount', { count: resultsMeta.total_count.toLocaleString() }, resultsMeta.total_count) }}
           </small>
         </p>
         <guide-book-paper-small-card

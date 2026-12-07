@@ -59,7 +59,7 @@
         <div class="text-right">
           <small
             class="text--disabled"
-            v-html="$tc('common.climbers.long', climbersCount, { count: climbersCount.toLocaleString() })"
+            v-html="$t('common.climbers.long', { count: climbersCount.toLocaleString() }, climbersCount)"
           />
         </div>
 
@@ -100,7 +100,7 @@
             class="mt-n3 mb-2 font-weight-medium"
           >
             <small>
-              {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count.toLocaleString() }) }}
+              {{ $t('common.resultsCount', { count: resultsMeta.total_count.toLocaleString() }, resultsMeta.total_count) }}
             </small>
           </p>
           <user-small-card

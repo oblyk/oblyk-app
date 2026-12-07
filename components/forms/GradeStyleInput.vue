@@ -60,8 +60,6 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'GradeStyleInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

@@ -8,31 +8,31 @@
         <v-icon left>
           {{ mdiEarth }}
         </v-icon>
-        {{ $tc('common.figures.countries', figures.countries, { count: figures.countries }) }}
+        {{ $t('common.figures.countries', { count: figures.countries }, figures.countries) }}
       </v-col>
       <v-col cols="6" md="4">
         <v-icon left>
           {{ mdiTerrain }}
         </v-icon>
-        {{ $tc('common.figures.crags', figures.crags, { count: figures.crags }) }}
+        {{ $t('common.figures.crags', { count: figures.crags }, figures.crags) }}
       </v-col>
       <v-col cols="6" md="4">
         <v-icon left>
           {{ mdiPineTree }}
         </v-icon>
-        {{ $tc('common.figures.regions', figures.regions, { count: figures.regions }) }}
+        {{ $t('common.figures.regions', { count: figures.regions }, figures.regions) }}
       </v-col>
       <v-col cols="6" md="4">
         <v-icon left>
           {{ mdiCheckAll }}
         </v-icon>
-        {{ $tc('common.figures.ascents', figures.ascents, { count: figures.ascents }) }}
+        {{ $t('common.figures.ascents', { count: figures.ascents }, figures.ascents) }}
       </v-col>
       <v-col cols="6" md="4">
         <v-icon left>
           {{ mdiArrowExpandAll }}
         </v-icon>
-        {{ $tc('common.figures.meters', figures.meters, { count: figures.meters }) }}
+        {{ $t('common.figures.meters', { count: figures.meters }, figures.meters) }}
       </v-col>
       <v-col cols="6" md="4">
         <v-icon left>

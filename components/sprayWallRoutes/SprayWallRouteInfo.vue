@@ -16,7 +16,7 @@
         rounded="pill"
         size="65"
         class="mt-0 mb-0"
-        :class="$vuetify.theme.dark ? 'theme--dark' : 'theme--light'"
+        :class="$vuetify.theme.current.dark ? 'v-theme--dark' : 'v-theme--light'"
         :style="itemStyle"
       >
         <spray-wall-route-avatar
@@ -140,7 +140,7 @@
             <v-icon small left color="red" class="vertical-align-text-top">
               {{ mdiHeart }}
             </v-icon>
-            {{ $tc('common.realFavoriteCount', sprayWallRoute.likes_count, { count: sprayWallRoute.likes_count }) }}
+            {{ $t('common.realFavoriteCount', { count: sprayWallRoute.likes_count }, sprayWallRoute.likes_count) }}
           </v-col>
           <v-col
             v-if="sprayWallRoute.ascents_count || 0 > 0"
@@ -150,7 +150,7 @@
               <v-icon small left>
                 {{ mdiCheckAll }}
               </v-icon>
-              {{ $tc('components.gymRoute.ascents', sprayWallRoute.ascents_count, { count: sprayWallRoute.ascents_count }) }}
+              {{ $t('components.gymRoute.ascents', { count: sprayWallRoute.ascents_count }, sprayWallRoute.ascents_count) }}
             </v-btn>
           </v-col>
         </v-row>
@@ -439,8 +439,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import SprayWallRouteVariantesDialog from '~/components/sprayWallRoutes/SprayWallRouteVariantesDialog'
 import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
 
-const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
-const CommentList = () => import('@/components/comments/CommentList')
+const GymRoutesVideoList = defineAsyncComponent(() => import('@/components/gyms/GymRoutesVideoList'))
+const CommentList = defineAsyncComponent(() => import('@/components/comments/CommentList'))
 
 export default {
   name: 'SprayWallRouteInfo',
@@ -536,14 +536,14 @@ export default {
       this.$refs.sprayWallRouteVariantes.open()
     },
 
-    loadCommentsList (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadCommentsList (isIntersecting) {
+      if (isIntersecting) {
         this.commentList = true
       }
     },
 
-    loadVideosList (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadVideosList (isIntersecting) {
+      if (isIntersecting) {
         this.videoList = true
       }
     },

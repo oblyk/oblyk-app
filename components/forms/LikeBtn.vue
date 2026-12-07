@@ -24,6 +24,8 @@
 <script>
 import { mdiHeart, mdiHeartOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { mapStores } from 'pinia'
+import { useLikesStore } from '~/stores/likes'
 
 export default {
   name: 'LikeBtn',
@@ -69,8 +71,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useLikesStore),
+
     iLikeIt () {
-      return this.$store.getters['likes/storedLikes'][this.likeableType]?.includes(this.likeableId)
+      return this.likesStore.storedLikes[this.likeableType]?.includes(this.likeableId)
     }
   },
 
@@ -99,7 +103,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get('/current_users/likes')
         .then((resp) => {
-          this.$store.dispatch('likes/storeLikes', resp.data)
+          this.likesStore.storeLikes(resp.data)
         })
         .finally(() => {
           this.requesting = false

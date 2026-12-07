@@ -11,6 +11,8 @@ import { mdiInformation } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'UserPageHeader',
@@ -29,6 +31,8 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     headerLinks () {
       const mediaCount = this.user.photos_count + this.user.videos_count
       return [
@@ -66,7 +70,7 @@ export default {
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.user.app_path)
+      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.user.app_path)
     }
   },
 

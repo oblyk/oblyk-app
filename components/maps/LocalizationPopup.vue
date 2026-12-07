@@ -85,7 +85,9 @@
 
 <script>
 import { mdiMapMarkerOff, mdiMapMarker, mdiLock } from '@mdi/js'
-const LeafletMap = () => import('~/components/maps/LeafletMap')
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
+const LeafletMap = defineAsyncComponent(() => import('~/components/maps/LeafletMap'))
 
 export default {
   name: 'LocalizationPopup',
@@ -105,20 +107,22 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     },
 
     localizationActivated () {
-      return this.$store.state.geolocation.status === 'activate'
+      return this.geolocationStore.status === 'activate'
     },
 
     latitude () {
-      return this.$store.state.geolocation.latitude
+      return this.geolocationStore.latitude
     },
 
     longitude () {
-      return this.$store.state.geolocation.longitude
+      return this.geolocationStore.longitude
     }
   },
 
@@ -136,20 +140,20 @@ export default {
 
   mounted () {
     this.isMounted = true
-    this.activatedLocalization = this.$store.state.geolocation.status === 'activate'
+    this.activatedLocalization = this.geolocationStore.status === 'activate'
     this.$bus.on('ShowLocalizationPopup', (show) => { this.showModal = show })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('ShowLocalizationPopup')
   },
 
   methods: {
     changeLocalizationStatus () {
       if (this.activatedLocalization) {
-        this.$store.dispatch('geolocation/activateLocation')
+        this.geolocationStore.activateLocation()
       } else {
-        this.$store.dispatch('geolocation/deactivateLocation')
+        this.geolocationStore.deactivateLocation()
       }
     }
   }

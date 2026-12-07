@@ -166,7 +166,7 @@ import EditCragAscentBtn from '@/components/ascentCragRoutes/EditCragAscentBtn'
 import UserSmallCard from '@/components/users/UserSmallCard'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'AscentCragRouteSmallCard',

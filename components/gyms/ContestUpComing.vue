@@ -7,7 +7,7 @@
       >
         {{ mdiTrophy }}
       </v-icon>
-      {{ $tc('components.gym.upcomingContests', gym.upcoming_contests.length, { count: gym.upcoming_contests.length }) }}
+      {{ $t('components.gym.upcomingContests', { count: gym.upcoming_contests.length }, gym.upcoming_contests.length) }}
     </p>
     <v-list>
       <contest-item-list

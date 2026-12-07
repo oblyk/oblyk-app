@@ -48,7 +48,7 @@
         <v-btn
           class="mt-1"
           outlined
-          :block="$vuetify.breakpoint.lg"
+          :block="$vuetify.display.lg"
           text
           large
           color="primary"

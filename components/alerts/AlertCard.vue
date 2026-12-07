@@ -52,7 +52,7 @@
 <script>
 import { mdiDelete, mdiPencil } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'AlertCard',

@@ -18,7 +18,7 @@
         </div>
       </client-only>
       <v-skeleton-loader
-        v-if="$fetchState.pending"
+        v-if="articlesPending"
         type="card-avatar"
       />
       <div v-else>
@@ -35,8 +35,8 @@
 </template>
 
 <script>
+import { useApiResource } from '~/composables/useApiResource'
 import { mdiFountainPenTip } from '@mdi/js'
-import OblykApi from '~/services/oblyk-api/OblykApi'
 import AppFooter from '@/components/layouts/AppFooter'
 import ArticleCard from '~/components/articles/ArticleCard'
 import { AppEnv } from '~/services/app-env/AppEnv'
@@ -44,9 +44,12 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 export default {
   components: { ArticleCard, AppFooter },
 
+  setup () {
+    return useApiResource('articles', () => '/articles', { initial: () => [] })
+  },
+
   data () {
     return {
-      articles: [],
 
       mdiFountainPenTip
     }
@@ -63,14 +66,6 @@ export default {
         metaDescription: 'View all Oblyk news, the climbing community'
       }
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get('/articles')
-      .then((resp) => {
-        this.articles = resp.data
-      })
   },
 
   head () {

@@ -3,14 +3,14 @@
     <div class="text-no-wrap">
       <p
         class="mb-1 font-italic pr-3"
-        :class="$vuetify.breakpoint.mobile || columnMode ? 'pl-1' : 'border-bottom'"
+        :class="$vuetify.display.mobile || columnMode ? 'pl-1' : 'border-bottom'"
       >
         {{ dateFromToday(climbingSession.session_date) }}
       </p>
     </div>
     <div
       class="flex-grow-1"
-      :class="$vuetify.breakpoint.mobile ? 'pt-1' : 'pl-0'"
+      :class="$vuetify.display.mobile ? 'pt-1' : 'pl-0'"
     >
       <v-hover v-slot="{ hover }">
         <v-sheet

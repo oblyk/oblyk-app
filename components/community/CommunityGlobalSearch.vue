@@ -98,7 +98,7 @@
 <script>
 import { mdiSend, mdiBell, mdiClose } from '@mdi/js'
 import { oblykPartner } from '~/assets/oblyk-icons'
-const CommunitySearchOverview = () => import('~/components/community/CommunitySearchOverview')
+const CommunitySearchOverview = defineAsyncComponent(() => import('~/components/community/CommunitySearchOverview'))
 
 export default {
   name: 'CommunityGlobalSearch',

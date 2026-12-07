@@ -358,7 +358,7 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .gym-spaces-selector {
     .inactive {
       .gym-space-avatar {
@@ -380,7 +380,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .gym-spaces-selector {
     .inactive {
       .gym-space-avatar {

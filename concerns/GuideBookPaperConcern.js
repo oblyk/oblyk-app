@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `guideBookPaper` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGuideBookPaperConcern () {
+  return useApiResource('guideBookPaper', params => `/public/guide_book_papers/${params.guideBookPaperId}`)
+}
+
 export const GuideBookPaperConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      guideBookPaper: null
-    }
-  },
 
   computed: {
     guideBookPaperMetaTitle () {
@@ -77,11 +76,5 @@ export const GuideBookPaperConcern = {
         { rel: 'preload', href: this.guideBookPaperMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.guideBookPaper = await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/guide_book_papers/${this.$route.params.guideBookPaperId}`)
-      .then((resp) => { return resp.data })
   }
 }

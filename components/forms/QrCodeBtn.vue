@@ -45,7 +45,7 @@
 
 <script>
 import { mdiQrcodeScan } from '@mdi/js'
-const VueQrcode = () => import('@chenfengyuan/vue-qrcode')
+const VueQrcode = defineAsyncComponent(() => import('@chenfengyuan/vue-qrcode'))
 
 export default {
   name: 'QrCodeBtn',

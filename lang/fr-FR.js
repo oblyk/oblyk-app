@@ -2442,7 +2442,7 @@ export default {
           ATTENTE_LICENCE2: 'Association en cours de traitement',
           ATTENTE_CONFIRMATION: 'En attente de confirmation',
           CONFLIT: 'Problème lors de l’association, vous êtes déjà associé à un autre numéro de licence',
-          BLACKLIST: 'Problème sur votre licence, veuillez contacter competition@ffme.fr'
+          BLACKLIST: 'Problème sur votre licence, veuillez contacter competition{\'@\'}ffme.fr'
         }
       }
     },

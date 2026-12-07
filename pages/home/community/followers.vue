@@ -5,7 +5,7 @@
       class="mb-6"
     >
       <p class="mb-0">
-        {{ $tc('components.user.waitingFollowers', waitingFollowers.length, { count: waitingFollowers.length } ) }}
+        {{ $t('components.user.waitingFollowers', { count: waitingFollowers.length }, waitingFollowers.length) }}
       </p>
       <v-row>
         <v-col
@@ -62,6 +62,8 @@ import Spinner from '~/components/layouts/Spiner.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 import UserAcceptSubscribesCard from '~/components/users/UserAcceptSubscribesCard.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     UserAcceptSubscribesCard,
@@ -70,7 +72,6 @@ export default {
     UserSmallCard
   },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
 
   props: {
     user: {

@@ -122,9 +122,9 @@
 
 <script>
 import { mdiTerrain, mdiClose } from '@mdi/js'
-const OutdoorSearchCragOverview = () => import('~/components/outdoor/OutdoorSearchCragOverview')
-const OutdoorSearchGuideBookOverview = () => import('~/components/outdoor/OutdoorSearchGuideBookOverview')
-const OutdoorSearchCragRouteOverview = () => import('~/components/outdoor/OutdoorSearchCragRouteOverview')
+const OutdoorSearchCragOverview = defineAsyncComponent(() => import('~/components/outdoor/OutdoorSearchCragOverview'))
+const OutdoorSearchGuideBookOverview = defineAsyncComponent(() => import('~/components/outdoor/OutdoorSearchGuideBookOverview'))
+const OutdoorSearchCragRouteOverview = defineAsyncComponent(() => import('~/components/outdoor/OutdoorSearchCragRouteOverview'))
 
 export default {
   name: 'OutdoorGlobalSearch',

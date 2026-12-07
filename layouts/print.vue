@@ -1,5 +1,8 @@
+<!-- Un layout Nuxt 4 doit avoir un seul élément racine (pas un <slot> seul) -->
 <template>
-  <Nuxt />
+  <div>
+    <slot />
+  </div>
 </template>
 
 <script>

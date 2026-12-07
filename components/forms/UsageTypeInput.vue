@@ -13,8 +13,6 @@
 <script>
 export default {
   name: 'UsageTypeInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

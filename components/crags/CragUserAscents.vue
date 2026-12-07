@@ -61,7 +61,7 @@
 import { mdiFormatListChecks, mdiPlusBoxOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
-const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer')
+const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer'))
 
 export default {
   name: 'CragUserAscents',

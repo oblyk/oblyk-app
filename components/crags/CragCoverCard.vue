@@ -41,7 +41,7 @@
             <v-icon small left>
               {{ oblykPartner }}
             </v-icon>
-            {{ $tc('components.search.count.user', crag.ascent_users_count, { count: crag.ascent_users_count }) }}
+            {{ $t('components.search.count.user', { count: crag.ascent_users_count }, crag.ascent_users_count) }}
           </v-chip>
           <v-chip
             v-if="crag.ascents_count"
@@ -51,7 +51,7 @@
             <v-icon small left>
               {{ mdiCheckAll }}
             </v-icon>
-            {{ $tc('common.figures.ascents', crag.ascents_count, { count: crag.ascents_count }) }}
+            {{ $t('common.figures.ascents', { count: crag.ascents_count }, crag.ascents_count) }}
           </v-chip>
         </p>
       </div>

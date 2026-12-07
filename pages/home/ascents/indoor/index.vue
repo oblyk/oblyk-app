@@ -168,6 +168,8 @@ import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart'
 import IndoorLevelChart from '~/components/logBooks/indoors/IndoorLevelChart'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     PageHeader,
@@ -179,7 +181,6 @@ export default {
     Spinner,
     LogBookIndoorFigures
   },
-  middleware: ['auth'],
 
   data () {
     return {

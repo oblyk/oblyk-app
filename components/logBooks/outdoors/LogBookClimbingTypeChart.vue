@@ -23,7 +23,7 @@
 </template>
 
 <script>
-const DoughnutChart = () => import('~/components/charts/DoughnutChart')
+const DoughnutChart = defineAsyncComponent(() => import('~/components/charts/DoughnutChart'))
 
 export default {
   name: 'LogBookClimbingTypeChart',

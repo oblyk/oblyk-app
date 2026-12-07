@@ -43,7 +43,7 @@
                   <span v-if="figures.levels[`${degree}c`] > 0">{{ `${degree}c` }}</span>
                 </strong>
               </v-chip>
-              <strong>: {{ $tc('common.linesCount', figures.degrees[degree], { count: figures.degrees[degree] }) }}</strong>
+              <strong>: {{ $t('common.linesCount', { count: figures.degrees[degree] }, figures.degrees[degree]) }}</strong>
             </p>
           </div>
         </v-col>

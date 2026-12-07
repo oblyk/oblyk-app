@@ -1,17 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `approach` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useApproachConcern () {
+  return useApiResource('approach', params => `/public/crags/${params.cragId}/approaches/${params.approachId}`)
+}
 
 export const ApproachConcern = {
-  data () {
-    return {
-      approach: null
-    }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/crags/${this.$route.params.cragId}/approaches/${this.$route.params.approachId}`)
-      .then((resp) => {
-        this.approach = resp.data
-      })
-  }
 }

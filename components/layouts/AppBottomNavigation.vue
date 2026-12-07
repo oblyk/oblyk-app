@@ -85,6 +85,9 @@
 <script>
 import { mdiMenu, mdiTerrain, mdiCircle } from '@mdi/js'
 import { oblykIndoor, oblykPartner } from '~/assets/oblyk-icons'
+import { mapStores } from 'pinia'
+import { useNotificationStore } from '~/stores/notification'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'AppBottomNavigation',
@@ -108,12 +111,14 @@ export default {
   },
 
   computed: {
+    ...mapStores(useNotificationStore, useOblykEnvironmentStore),
+
     oblykEnvironment () {
-      return this.$store.getters['oblykEnvironment/getOblykEnvironment']
+      return this.oblykEnvironmentStore.getOblykEnvironment
     },
 
     haveNewNotification () {
-      return this.$store.state.notification.newNotification
+      return this.notificationStore.newNotification
     },
 
     isIOS () {
@@ -131,7 +136,7 @@ export default {
 </script>
 
 <style lang="scss">
-.theme--dark.oblyk-bottom-navigation {
+.v-theme--dark.oblyk-bottom-navigation {
   background-color: #000000;
   border-top-color: rgb(30,30,30);
   .oblyk-bottom-navigation-logo {
@@ -152,7 +157,7 @@ export default {
     }
   }
 }
-.theme--light.oblyk-bottom-navigation {
+.v-theme--light.oblyk-bottom-navigation {
   .oblyk-bottom-navigation-logo {
     &.oblyk-white path {
       stroke: black;

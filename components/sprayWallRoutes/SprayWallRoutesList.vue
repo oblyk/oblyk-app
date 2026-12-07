@@ -19,9 +19,11 @@
       <strong>
         {{ $t('common.filters') }} :
       </strong>
-      <template v-for="filter in filters">
+      <template
+        v-for="filter in filters"
+        :key="`filter-${filter.filterKey}`"
+      >
         <v-chip
-          :key="`filter-${filter.filterKey}`"
           close
           class="mr-1"
           @click:close="removeFilter(filter)"

@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `gymAdministrator` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGymAdministratorConcern () {
+  return useApiResource('gymAdministrator', params => `/gyms/${params.gymId}/gym_administrators/${params.gymAdministratorId}`)
+}
 
 export const GymAdministratorConcern = {
-  data () {
-    return {
-      gymAdministrator: null
-    }
-  },
-
-  async fetch () {
-    this.gymAdministrator = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}/gym_administrators/${this.$route.params.gymAdministratorId}`)
-      .then((resp) => { return resp.data })
-  }
 }

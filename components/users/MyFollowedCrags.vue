@@ -6,7 +6,7 @@
       >
         {{ mdiTerrain }}
       </v-icon>
-      {{ $tc('components.user.myFollowedCrag', crags.length) }}
+      {{ $t('components.user.myFollowedCrag', crags.length) }}
     </h3>
     <v-sheet class="rounded pa-1">
       <div class="row">

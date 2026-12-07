@@ -9,25 +9,25 @@
       >
         On trouve notamment
         <span v-if="department.figures.crags.count.types.sport_climbing > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.sport_climbing, { count: department.figures.crags.count.types.sport_climbing }) }} de voie
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.sport_climbing }, department.figures.crags.count.types.sport_climbing) }} de voie
         </span>
         <span v-if="department.figures.crags.count.types.bouldering > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.bouldering, { count: department.figures.crags.count.types.bouldering }) }} de bloc
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.bouldering }, department.figures.crags.count.types.bouldering) }} de bloc
         </span>
         <span v-if="department.figures.crags.count.types.multi_pitch > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.multi_pitch, { count: department.figures.crags.count.types.multi_pitch }) }} de grande voie
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.multi_pitch }, department.figures.crags.count.types.multi_pitch) }} de grande voie
         </span>
         <span v-if="department.figures.crags.count.types.trad_climbing > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.trad_climbing, { count: department.figures.crags.count.types.trad_climbing }) }} de trad
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.trad_climbing }, department.figures.crags.count.types.trad_climbing) }} de trad
         </span>
         <span v-if="department.figures.crags.count.types.aid_climbing > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.aid_climbing, { count: department.figures.crags.count.types.aid_climbing }) }} d'artif
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.aid_climbing }, department.figures.crags.count.types.aid_climbing) }} d'artif
         </span>
         <span v-if="department.figures.crags.count.types.deep_water > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.deep_water, { count: department.figures.crags.count.types.deep_water }) }} de Deep Water
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.deep_water }, department.figures.crags.count.types.deep_water) }} de Deep Water
         </span>
         <span v-if="department.figures.crags.count.types.via_ferrata > 0">
-          {{ $tc('components.town.pluralStyle', department.figures.crags.count.types.via_ferrata, { count: department.figures.crags.count.types.via_ferrata }) }} de via ferrata
+          {{ $t('components.town.pluralStyle', { count: department.figures.crags.count.types.via_ferrata }, department.figures.crags.count.types.via_ferrata) }} de via ferrata
         </span>.
       </span>
     </p>

@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `contest` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useContestConcern () {
+  return useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`)
+}
+
 export const ContestConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      contest: null
-    }
-  },
 
   computed: {
     contestMetaTitle () {
@@ -65,11 +64,5 @@ export const ContestConcern = {
         { rel: 'preload', href: this.contestMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.contest = await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}`)
-      .then((resp) => { return resp.data })
   }
 }

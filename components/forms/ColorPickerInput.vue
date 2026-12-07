@@ -47,8 +47,6 @@ import { mdiFormatColorFill } from '@mdi/js'
 
 export default {
   name: 'ColorPickerInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

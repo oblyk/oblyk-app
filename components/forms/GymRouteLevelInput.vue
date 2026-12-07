@@ -14,7 +14,9 @@
   >
     <template #item="data">
       <template v-if="typeof data.item !== 'object'">
-        <v-list-item-content v-text="data.item" />
+        <v-list-item-content>
+          <div v-text="data.item" />
+        </v-list-item-content>
       </template>
       <template v-else>
         <v-list-item-content>
@@ -40,8 +42,6 @@ import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 export default {
   name: 'GymRouteLevelInput',
   mixins: [HoldColorsHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [Number, String],

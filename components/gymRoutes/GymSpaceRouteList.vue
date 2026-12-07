@@ -5,7 +5,7 @@
       id="sort-and-filter-gym-routes"
       class="d-flex mb-2 py-1 px-2 border-bottom"
       style="position: sticky; z-index: 1;"
-      :style="$vuetify.breakpoint.mobile ? 'top: 64px; scroll-margin-top: 64px' : 'top: 0px'"
+      :style="$vuetify.display.mobile ? 'top: 64px; scroll-margin-top: 64px' : 'top: 0px'"
     >
       <!-- SWITCH MULTI SELECTION BTN -->
       <v-btn
@@ -64,9 +64,11 @@
         <strong>
           {{ $t('common.filters') }} :
         </strong>
-        <template v-for="filter in filters">
+        <template
+          v-for="filter in filters"
+          :key="`filter-${filter.filterKey}`"
+        >
           <v-chip
-            :key="`filter-${filter.filterKey}`"
             close
             class="mr-1"
             @click:close="removeFilter(filter)"
@@ -121,9 +123,11 @@
           <div
             v-if="!haveFilters && sort.column === 'sector' && (routeIndex === 0 || route.gym_sector_id !== gymRoutes[routeIndex - 1].gym_sector_id)"
           >
-            <template v-for="(spaceSector, spaceSectorIndex) in sectorsBetween(routeIndex)">
+            <template
+              v-for="(spaceSector, spaceSectorIndex) in sectorsBetween(routeIndex)"
+              :key="`space-sector-index${spaceSectorIndex}`"
+            >
               <gym-sector-separator
-                :key="`space-sector-index${spaceSectorIndex}`"
                 :gym-sector="spaceSector"
                 :gym="gym"
                 :gym-space="gymSpace || route.gym_space"
@@ -318,7 +322,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('dismountGymRoutesInSector')
     this.$bus.off('reloadSpaceRoutes')
     this.$localforage.gymRoutes.clear()
@@ -378,7 +382,7 @@ export default {
             icon: mdiTextureBox
           })
           setTimeout(() => {
-            if (this.$vuetify.breakpoint.mobile) {
+            if (this.$vuetify.display.mobile) {
               document.querySelector('#sort-and-filter-gym-routes').scrollIntoView({ top: 0, behavior: 'smooth' })
             } else {
               document.querySelector('.gym-space-left-side').scrollTo({ top: 0, behavior: 'smooth' })

@@ -34,7 +34,7 @@
             />
             <v-icon
               v-if="cragRoute.photos_count > 0"
-              :title="$tc('components.photo.countInfos', cragRoute.photos_count, { count: cragRoute.photos_count } )"
+              :title="$t('components.photo.countInfos', { count: cragRoute.photos_count }, cragRoute.photos_count)"
               small
               class="ml-3"
             >
@@ -42,7 +42,7 @@
             </v-icon>
             <v-icon
               v-if="cragRoute.videos_count > 0"
-              :title="$tc('components.video.countInfos', cragRoute.videos_count, { count: cragRoute.videos_count } )"
+              :title="$t('components.video.countInfos', { count: cragRoute.videos_count }, cragRoute.videos_count)"
               small
               class="ml-3"
             >
@@ -50,7 +50,7 @@
             </v-icon>
             <v-icon
               v-if="cragRoute.comments_count > 0"
-              :title="$tc('components.comment.countInfos', cragRoute.comments_count, { count: cragRoute.comments_count } )"
+              :title="$t('components.comment.countInfos', { count: cragRoute.comments_count }, cragRoute.comments_count)"
               small
               class="ml-3"
             >
@@ -59,7 +59,7 @@
             <small
               v-if="cragRoute.ascents_count > 0"
               class="ml-2 d-inline-block rounded border py-1 px-2"
-              :title="$tc('components.ascent.countInfos', cragRoute.ascents_count, { count: cragRoute.ascents_count } )"
+              :title="$t('components.ascent.countInfos', { count: cragRoute.ascents_count }, cragRoute.ascents_count)"
             >
               {{ cragRoute.ascents_count }}
               <v-icon

@@ -24,10 +24,11 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import ConnectionForm from '~/components/users/forms/ConnectionForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, ConnectionForm },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

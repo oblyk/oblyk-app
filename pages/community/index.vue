@@ -150,6 +150,8 @@ import MyPartnerFigures from '~/components/users/MyPartnerFigures'
 import SuggestedFriends from '~/components/users/SuggestedFriends'
 import CommunityGlobalSearch from '~/components/community/CommunityGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: { CommunityGlobalSearch, SuggestedFriends, MyPartnerFigures, EnablePartnerSearch },
@@ -191,8 +193,12 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
   mounted () {
-    this.$store.dispatch('oblykEnvironment/clearHubs')
+    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>

@@ -155,7 +155,7 @@ export default {
     this.$bus.on('setMapViewOnSector', this.highlightSectorById)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('activeSector', this.highlightSectorById)
     this.$bus.off('setMapViewOnSector', this.highlightSectorById)
   },

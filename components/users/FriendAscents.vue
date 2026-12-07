@@ -268,9 +268,9 @@ export default {
         })
     },
 
-    onBottomPage (entries, observer) {
+    onBottomPage (isIntersecting) {
       if (
-        entries[0].isIntersecting &&
+        isIntersecting &&
         !this.noMoreDataToLoad &&
         !this.loadingMoreData
       ) {

@@ -12,7 +12,7 @@
       <p class="mb-10" v-html="$t('components.library.intro')" />
 
       <v-sheet
-        v-if="!$fetchState.pending"
+        v-if="!groupGuidesPending"
         rounded
         class="row pa-5"
       >
@@ -29,7 +29,7 @@
       </v-sheet>
 
       <!-- Loading guide book -->
-      <div v-if="$fetchState.pending || loading">
+      <div v-if="groupGuidesPending || loading">
         <div class="row">
           <div class="col-12 col-md-6 col-lg-4">
             <v-skeleton-loader
@@ -65,7 +65,7 @@
             <h3 class="border-bottom">
               {{ group.title }}
               <small class="font-weight-regular">
-                {{ $tc('components.library.guides', group.guides.length, { count: group.guides.length } ) }}
+                {{ $t('components.library.guides', { count: group.guides.length }, group.guides.length) }}
               </small>
             </h3>
           </v-sheet>
@@ -86,6 +86,7 @@
 </template>
 
 <script>
+import { useApiResource } from '~/composables/useApiResource'
 import AppFooter from '@/components/layouts/AppFooter'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaperCoverCard from '~/components/guideBookPapers/GuideBookPaperCoverCard'
@@ -99,24 +100,19 @@ export default {
     AppFooter
   },
 
+  setup () {
+    return useApiResource('groupGuides', () => '/public/guide_book_papers/grouped', { query: { group: 'publication_year', direction: 'desc' }, initial: () => [] })
+  },
+
   data () {
     return {
       loading: false,
       orderBy: 'publication_year',
-      groupGuides: [],
       groupItems: [
         { text: this.$t('components.library.groupItems.year'), value: 'publication_year' },
         { text: this.$t('components.library.groupItems.alphabetic'), value: 'alphabetic' }
       ]
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get('/public/guide_book_papers/grouped', { group: 'publication_year', direction: 'desc' })
-      .then((resp) => {
-        this.groupGuides = resp.data
-      })
   },
 
   i18n: {

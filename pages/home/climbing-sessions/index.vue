@@ -23,9 +23,10 @@ import ClimbingSession from '~/components/climbingSessions/ClimbingSession'
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, ClimbingSession },
-  middleware: ['auth'],
 
   data () {
     return {

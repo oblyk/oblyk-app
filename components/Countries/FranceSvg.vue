@@ -630,7 +630,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .france-container {
     .svg-france-container {
       svg {

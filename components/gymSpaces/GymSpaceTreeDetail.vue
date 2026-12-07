@@ -41,8 +41,9 @@
             text
             small
             @click="showSpace = !showSpace"
-            v-text="showSpace ? 'moins d\'infos' : 'plus d\'infos'"
-          />
+          >
+            <span v-text="showSpace ? 'moins d\'infos' : 'plus d\'infos'" />
+          </v-btn>
         </v-list-item-title>
       </v-list-item-content>
       <v-list-item-action class="flex-row">
@@ -197,7 +198,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import GymSectorsEditTable from '~/components/gymSectors/GymSectorsEditTable'
-const MarkdownText = () => import('~/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
 export default {
   name: 'GymSpaceTreeDetail',

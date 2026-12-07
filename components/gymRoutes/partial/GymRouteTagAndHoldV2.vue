@@ -172,12 +172,12 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .gym-route-tag-color {
     stroke: rgb(0,0,0);
   }
 }
-.theme--light {
+.v-theme--light {
   .gym-route-tag-color {
     stroke: rgb(255,255,255);
   }

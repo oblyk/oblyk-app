@@ -41,10 +41,11 @@ import DeleteUserForm from '~/components/users/forms/DeleteUserForm'
 import ExportAscentsOrProjectsForm from '~/components/users/forms/ExportAscentsOrProjectsForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, ExportAscentsOrProjectsForm, DeleteUserForm },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

@@ -51,6 +51,8 @@ import LocalityUserCard from '~/components/localityUsers/LocalityUserCard'
 import LocalityUserFilter from '~/components/localityUsers/LocalityUserFilter'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     PageHeader,
@@ -59,7 +61,6 @@ export default {
     LoadingMore
   },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
 
   data () {
     return {
@@ -110,7 +111,7 @@ export default {
     }, 2000)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     clearTimeout(this.timeOut)
   },
 

@@ -23,8 +23,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'ReceptionInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

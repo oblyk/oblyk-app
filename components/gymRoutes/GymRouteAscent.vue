@@ -30,6 +30,8 @@
 import { mdiBookCheck } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentGymRouteSmallCard from '@/components/ascentGymRoutes/AscentGymRouteSmallCard'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'GymRouteAscent',
@@ -51,15 +53,17 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     storeAscents () {
-      return this.$store.getters['ascentsPusher/gymRoutesAscents']
+      return this.ascentsPusherStore.gymRoutesAscents
     }
   },
 
   watch: {
     storeAscents: {
       handler () {
-        const storeAscents = this.$store.getters['ascentsPusher/gymRoutesAscents']
+        const storeAscents = this.ascentsPusherStore.gymRoutesAscents
         if (storeAscents && storeAscents[this.gymRoute.id]) {
           this.getAscents(true)
         }

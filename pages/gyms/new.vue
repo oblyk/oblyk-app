@@ -21,10 +21,10 @@
 import GymForm from '~/components/gyms/forms/GymForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { PageHeader, GymForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

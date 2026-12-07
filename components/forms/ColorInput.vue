@@ -60,16 +60,17 @@
       v-model="colorModal"
       width="450"
       persistent
-      :fullscreen="$vuetify.breakpoint.mobile"
+      :fullscreen="$vuetify.display.mobile"
     >
       <v-card class="d-flex flex-column">
         <v-card-title
-          :class="$vuetify.breakpoint.mobile ? 'px-2' : 'px-4'"
-          v-text="colorsLimit > 1 ? $t('components.input.colorMulti', { colorsLimit: colorsLimit }) : $t('components.input.colorSingle')"
-        />
+          :class="$vuetify.display.mobile ? 'px-2' : 'px-4'"
+        >
+          {{ colorsLimit > 1 ? $t('components.input.colorMulti', { colorsLimit: colorsLimit }) : $t('components.input.colorSingle') }}
+        </v-card-title>
         <v-card-text
           class="pb-0"
-          :class="$vuetify.breakpoint.mobile ? 'px-1' : 'px-4'"
+          :class="$vuetify.display.mobile ? 'px-1' : 'px-4'"
         >
           <v-sheet
             v-for="(color, colorIndex) in availableColors"
@@ -122,8 +123,6 @@ import { HoldColorsHelpers } from '@/mixins/HoldColorsHelpers'
 export default {
   name: 'ColorInput',
   mixins: [HoldColorsHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [Array, String],

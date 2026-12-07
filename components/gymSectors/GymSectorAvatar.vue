@@ -4,8 +4,9 @@
     class="gym-sector-svg-avatar"
     :size="size"
     tile
-    v-html="gymSector.gym_space.svg_sectors"
-  />
+  >
+    <span v-html="gymSector.gym_space.svg_sectors" />
+  </v-avatar>
 </template>
 <script>
 
@@ -47,12 +48,12 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .gym-sector-svg-avatar {
     polygon { fill: rgba(150, 150, 150, 0.2); stroke: rgba(0, 0, 0); }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .gym-sector-svg-avatar {
     polygon { fill: rgba(200, 200, 200, 0.2); stroke: rgba(255, 255, 255); }
   }

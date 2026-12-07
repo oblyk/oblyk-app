@@ -52,6 +52,8 @@ import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import RequiredExplained from '~/components/forms/RequiredExplained'
+import { mapStores } from 'pinia'
+import { useLikesStore } from '~/stores/likes'
 
 export default {
   name: 'NewPasswordForm',
@@ -70,6 +72,10 @@ export default {
       showPasswordConfirmation: false,
       token: null
     }
+  },
+
+  computed: {
+    ...mapStores(useLikesStore)
   },
 
   mounted () {
@@ -101,7 +107,7 @@ export default {
               new OblykApi(this.$axios, this.$auth)
                 .get('/current_users/likes')
                 .then((resp) => {
-                  this.$store.dispatch('likes/storeLikes', resp.data)
+                  this.likesStore.storeLikes(resp.data)
                 })
 
               this.$router.push('/')

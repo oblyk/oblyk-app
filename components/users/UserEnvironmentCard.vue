@@ -17,8 +17,8 @@
           Outdoor
         </v-card-title>
         <v-card-subtitle class="caption">
-          {{ $tc('common.figures.crags', figures?.crags_count, { count: figures?.crags_count?.toLocaleString() ?? '...' }) }} ·
-          {{ $tc('common.figures.cragRoutes', figures?.crag_routes_count, { count: figures?.crag_routes_count?.toLocaleString() ?? '...' }) }}
+          {{ $t('common.figures.crags', { count: figures?.crags_count?.toLocaleString() ?? '...' }, figures?.crags_count) }} ·
+          {{ $t('common.figures.cragRoutes', { count: figures?.crag_routes_count?.toLocaleString() ?? '...' }, figures?.crag_routes_count) }}
         </v-card-subtitle>
       </div>
       <v-img
@@ -47,8 +47,8 @@
           Indoor
         </v-card-title>
         <v-card-subtitle class="caption">
-          {{ $tc('common.figures.gyms', figures?.gyms_count, { count: figures?.gyms_count?.toLocaleString() ?? '...' }) }} ·
-          {{ $tc('common.figures.gymGuideBooks', figures?.gym_active_guides_count, { count: figures?.gym_active_guides_count?.toLocaleString() ?? '...' }) }}
+          {{ $t('common.figures.gyms', { count: figures?.gyms_count?.toLocaleString() ?? '...' }, figures?.gyms_count) }} ·
+          {{ $t('common.figures.gymGuideBooks', { count: figures?.gym_active_guides_count?.toLocaleString() ?? '...' }, figures?.gym_active_guides_count) }}
         </v-card-subtitle>
       </div>
       <v-img
@@ -77,7 +77,7 @@
           {{ $t('common.community') }}
         </v-card-title>
         <v-card-subtitle class="caption">
-          {{ $tc('common.figures.climbers', figures?.climbers_count, { count: figures?.climbers_count?.toLocaleString() ?? '...' }) }}
+          {{ $t('common.figures.climbers', { count: figures?.climbers_count?.toLocaleString() ?? '...' }, figures?.climbers_count) }}
         </v-card-subtitle>
       </div>
       <v-img

@@ -38,9 +38,11 @@
           />
         </v-subheader>
 
-        <template v-for="(route, routeIndex) in item.routes">
+        <template
+          v-for="(route, routeIndex) in item.routes"
+          :key="`gym-route-card-${routeIndex}`"
+        >
           <gym-route-list-item
-            :key="`gym-route-card-${routeIndex}`"
             :gym-route="route"
             class="mb-1"
           />
@@ -116,7 +118,7 @@ export default {
   methods: {
     setMapViewOnSector (sectorId) {
       this.$bus.emit('setMapViewOnSector', sectorId)
-      if (this.$vuetify.breakpoint.mobile) {
+      if (this.$vuetify.display.mobile) {
         window.scrollTo({
           top: 0,
           behavior: 'smooth'

@@ -1,13 +1,12 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-export const OrganizationConcern = {
-  data () {
-    return {
-      organization: null
-    }
-  },
+// Chargement de `organization` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useOrganizationConcern () {
+  return useApiResource('organization', params => `/organizations/${params.organizationId}`)
+}
 
+export const OrganizationConcern = {
   computed: {
     organizationMetaTitle () {
       return (this.organization || {}).name
@@ -27,11 +26,5 @@ export const OrganizationConcern = {
         { hid: 'og:url', property: 'og:url', content: this.organizationMetaUrl }
       ]
     }
-  },
-
-  async fetch () {
-    this.organization = await new OblykApi(this.$axios, this.$auth)
-      .get(`/organizations/${this.$route.params.organizationId}`)
-      .then((resp) => { return resp.data })
   }
 }

@@ -1,15 +1,14 @@
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
+
+// Chargement de `sprayWall` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useSprayWallConcern () {
+  return useApiResource('sprayWall', params => `/gyms/${params.gymId}/spray_walls/${params.sprayWallId}`)
+}
 
 export const SprayWallConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      sprayWall: null
-    }
-  },
 
   computed: {
     sprayWallMetaTitle () {
@@ -60,13 +59,5 @@ export const SprayWallConcern = {
         { rel: 'preload', href: this.sprayWallMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}`)
-      .then((resp) => {
-        this.sprayWall = resp.data
-      })
   }
 }

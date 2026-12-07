@@ -1,20 +1,17 @@
 <template>
   <v-footer padless class="mt-15">
-    <lazy-hydrate when-visible>
-      <footer-lazy />
-    </lazy-hydrate>
+    <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate when-visible>) -->
+    <footer-lazy hydrate-on-visible />
   </v-footer>
 </template>
 
 <script>
-import LazyHydrate from 'vue-lazy-hydration'
-const FooterLazy = () => import('~/components/layouts/partial/FooterLazy')
+const FooterLazy = defineLazyHydrationComponent('visible', () => import('~/components/layouts/partial/FooterLazy'))
 
 export default {
   name: 'AppFooter',
   components: {
-    FooterLazy,
-    LazyHydrate
+    FooterLazy
   }
 }
 </script>

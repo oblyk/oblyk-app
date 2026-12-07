@@ -21,8 +21,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'GradeSystemInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

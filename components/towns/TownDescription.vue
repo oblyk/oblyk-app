@@ -14,25 +14,25 @@
       >
         On trouve notamment
         <span v-if="climbingTypes.sport_climbing > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.sport_climbing, { count: climbingTypes.sport_climbing }) }} de voie
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.sport_climbing }, climbingTypes.sport_climbing) }} de voie
         </span>
         <span v-if="climbingTypes.bouldering > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.bouldering, { count: climbingTypes.bouldering }) }} de bloc
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.bouldering }, climbingTypes.bouldering) }} de bloc
         </span>
         <span v-if="climbingTypes.multi_pitch > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.multi_pitch, { count: climbingTypes.multi_pitch }) }} de grande voie
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.multi_pitch }, climbingTypes.multi_pitch) }} de grande voie
         </span>
         <span v-if="climbingTypes.trad_climbing > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.trad_climbing, { count: climbingTypes.trad_climbing }) }} de trad
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.trad_climbing }, climbingTypes.trad_climbing) }} de trad
         </span>
         <span v-if="climbingTypes.aid_climbing > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.aid_climbing, { count: climbingTypes.aid_climbing }) }} d'artif
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.aid_climbing }, climbingTypes.aid_climbing) }} d'artif
         </span>
         <span v-if="climbingTypes.deep_water > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.deep_water, { count: climbingTypes.deep_water }) }} de Deep Water
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.deep_water }, climbingTypes.deep_water) }} de Deep Water
         </span>
         <span v-if="climbingTypes.via_ferrata > 0">
-          {{ $tc('components.town.pluralStyle', climbingTypes.via_ferrata, { count: climbingTypes.via_ferrata }) }} de via ferrata
+          {{ $t('components.town.pluralStyle', { count: climbingTypes.via_ferrata }, climbingTypes.via_ferrata) }} de via ferrata
         </span>.
       </span>
       <span v-if="town.crags.crag_count_around === 0">

@@ -28,7 +28,7 @@
 
 <script>
 import { GradeMixin } from '@/mixins/GradeMixin'
-const BarChart = () => import('~/components/charts/BarChart')
+const BarChart = defineAsyncComponent(() => import('~/components/charts/BarChart'))
 
 export default {
   name: 'LogBookGradeChart',

@@ -11,7 +11,7 @@
         text
         block
         class="pa-4"
-        :small="$vuetify.breakpoint.mobile"
+        :small="$vuetify.display.mobile"
         outlined
         to="/home/ascents/indoor"
       >
@@ -29,7 +29,7 @@
         text
         block
         class="pa-4"
-        :small="$vuetify.breakpoint.mobile"
+        :small="$vuetify.display.mobile"
         outlined
         :to="`${gym.app_path}/ranking`"
       >

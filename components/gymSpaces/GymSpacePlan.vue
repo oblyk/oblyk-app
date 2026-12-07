@@ -147,7 +147,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('startEditSectorPolygon')
     this.$bus.off('activeSector', this.activeSector)
     this.$bus.off('stopEditingSectorPolygon')
@@ -214,7 +214,7 @@ export default {
 
     setMapView () {
       if (!this.map) { return }
-      const paddingBottom = this.$vuetify.breakpoint.mobile ? 240 : 0
+      const paddingBottom = this.$vuetify.display.mobile ? 240 : 0
       this.map.fitBounds(
         this.bounds,
         {
@@ -232,7 +232,7 @@ export default {
     setMapViewOnSector (gymSectorId, maintainZoom = true) {
       const polygonSector = this.sectorLayer(gymSectorId)
       if (!this.map || !polygonSector) { return }
-      const paddingBottom = this.$vuetify.breakpoint.mobile ? 240 : 0
+      const paddingBottom = this.$vuetify.display.mobile ? 240 : 0
       this.map.fitBounds(
         polygonSector.getBounds(),
         {
@@ -349,14 +349,14 @@ export default {
     left: 5px;
   }
 }
-.theme--light {
+.v-theme--light {
   .gym-space-map {
     .leaflet-container {
       background-color: rgb(240, 240, 245);
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .gym-space-map {
     .leaflet-container {
       background-color: rgb(18, 18, 18);

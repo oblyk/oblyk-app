@@ -14,8 +14,6 @@
 <script>
 export default {
   name: 'ContestCategoriesInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

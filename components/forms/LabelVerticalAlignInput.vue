@@ -51,8 +51,6 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'LabelVerticalAlignInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

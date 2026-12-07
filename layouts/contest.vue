@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-main>
-      <Nuxt />
+      <slot />
     </v-main>
 
     <!-- Display alert -->
@@ -12,33 +12,44 @@
 </template>
 
 <script>
+import { mapStores } from 'pinia'
 import { Cable } from '~/channels/Cable'
 import { Channels } from '~/channels/Channels'
 import { ThemeColorMixin } from '~/mixins/ThemeColorMixin'
 import AppAlert from '~/components/layouts/AppAlert'
+import { useThemeStore } from '~/stores/theme'
 
 export default {
   components: { AppAlert },
   mixins: [
     Cable,
-    Channels,
     ThemeColorMixin
   ],
+  // actioncable-vue 3.1.2 détecte les canaux dans les options fusionnées ($options.channels) mais les
+  // lit sur la définition du composant seule ($.type.channels) : déclarés par un mixin, ils valent
+  // undefined et le layout plante (« Cannot convert undefined or null to object »). Ils sont donc
+  // déclarés ici, sur le composant.
+  channels: Channels.channels,
+
+  computed: {
+    ...mapStores(useThemeStore)
+  },
 
   watch: {
-    '$store.state.theme.theme' () {
-      this.$vuetify.theme.dark = this.$store.getters['theme/getTheme'] === 'dark'
+    // Remplace $vuetify.theme.current.dark = … (Vuetify 2) ; le thème enregistré est appliqué
+    // après l'hydratation par plugins/05.persisted-state.client.js
+    'themeStore.theme' (theme) {
+      this.$vuetify.theme.change(theme === 'dark' ? 'dark' : 'light')
     }
   },
 
   created () {
-    if (process.client) {
+    if (import.meta.client) {
       this.connectCable()
     }
   },
 
   mounted () {
-    this.$vuetify.theme.dark = this.$store.getters['theme/getTheme'] === 'dark'
     if (this.$auth.loggedIn) {
       this.$auth.fetchUser().then(() => {
         this.connectChannel()
@@ -46,7 +57,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.disconnectChannel()
   },
 

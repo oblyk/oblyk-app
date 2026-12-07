@@ -1,0 +1,27 @@
+{
+  "name": "oblyk-poc-nuxt4",
+  "private": true,
+  "type": "module",
+  "description": "Preuve de concept Nuxt 4 / Vue 3 / Vuetify 4 (branche jetable poc/nuxt4)",
+  "scripts": {
+    "dev": "nuxt dev --dotenv ../.env",
+    "build": "nuxt build --dotenv ../.env",
+    "preview": "node .output/server/index.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@mdi/js": "^7.4.47",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@pinia/nuxt": "^1.0.3",
+    "axios": "^1.22.0",
+    "jsona": "^1.14.0",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.0",
+    "sass": "^1.108.2",
+    "vue": "^3.5.47",
+    "vuetify": "^4.3.6",
+    "vuetify-nuxt-module": "^1.0.0-rc.7"
+  }
+}

@@ -1,6 +1,13 @@
+import { mapStores } from 'pinia'
+import { useThemeStore } from '~/stores/theme'
+
 export const ThemeColorMixin = {
+  computed: {
+    ...mapStores(useThemeStore)
+  },
+
   watch: {
-    '$store.state.theme.theme' () {
+    'themeStore.theme' () {
       this.setThemeColor()
     }
   },
@@ -11,7 +18,7 @@ export const ThemeColorMixin = {
 
   methods: {
     setThemeColor () {
-      const theme = this.$store.getters['theme/getTheme']
+      const theme = this.themeStore.getTheme
       const metaTheme = document.querySelector('meta[name="theme-color"]')
       const body = document.querySelector('body')
       if (theme === 'dark') {

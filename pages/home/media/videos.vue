@@ -38,10 +38,11 @@ import VideoCard from '~/components/videos/VideoCard'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { LoadingMore, VideoCard, Spinner },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
   props: {
     user: {
       type: Object,

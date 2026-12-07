@@ -20,7 +20,7 @@
               v-if="!loadingFigures"
               class="text--disabled mb-0"
             >
-              {{ $tc('common.climbers.shortWithoutCount', figures.count) }}
+              {{ $t('common.climbers.shortWithoutCount', figures.count) }}
             </p>
             <div
               v-if="!loadingFigures && figures.newClimbers > 0"
@@ -31,13 +31,13 @@
                 text-color="white"
                 class="font-weight-bold"
               >
-                {{ $tc('common.new', figures.new_climbers, { count: figures.newClimbers }) }} !
+                {{ $t('common.new', { count: figures.newClimbers }, figures.new_climbers) }} !
               </v-chip>
             </div>
           </v-sheet>
         </v-col>
         <v-col
-          :class="$vuetify.breakpoint.mobile ? 'text-center' : ''"
+          :class="$vuetify.display.mobile ? 'text-center' : ''"
         >
           <p class="mb-1 font-weight-bold">
             {{ $t('components.user.climbersActiveRecently') }}

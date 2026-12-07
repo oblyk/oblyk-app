@@ -36,8 +36,6 @@ import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
 export default {
   name: 'GymRouteLevelDotInput',
   mixins: [HoldColorsHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [Number, String],

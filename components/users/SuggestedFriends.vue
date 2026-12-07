@@ -38,7 +38,7 @@
               small
               class="mb-1"
             >
-              {{ $tc('components.user.mutualFriend', user.proximity.common_friends, { count: user.proximity.common_friends }) }}
+              {{ $t('components.user.mutualFriend', { count: user.proximity.common_friends }, user.proximity.common_friends) }}
             </v-chip>
             <subscribe-btn
               :subscribe-id="user.id"
@@ -112,9 +112,9 @@ export default {
         })
     },
 
-    loadMoreFriends (entries, observer) {
+    loadMoreFriends (isIntersecting) {
       if (
-        entries[0].isIntersecting &&
+        isIntersecting &&
         !this.noMoreDataToLoad &&
         !this.loadingMoreData
       ) {

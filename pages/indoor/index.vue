@@ -86,7 +86,7 @@
             >
               {{ mdiStar }}
             </v-icon>
-            {{ $tc('components.user.myFollowedGym', 2) }}
+            {{ $t('components.user.myFollowedGym', 2) }}
           </p>
           <my-favorite-gyms-carousel />
         </div>
@@ -218,8 +218,10 @@ import NearbyGymsCarousel from '~/components/gyms/NearbyGymsCarousel'
 import LogBookIndoorSmallFigures from '~/components/logBooks/indoors/LogBookIndoorSmallFigures'
 import IndoorGlobalSearch from '~/components/indoor/IndoorGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
-const MyFavoriteGymsCarousel = () => import('~/components/gyms/MyFavoriteGymsCarousel')
-const MyUpcomingContests = () => import('~/components/users/MyUpcomingContests')
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+const MyFavoriteGymsCarousel = defineAsyncComponent(() => import('~/components/gyms/MyFavoriteGymsCarousel'))
+const MyUpcomingContests = defineAsyncComponent(() => import('~/components/users/MyUpcomingContests'))
 
 export default {
   components: {
@@ -270,8 +272,12 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
   mounted () {
-    this.$store.dispatch('oblykEnvironment/clearHubs')
+    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>

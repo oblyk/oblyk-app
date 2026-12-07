@@ -99,7 +99,7 @@
     <v-sheet
       style="position: sticky; bottom: 0"
       class="d-flex py-4"
-      :class="$vuetify.breakpoint.mobile ? 'border-top' : null"
+      :class="$vuetify.display.mobile ? 'border-top' : null"
     >
       <v-btn
         text
@@ -132,6 +132,9 @@ import LikeBtn from '~/components/forms/LikeBtn'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 import GymRouteLevelDotInput from '~/components/forms/GymRouteLevelDotInput'
 import GymRouteSubLevelInput from '~/components/forms/GymRouteSubLevelInput'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
+import { useLikesStore } from '~/stores/likes'
 
 export default {
   name: 'AscentSprayWallRouteForm',
@@ -201,8 +204,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore, useLikesStore),
+
     iLikeIt () {
-      return this.$store.getters['likes/storedLikes'].SprayWallRoute?.includes(this.sprayWallRoute.id)
+      return this.likesStore.storedLikes.SprayWallRoute?.includes(this.sprayWallRoute.id)
     }
   },
 
@@ -218,7 +223,7 @@ export default {
         : new OblykApi(this.$axios, this.$auth).post('/ascent_spray_wall_routes', { ascent_spray_wall_route: this.data })
       promise
         .then((resp) => {
-          this.$store.dispatch('ascentsPusher/updateSprayWallRouteAscents', resp.data)
+          this.ascentsPusherStore.updateSprayWallRouteAscents(resp.data)
           if (this.callback) {
             this.callback()
           } else {

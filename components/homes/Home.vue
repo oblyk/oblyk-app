@@ -41,10 +41,10 @@ import HomeBoxAscentsLog from '@/components/homes/HomeBoxAscentsLog'
 import HomeBoxPartner from '@/components/homes/HomeBoxPartner'
 import HomeBoxGuideBook from '@/components/homes/HomeBoxGuideBook'
 import HomeBoxCreateAccount from '~/components/homes/HomeBoxCreateAccount'
-const LastArticle = () => import('@/components/articles/LastArticle')
-const HomeLastAdded = () => import('~/components/homes/HomeLastAdded')
-const HomeBoxFigures = () => import('@/components/homes/HomeBoxFigures')
-const AppFooter = () => import('@/components/layouts/AppFooter')
+const LastArticle = defineAsyncComponent(() => import('@/components/articles/LastArticle'))
+const HomeLastAdded = defineAsyncComponent(() => import('~/components/homes/HomeLastAdded'))
+const HomeBoxFigures = defineAsyncComponent(() => import('@/components/homes/HomeBoxFigures'))
+const AppFooter = defineAsyncComponent(() => import('@/components/layouts/AppFooter'))
 
 export default {
   name: 'Home',
@@ -71,20 +71,20 @@ export default {
   },
 
   methods: {
-    loadArticles (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadArticles (isIntersecting) {
+      if (isIntersecting) {
         this.showArticles = true
       }
     },
 
-    loadLastAdded (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadLastAdded (isIntersecting) {
+      if (isIntersecting) {
         this.showLastAdded = true
       }
     },
 
-    loadFigures (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadFigures (isIntersecting) {
+      if (isIntersecting) {
         this.showFigures = true
       }
     }

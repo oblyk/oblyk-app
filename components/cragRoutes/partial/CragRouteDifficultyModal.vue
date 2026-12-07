@@ -26,7 +26,6 @@
       </v-card-title>
       <v-card-text>
         <v-simple-table>
-          {{ cragRoute.votes }}
           <template #default>
             <thead>
               <tr>

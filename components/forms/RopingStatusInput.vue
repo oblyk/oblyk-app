@@ -59,8 +59,6 @@ import {
 export default {
   name: 'RopingStatusInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [String, Array],

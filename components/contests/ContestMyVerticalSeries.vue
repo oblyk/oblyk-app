@@ -27,7 +27,9 @@
           class="mb-1"
           :class="step1.enabled ? null : 'text--disabled'"
         >
-          <v-chip small v-text="1" />
+          <v-chip small>
+            <span v-text="1" />
+          </v-chip>
           <u>Connectez-vous</u>
         </p>
         <div v-if="step1.showStepContent">
@@ -60,7 +62,9 @@
           class="mb-1 mt-4"
           :class="step2.enabled ? null : 'text--disabled'"
         >
-          <v-chip small v-text="2" />
+          <v-chip small>
+            <span v-text="2" />
+          </v-chip>
           <u>Liez votre compte Oblyk à votre participation</u>
         </p>
         <div v-if="step2.showStepContent">
@@ -90,7 +94,9 @@
           class="mb-1 mt-4"
           :class="step3.enabled ? null : 'text--disabled'"
         >
-          <v-chip small v-text="3" />
+          <v-chip small>
+            <span v-text="3" />
+          </v-chip>
           <u>Associez votre compte à MyCompet</u>
         </p>
         <div v-if="step3.showStepContent">
@@ -125,7 +131,9 @@
           class="mb-1 mt-4"
           :class="step4.enabled ? null : 'text--disabled'"
         >
-          <v-chip small v-text="4" />
+          <v-chip small>
+            <span v-text="4" />
+          </v-chip>
           <u>Finalisez la connexion</u>
         </p>
         <div v-if="step4.showStepContent">

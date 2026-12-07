@@ -19,6 +19,8 @@
 
 <script>
 import { mdiBellOutline } from '@mdi/js'
+import { mapStores } from 'pinia'
+import { useNotificationStore } from '~/stores/notification'
 
 export default {
   name: 'NotificationAppBar',
@@ -32,8 +34,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useNotificationStore),
+
     haveNewNotification () {
-      return this.$store.state.notification.newNotification
+      return this.notificationStore.newNotification
     }
   },
 

@@ -22,9 +22,11 @@
           <span v-html="gradeValueToText(item.grade)" />
         </v-subheader>
 
-        <template v-for="(route, routeIndex) in item.routes">
+        <template
+          v-for="(route, routeIndex) in item.routes"
+          :key="`gym-route-card-${routeIndex}`"
+        >
           <gym-route-list-item
-            :key="`gym-route-card-${routeIndex}`"
             :gym-route="route"
             class="mb-1"
           />

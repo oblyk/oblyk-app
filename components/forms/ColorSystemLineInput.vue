@@ -23,8 +23,6 @@ import { mdiCircle } from '@mdi/js'
 
 export default {
   name: 'ColorSystemLineInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [String, Number],

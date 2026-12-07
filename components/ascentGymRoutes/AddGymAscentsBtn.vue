@@ -13,13 +13,13 @@
     <v-dialog
       v-model="ascentsModal"
       width="500"
-      :fullscreen="$vuetify.breakpoint.mobile"
+      :fullscreen="$vuetify.display.mobile"
     >
       <v-card class="add-gym-ascents">
-        <v-card-title :class="$vuetify.breakpoint.mobile ? 'px-3' : ''">
+        <v-card-title :class="$vuetify.display.mobile ? 'px-3' : ''">
           {{ $t('actions.addMyAscents') }}
         </v-card-title>
-        <v-card-text :class="$vuetify.breakpoint.mobile ? 'px-3' : ''">
+        <v-card-text :class="$vuetify.display.mobile ? 'px-3' : ''">
           <ascent-gym-bulk-form
             :gym="gym"
             :callback="callback"

@@ -93,8 +93,9 @@
               </v-icon>
             </v-list-item-icon>
             <v-list-item-title
-              v-html="$t('components.layout.appDrawer.user.ascents.addOutdoorAscents')"
-            />
+            >
+              <span v-html="$t('components.layout.appDrawer.user.ascents.addOutdoorAscents')" />
+            </v-list-item-title>
           </v-list-item>
           <v-list-item to="/ascents/indoor/new">
             <v-list-item-icon>
@@ -103,8 +104,9 @@
               </v-icon>
             </v-list-item-icon>
             <v-list-item-title
-              v-html="$t('components.layout.appDrawer.user.ascents.addIndoorAscents')"
-            />
+            >
+              <span v-html="$t('components.layout.appDrawer.user.ascents.addIndoorAscents')" />
+            </v-list-item-title>
           </v-list-item>
         </v-list>
       </v-menu>
@@ -116,9 +118,11 @@
 <script>
 import { mdiPlusBoxOutline, mdiTerrain, mdiOfficeBuildingMarker } from '@mdi/js'
 import { oblykPartner, oblykIndoor } from '~/assets/oblyk-icons'
-const OutdoorGlobalSearch = () => import('~/components/outdoor/OutdoorGlobalSearch')
-const IndoorGlobalSearch = () => import('~/components/indoor/IndoorGlobalSearch')
-const CommunityGlobalSearch = () => import('~/components/community/CommunityGlobalSearch')
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+const OutdoorGlobalSearch = defineAsyncComponent(() => import('~/components/outdoor/OutdoorGlobalSearch'))
+const IndoorGlobalSearch = defineAsyncComponent(() => import('~/components/indoor/IndoorGlobalSearch'))
+const CommunityGlobalSearch = defineAsyncComponent(() => import('~/components/community/CommunityGlobalSearch'))
 
 export default {
   name: 'AppBar',
@@ -153,19 +157,21 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     oblykEnvironment () {
-      return this.$store.getters['oblykEnvironment/getOblykEnvironment']
+      return this.oblykEnvironmentStore.getOblykEnvironment
     }
   },
 
   watch: {
     '$route' () {
-      this.forceEnvironment = this.$store.getters['oblykEnvironment/getOblykEnvironment'] || 'outdoor'
+      this.forceEnvironment = this.oblykEnvironmentStore.getOblykEnvironment || 'outdoor'
     }
   },
 
   mounted () {
-    this.forceEnvironment = this.$store.getters['oblykEnvironment/getOblykEnvironment'] || 'outdoor'
+    this.forceEnvironment = this.oblykEnvironmentStore.getOblykEnvironment || 'outdoor'
   }
 }
 </script>
@@ -180,7 +186,7 @@ export default {
       color: white;
     }
   }
-  &.theme--dark {
+  &.v-theme--dark {
     .custom-app-bar {
       background-color: #121212 !important;
       border-bottom-style: solid;
@@ -188,7 +194,7 @@ export default {
       border-width: 1px;
     }
   }
-  &.theme--light {
+  &.v-theme--light {
     .custom-app-bar {
       background-color: white !important;
       border-bottom-style: solid;

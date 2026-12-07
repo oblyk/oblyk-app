@@ -13,8 +13,9 @@
           >
             <v-col
               cols="12"
-              v-html="$t('components.guideBookPaper.newVersion.new_version_explain', { old_name: version.old_version.name, year: version.new_version.publication_year })"
-            />
+            >
+              <div v-html="$t('components.guideBookPaper.newVersion.new_version_explain', { old_name: version.old_version.name, year: version.new_version.publication_year })" />
+            </v-col>
             <v-col cols="6" md="4" lg="3">
               <guide-book-paper-cover-card
                 :subscribe-btn="true"
@@ -48,10 +49,11 @@ import Spinner from '@/components/layouts/Spiner'
 import AppFooter from '@/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { Spinner, GuideBookPaperCoverCard, AppFooter },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
 
   data () {
     return {

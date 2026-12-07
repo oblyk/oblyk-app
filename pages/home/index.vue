@@ -14,18 +14,18 @@
           <v-col>
             <div
               class="mx-auto"
-              :style="$vuetify.breakpoint.mobile ? null : 'max-width: 430px'"
+              :style="$vuetify.display.mobile ? null : 'max-width: 430px'"
             >
               <!-- FRIENDS ASCENTS -->
               <friend-ascents class="mb-6 mb-md-6" />
 
               <user-todo
-                v-if="$vuetify.breakpoint.mobile"
+                v-if="$vuetify.display.mobile"
                 class="mb-6"
               />
 
               <user-fast-access
-                v-if="$vuetify.breakpoint.mobile"
+                v-if="$vuetify.display.mobile"
                 class="mb-6"
               />
 
@@ -63,8 +63,10 @@ import UserHead from '~/components/users/layouts/UserHead'
 import FriendAscents from '~/components/users/FriendAscents'
 import UserTodo from '~/components/users/UserTodo'
 import UserFastAccess from '~/components/users/UserFastAccess'
-const DashboardDesktopSidebar = () => import('~/components/users/DashboardDesktopSidebar')
-const PublicationList = () => import('~/components/publications/PublicationList')
+const DashboardDesktopSidebar = defineAsyncComponent(() => import('~/components/users/DashboardDesktopSidebar'))
+const PublicationList = defineAsyncComponent(() => import('~/components/publications/PublicationList'))
+
+definePageMeta({ middleware: ['auth'] })
 
 export default {
   components: {
@@ -77,7 +79,6 @@ export default {
     Spinner
   },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   data () {
     return {
@@ -104,14 +105,14 @@ export default {
   },
 
   methods: {
-    loadPublications (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadPublications (isIntersecting) {
+      if (isIntersecting) {
         this.showPublication = true
       }
     },
 
-    loadDesktopRightSideBar (entries, observer) {
-      if (entries[0].isIntersecting) {
+    loadDesktopRightSideBar (isIntersecting) {
+      if (isIntersecting) {
         this.showDesktopRightSideBar = true
       }
     }

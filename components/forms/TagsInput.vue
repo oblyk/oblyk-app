@@ -23,8 +23,6 @@ import { mdiPound } from '@mdi/js'
 
 export default {
   name: 'TagsInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

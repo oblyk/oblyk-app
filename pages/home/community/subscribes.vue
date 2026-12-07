@@ -40,6 +40,8 @@ import Spinner from '~/components/layouts/Spiner.vue'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: {
     LoadingMore,
@@ -47,7 +49,6 @@ export default {
     UserSmallCard
   },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
   props: {
     user: {
       type: Object,

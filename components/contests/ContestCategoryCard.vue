@@ -48,8 +48,8 @@
     </v-card-title>
     <v-card-subtitle>
       {{ contestCategory.contest_participants_count || 0 }} / {{ contestCategory.capacity || '∞' }} compétiteurs·ices<br>
-      {{ $tc('models.contestCategory.contest_participants_female_count', contestCategory.contest_participants_female_count, { count: contestCategory.contest_participants_female_count }) }},
-      {{ $tc('models.contestCategory.contest_participants_male_count', contestCategory.contest_participants_male_count, { count: contestCategory.contest_participants_male_count }) }}
+      {{ $t('models.contestCategory.contest_participants_female_count', { count: contestCategory.contest_participants_female_count }, contestCategory.contest_participants_female_count) }},
+      {{ $t('models.contestCategory.contest_participants_male_count', { count: contestCategory.contest_participants_male_count }, contestCategory.contest_participants_male_count) }}
     </v-card-subtitle>
     <v-card-text>
       <div

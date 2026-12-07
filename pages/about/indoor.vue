@@ -811,8 +811,8 @@ export default {
   },
 
   methods: {
-    onIntersectGyms (entries, observer) {
-      if (!this.intersectGyms && entries[0].isIntersecting) {
+    onIntersectGyms (isIntersecting) {
+      if (!this.intersectGyms && isIntersecting) {
         this.getExhibitionGyms()
         this.intersectGyms = true
       }

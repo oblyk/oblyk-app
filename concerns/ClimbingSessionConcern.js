@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `climbingSession` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useClimbingSessionConcern () {
+  return useApiResource('climbingSession', params => `/current_users/climbing_sessions/${params.sessionDate}`)
+}
 
 export const ClimbingSessionConcern = {
-  data () {
-    return {
-      climbingSession: null
-    }
-  },
-
-  async fetch () {
-    this.climbingSession = await new OblykApi(this.$axios, this.$auth)
-      .get(`/current_users/climbing_sessions/${this.$route.params.sessionDate}`)
-      .then((resp) => { return resp.data })
-  }
 }

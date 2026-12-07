@@ -1,15 +1,14 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+// Chargement de `cragSector` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useCragSectorConcern () {
+  return useApiResource('cragSector', params => params.cragSectorId ? `/public/crag_sectors/${params.cragSectorId}` : null)
+}
+
 export const CragSectorConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      cragSector: null
-    }
-  },
 
   computed: {
     cragSectorMetaTitle () {
@@ -90,16 +89,6 @@ export const CragSectorConcern = {
       link: [
         { rel: 'preload', href: this.cragSectorMetaImage, as: 'image' }
       ]
-    }
-  },
-
-  async fetch () {
-    if (this.$route.params.cragSectorId) {
-      this.cragSector = await new OblykApi(this.$axios, this.$auth)
-        .get(`/public/crag_sectors/${this.$route.params.cragSectorId}`)
-        .then((resp) => { return resp.data })
-    } else {
-      this.cragSector = null
     }
   }
 }

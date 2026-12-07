@@ -1,15 +1,14 @@
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
+
+// Chargement de `area` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useAreaConcern () {
+  return useApiResource('area', params => `/public/areas/${params.areaId}`)
+}
 
 export const AreaConcern = {
   mixins: [ImageVariantHelpers],
-
-  data () {
-    return {
-      area: null
-    }
-  },
 
   computed: {
     areaMetaTitle () {
@@ -77,13 +76,5 @@ export const AreaConcern = {
         { rel: 'preload', href: this.areaMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/areas/${this.$route.params.areaId}`)
-      .then((resp) => {
-        this.area = resp.data
-      })
   }
 }

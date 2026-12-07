@@ -122,7 +122,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .gym-space-list {
     .gym-space-list-groups {
       border-color: rgb(37, 37, 37);

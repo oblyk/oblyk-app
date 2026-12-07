@@ -28,7 +28,9 @@ import { mdiInformationOutline } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const SubscribeBtn = () => import('~/components/forms/SubscribeBtn')
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+const SubscribeBtn = defineAsyncComponent(() => import('~/components/forms/SubscribeBtn'))
 
 export default {
   name: 'CragPageHeader',
@@ -47,6 +49,8 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     headerLinks () {
       const mediaCount = this.crag.all_photos_count + this.crag.all_videos_count
       const guidesCount = this.crag.guide_books.paper_count + this.crag.guide_books.web_count + this.crag.guide_books.pdf_count
@@ -90,7 +94,7 @@ export default {
     },
 
     backTo () {
-      return this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.crag.app_path)
+      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.crag.app_path)
     }
   },
 

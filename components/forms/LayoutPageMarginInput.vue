@@ -25,8 +25,6 @@ import { mdiCropFree } from '@mdi/js'
 
 export default {
   name: 'LayoutPageMarginInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

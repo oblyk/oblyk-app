@@ -3,12 +3,12 @@
     <v-sheet
       v-if="!editingSectorPolygon && !editingSectorColor"
       class="pb-4 border-right gym-space-card"
-      :elevation="$vuetify.breakpoint.mobile ? 24 : 0"
-      :class="$vuetify.breakpoint.mobile ? '--mobile-interface rounded border-top' : '--desktop-interface'"
+      :elevation="$vuetify.display.mobile ? 24 : 0"
+      :class="$vuetify.display.mobile ? '--mobile-interface rounded border-top' : '--desktop-interface'"
     >
       <!-- Visual indication that encourages scrolling -->
       <div
-        v-if="$vuetify.breakpoint.mobile"
+        v-if="$vuetify.display.mobile"
         class="scroll-encourage"
       >
         <div />
@@ -118,10 +118,10 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import GymSpaceSelector from '@/components/gymSpaces/GymSpaceSelector'
 import GymSpaceRouteList from '@/components/gymRoutes/GymSpaceRouteList'
 import ContestUpComing from '~/components/gyms/ContestUpComing'
-const GymSpaceActionMenu = () => import('@/components/gymSpaces/GymSpaceActionMenu')
-const GymSectorEditingPlan = () => import('@/components/gymSectors/GymSectorEditingPlan')
-const GymSpaceEditingSectorsColor = () => import('~/components/gymSpaces/GymSpaceEditingSectorsColor')
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const GymSpaceActionMenu = defineAsyncComponent(() => import('@/components/gymSpaces/GymSpaceActionMenu'))
+const GymSectorEditingPlan = defineAsyncComponent(() => import('@/components/gymSectors/GymSectorEditingPlan'))
+const GymSpaceEditingSectorsColor = defineAsyncComponent(() => import('~/components/gymSpaces/GymSpaceEditingSectorsColor'))
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'GymSpaceInfoAndRoutes',
@@ -163,7 +163,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('showEditingExplain')
     this.$bus.off('showEditingSectorColor')
   }

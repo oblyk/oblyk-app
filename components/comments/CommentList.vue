@@ -78,7 +78,7 @@
 import { mdiCommentPlus } from '@mdi/js'
 import CommentCard from '@/components/comments/CommentCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const CommentForm = () => import('@/components/comments/forms/CommentForm')
+const CommentForm = defineAsyncComponent(() => import('@/components/comments/forms/CommentForm'))
 
 export default {
   name: 'CommentList',

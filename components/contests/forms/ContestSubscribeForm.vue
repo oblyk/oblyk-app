@@ -38,7 +38,7 @@
     <v-stepper-items>
       <v-stepper-content
         step="1"
-        :class="$vuetify.breakpoint.mobile ? 'pa-2 pt-3' : null"
+        :class="$vuetify.display.mobile ? 'pa-2 pt-3' : null"
       >
         <p class="font-weight-bold text-decoration-underline">
           Mes informations principales :
@@ -104,7 +104,7 @@
           :key="`category-index-${categoryIndex}`"
           class="border mt-2"
           :disabled="!canSubscribe(category)"
-          :color="category.id === data.contest_category_id ? `green ${$vuetify.theme.dark ? 'darken' : 'lighten'}-5` : null"
+          :color="category.id === data.contest_category_id ? `green ${$vuetify.theme.current.dark ? 'darken' : 'lighten'}-5` : null"
           @click="chooseCategory(category.id, category)"
         >
           <v-card-title class="px-3 pt-2 pb-0">
@@ -145,14 +145,14 @@
                   >
                     <v-card
                       class="border px-3 pt-1 pb-2 rounded-sm full-height"
-                      :color="category.id === data.contest_category_id && wave.id === data.contest_wave_id ? `green ${$vuetify.theme.dark ? 'darken' : 'lighten'}-5` : null"
+                      :color="category.id === data.contest_category_id && wave.id === data.contest_wave_id ? `green ${$vuetify.theme.current.dark ? 'darken' : 'lighten'}-5` : null"
                       :disabled="wave.remaining_places <= 0"
                       @click="chooseWave(wave.id)"
                     >
                       <div class="subtitle-2">
                         <v-icon
                           v-if="category.id === data.contest_category_id && wave.id === data.contest_wave_id"
-                          :color="$vuetify.theme.dark ? 'white' : 'green'"
+                          :color="$vuetify.theme.current.dark ? 'white' : 'green'"
                           small
                           left
                         >
@@ -260,7 +260,7 @@
                         {{ team.name }}
                       </v-list-item-title>
                       <v-list-item-subtitle>
-                        {{ $tc('common.remainingPlaces', team.remaining_places, { count: team.remaining_places }) }}
+                        {{ $t('common.remainingPlaces', { count: team.remaining_places }, team.remaining_places) }}
                       </v-list-item-subtitle>
                     </v-list-item-content>
                   </v-list-item>
@@ -402,7 +402,7 @@
               Je souhaites participer aux
               <v-chip class="pa-1 px-2 mx-1" small>
                 <img
-                  :src="$vuetify.theme.dark ? '/images/vertical_series_white.png' : '/images/vertical_series_black.png'"
+                  :src="$vuetify.theme.current.dark ? '/images/vertical_series_white.png' : '/images/vertical_series_black.png'"
                   height="12"
                   alt="Logo Vertical Series"
                   class="mr-1"

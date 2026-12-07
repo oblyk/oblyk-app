@@ -43,8 +43,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'HardnessStatusInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

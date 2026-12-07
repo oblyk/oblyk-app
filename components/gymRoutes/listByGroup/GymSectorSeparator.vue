@@ -123,7 +123,7 @@ export default {
 
     setMapViewOnSector (sectorId) {
       this.$bus.emit('setMapViewOnSector', sectorId)
-      if (this.$vuetify.breakpoint.mobile) {
+      if (this.$vuetify.display.mobile) {
         window.scrollTo({
           top: 0,
           behavior: 'smooth'

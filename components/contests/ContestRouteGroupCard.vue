@@ -242,7 +242,9 @@
     >
       <v-card v-if="linkedRoute">
         <v-card-title>
-          Lié <v-chip class="mx-1" small v-text="linkedRoute.number" /> à une ligne du topo
+          Lié <v-chip class="mx-1" small>
+            <span v-text="linkedRoute.number" />
+          </v-chip> à une ligne du topo
         </v-card-title>
         <div class="pa-4">
           <contest-tree-route-form

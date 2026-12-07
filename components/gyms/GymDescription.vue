@@ -23,7 +23,7 @@
         >
           {{ mdiTrophy }}
         </v-icon>
-        {{ $tc('components.gym.upcomingContests', gym.upcoming_contests.length, { count: gym.upcoming_contests.length }) }}
+        {{ $t('components.gym.upcomingContests', { count: gym.upcoming_contests.length }, gym.upcoming_contests.length) }}
       </p>
       <v-list>
         <contest-item-list
@@ -91,7 +91,7 @@
 import { mdiText, mdiTrophy, mdiSourceBranch } from '@mdi/js'
 import ContestItemList from '~/components/contests/ContestItemList.vue'
 
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'GymDescription',

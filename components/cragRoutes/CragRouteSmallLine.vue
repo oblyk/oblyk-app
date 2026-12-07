@@ -23,7 +23,7 @@
         <grade-route-note :route="route" />
         <v-icon
           v-if="route.photos_count > 0"
-          :title="$tc('components.photo.countInfos', route.photos_count, { count: route.photos_count } )"
+          :title="$t('components.photo.countInfos', { count: route.photos_count }, route.photos_count)"
           small
           class="ml-3"
         >
@@ -31,7 +31,7 @@
         </v-icon>
         <v-icon
           v-if="route.videos_count > 0"
-          :title="$tc('components.video.countInfos', route.videos_count, { count: route.videos_count } )"
+          :title="$t('components.video.countInfos', { count: route.videos_count }, route.videos_count)"
           small
           class="ml-3"
         >
@@ -39,7 +39,7 @@
         </v-icon>
         <v-icon
           v-if="route.comments_count > 0"
-          :title="$tc('components.comment.countInfos', route.comments_count, { count: route.comments_count } )"
+          :title="$t('components.comment.countInfos', { count: route.comments_count }, route.comments_count)"
           small
           class="ml-3"
         >

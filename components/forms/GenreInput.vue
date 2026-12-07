@@ -17,8 +17,6 @@
 <script>
 export default {
   name: 'GenreInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

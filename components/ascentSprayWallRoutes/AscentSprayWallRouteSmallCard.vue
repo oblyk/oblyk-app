@@ -66,6 +66,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import EditSprayWallRouteAscentBtn from '~/components/ascentSprayWallRoutes/EditSprayWallRouteAscentBtn'
 import AscentSprayWallRouteIcon from '~/components/ascentSprayWallRoutes/AscentSprayWallRouteIcon'
 import SubLevelScale from '~/components/ui/SubLevelScale'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'AscentSprayWallRouteSmallCard',
@@ -95,13 +97,17 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useAscentsPusherStore)
+  },
+
   methods: {
     deleteAscent () {
       if (confirm(this.$t('actions.areYouSur'))) {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/ascent_spray_wall_routes/${this.ascentSprayWallRoute.id}`)
           .then((resp) => {
-            this.$store.dispatch('ascentsPusher/updateSprayWallRouteAscents', resp.data)
+            this.ascentsPusherStore.updateSprayWallRouteAscents(resp.data)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'ascentSprayWallRoute')

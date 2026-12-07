@@ -65,8 +65,6 @@ export default {
   name: 'AscentFiltersForm',
   components: { ClimbingTypeInput, SubmitForm, RopingStatusInput, AscentStatusInput },
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     onlyClimbingFilter: {
       type: Boolean,

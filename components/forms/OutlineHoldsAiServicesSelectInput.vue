@@ -93,8 +93,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'OutlineHoldsAiServicesSelectInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Number,

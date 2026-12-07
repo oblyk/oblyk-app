@@ -10,6 +10,8 @@
 
 <script>
 import { mdiTarget } from '@mdi/js'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 
 export default {
   name: 'LeafletLocalizationCenter',
@@ -28,8 +30,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     }
   },
 
@@ -37,8 +41,8 @@ export default {
     centerMap () {
       if (this.IAmGeolocated) {
         this.setMapView({
-          latitude: this.$store.state.geolocation.latitude,
-          longitude: this.$store.state.geolocation.longitude,
+          latitude: this.geolocationStore.latitude,
+          longitude: this.geolocationStore.longitude,
           zoom: 15
         })
       } else {

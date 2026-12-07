@@ -24,10 +24,11 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import UserPrivacyForm from '~/components/users/forms/PrivacyForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, UserPrivacyForm },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   i18n: {
     messages: {

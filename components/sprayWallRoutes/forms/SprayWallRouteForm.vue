@@ -12,13 +12,13 @@
         <v-icon left small>
           {{ oblykStartHold }}
         </v-icon>
-        {{ $tc('models.sprayWallRoutes.typeCounts.strats', holdCounts.start, { count: holdCounts.start }) }}
+        {{ $t('models.sprayWallRoutes.typeCounts.strats', { count: holdCounts.start }, holdCounts.start) }}
       </v-chip>
       <v-chip outlined class="mb-1">
         <v-icon left small>
           {{ oblykTopHold }}
         </v-icon>
-        {{ $tc('models.sprayWallRoutes.typeCounts.tops', holdCounts.top, { count: holdCounts.top }) }}
+        {{ $t('models.sprayWallRoutes.typeCounts.tops', { count: holdCounts.top }, holdCounts.top) }}
       </v-chip>
       <br>
       <!-- USAGE (HAND, HAND OR FOOT, FOOT) -->
@@ -29,7 +29,7 @@
         <v-icon left small>
           {{ mdiHandFrontRight }}
         </v-icon>
-        {{ $tc('models.sprayWallRoutes.typeCounts.hands', holdCounts.hand, { count: holdCounts.hand }) }}
+        {{ $t('models.sprayWallRoutes.typeCounts.hands', { count: holdCounts.hand }, holdCounts.hand) }}
       </v-chip>
       <v-chip
         class="mb-1"
@@ -38,7 +38,7 @@
         <v-icon left small>
           {{ oblykHandOrFoot }}
         </v-icon>
-        {{ $tc('models.sprayWallRoutes.typeCounts.handOrFoots', holdCounts.hand_or_foot, { count: holdCounts.hand_or_foot }) }}
+        {{ $t('models.sprayWallRoutes.typeCounts.handOrFoots', { count: holdCounts.hand_or_foot }, holdCounts.hand_or_foot) }}
       </v-chip>
       <v-chip
         class="mb-1"
@@ -47,7 +47,7 @@
         <v-icon left small>
           {{ mdiFootPrint }}
         </v-icon>
-        {{ $tc('models.sprayWallRoutes.typeCounts.foot', holdCounts.foot, { count: holdCounts.foot }) }}
+        {{ $t('models.sprayWallRoutes.typeCounts.foot', { count: holdCounts.foot }, holdCounts.foot) }}
       </v-chip>
     </div>
     <v-text-field
@@ -224,7 +224,7 @@ export default {
     usageChipStyle (usage) {
       const colors = {
         hand: '#82B1FF',
-        hand_or_foot: this.$vuetify.theme.dark ? '#FFFFFF' : 'rgb(50, 50, 50)',
+        hand_or_foot: this.$vuetify.theme.current.dark ? '#FFFFFF' : 'rgb(50, 50, 50)',
         foot: '#00E676'
       }
       return { borderStyle: 'solid', borderWidth: '2px', borderColor: colors[usage] }

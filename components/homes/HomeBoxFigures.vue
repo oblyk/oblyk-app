@@ -39,7 +39,7 @@
                   {{ figures.all.crags_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.crags_count > 0"
-                    :title="$tc('home.figures.in24Hours.crags', figures.latest.crags_count, { count: figures.latest.crags_count } )"
+                    :title="$t('home.figures.in24Hours.crags', { count: figures.latest.crags_count }, figures.latest.crags_count)"
                   >
                     +{{ figures.latest.crags_count }}
                   </small>
@@ -53,7 +53,7 @@
                   {{ figures.all.users_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.users_count > 0"
-                    :title="$tc('home.figures.in24Hours.climbers', figures.latest.users_count, { count: figures.latest.users_count } )"
+                    :title="$t('home.figures.in24Hours.climbers', { count: figures.latest.users_count }, figures.latest.users_count)"
                   >
                     +{{ figures.latest.users_count }}
                   </small>
@@ -67,7 +67,7 @@
                   {{ figures.all.gyms_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.gyms_count > 0"
-                    :title="$tc('home.figures.in24Hours.gyms', figures.latest.gyms_count, { count: figures.latest.gyms_count } )"
+                    :title="$t('home.figures.in24Hours.gyms', { count: figures.latest.gyms_count }, figures.latest.gyms_count)"
                   >
                     +{{ figures.latest.gyms_count }}
                   </small>
@@ -81,7 +81,7 @@
                   {{ figures.all.routes_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.routes_count > 0"
-                    :title="$tc('home.figures.in24Hours.routes', figures.latest.routes_count, { count: figures.latest.routes_count } )"
+                    :title="$t('home.figures.in24Hours.routes', { count: figures.latest.routes_count }, figures.latest.routes_count)"
                   >
                     +{{ figures.latest.routes_count }}
                   </small>
@@ -95,7 +95,7 @@
                   {{ figures.all.ascents_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.ascents_count > 0"
-                    :title="$tc('home.figures.in24Hours.ascents', figures.latest.ascents_count, { count: figures.latest.ascents_count } )"
+                    :title="$t('home.figures.in24Hours.ascents', { count: figures.latest.ascents_count }, figures.latest.ascents_count)"
                   >
                     +{{ figures.latest.ascents_count }}
                   </small>
@@ -109,7 +109,7 @@
                   {{ figures.all.photos_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.photos_count > 0"
-                    :title="$tc('home.figures.in24Hours.photos', figures.latest.photos_count, { count: figures.latest.photos_count } )"
+                    :title="$t('home.figures.in24Hours.photos', { count: figures.latest.photos_count }, figures.latest.photos_count)"
                   >
                     +{{ figures.latest.photos_count }}
                   </small>
@@ -123,7 +123,7 @@
                   {{ figures.all.guides_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.guides_count > 0"
-                    :title="$tc('home.figures.in24Hours.guides', figures.latest.guides_count, { count: figures.latest.guides_count } )"
+                    :title="$t('home.figures.in24Hours.guides', { count: figures.latest.guides_count }, figures.latest.guides_count)"
                   >
                     +{{ figures.latest.guides_count }}
                   </small>
@@ -137,7 +137,7 @@
                   {{ figures.all.comments_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.comments_count > 0"
-                    :title="$tc('home.figures.in24Hours.comments', figures.latest.comments_count, { count: figures.latest.comments_count } )"
+                    :title="$t('home.figures.in24Hours.comments', { count: figures.latest.comments_count }, figures.latest.comments_count)"
                   >
                     +{{ figures.latest.comments_count }}
                   </small>
@@ -151,7 +151,7 @@
                   {{ figures.all.videos_count.toLocaleString() }}
                   <small
                     v-if="figures.latest.videos_count > 0"
-                    :title="$tc('home.figures.in24Hours.videos', figures.latest.videos_count, { count: figures.latest.videos_count } )"
+                    :title="$t('home.figures.in24Hours.videos', { count: figures.latest.videos_count }, figures.latest.videos_count)"
                   >
                     +{{ figures.latest.videos_count }}
                   </small>
@@ -166,7 +166,7 @@
               class="text-center figures"
             >
               <small>
-                {{ $tc('home.figures.addedSince24Hours', addInLast24Hours, { count: addInLast24Hours.toLocaleString() }) }}
+                {{ $t('home.figures.addedSince24Hours', { count: addInLast24Hours.toLocaleString() }, addInLast24Hours) }}
               </small>
             </p>
           </div>

@@ -51,7 +51,7 @@
             {{ $t('components.sprayWall.studio') }}
           </div>
           <div class="mt-n1 text--disabled">
-            {{ $tc('common.holdsCount', sprayWallHolds.length, { count: sprayWallHolds.length }) }}
+            {{ $t('common.holdsCount', { count: sprayWallHolds.length }, sprayWallHolds.length) }}
           </div>
         </div>
       </v-card>
@@ -448,7 +448,7 @@ export default {
     }
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     window.removeEventListener('keydown', this.onKey)
     this.pictureMap?.getContainer().removeEventListener('mousedown', this.onMapMouseDown, true)
     destroyMap(this.pictureMap)

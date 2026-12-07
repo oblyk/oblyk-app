@@ -63,7 +63,7 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import ShareBtn from '~/components/ui/ShareBtn'
 import LikeBtn from '~/components/forms/LikeBtn'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-const ArticleActionMenu = () => import('@/components/articles/forms/ArticleActionMenu')
+const ArticleActionMenu = defineAsyncComponent(() => import('@/components/articles/forms/ArticleActionMenu'))
 
 export default {
   name: 'ArticleHead',

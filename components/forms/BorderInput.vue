@@ -186,8 +186,6 @@ import {
 
 export default {
   name: 'BorderInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

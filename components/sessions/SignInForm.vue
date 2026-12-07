@@ -62,6 +62,9 @@ import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { mapStores } from 'pinia'
+import { useLikesStore } from '~/stores/likes'
+import { useNotificationStore } from '~/stores/notification'
 
 export default {
   name: 'SignInForm',
@@ -103,6 +106,10 @@ export default {
     }
   },
 
+  computed: {
+    ...mapStores(useLikesStore, useNotificationStore)
+  },
+
   methods: {
     async userLogin () {
       this.overlay = true
@@ -123,14 +130,14 @@ export default {
         await new OblykApi(this.$axios, this.$auth)
           .get('/notifications/unread_count')
           .then((resp) => {
-            this.$store.dispatch('notification/changeNotificationStatus', resp.data > 0)
+            this.notificationStore.changeNotificationStatus(resp.data > 0)
           })
 
         // Get likes
         await new OblykApi(this.$axios, this.$auth)
           .get('/current_users/likes')
           .then((resp) => {
-            this.$store.dispatch('likes/storeLikes', resp.data)
+            this.likesStore.storeLikes(resp.data)
           })
 
         if (this.callback) {

@@ -1,5 +1,7 @@
-export default function ({ $auth, redirect, route }) {
-  if (!$auth.$state.user.administered_gyms.map(gym => gym.id).includes(parseInt(route.params.gymId))) {
-    return redirect('/errors/right-required')
+// Port de middleware/gymAdmin.js (Nuxt 2)
+export default defineNuxtRouteMiddleware((to) => {
+  const { $auth } = useNuxtApp()
+  if (!$auth.$state.user.administered_gyms.map(gym => gym.id).includes(parseInt(to.params.gymId))) {
+    return navigateTo('/errors/right-required')
   }
-}
+})

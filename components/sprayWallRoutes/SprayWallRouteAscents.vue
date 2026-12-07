@@ -30,6 +30,8 @@
 import { mdiBookCheck } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentSprayWallRouteSmallCard from '~/components/ascentSprayWallRoutes/AscentSprayWallRouteSmallCard'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'SprayWallRouteAscent',
@@ -51,15 +53,17 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     storeAscents () {
-      return this.$store.getters['ascentsPusher/sprayWallRoutesAscents']
+      return this.ascentsPusherStore.sprayWallRoutesAscents
     }
   },
 
   watch: {
     storeAscents: {
       handler () {
-        const storeAscents = this.$store.getters['ascentsPusher/sprayWallRoutesAscents']
+        const storeAscents = this.ascentsPusherStore.sprayWallRoutesAscents
         if (storeAscents && storeAscents[this.sprayWallRoute.id]) {
           this.getAscents(true)
         }

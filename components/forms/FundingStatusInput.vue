@@ -22,8 +22,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 export default {
   name: 'FundingStatusInput',
   mixins: [InputHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

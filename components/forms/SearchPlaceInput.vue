@@ -48,8 +48,6 @@ import OsmNominatim from '~/services/osm-nominatim'
 export default {
   name: 'SearchPlaceInput',
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

@@ -2442,7 +2442,7 @@ export default {
           ATTENTE_LICENCE2: 'Association currently being processed',
           ATTENTE_CONFIRMATION: 'Awaiting confirmation',
           CONFLIT: 'Problem during pairing, you are already paired with another licence number',
-          BLACKLIST: 'You have a problem with your licence, please contact competition@ffme.fr.'
+          BLACKLIST: 'You have a problem with your licence, please contact competition{\'@\'}ffme.fr.'
         }
       }
     },

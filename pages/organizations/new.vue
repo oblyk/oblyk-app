@@ -18,10 +18,9 @@
 
 <script>
 
-export default {
-  meta: { orphanRoute: true },
-  middleware: ['auth'],
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
+export default {
   i18n: {
     messages: {
       fr: {

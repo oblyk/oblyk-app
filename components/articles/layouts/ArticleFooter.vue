@@ -2,11 +2,11 @@
   <section class="text--disabled text-right">
     {{ $t('common.at') }} {{ humanizeDate(article.published_at) }}<br>
     <span v-if="showViewCounter">
-      {{ $tc('components.article.readXTimes', views, { count: views }) }}
+      {{ $t('components.article.readXTimes', { count: views }, views) }}
     </span>
     <br v-if="showViewCounter">
     <span v-if="comments > 0">
-      {{ $tc('components.article.comments', comments, { count: comments }) }}
+      {{ $t('components.article.comments', { count: comments }, comments) }}
     </span>
   </section>
 </template>

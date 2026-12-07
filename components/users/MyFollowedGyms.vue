@@ -6,7 +6,7 @@
       >
         {{ mdiOfficeBuilding }}
       </v-icon>
-      {{ $tc('components.user.myFollowedGym', gyms.length) }}
+      {{ $t('components.user.myFollowedGym', gyms.length) }}
     </h3>
     <v-sheet class="rounded pa-1">
       <div class="row">

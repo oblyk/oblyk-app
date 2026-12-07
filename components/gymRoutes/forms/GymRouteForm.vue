@@ -499,8 +499,8 @@ import GymRouteTagAndHold from '~/components/gymRoutes/partial/GymRouteTagAndHol
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRouteLevelInput from '~/components/forms/GymRouteLevelInput'
 import GymRouteSubLevelInput from '~/components/forms/GymRouteSubLevelInput'
-const GymRouteThumbnailForm = () => import('~/components/gymRoutes/forms/GymRouteThumbnailForm')
-const GymRoutePictureForm = () => import('~/components/gymRoutes/forms/GymRoutePictureForm')
+const GymRouteThumbnailForm = defineAsyncComponent(() => import('~/components/gymRoutes/forms/GymRouteThumbnailForm'))
+const GymRoutePictureForm = defineAsyncComponent(() => import('~/components/gymRoutes/forms/GymRoutePictureForm'))
 
 export default {
   name: 'GymRouteForm',

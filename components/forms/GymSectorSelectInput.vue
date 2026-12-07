@@ -77,8 +77,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSectorSelectInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Number,

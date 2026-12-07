@@ -98,7 +98,7 @@
             <img
               class="vertical-align-middle mb-1"
               height="50"
-              :src="$vuetify.theme.dark ? '/svg/google-store-white.svg' : '/svg/google-store-black.svg'"
+              :src="$vuetify.theme.current.dark ? '/svg/google-store-white.svg' : '/svg/google-store-black.svg'"
               alt="logo Google Play Store"
             >
           </a>
@@ -106,7 +106,7 @@
             <img
               class="vertical-align-middle mb-1"
               height="50"
-              :src="$vuetify.theme.dark ? '/svg/apple-store-white.svg' : '/svg/apple-store-black.svg'"
+              :src="$vuetify.theme.current.dark ? '/svg/apple-store-white.svg' : '/svg/apple-store-black.svg'"
               alt="logo Apple App Store"
             >
           </a>
@@ -226,7 +226,7 @@ export default {
 </script>
 
 <style lang="scss">
-.theme--dark .footer-container {
+.v-theme--dark .footer-container {
   a {
     color: white;
   }
@@ -234,7 +234,7 @@ export default {
     color: white;
   }
 }
-.theme--light .footer-container {
+.v-theme--light .footer-container {
   a {
     color: black;
   }

@@ -95,10 +95,10 @@
 
 <script>
 import { mdiPlayBoxOutline, mdiCloseBoxOutline, mdiClose, mdiTimerSand } from '@mdi/js'
+import { DateTime } from 'luxon'
 import ContestRoutesRealised from '~/components/contests/forms/ContestRoutesRealised.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
-const { DateTime } = require('luxon')
 
 export default {
   name: 'ContestMyStep',
@@ -159,7 +159,7 @@ export default {
     }, 5000)
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     clearInterval(this.interval)
   }
 }

@@ -4,8 +4,9 @@
       <v-alert
         type="success"
         class="mt-7"
-        v-html="$t('components.gymAdministrationRequest.requestIsSent')"
-      />
+      >
+        <div v-html="$t('components.gymAdministrationRequest.requestIsSent')" />
+      </v-alert>
       <p class="text-center">
         <v-btn
           outlined

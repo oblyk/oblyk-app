@@ -217,7 +217,7 @@ export default {
     this.initThreeJs()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.TDArea.removeEventListener('mousemove', this.pointerMouveEvent)
     this.TDArea.removeEventListener('mouseup', this.pointerUpEvent)
     this.TDArea.removeEventListener('mousemove', this.disableClickOnDragging)

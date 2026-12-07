@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import * as panzoom from 'panzoom'
+import panzoom from 'panzoom'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
 export default {

@@ -14,8 +14,6 @@
 <script>
 export default {
   name: 'ApproachTypeInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

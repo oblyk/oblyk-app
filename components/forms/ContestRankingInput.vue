@@ -51,8 +51,6 @@ import { mdiCreation } from '@mdi/js'
 
 export default {
   name: 'ContestRankingInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

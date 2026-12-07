@@ -39,7 +39,7 @@
         dense
         filled
         class="rounded-sm mx-1 mx-lg-2"
-        :append-icon="$vuetify.breakpoint.mobile ? false : null"
+        :append-icon="$vuetify.display.mobile ? false : null"
         @change="selectDate"
       />
       <v-text-field
@@ -64,8 +64,6 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 export default {
   name: 'DateOfBirthSelectInput',
   mixins: [DateHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

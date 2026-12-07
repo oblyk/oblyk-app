@@ -14,7 +14,7 @@
     <slot />
     <div v-if="searchResults.length > 0">
       <p class="mt-1 mb-0">
-        {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count }) }}
+        {{ $t('common.resultsCount', { count: resultsMeta.total_count }, resultsMeta.total_count) }}
       </p>
       <div
         v-for="user in searchResults"

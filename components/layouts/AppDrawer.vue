@@ -88,8 +88,10 @@ import AppDrawerFind from '~/components/layouts/AppDrawerPartial/AppDrawerFind'
 import AppDrawerAbout from '~/components/layouts/AppDrawerPartial/AppDrawerAbout'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo.vue'
 import AppEnvironmentSwitch from '~/components/layouts/AppDrawerPartial/AppEnvironmentSwitch.vue'
-const MyGyms = () => import('@/components/layouts/partial/MyGyms')
-const MyOrganizations = () => import('@/components/layouts/partial/MyOrganizations')
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+const MyGyms = defineAsyncComponent(() => import('@/components/layouts/partial/MyGyms'))
+const MyOrganizations = defineAsyncComponent(() => import('@/components/layouts/partial/MyOrganizations'))
 
 export default {
   name: 'AppDrawer',
@@ -114,8 +116,10 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     oblykEnvironment () {
-      return this.$store.getters['oblykEnvironment/getOblykEnvironment']
+      return this.oblykEnvironmentStore.getOblykEnvironment
     },
 
     environmentColor () {
@@ -211,7 +215,7 @@ export default {
     background: none;
   }
 }
-.theme--light {
+.v-theme--light {
   .select-oblyk-language {
     color: black !important;
   }
@@ -235,7 +239,7 @@ export default {
     color: black;
   }
 }
-.theme--dark {
+.v-theme--dark {
   .oblyk-app-drawer {
     .v-list-item--active {
       &:not(.v-list-group__header) {

@@ -69,7 +69,7 @@ export default {
     this.getClimbingSessions()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('reloadClimbingSession')
   },
 

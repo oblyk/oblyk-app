@@ -48,7 +48,7 @@
 <script>
 import { mdiInformation, mdiMap } from '@mdi/js'
 import PhotoDescription from '@/components/photos/PhotoDescription'
-const PhotoMap = () => import('@/components/photos/PhotoMap')
+const PhotoMap = defineAsyncComponent(() => import('@/components/photos/PhotoMap'))
 
 export default {
   name: 'PhotoCardInfo',

@@ -9,9 +9,10 @@
 <script>
 import PhotoGallery from '~/components/photos/PhotoGallery.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PhotoGallery },
-  middleware: ['auth'],
   props: {
     user: { type: Object, required: true }
   },

@@ -16,9 +16,10 @@
 <script>
 import ConversationForm from '~/components/messengers/forms/ConversationForm.vue'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { ConversationForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

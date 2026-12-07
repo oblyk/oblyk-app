@@ -32,6 +32,8 @@ import {
   mdiRecordCircle
 } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'AscentGymRouteIcon',
@@ -75,9 +77,11 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     storeAscents () {
       if (this.gymRoute) {
-        return this.$store.getters['ascentsPusher/gymRoutesAscents']
+        return this.ascentsPusherStore.gymRoutesAscents
       } else {
         return null
       }
@@ -87,7 +91,7 @@ export default {
   watch: {
     storeAscents: {
       handler () {
-        const storeAscents = this.$store.getters['ascentsPusher/gymRoutesAscents']
+        const storeAscents = this.ascentsPusherStore.gymRoutesAscents
         if (storeAscents && storeAscents[this.gymRoute.id]) {
           this.myAscents = storeAscents[this.gymRoute.id]
           this.findAscentInLogBook()

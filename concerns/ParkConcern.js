@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `park` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useParkConcern () {
+  return useApiResource('park', params => `/public/crags/${params.cragId}/parks/${params.parkId}`)
+}
 
 export const ParkConcern = {
-  data () {
-    return {
-      park: null
-    }
-  },
-
-  async fetch () {
-    this.park = await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/crags/${this.$route.params.cragId}/parks/${this.$route.params.parkId}`)
-      .then((resp) => { return resp.data })
-  }
 }

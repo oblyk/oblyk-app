@@ -105,13 +105,13 @@ import { mdiChevronUp, mdiChevronDown, mdiAccountMultiple } from '@mdi/js'
 import GenderIcon from '~/components/ui/GenderIcon'
 import ContestRouteCard from '~/components/contests/ContestRouteCard'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const DivisionRoutesTable = () => import('~/components/contests/statistics/routeTables/DivisionRoutesTable')
-const DivisionAndZoneRoutesTable = () => import('~/components/contests/statistics/routeTables/DivisionAndZoneRoutesTable')
-const DivisionAndAttemptRoutesTable = () => import('~/components/contests/statistics/routeTables/DivisionAndAttemptRoutesTable')
-const AttemptsToOneZoneAndTopRoutesTable = () => import('~/components/contests/statistics/routeTables/AttemptsToOneZoneAndTopRoutesTable')
-const FixedPointsRoutesTable = () => import('~/components/contests/statistics/routeTables/FixedPointsRoutesTable')
-const HighestHoldTable = () => import('~/components/contests/statistics/routeTables/HighestHoldTable')
-const BestTimesTable = () => import('~/components/contests/statistics/routeTables/BestTimesTable')
+const DivisionRoutesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/DivisionRoutesTable'))
+const DivisionAndZoneRoutesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/DivisionAndZoneRoutesTable'))
+const DivisionAndAttemptRoutesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/DivisionAndAttemptRoutesTable'))
+const AttemptsToOneZoneAndTopRoutesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/AttemptsToOneZoneAndTopRoutesTable'))
+const FixedPointsRoutesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/FixedPointsRoutesTable'))
+const HighestHoldTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/HighestHoldTable'))
+const BestTimesTable = defineAsyncComponent(() => import('~/components/contests/statistics/routeTables/BestTimesTable'))
 
 export default {
   name: 'ContestAscentStatRoutes',

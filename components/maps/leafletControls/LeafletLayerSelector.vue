@@ -33,8 +33,6 @@ import { mdiLayers } from '@mdi/js'
 export default {
   name: 'LeafletLayerSelector',
 
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Number,

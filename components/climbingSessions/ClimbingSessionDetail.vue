@@ -184,7 +184,7 @@ import EditClimbingSessionBtn from '~/components/climbingSessions/EditClimbingSe
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
-const CragRouteDrawer = () => import('~/components/cragRoutes/CragRouteDrawer.vue')
+const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   name: 'ClimbingSessionDetail',

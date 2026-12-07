@@ -7,7 +7,7 @@
       <div v-if="!loadingGuide">
         <div v-if="guides.length > 0">
           <p class="text-center mb-10">
-            {{ $tc('components.guideBookPaper.recommended.guidesFound', guides.length, { count: guides.length }) }}
+            {{ $t('components.guideBookPaper.recommended.guidesFound', { count: guides.length }, guides.length) }}
             <cite>{{ $t('components.guideBookPaper.recommended.relationToAscents') }}</cite>
           </p>
           <v-row>
@@ -45,10 +45,11 @@ import Spinner from '~/components/layouts/Spiner'
 import AppFooter from '~/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { Spinner, GuideBookPaperCoverCard, AppFooter },
   mixins: [LoadingMoreHelpers],
-  middleware: ['auth'],
 
   data () {
     return {

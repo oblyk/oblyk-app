@@ -2,7 +2,7 @@
   <div
     v-if="selectedRoutes.length > 0"
     style="position: sticky;"
-    :style="$vuetify.breakpoint.mobile ? 'bottom: 70px' : 'bottom: 10px'"
+    :style="$vuetify.display.mobile ? 'bottom: 70px' : 'bottom: 10px'"
   >
     <v-btn
       color="primary"
@@ -11,18 +11,18 @@
       large
       @click="openMultiCheckModal()"
     >
-      {{ $tc('components.ascentGymRoute.addXAscent', selectedRoutes.length, { count: selectedRoutes.length }) }}
+      {{ $t('components.ascentGymRoute.addXAscent', { count: selectedRoutes.length }, selectedRoutes.length) }}
     </v-btn>
     <v-dialog
       v-model="multiCheckModal"
       max-width="500"
-      :fullscreen="$vuetify.breakpoint.mobile"
+      :fullscreen="$vuetify.display.mobile"
       @close="offMultiSelectionCallback"
     >
       <v-card class="d-flex flex-column">
         <v-card-title class="d-flex px-4 pt-2 pb-0 flex-shrink-0">
           <div>
-            {{ $tc('components.ascentGymRoute.addXAscentInLogbook', selectedRoutes.length, { count: selectedRoutes.length }) }}
+            {{ $t('components.ascentGymRoute.addXAscentInLogbook', { count: selectedRoutes.length }, selectedRoutes.length) }}
           </div>
           <v-btn
             icon
@@ -67,9 +67,11 @@
 
           <!-- COMMENT AND EVALUATION STEP  -->
           <div class="mt-2 mb-6">
-            <template v-for="(_ascent, gymRouteIndex) in data.ascents">
+            <template
+              v-for="(_ascent, gymRouteIndex) in data.ascents"
+              :key="`gym-route-index-${gymRouteIndex}`"
+            >
               <ascent-gym-multi-check-item
-                :key="`gym-route-index-${gymRouteIndex}`"
                 v-model="data.ascents[gymRouteIndex]"
                 :repetition-route-ids="repetitionRouteIds"
                 :gym-route="gymRouteByIds[data.ascents[gymRouteIndex].gym_route_id]"
@@ -119,6 +121,8 @@ import AscentStatusInput from '~/components/forms/AscentStatusInput'
 import RopingStatusInput from '~/components/forms/RopingStatusInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentGymMultiCheckItem from '~/components/ascentGymRoutes/AscentGymMultiCheckItem'
+import { mapStores } from 'pinia'
+import { useAscentsPusherStore } from '~/stores/ascentsPusher'
 
 export default {
   name: 'AscentGymMultiCheckDialog',
@@ -164,6 +168,8 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAscentsPusherStore),
+
     haveSportClimbing () {
       return this.climbingTypes?.sport_climbing && this.climbingTypes?.sport_climbing > 0
     },
@@ -171,10 +177,10 @@ export default {
     newOrRepetitionLabel () {
       const labels = []
       if (this.newRouteIds.length > 0) {
-        labels.push(this.$tc('components.ascentGymRoute.newAscentsCount', this.newRouteIds.length, { count: this.newRouteIds.length }))
+        labels.push(this.$t('components.ascentGymRoute.newAscentsCount', { count: this.newRouteIds.length }, this.newRouteIds.length))
       }
       if (this.repetitionRouteIds.length > 0) {
-        labels.push(this.$tc('components.ascentGymRoute.repetitionAscentsCount', this.repetitionRouteIds.length, { count: this.repetitionRouteIds.length }))
+        labels.push(this.$t('components.ascentGymRoute.repetitionAscentsCount', { count: this.repetitionRouteIds.length }, this.repetitionRouteIds.length))
       }
       return labels.join(' + ')
     }
@@ -263,7 +269,7 @@ export default {
           gym_ascents: this.data.ascents
         })
         .then((resp) => {
-          this.$store.dispatch('ascentsPusher/updateGymAscents', resp.data)
+          this.ascentsPusherStore.updateGymAscents(resp.data)
           this.multiCheckModal = false
           this.offMultiSelectionCallback(this.selectedRoutes.length)
           for (const ascent of this.data.ascents) {

@@ -50,9 +50,6 @@ import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  meta: {
-    test: true
-  },
   components: { PageHeader, AppFooter },
 
   data () {

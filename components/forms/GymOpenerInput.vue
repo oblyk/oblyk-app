@@ -42,7 +42,7 @@
       v-model="openerModal"
       max-width="450"
       persistent
-      :fullscreen="$vuetify.breakpoint.mobile"
+      :fullscreen="$vuetify.display.mobile"
     >
       <v-card class="d-flex flex-column">
         <v-card-text class="px-0">
@@ -124,8 +124,6 @@ export default {
   name: 'GymOpenerInput',
   components: { OpenerBtn, GymOpenerForm },
   mixins: [GymRolesHelpers],
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Array,

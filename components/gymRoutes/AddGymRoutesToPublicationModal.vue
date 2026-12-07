@@ -105,6 +105,8 @@ import { mdiClose, mdiPlus } from '@mdi/js'
 import { oblykArdoise, oblykArdoisePlus } from '~/assets/oblyk-icons'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { DateHelpers } from '~/mixins/DateHelpers'
+import { mapStores } from 'pinia'
+import { useAppSnackbarPusherStore } from '~/stores/appSnackbarPusher'
 
 export default {
   name: 'AddGymRoutesToPublicationModal',
@@ -133,6 +135,10 @@ export default {
       oblykArdoisePlus,
       mdiPlus
     }
+  },
+
+  computed: {
+    ...mapStores(useAppSnackbarPusherStore)
   },
 
   methods: {
@@ -203,18 +209,18 @@ export default {
 
     snackAndFinish (publicationId) {
       const publicationPath = `${this.gym.app_path}/publications/${publicationId}/edit`
-      const snackbarMessage = this.$tc('components.gymRoute.addToPublicationCount', this.gymRouteIds, { count: this.gymRouteIds.length })
+      const snackbarMessage = this.$t('components.gymRoute.addToPublicationCount', { count: this.gymRouteIds.length }, this.gymRouteIds)
 
       if (this.postAddedMethod === 'goToPublication') {
         this.$router.push(publicationPath)
-        this.$store.dispatch('appSnackbarPusher/pushAppSnackbar', {
+        this.appSnackbarPusherStore.pushAppSnackbar({
           message: snackbarMessage,
           color: 'success'
         })
       } else if (this.postAddedMethod === 'closeModal') {
         this.dialog = false
         this.loadingAdd = false
-        this.$store.dispatch('appSnackbarPusher/pushAppSnackbar', {
+        this.appSnackbarPusherStore.pushAppSnackbar({
           message: snackbarMessage,
           color: 'success',
           to: {

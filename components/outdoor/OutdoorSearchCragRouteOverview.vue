@@ -17,7 +17,7 @@
         <div class="text-right mb-2">
           <small
             class="text--disabled"
-            v-html="$tc('components.search.count.cragRoute', cragRoutesCount, { count: cragRoutesCount.toLocaleString() })"
+            v-html="$t('components.search.count.cragRoute', { count: cragRoutesCount.toLocaleString() }, cragRoutesCount)"
           />
         </div>
 
@@ -38,7 +38,7 @@
           class="mt-n3 mb-2 font-weight-medium"
         >
           <small>
-            {{ $tc('common.resultsCount', resultsMeta.total_count, { count: resultsMeta.total_count.toLocaleString() }) }}
+            {{ $t('common.resultsCount', { count: resultsMeta.total_count.toLocaleString() }, resultsMeta.total_count) }}
           </small>
         </p>
         <div

@@ -25,7 +25,7 @@
 <script>
 import { mdiMap } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const LeafletMap = () => import('@/components/maps/LeafletMap')
+const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 export default {
   name: 'AreaMap',

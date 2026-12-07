@@ -33,12 +33,13 @@
       >
         <div v-if="!startEdit">
           <v-alert
-            :dense="$vuetify.breakpoint.mobile"
+            :dense="$vuetify.display.mobile"
             dismissible
             color="blue"
             text
-            v-html="$t('components.crag.explainMapEditor')"
-          />
+          >
+            <div v-html="$t('components.crag.explainMapEditor')" />
+          </v-alert>
           <div class="text-right">
             <v-menu>
               <template #activator="{ on, attrs }">
@@ -110,12 +111,13 @@
             </v-btn>
           </v-card-title>
           <v-alert
-            :dense="$vuetify.breakpoint.mobile"
+            :dense="$vuetify.display.mobile"
             color="blue"
             class="mb-0"
             text
-            v-html="$t('components.crag.explainGlobalLocation')"
-          />
+          >
+            <div v-html="$t('components.crag.explainGlobalLocation')" />
+          </v-alert>
           <div
             v-if="editableMarkerLocated"
             class="text-right mt-2"
@@ -153,12 +155,13 @@
           </v-card-title>
           <div class="mx-2">
             <v-alert
-              :dense="$vuetify.breakpoint.mobile"
+              :dense="$vuetify.display.mobile"
               color="blue"
               class="mb-2"
               text
-              v-html="$t('components.crag.explainPark')"
-            />
+            >
+              <div v-html="$t('components.crag.explainPark')" />
+            </v-alert>
             <div
               v-if="editableMarkerLocated && !parkLoading"
               class="mt-4 mb-2"
@@ -195,12 +198,13 @@
           </v-card-title>
           <div class="mx-2">
             <v-alert
-              :dense="$vuetify.breakpoint.mobile"
+              :dense="$vuetify.display.mobile"
               color="blue"
               class="mb-2"
               text
-              v-html="$t('components.crag.explainApproach')"
-            />
+            >
+              <div v-html="$t('components.crag.explainApproach')" />
+            </v-alert>
             <div
               v-if="editablePolylineLocated && !approachLoading"
               class="mt-4 mb-2"
@@ -237,12 +241,13 @@
           </v-card-title>
           <div class="mx-2">
             <v-alert
-              :dense="$vuetify.breakpoint.mobile"
+              :dense="$vuetify.display.mobile"
               color="blue"
               class="mb-2"
               text
-              v-html="$t('components.crag.explainRockBar')"
-            />
+            >
+              <div v-html="$t('components.crag.explainRockBar')" />
+            </v-alert>
             <div
               v-if="editablePolylineLocated && !rockBarLoading"
               class="mt-4 mb-2"
@@ -469,7 +474,7 @@ export default {
     this.getCragGeoJson()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     destroyMap(this.map)
     this.map = null
     this.tileLayer = null
@@ -565,7 +570,7 @@ export default {
     },
 
     autoCollapse () {
-      if (this.$vuetify.breakpoint.mobile) {
+      if (this.$vuetify.display.mobile) {
         this.showHelpersAndForms = false
       }
     },
@@ -805,7 +810,7 @@ export default {
     }
   }
 }
-.theme--light {
+.v-theme--light {
   .crag-edit-map-area {
     .collapse-card {
       &:hover {
@@ -814,7 +819,7 @@ export default {
     }
   }
 }
-.theme--dark {
+.v-theme--dark {
   .crag-edit-map-area {
     .collapse-card {
       &:hover {

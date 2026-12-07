@@ -197,13 +197,11 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
 
+definePageMeta({ middleware: ['auth', 'admin'] })
+
 export default {
   components: { GymSmallCard },
   mixins: [DateHelpers],
-  middleware: [
-    'auth',
-    'admin'
-  ],
 
   data () {
     return {

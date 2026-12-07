@@ -223,7 +223,7 @@
 <script>
 import { mdiRefresh } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const ContestParticipantCard = () => import('~/components/contests/ContestParticipantCard')
+const ContestParticipantCard = defineAsyncComponent(() => import('~/components/contests/ContestParticipantCard'))
 
 export default {
   name: 'ContestResultTable',
@@ -340,7 +340,7 @@ export default {
     },
 
     classForNextStep (step) {
-      const color = this.$vuetify.theme.dark ? 'darken-4' : 'lighten-5'
+      const color = this.$vuetify.theme.current.dark ? 'darken-4' : 'lighten-5'
       return step.rank && step.participant_for_next_step && step.index <= step.participant_for_next_step && !this.printer ? `blue-grey ${color} d-inline py-1 px-2 rounded-sm` : 'd-inline'
     },
 

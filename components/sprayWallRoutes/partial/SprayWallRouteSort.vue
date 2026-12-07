@@ -112,8 +112,6 @@ import {
 
 export default {
   name: 'SprayWallRouteSort',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: Object,

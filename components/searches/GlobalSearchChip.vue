@@ -8,7 +8,7 @@
     <v-icon left>
       {{ icon }}
     </v-icon>
-    {{ $tc(`components.search.count.${titleKey}`, arrayResults.length, { count: arrayResults.length }) }}
+    {{ $t(`components.search.count.${titleKey}`, { count: arrayResults.length }, arrayResults.length) }}
   </v-chip>
 </template>
 

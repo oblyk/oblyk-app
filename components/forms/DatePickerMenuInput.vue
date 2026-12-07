@@ -34,8 +34,6 @@
 <script>
 export default {
   name: 'DatePickerMenuInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

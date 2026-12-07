@@ -32,7 +32,7 @@
         v-show="messageList"
         class="col-12 col-md-8 col-lg-9 pr-0 pr-md-6 pl-6 pl-md-3 full-height"
       >
-        <nuxt-child :key="$route.fullPath" :user="currentUser" />
+        <nuxt-page :page-key="$route.fullPath" :user="currentUser" />
       </v-col>
     </v-row>
   </div>
@@ -45,10 +45,11 @@ import ConversationList from '~/components/messengers/ConversationsList'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ middleware: ['auth'] })
+
 export default {
   components: { PageHeader, ConversationList },
   mixins: [CurrentUserConcern],
-  middleware: ['auth'],
 
   data () {
     return {
@@ -93,7 +94,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('showMessengerConversationList')
     this.$bus.off('showMessengerMessageList')
   },

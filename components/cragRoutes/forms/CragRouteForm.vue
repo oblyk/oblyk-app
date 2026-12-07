@@ -59,7 +59,7 @@
         <v-icon left small color="red">
           {{ mdiAlert }}
         </v-icon>
-        {{ $tc('components.cragRoute.similarRoute', similarRoutes.length, { count: similarRoutes.length }) }} :
+        {{ $t('components.cragRoute.similarRoute', { count: similarRoutes.length }, similarRoutes.length) }} :
       </p>
       <ul>
         <li
@@ -436,7 +436,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('showSimilarRoute')
   },
 

@@ -63,7 +63,7 @@
             <v-icon small left>
               {{ mdiBookshelf }}
             </v-icon>
-            {{ $tc('components.guideBookPaper.figures.missingBook', suggestGuides.length, { count: suggestGuides.length }) }}
+            {{ $t('components.guideBookPaper.figures.missingBook', { count: suggestGuides.length }, suggestGuides.length) }}
           </p>
           <div class="pl-7">
             <v-btn
@@ -91,7 +91,7 @@
               outlined
               to="/guide-book-papers/new-versions"
             >
-              {{ $tc('components.guideBookPaper.figures.seeNewGuides', newGuides.length, { count: newGuides.length }) }}
+              {{ $t('components.guideBookPaper.figures.seeNewGuides', { count: newGuides.length }, newGuides.length) }}
             </v-btn>
           </div>
         </div>

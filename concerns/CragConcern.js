@@ -1,13 +1,17 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
+
+// Chargement de `crag` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useCragConcern () {
+  return useApiResource('crag', params => `/public/crags/${params.cragId}`)
+}
 
 export const CragConcern = {
   mixins: [ImageVariantHelpers],
 
   data () {
     return {
-      crag: null,
       dataCrag: null
     }
   },
@@ -58,11 +62,5 @@ export const CragConcern = {
         { rel: 'preload', href: this.cragMetaImage, as: 'image' }
       ]
     }
-  },
-
-  async fetch () {
-    this.crag = await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/crags/${this.$route.params.cragId}`)
-      .then((resp) => { return resp.data })
   }
 }

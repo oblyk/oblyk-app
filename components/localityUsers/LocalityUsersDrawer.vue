@@ -24,7 +24,7 @@
               {{ locality.region }}, {{ locality.country }}
             </v-list-item-subtitle>
             <v-list-item-subtitle class="font-weight-bold">
-              {{ $tc('common.climbers.long', locality.partner_search_users_count, { count: locality.partner_search_users_count }) }}
+              {{ $t('common.climbers.long', { count: locality.partner_search_users_count }, locality.partner_search_users_count) }}
             </v-list-item-subtitle>
           </v-list-item-content>
           <v-list-item-action>
@@ -240,7 +240,7 @@ export default {
   }
 }
 
-.theme--light {
+.v-theme--light {
   .locality-user-drawer {}
 }
 </style>

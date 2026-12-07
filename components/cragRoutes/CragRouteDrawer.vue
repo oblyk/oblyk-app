@@ -84,7 +84,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('getCragRouteInDrawer')
   },
 
@@ -122,7 +122,7 @@ export default {
   }
 }
 
-.theme--light {
+.v-theme--light {
   .crag-route-drawer {
     .v-card, .v-data-table {
       background-color: #f5f5f5;

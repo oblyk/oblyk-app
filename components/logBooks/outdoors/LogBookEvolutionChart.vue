@@ -62,7 +62,7 @@
 </template>
 
 <script>
-const LineChart = () => import('~/components/charts/LineChart')
+const LineChart = defineAsyncComponent(() => import('~/components/charts/LineChart'))
 
 export default {
   name: 'LogBookEvolutionChart',

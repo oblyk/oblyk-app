@@ -21,10 +21,10 @@
 import CragForm from '~/components/crags/forms/CragForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
+definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+
 export default {
-  meta: { orphanRoute: true },
   components: { PageHeader, CragForm },
-  middleware: ['auth'],
 
   i18n: {
     messages: {

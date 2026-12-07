@@ -29,6 +29,8 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import PageHeader from '~/components/layouts/PageHeader'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'GymPageHeader',
@@ -49,6 +51,8 @@ export default {
   },
 
   computed: {
+    ...mapStores(useOblykEnvironmentStore),
+
     headerLinks () {
       const links = [
         {
@@ -91,7 +95,7 @@ export default {
 
       links.push({
         to: `${this.gym.app_path}/followers`,
-        title: this.$tc('common.followerCount', this.gym.follow_count, { count: this.gym.follow_count })
+        title: this.$t('common.followerCount', { count: this.gym.follow_count }, this.gym.follow_count)
       })
       return links
     },
@@ -102,7 +106,7 @@ export default {
 
     backTo () {
       const likeHubPath = this.$route.path.search(`${this.gym.app_path}/spaces`) === 0 || this.$route.path.search(`${this.gym.app_path}/admins`) === 0
-      return this.URLBackTo || this.$store.getters['oblykEnvironment/getPreviousHubs'](this.$route.path, this.gym.app_path, likeHubPath)
+      return this.URLBackTo || this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.gym.app_path, likeHubPath)
     }
   },
 

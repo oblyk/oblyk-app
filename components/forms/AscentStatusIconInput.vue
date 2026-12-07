@@ -52,8 +52,6 @@ import {
 
 export default {
   name: 'AscentStatusIconInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

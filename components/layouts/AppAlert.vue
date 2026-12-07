@@ -44,7 +44,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('alertFromApiError')
     this.$bus.off('alertSimpleError')
     this.$bus.off('alertSimpleSuccess')

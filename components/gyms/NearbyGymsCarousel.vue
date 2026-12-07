@@ -69,6 +69,8 @@ import { mdiMapMarkerCheck, mdiMapMarkerRadius, mdiCog } from '@mdi/js'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import GymCarousel from '~/components/gyms/GymCarousel'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { mapStores } from 'pinia'
+import { useGeolocationStore } from '~/stores/geolocation'
 
 export default {
   name: 'NearbyGymsCarousel',
@@ -87,12 +89,14 @@ export default {
   },
 
   computed: {
+    ...mapStores(useGeolocationStore),
+
     localizationActivated () {
-      return this.$store.getters['geolocation/localizationActivated']
+      return this.geolocationStore.localizationActivated
     },
 
     IAmGeolocated () {
-      return this.$store.getters['geolocation/IAmGeolocated']
+      return this.geolocationStore.IAmGeolocated
     }
   },
 
@@ -114,8 +118,8 @@ export default {
       let latitude = null
       let longitude = null
       if (this.IAmGeolocated) {
-        latitude = this.$store.state.geolocation.latitude
-        longitude = this.$store.state.geolocation.longitude
+        latitude = this.geolocationStore.latitude
+        longitude = this.geolocationStore.longitude
       }
       new OblykApi(this.$axios, this.$auth)
         .get('/gyms', {

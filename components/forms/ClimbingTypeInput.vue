@@ -62,8 +62,6 @@ import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon.vue'
 export default {
   name: 'ClimbingTypeInput',
   components: { ClimbingStyleIcon },
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: [Array, String],

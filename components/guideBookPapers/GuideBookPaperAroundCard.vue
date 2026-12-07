@@ -58,10 +58,11 @@
               dense
               class="d-inline-block mr-1 mb-0 pl-2 pr-2 pt-0 pb-0"
               text
-              v-html="$tc('components.guideBookPaperFind.crags', cragIn.length, { count: cragIn.length })"
-            />
+            >
+              <div v-html="$t('components.guideBookPaperFind.crags', { count: cragIn.length }, cragIn.length)" />
+            </v-alert>
             <span v-if="cragOut.length !== 0">
-              {{ $tc('components.guideBookPaperFind.withMoreCrag', cragOut.length, { count: cragOut.length, dist: dist }) }}
+              {{ $t('components.guideBookPaperFind.withMoreCrag', { count: cragOut.length, dist: dist }, cragOut.length) }}
             </span>
           </v-list-item-subtitle>
         </v-list-item-content>
@@ -75,7 +76,7 @@
           <v-row>
             <v-col>
               <p class="text-decoration-underline mb-1">
-                {{ $tc('components.guideBookPaperFind.cragsInGuide', cragIn.length, { count: cragIn.length, dist: dist, city: place.city }) }}
+                {{ $t('components.guideBookPaperFind.cragsInGuide', { count: cragIn.length, dist: dist, city: place.city }, cragIn.length) }}
               </p>
               <div>
                 <div
@@ -98,7 +99,7 @@
                       color="primary"
                       @click="cragListLimite = cragIn.length"
                     >
-                      {{ $tc('components.guideBookPaperFind.seeMore', cragIn.length - cragListLimite, { count: cragIn.length - cragListLimite }) }}
+                      {{ $t('components.guideBookPaperFind.seeMore', { count: cragIn.length - cragListLimite }, cragIn.length - cragListLimite) }}
                     </v-btn>
                   </div>
                 </div>
@@ -146,7 +147,7 @@ import { mdiBookshelf, mdiCurrencyUsdOff, mdiHandCoin, mdiHelpCircleOutline } fr
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SubscribeBtn from '@/components/forms/SubscribeBtn'
 import CragSmallCard from '@/components/crags/CragSmallCard'
-const LeafletMap = () => import('@/components/maps/LeafletMap')
+const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 export default {
   name: 'GuideBookPaperAroundCard',

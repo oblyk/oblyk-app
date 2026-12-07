@@ -84,9 +84,11 @@
               <td class="border-right">
                 {{ participant.first_name }} {{ participant.last_name }}
               </td>
-              <template v-for="(contest, contestIndex) in results.contests">
+              <template
+                v-for="(contest, contestIndex) in results.contests"
+                :key="`contest-${participantIndex}-${contestIndex}`"
+              >
                 <td
-                  :key="`contest-${participantIndex}-${contestIndex}`"
                   class="text-center"
                   :class="borderRight(contestIndex)"
                 >

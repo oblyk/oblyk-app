@@ -1,15 +1,9 @@
-import OblykApi from '~/services/oblyk-api/OblykApi'
+import { useApiResource } from '~/composables/useApiResource'
+
+// Chargement de `guideBookPdf` (ancien fetch() du concern) : à appeler dans setup() de la page
+export function useGuideBookPdfConcern () {
+  return useApiResource('guideBookPdf', params => `/public/guide_book_pdfs/${params.guideBookPdfId}`)
+}
 
 export const GuideBookPdfConcern = {
-  data () {
-    return {
-      guideBookPdf: null
-    }
-  },
-
-  async fetch () {
-    this.guideBookPdf = await new OblykApi(this.$axios, this.$auth)
-      .get(`/public/guide_book_pdfs/${this.$route.params.guideBookPdfId}`)
-      .then((resp) => { return resp.data })
-  }
 }

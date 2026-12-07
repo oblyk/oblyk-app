@@ -32,8 +32,6 @@
 <script>
 export default {
   name: 'CombinedRankingTypeInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

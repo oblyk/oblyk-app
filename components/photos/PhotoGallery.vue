@@ -87,7 +87,7 @@ import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import PhotoThumbnail from '@/components/photos/PhotoThumbnail'
 import LoadingMore from '@/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-const LightBox = () => import('@/components/photos/LightBox')
+const LightBox = defineAsyncComponent(() => import('@/components/photos/LightBox'))
 
 export default {
   name: 'PhotoGallery',
@@ -155,7 +155,7 @@ export default {
     })
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('LightBoxChangeSelectedIndex')
   },
 

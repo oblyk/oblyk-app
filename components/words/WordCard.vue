@@ -43,7 +43,7 @@
 </template>
 <script>
 import ContributionsLabel from '@/components/globals/ContributionsLable'
-const MarkdownText = () => import('@/components/ui/MarkdownText')
+const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'WordCard',

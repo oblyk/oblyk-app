@@ -246,7 +246,7 @@ export default {
     this.getRoutes()
   },
 
-  beforeDestroy () {
+  beforeUnmount () {
     this.$bus.off('searchCragRoutesResults', this.haveSearchResults)
     this.$bus.off('reloadCragRouteList')
   },

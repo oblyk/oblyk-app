@@ -15,8 +15,6 @@
 
 export default {
   name: 'SuffixInput',
-  model: { prop: 'modelValue', event: 'update:modelValue' },
-
   props: {
     modelValue: {
       type: String,

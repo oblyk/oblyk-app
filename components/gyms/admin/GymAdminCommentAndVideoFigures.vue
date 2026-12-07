@@ -20,7 +20,7 @@
             dark
             small
           >
-            {{ $tc('common.new', newCount.comment.count, { count: newCount.comment.count }) }}
+            {{ $t('common.new', { count: newCount.comment.count }, newCount.comment.count) }}
           </v-chip>
         </div>
       </div>
@@ -37,7 +37,7 @@
             dark
             small
           >
-            {{ $tc('common.new', newCount.video.count, { count: newCount.video.count }) }}
+            {{ $t('common.new', { count: newCount.video.count }, newCount.video.count) }}
           </v-chip>
         </div>
       </div>
