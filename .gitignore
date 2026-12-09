@@ -60,6 +60,7 @@ typings/
 # dotenv environment variables file
 .env
 ecosystem.config.js
+ecosystem.config.cjs
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -97,3 +98,5 @@ sw.*
 # Deployment
 config/deploy/next.rb
 config/deploy/production.rb
+
+graphify-out

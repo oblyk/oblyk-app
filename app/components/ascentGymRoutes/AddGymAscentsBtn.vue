@@ -1,0 +1,75 @@
+<template>
+  <div>
+    <v-btn
+      variant="outlined"
+      :block="blockBtn"
+      color="primary"
+      @click="clickOnBtn"
+    >
+      {{ $t('actions.addMyAscents') }}
+    </v-btn>
+
+    <v-dialog
+      v-model="ascentsModal"
+      width="500"
+      :fullscreen="$vuetify.display.mobile"
+    >
+      <v-card class="add-gym-ascents">
+        <v-card-title :class="$vuetify.display.mobile ? 'px-3' : ''">
+          {{ $t('actions.addMyAscents') }}
+        </v-card-title>
+        <v-card-text :class="$vuetify.display.mobile ? 'px-3' : ''">
+          <ascent-gym-bulk-form
+            :gym="gym"
+            :callback="callback"
+            :close-ascent-modal="closeAscentModal"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+  </div>
+</template>
+
+<script>
+import AscentGymBulkForm from '~/components/ascentGymRoutes/forms/AscentGymBulkForm.vue'
+
+export default {
+  name: 'AddGymAscentsBtn',
+  components: { AscentGymBulkForm },
+
+  props: {
+    gym: {
+      type: Object,
+      required: true
+    },
+    blockBtn: {
+      type: Boolean,
+      default: false
+    },
+    callback: {
+      type: Function,
+      default: null
+    }
+  },
+
+  data () {
+    return {
+      ascentsModal: false
+    }
+  },
+
+  methods: {
+    clickOnBtn () {
+      if (this.gym.public_guide_book) {
+        this.$router.push(this.gym.app_paths.public_space)
+      } else {
+        this.ascentsModal = true
+      }
+    },
+
+    closeAscentModal () {
+      this.ascentsModal = false
+    }
+  }
+}
+</script>

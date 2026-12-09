@@ -1,0 +1,15 @@
+// PM2 : fichier en .cjs car package.json déclare "type": "module" (Nuxt 4).
+// Nuxt 4 se lance avec le serveur Nitro construit par `npm run build` (plus de nuxt start).
+module.exports = {
+  apps: [
+    {
+      name: 'OblykApp',
+      exec_mode: 'cluster',
+      cwd: '/absolut/path/to/project/root',
+      error_file: './log/app.err.log',
+      out_file: './log/app.out.log',
+      instances: 'max', // Or a number of instances
+      script: './.output/server/index.mjs'
+    }
+  ]
+}

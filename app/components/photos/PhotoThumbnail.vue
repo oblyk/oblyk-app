@@ -1,0 +1,249 @@
+<template>
+  <v-img
+    v-if="!deleted"
+    :src="imageVariant(photo.attachments.picture, { fit: 'crop', height: 400, width: 400 })"
+    class="photo-thumbnail hoverable"
+    :gradient="photoOver ? 'to top, rgba(0, 0, 0, 0.4) 0%, transparent 72px' : 'to top, rgba(0, 0, 0, 0) 0%, transparent 72px'"
+    aspect-ratio="1"
+    cover
+    @mouseenter="photoOver = true"
+    @mouseleave="photoOver = false"
+    @click="openLightBoxDialog(photoIndex)"
+  >
+    <template #placeholder>
+      <v-row
+        class="fill-height ma-0 align-center justify-center"
+      >
+        <v-progress-circular
+          indeterminate
+          color="grey-lighten-5"
+        />
+      </v-row>
+    </template>
+
+    <client-only>
+      <div
+        v-if="$auth.loggedIn"
+        class="photo-actions"
+        @click.stop=""
+      >
+        <like-btn
+          :likeable-id="photo.id"
+          likeable-type="Photo"
+          :initial-like-count="photo.likes_count"
+          dark
+        />
+        <v-menu>
+          <template #activator="{ props }">
+            <v-btn
+              icon
+              variant="text"
+              theme="dark"
+              :loading="updatingBanner"
+              v-bind="props"
+            >
+              <v-icon>
+                {{ mdiDotsVertical }}
+              </v-icon>
+            </v-btn>
+          </template>
+          <v-list>
+            <!-- Define as a banner -->
+            <v-list-item
+              v-if="environnementType"
+              @click.stop="defineAsBanner()"
+            >
+              <template #prepend>
+                <v-icon>
+                  {{ mdiPanorama }}
+                </v-icon>
+              </template>
+                {{ defineBtnTitle() }}
+            </v-list-item>
+
+            <!-- Destroy -->
+            <v-list-item
+              v-if="photo.creator.uuid === $auth.user.uuid"
+              @click.stop="deletePhoto()"
+            >
+              <template #prepend>
+                <v-icon>
+                  {{ mdiDelete }}
+                </v-icon>
+              </template>
+                {{ $t('actions.delete') }}
+            </v-list-item>
+
+            <!-- Edit -->
+            <v-list-item
+              v-if="photo.creator.uuid === $auth.user.uuid"
+              :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
+              @click.stop=""
+            >
+              <template #prepend>
+                <v-icon>
+                  {{ mdiPencil }}
+                </v-icon>
+              </template>
+                {{ $t('actions.edit') }}
+            </v-list-item>
+
+            <!-- Report problem -->
+            <v-list-item
+              :to="`/reports/Photo/${photo.id}/new?redirect_to=${$route.fullPath}`"
+              @click.stop=""
+            >
+              <template #prepend>
+                <v-icon>
+                  {{ mdiFlag }}
+                </v-icon>
+              </template>
+                {{ $t('actions.reportProblem') }}
+            </v-list-item>
+          </v-list>
+        </v-menu>
+      </div>
+    </client-only>
+  </v-img>
+</template>
+
+<script>
+import { mdiFlag, mdiPanorama, mdiDelete, mdiPencil, mdiDotsVertical } from '@mdi/js'
+import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import LikeBtn from '~/components/forms/LikeBtn'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+
+export default {
+  name: 'PhotoThumbnail',
+  components: { LikeBtn },
+  mixins: [ImageVariantHelpers],
+  props: {
+    photo: {
+      type: Object,
+      required: true
+    },
+    photosGallery: {
+      type: Array,
+      required: true
+    },
+    openLightBoxDialog: {
+      type: Function,
+      required: true
+    },
+    photoIndex: {
+      type: Number,
+      required: true
+    },
+    environnementType: {
+      type: String,
+      default: null
+    },
+    environnementObject: {
+      type: Object,
+      default: null
+    }
+  },
+
+  setup () {
+    return {
+      mdiFlag,
+      mdiPanorama,
+      mdiDelete,
+      mdiPencil,
+      mdiDotsVertical
+    }
+  },
+
+  data () {
+    return {
+      deleted: false,
+      photoOver: false,
+      updatingBanner: false,
+      deletingPhoto: false
+    }
+  },
+
+  methods: {
+    defineBtnTitle () {
+      if (this.environnementType === 'cragRoute') {
+        return this.$t('components.gallery.defineCragRouteBanner')
+      } else if (this.environnementType === 'cragSector') {
+        return this.$t('components.gallery.defineCragSectorBanner')
+      } else if (this.environnementType === 'crag') {
+        return this.$t('components.gallery.defineCragBanner')
+      } else if (this.environnementType === 'area') {
+        return this.$t('components.gallery.defineAreaBanner')
+      }
+    },
+
+    defineAsBanner () {
+      this.updatingBanner = true
+      let url
+      let data
+
+      if (this.environnementType === 'cragRoute') {
+        url = `/public/crags/${this.environnementObject.crag.id}/crag_routes/${this.environnementObject.id}`
+        data = { crag_route: { photo_id: this.photo.id } }
+      } else if (this.environnementType === 'cragSector') {
+        url = `/public/crags/${this.environnementObject.crag.id}/crag_sectors/${this.environnementObject.id}`
+        data = { crag_sector: { photo_id: this.photo.id } }
+      } else if (this.environnementType === 'crag') {
+        url = `/public/crags/${this.environnementObject.id}`
+        data = { crag: { photo_id: this.photo.id } }
+      } else if (this.environnementType === 'area') {
+        url = `/public/areas/${this.environnementObject.id}`
+        data = { area: { photo_id: this.photo.id } }
+      }
+
+      new OblykApi(this.$axios, this.$auth)
+        .put(url, data)
+        .then((resp) => {
+          if (this.environnementType === 'crag') {
+            this.$bus.emit('updateCragBannerSrc', resp.data.photo.attachments.picture)
+          } else if (this.environnementType === 'cragSector') {
+            this.$bus.emit('updateCragSectorBannerSrc', resp.data.photo.attachments.picture)
+          } else if (this.environnementType === 'cragRoute') {
+            this.$bus.emit('updateCragRouteBannerSrc', resp.data.photo.attachments.picture)
+          } else if (this.environnementType === 'area') {
+            this.$bus.emit('updateAreaBannerSrc', resp.data.photo.attachments.picture)
+          }
+        })
+        .catch((err) => {
+          this.$bus.emit('alertFromApiError', err, this.environnementType)
+        })
+        .finally(() => {
+          this.updatingBanner = false
+        })
+    },
+
+    deletePhoto () {
+      if (confirm(this.$t('actions.areYouSur'))) {
+        this.deletingPhoto = true
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/photos/${this.photo.id}`)
+          .then(() => {
+            this.deleted = true
+          })
+          .catch((err) => {
+            this.$bus.emit('alertFromApiError', err, 'photo')
+          })
+          .finally(() => {
+            this.deletingPhoto = false
+          })
+      }
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.photo-actions {
+  position: absolute;
+  text-align: right;
+  width: 100%;
+  bottom: 0;
+}
+.bottom-gradient {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 72px);
+}
+</style>

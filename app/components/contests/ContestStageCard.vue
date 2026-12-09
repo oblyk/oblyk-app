@@ -1,0 +1,195 @@
+<template>
+  <div>
+    <v-card class="pa-4 rounded-sm">
+      <div class="text-right">
+        <v-menu>
+          <template #activator="{ props }">
+            <v-btn
+              :loading="loadingAction"
+              variant="outlined"
+              v-bind="props"
+            >
+              <v-icon start>
+                {{ mdiDotsVertical }}
+              </v-icon>
+              Actions
+            </v-btn>
+          </template>
+          <v-list>
+            <v-list-item
+              @click="editModal = true"
+            >
+              <template #prepend>
+                <v-icon>
+                  {{ mdiPencil }}
+                </v-icon>
+              </template>
+              <v-list-item-title>
+                {{ $t('actions.edit') }}
+              </v-list-item-title>
+            </v-list-item>
+            <v-list-item @click="deleteStage()">
+              <template #prepend>
+                <v-icon>
+                  {{ mdiTrashCan }}
+                </v-icon>
+              </template>
+              <v-list-item-title class="text-red">
+                {{ $t('actions.delete') }}
+              </v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-menu>
+      </div>
+    </v-card>
+
+    <!-- Steps -->
+    <div class="mt-4 mb-1 d-flex">
+      <h2 class="pl-1">
+        {{ contestStage.name ? contestStage.name : $t(`models.climbs.${contestStage.climbing_type}`) }} : Les étapes
+      </h2>
+      <v-spacer />
+      <add-contest-stage-step-btn
+        :contest-stage="contestStage"
+        :contest="contest"
+        :callback="getSteps"
+      />
+    </div>
+
+    <!-- Steps -->
+    <v-progress-circular
+      v-if="loadingSteps"
+      indeterminate
+    />
+    <div v-else>
+      <v-card
+        v-for="(step, stepIndex) in steps"
+        :key="`step-${stepIndex}`"
+        class="pa-2 rounded-sm mb-4"
+      >
+        <contest-stage-step-card
+          :get-stage-steps="getSteps"
+          :contest-stage-step="step"
+          :contest-stage="contestStage"
+          :contest="contest"
+        />
+      </v-card>
+      <div v-if="steps.length === 0">
+        <p class="my-5 text-center text-disabled">
+          Ajouter les étapes comme les Qualifications, Demi-final, Final, etc.
+        </p>
+      </div>
+    </div>
+
+    <!-- Edit stage modal -->
+    <v-dialog
+      v-model="editModal"
+      width="600"
+    >
+      <v-card>
+        <v-card-title>
+          {{ $t('actions.edit') }} {{ contestStage.name }}
+        </v-card-title>
+        <div class="pa-4">
+          <contest-stage-form
+            :key="`contest-stage-id-${contestStage.id}`"
+            :gym="contest.gym"
+            :contest="contest"
+            :contest-stage="contestStage"
+            submit-methode="put"
+            :callback="editCallback"
+          />
+        </div>
+      </v-card>
+    </v-dialog>
+  </div>
+</template>
+
+<script>
+import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import ContestStageForm from '~/components/contests/forms/ContestStageForm'
+import AddContestStageStepBtn from '~/components/contests/btns/AddContestStageStepBtn'
+import ContestStageStepCard from '~/components/contests/ContestStageStepCard'
+
+export default {
+  name: 'ContestStageCard',
+  components: {
+    ContestStageStepCard,
+    AddContestStageStepBtn,
+    ContestStageForm
+  },
+  props: {
+    contest: {
+      type: Object,
+      required: true
+    },
+    contestStage: {
+      type: Object,
+      required: true
+    },
+    getStages: {
+      type: Function,
+      required: true
+    }
+  },
+
+  setup () {
+    return {
+      mdiDotsVertical,
+      mdiPencil,
+      mdiTrashCan
+    }
+  },
+
+  data () {
+    return {
+      editModal: false,
+      loadingAction: false,
+
+      loadingSteps: true,
+      steps: []
+    }
+  },
+
+  mounted () {
+    this.getSteps()
+  },
+
+  methods: {
+    deleteStage () {
+      if (confirm('ếtes vous sûr de supprimer cette épreuve ?')) {
+        this.loadingAction = true
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}`)
+          .then(() => {
+            this.getStages()
+          })
+          .finally(() => {
+            this.loadingAction = false
+          })
+      }
+    },
+
+    getSteps () {
+      this.loadingSteps = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_stages/${this.contestStage.id}/contest_stage_steps`, { with_routes: true })
+        .then((resp) => {
+          this.steps = []
+          for (const step of resp.data) {
+            this.steps.push(step)
+          }
+        })
+        .finally(() => {
+          this.loadingSteps = false
+        })
+    },
+
+    editCallback () {
+      this.editModal = false
+      this.getStages()
+    }
+  }
+}
+</script>

@@ -1,5 +1,7 @@
 // Configuration Nuxt 4 (phase 2 de la migration, voir migration_nuxt4.md).
-// Structure gardée en place : srcDir '.', pas de dossier app/ pour les sources.
+// Structure Nuxt 4 : sources dans app/, fichiers statiques dans public/, traductions dans i18n/locales/.
+
+import pwaIcons from './pwa-icons.options'
 
 // Variables d'environnement lues par services/app-env/AppEnv.js : valeurs fixées au build,
 // comme le faisait webpack en Nuxt 2 (lot 1.6). Nuxt lit le fichier .env en dev et au build.
@@ -11,7 +13,12 @@ const APP_ENV_KEYS = [
   'VUE_APP_OBLYK_APP_MAINTENANCE',
   'VUE_APP_MAPBOX_TOKEN',
   'VUE_APP_MAPBOX_TERRAIN_STYLE',
-  'VUE_APP_MAPBOX_SATELLITE_STYLE'
+  'VUE_APP_MAPBOX_SATELLITE_STYLE',
+  'VUE_APP_MATOMO_URL',
+  'VUE_APP_MATOMO_SITE_ID',
+  'VUE_APP_SENTRY_DNS',
+  'VUE_APP_SENTRY_DISABLED',
+  'VUE_APP_SENTRY_ENVIRONMENT'
 ]
 const appEnvDefine = Object.fromEntries(
   APP_ENV_KEYS.map(key => [`process.env.${key}`, process.env[key] === undefined ? 'undefined' : JSON.stringify(process.env[key])])
@@ -19,13 +26,6 @@ const appEnvDefine = Object.fromEntries(
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-
-  // Sources à la racine du dépôt (comme en Nuxt 2) ; app/ ne contient que la configuration du routeur
-  srcDir: '.',
-  dir: {
-    app: 'app',
-    public: 'static'
-  },
 
   devServer: {
     port: Number(process.env.VUE_APP_OBLYK_APP_PORT) || 4500,
@@ -64,17 +64,30 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'vuetify-nuxt-module',
     '@nuxtjs/i18n',
-    '@pinia/nuxt'
+    '@pinia/nuxt',
+    '@vite-pwa/nuxt',
+    '@sentry/nuxt/module'
   ],
 
   vuetify: {
     moduleOptions: {
-      styles: true
+      // Variables SASS de Vuetify (arrondis, élévation des cartes, largeur du conteneur) : app/assets/variables.scss
+      styles: { configFile: 'assets/variables.scss' }
     },
     // Port de vuetify.options.js (Vuetify 2)
     vuetifyOptions: {
       icons: { defaultSet: 'mdi-svg' },
-      display: { mobileBreakpoint: 'sm' },
+      display: { mobileBreakpoint: 'md' }, // mobile sous 840 px (seuil md de Vuetify 4)
+      // Vuetify 2 colorait par defaut les controles de selection en `primary` (noir en clair, blanc en sombre) ;
+      // Vuetify 4 les laisse gris
+      defaults: {
+        VSwitch: { color: 'primary' },
+        VCheckbox: { color: 'primary' },
+        VCheckboxBtn: { color: 'primary' },
+        VRadio: { color: 'primary' },
+        VSlider: { color: 'primary' },
+        VRangeSlider: { color: 'primary' }
+      },
       theme: {
         defaultTheme: 'light',
         variations: false,
@@ -117,15 +130,58 @@ export default defineNuxtConfig({
       { code: 'en', file: 'en-US.js' },
       { code: 'fr', file: 'fr-FR.js' }
     ],
-    // Fichiers de traduction gardés dans lang/ (chemin relatif au dossier i18n/)
-    langDir: '../lang',
+    // Fichiers de traduction dans i18n/locales/ (dossier par défaut du module)
     vueI18n: './i18n.config.ts',
     // API legacy de vue-i18n ($t sur this, blocs `i18n: {}` des composants) : décision phase 0
     bundle: { compositionOnly: false },
     types: 'legacy',
-    // Des messages de lang/ contiennent du HTML (affiché avec v-html, comme en Nuxt 2) : sans cette option,
+    // Des messages de i18n/locales/ contiennent du HTML (affiché avec v-html, comme en Nuxt 2) : sans cette option,
     // la locale entière est refusée en dev (« Detected HTML in … message »)
     compilation: { strictMessage: false }
+  },
+
+  // PWA (remplace @nuxtjs/pwa) : manifeste repris de Nuxt 2, service worker généré par Workbox.
+  // Mise à jour « sur demande » : le layout par défaut affiche un message et appelle $pwa.updateServiceWorker().
+  pwa: {
+    registerType: 'prompt',
+    manifest: {
+      name: 'Oblyk - Climbing Community',
+      short_name: 'Oblyk',
+      description: 'Oblyk est un site participatif d\'escalade outdoor et indoor, vous pouvez consulter les informations des falaises, noter ses croix, trouver un partenaire d\'escalade, etc.',
+      lang: 'fr',
+      theme_color: '#121212',
+      background_color: '#121212',
+      orientation: 'natural',
+      scope: `${process.env.VUE_APP_OBLYK_APP_URL}`,
+      start_url: `${process.env.VUE_APP_OBLYK_APP_URL}?standalone=true`,
+      related_applications: [
+        {
+          platform: 'play',
+          url: 'https://play.google.com/store/apps/details?id=org.oblyk.twa',
+          id: 'org.oblyk.twa'
+        }
+      ],
+      categories: ['social', 'sports'],
+      ...pwaIcons
+    },
+    workbox: {
+      // Application rendue côté serveur : pas de page de secours, pas de précache complet
+      navigateFallback: null,
+      globPatterns: [],
+      cleanupOutdatedCaches: true,
+      // Mêmes stratégies qu'en Nuxt 2 : fichiers de l'application en cache d'abord, pages d'abord par le réseau
+      runtimeCaching: [
+        { urlPattern: /\/_nuxt\//, handler: 'CacheFirst', method: 'GET' },
+        { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst', method: 'GET' }
+      ]
+    },
+    client: { installPrompt: false },
+    devOptions: { enabled: false }
+  },
+
+  // Sentry (remplace @nuxtjs/sentry) : initialisation dans sentry.client.config.ts
+  sentry: {
+    telemetry: false
   },
 
   runtimeConfig: {

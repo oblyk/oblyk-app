@@ -5,11 +5,11 @@ This repository contains **only the web application**; the Rails API lives in [o
 
 ## Stack
 
-- **Nuxt 2** (`nuxt ^2.18`, SSR, universal mode) + **Vue 2** + **Vuex**
-- **Vuetify 2** (tree-shaking, variables in `assets/variables.scss`, options in `vuetify.options.js`)
+- **Nuxt 4** (`nuxt ^4.7`, SSR, Vite) + **Vue 3** (Options API kept) + **Pinia**
+- **Vuetify 4** via `vuetify-nuxt-module` (variables in `app/assets/variables.scss`, themes and options in `nuxt.config.ts`)
 - Icons: `@mdi/js` (SVG path imports, no webfont)
-- `@nuxtjs/auth-next` (`local` strategy, `refresh` scheme), `@nuxtjs/axios`, `@nuxtjs/i18n`, `@nuxtjs/pwa`, `@nuxtjs/localforage`, `@nuxtjs/sentry`, `nuxt-matomo`
-- Maps: Leaflet / `vue2-leaflet` (+ markercluster, editable); 3D: `three`; charts: `chart.js` 2 / `vue-chartjs` 3
+- `$auth` and `$axios` are home-made plugins (`app/plugins/02.axios.js`, `03.auth.js`) that keep the `@nuxtjs/auth-next` / `@nuxtjs/axios` interface; `@nuxtjs/i18n` (legacy API), `@vite-pwa/nuxt`, `@sentry/nuxt`, `localforage` (plugin `07.localforage.client.js`), Matomo (plugin `08.matomo.client.js`)
+- Maps: Leaflet used directly (+ markercluster, editable); 3D: `three`; charts: `chart.js` 4 / `vue-chartjs` 5
 - Real time: ActionCable (`actioncable-vue`, see `channels/`)
 - Dates: `luxon`; Markdown: `marked`; JSON:API responses deserialized with `jsona`
 - Node: **24.x** (`.nvmrc` = `24.16.0`, `engines` in `package.json`)
@@ -39,25 +39,27 @@ With Docker: `make install`, `make dev`, `make lint` (see `Makefile`).
 
 There are **no automated tests**. CI (`.github/workflows/PR.yml`) only runs `npm ci`, `npm run lint` and `npm run build`. After a change, run at least `npm run lint` (or `npx eslint <files>`).
 
-Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, Sentry, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.js` does, as it runs in Node). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
+Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, Sentry, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.ts`, `sentry.server.config.ts` and `server/` do, as they run in Node). A variable read through `AppEnv` must also be listed in `APP_ENV_KEYS` in `nuxt.config.ts` (values are fixed at build time). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
 
 ## Project structure
 
+Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to `app/`), static files in `public/`, translations in `i18n/locales/`; `server/`, `modules/` and `nuxt.config.ts` stay at the root.
+
 | Directory | Role |
 |---|---|
-| `pages/` | Nuxt routes (file-based routing, `_id`, `_slug` params) |
-| `components/` | Components, organized by domain (`crags/`, `gymRoutes/`, `sprayWalls/`, `contests/`…). `forms/` = reusable inputs, `ui/` = small generic components, `layouts/` = header, footer, alerts, skeletons |
-| `concerns/` | **Page** mixins: resource loading (`fetch`), `head()`/SEO tags, specific i18n messages (e.g. `CragConcern`, `GymConcern`) |
-| `mixins/` | Utility mixins (`FormHelpers`, `DateHelpers`, `GradeMixin`, `ImageVariantHelpers`, `LoadingMoreHelpers`…) as named exports |
-| `services/oblyk-api/` | Oblyk API access (see below) |
-| `services/osm-nominatim/` | OpenStreetMap geocoding |
-| `store/` | Vuex modules (`oblykEnvironment`, `notification`, `appSnackbarPusher`, `likes`, `theme`…); `persisted-state.client.js` persists part of it |
-| `channels/` | ActionCable channel definitions |
-| `plugins/` | `axios.js` (token refresh on 401, redirects on 403), ActionCable, persisted state |
-| `middleware/` | `maintenance` (global), `admin`, `gymAdmin` |
+| `app/pages/` | Nuxt routes (file-based routing, `[id]`, `[slug]` params) |
+| `app/components/` | Components, organized by domain (`crags/`, `gymRoutes/`, `sprayWalls/`, `contests/`…). `forms/` = reusable inputs, `ui/` = small generic components, `layouts/` = header, footer, alerts, skeletons |
+| `app/concerns/` | **Page** mixins: resource loading (`fetch`), `head()`/SEO tags, specific i18n messages (e.g. `CragConcern`, `GymConcern`) |
+| `app/mixins/` | Utility mixins (`FormHelpers`, `DateHelpers`, `GradeMixin`, `ImageVariantHelpers`, `LoadingMoreHelpers`…) as named exports |
+| `app/services/oblyk-api/` | Oblyk API access (see below) |
+| `app/services/osm-nominatim/` | OpenStreetMap geocoding |
+| `app/stores/` | Pinia stores (`oblykEnvironment`, `notification`, `appSnackbarPusher`, `likes`, `theme`…); `plugins/05.persisted-state.client.js` persists part of it |
+| `app/channels/` | ActionCable channel definitions |
+| `app/plugins/` | Numbered to fix the order: `$bus`, `$axios` (token refresh on 401, redirects on 403), `$auth`, `head()` option, persisted state, ActionCable, localforage, Matomo |
+| `app/middleware/` | `maintenance` (global), `admin`, `gymAdmin` |
 | `modules/router.orphan.js` | Moves child pages marked `meta: { orphanRoute: true }` up to root routes |
-| `lang/` | `fr-FR.js` and `en-US.js` translations |
-| `layouts/` | `default`, `blank`, `contest`, `print`, `error` |
+| `i18n/locales/` | `fr-FR.js` and `en-US.js` translations |
+| `app/layouts/` | `default`, `blank`, `contest`, `print`, `error` |
 | `config/`, `Capfile`, `Gemfile` | Capistrano deployment (build on server, rolling restart of systemd `oblyk-app@<port>` units) |
 
 ## Conventions
@@ -70,6 +72,26 @@ Configuration: copy `.env.example` to `.env`. All variables are prefixed with `V
 - **No component auto-import** (`components: false`): every component must be explicitly imported and declared in `components: {}`.
 - Imports use the `~/` alias (some older files use `@/`), without the `.vue` extension.
 - Comments and commit messages in French.
+- In CSS/SCSS (`<style>` blocks and `.scss` files), write comments as `/* … */`, never `// …`: an apostrophe in a `//` comment (`l'en-tête`) can break compilation (`CssSyntaxError: Unclosed string`).
+
+### Icons and static values
+
+- Icons (`@mdi/js`, `~/assets/oblyk-icons`) are SVG path strings. In Options API, a module import is not visible in the template: expose it through `setup ()`, **not `data ()`**, so it is not made reactive. `data ()` is only for reactive state.
+  ```js
+  setup () {
+    return { mdiPencil, oblykClimbBoulder }
+  },
+  ```
+- If the page already has a concern `setup ()`, spread it: `return { ...useCragConcern(), mdiPencil }` (the composables return refs, so spreading keeps reactivity).
+- Mixins cannot declare `setup ()` (Vue 3): their icons stay in `data ()` (e.g. `MyAscentStatusMixin`).
+- An icon used only in the script (computed, methods) needs no declaration: use the import directly.
+
+### Spacing and CSS layers
+
+- Vuetify 4 puts its styles in CSS layers (`vuetify-core` < `vuetify-components` < `vuetify-utilities`…). Unlayered CSS always wins over layered CSS, whatever the specificity: a global `p { … }` outside a layer silently overrides `mb-0`, `pl-7`, etc.
+- The reset in `app/assets/main.scss` (`margin: 0; padding: 0` on `p`, `h1`–`h6`, `ul`, `ol`…) lives in `@layer vuetify-core`. Keep any new global base style in that layer; never add a global element rule outside a layer.
+- Text blocks have **no default margin**: set the spacing explicitly with utility classes (`<p class="mb-4">`, `<ul class="pl-6">`). Do not add `mb-0` (useless).
+- Injected HTML (`v-html` of Markdown rendered by the API, article body…) cannot carry classes: put the `html-content` class on its container (restores `p` margins and list indentation). `MarkdownText` has its own styles.
 
 ### API calls
 
@@ -104,9 +126,9 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 ### Pages
 
-- A resource page uses a **concern** (`mixins: [CragConcern]`) that performs the `fetch()` and provides `head()` (title, description, Open Graph).
-- Use `$fetchState.pending` to display a skeleton (`components/layouts/SkeletonLoader*`).
-- Nested pages: `<nuxt-child>`; for a sub-page that must not render inside its parent (e.g. `edit.vue`), add `meta: { orphanRoute: true }`.
+- A resource page uses a **concern** split in two: a composable that loads the resource (`setup () { return useCragConcern() }`, built on `useApiResource`, `useAsyncData` underneath) and a mixin (`mixins: [CragConcern]`) that provides `head()` (title, description, Open Graph) and the i18n messages. A mixin cannot carry `setup` in Vue 3, hence the split. `$fetchState` no longer exists: use `<resource>Pending` and `refresh<Resource>()`.
+- Use the `<resource>Pending` value returned by the concern's composable to display a skeleton (`app/components/layouts/SkeletonLoader*`).
+- Pages live in `app/pages/` with `[param]` file names. Page options go through `definePageMeta({ middleware, layout, scrollToTop, orphanRoute: true })` (also valid in a classic `<script>`). Nested pages: `<nuxt-page>`; for a sub-page that must not render inside its parent (e.g. `edit.vue`), add `orphanRoute: true` to `definePageMeta`.
 - Always define `head()` (at least the title) on a new page.
 
 ### Forms
@@ -118,20 +140,20 @@ There are no front-end model classes: API responses are used as plain objects (`
 ### i18n
 
 - `no_prefix` strategy, default locale `fr`.
-- **Every new key must be added to both `lang/fr-FR.js` AND `lang/en-US.js`** (both files share the same structure and line count).
+- **Every new key must be added to both `i18n/locales/fr-FR.js` AND `i18n/locales/en-US.js`** (both files share the same structure and line count).
 - Texts specific to a concern can be declared locally via `i18n: { messages: { fr: {...}, en: {...} } }`.
 - Use inclusive writing with the middle dot in French (`Ajouté·e`).
 
 ### SSR
 
-- The app is server-side rendered: guard any access to `window`, `document`, `localStorage`, Leaflet, Three.js, etc. (`process.client`, `mounted` hook, or an `isMounted` flag in the template as in `components/maps/`). Leaflet maps rendered server-side have already caused memory leaks.
+- The app is server-side rendered: guard any access to `window`, `document`, `localStorage`, Leaflet, Three.js, etc. (`import.meta.client`, `mounted` hook, or an `isMounted` flag in the template as in `components/maps/`). Leaflet maps rendered server-side have already caused memory leaks.
 - `localforage` (`this.$localforage.gymRoutes`) is used as a client-side cache for gym routes: invalidate the entry after a change.
 
 ### Component communication
 
-Many events go through the global `this.$bus` event bus (`plugins/event-bus.js`: `emit / on / off`, remember the `off` in `beforeDestroy`; `$root.$emit / $on` must no longer be used, they do not exist in Vue 3). Shared persistent state goes through Vuex (`this.$store.dispatch('module/action')`).
+Many events go through the global `this.$bus` event bus (`plugins/event-bus.js`: `emit / on / off`, remember the `off` in `beforeUnmount`; `$root.$emit / $on` must no longer be used, they do not exist in Vue 3). Shared persistent state goes through Pinia stores (`app/stores/`, used in Options API with `mapStores(useXxxStore)`; in `beforeCreate` / `data ()` call `useXxxStore()` directly, computed properties do not exist yet).
 
 ## Things to watch out for
 
-- `dist/`, `.nuxt/`, `node_modules/`, `log/` are generated: do not modify them.
+- `dist/`, `.nuxt/`, `.output/`, `node_modules/`, `log/` are generated: do not modify them.
 - Do not edit `package-lock.json` by hand.

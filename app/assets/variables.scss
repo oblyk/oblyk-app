@@ -1,0 +1,15 @@
+// Réglages SASS de Vuetify 4 (anciennes variables Vuetify 2 de ce fichier, reportées au lot 2.5 de la migration Nuxt 4).
+// Fichier déclaré dans nuxt.config.ts (vuetify.moduleOptions.styles.configFile) : les styles des composants Vuetify
+// sont compilés avec ces valeurs.
+@use 'vuetify/settings' with (
+  $border-radius-root: 15px,
+  // $btn-border-radius en Vuetify 2
+  $button-border-radius: 10px,
+  $card-elevation: 0,
+  $sheet-elevation: 0,
+  // Vuetify 4 ajoute le point de rupture xxl : même largeur maximale que xl, comme en Vuetify 2
+  $container-max-widths: (
+    'xl': 1185px,
+    'xxl': 1185px
+  )
+);

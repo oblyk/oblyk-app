@@ -3,7 +3,7 @@ lock "~> 3.14.1"
 
 set :application, "oblyk"
 set :repo_url, "git@github.com:oblyk/oblyk-app.git"
-set :linked_files, fetch(:linked_files, []).push('.env', 'static/.well-known/assetlinks.json')
+set :linked_files, fetch(:linked_files, []).push('.env', 'public/.well-known/assetlinks.json')
 set :linked_dirs, fetch(:linked_dirs, []).push('node_modules', 'log')
 set :npm_method, 'ci'
 set :npm_flags, '--silent --no-progress'
@@ -35,7 +35,8 @@ namespace :app do
     on release_roles('app') do
       assets = shared_path.join('_nuxt')
       execute :mkdir, '-p', assets
-      execute :cp, '-R', "#{release_path}/.nuxt/dist/client/.", assets
+      # Nuxt 4 : fichiers client dans .output/public/_nuxt (Nuxt 2 : .nuxt/dist/client)
+      execute :cp, '-R', "#{release_path}/.output/public/_nuxt/.", assets
     end
   end
 

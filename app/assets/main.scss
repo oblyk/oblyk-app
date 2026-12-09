@@ -1,0 +1,713 @@
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('~/assets/fonts/Roboto-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('~/assets/fonts/Roboto-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('~/assets/fonts/Roboto-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('~/assets/fonts/Roboto-MediumItalic.ttf') format('truetype');
+}
+
+// Police du texte : Vuetify 2 la posait sur .v-application, Vuetify 4 ne la pose plus (seuls les titres et les classes text-* l'utilisent)
+body {
+  font-family: var(--v-font-body, 'Roboto', sans-serif);
+}
+
+// Reset des blocs de texte : Vuetify 4 laisse les marges et espacements par defaut du navigateur.
+// Aucune marge par defaut : l'espacement se pose avec les classes utilitaires (mb-4, pl-6…).
+// Dans la couche vuetify-core (la plus basse) pour que les classes utilitaires et les composants passent devant.
+@layer vuetify-core {
+  h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  // Contenu HTML injecte (v-html : Markdown rendu par l'API, corps d'article…) : pas de classes possibles sur ses balises
+  .html-content {
+    p {
+      margin-bottom: 16px;
+    }
+    ul, ol {
+      padding-left: 24px;
+    }
+  }
+}
+small {
+  font-size: 80%;
+}
+
+
+// Boutons outlined sans couleur : bordure fine et discrete (Vuetify 2 : .v-btn--outlined.v-btn--text, rgba(0, 0, 0, 0.12) clair, rgba(255, 255, 255, 0.12) sombre).
+// Vuetify 4 la trace avec la couleur du texte. Les boutons avec une couleur (classe text-*) gardent leur bordure coloree.
+.v-theme--light .v-btn--variant-outlined:not([class*="text-"]) {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.v-theme--dark .v-btn--variant-outlined:not([class*="text-"]) {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+strong {
+  font-weight: 500;
+}
+
+.svg-container {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  vertical-align: middle;
+  overflow: hidden;
+  .svg-content {
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  &.--full-height {
+    svg {
+      height: 100%;
+    }
+  }
+}
+
+.h2-title-in-card-title {
+  font-weight: 500;
+  font-size: 1.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  .v-icon {
+    vertical-align: sub;
+  }
+}
+
+.color-grade-span {
+  border-bottom: 0.25em solid;
+  display: inline-block;
+  font-weight: bolder;
+  padding: 2px;
+  line-height: 0.75;
+}
+
+.global-form-width, .col.global-form-width {
+  max-width: 600px;
+  margin-top: 1rem;
+}
+
+.common-page-container {
+  min-height: calc(100vh - 120px);
+}
+
+.vertical-align-middle {
+  vertical-align: middle;
+}
+
+.vertical-align-super {
+  vertical-align: super;
+}
+
+.vertical-align-baseline {
+  vertical-align: baseline;
+}
+
+.vertical-align-sub {
+  vertical-align: sub !important;
+}
+
+.vertical-align-top {
+  vertical-align: top !important;
+}
+
+.vertical-align-text-top {
+  vertical-align: text-top !important;
+}
+
+.vertical-align-text-bottom {
+  vertical-align: text-bottom !important;
+}
+
+.vertical-align-bottom {
+  vertical-align: bottom !important;
+}
+
+.full-name-field-form {
+  display: none !important;
+}
+
+.transparent-tabs {
+  background: none !important;
+}
+
+.light-primary-hoverable {
+  &:hover {
+    background-color: rgba(150, 150, 150, 0.2) !important;
+  }
+}
+
+.v-theme--light {
+  .v-main {
+    background-color: rgb(240, 240, 245);
+  }
+}
+
+.oblyk-navigation-drawer {
+  z-index: 9;
+}
+
+.v-list-item-subtitle {
+  &.--full-subtitle {
+    overflow-y: auto;
+    text-overflow: initial;
+    white-space: initial;
+  }
+}
+
+.v-breadcrumbs {
+  overflow-x: auto;
+  white-space: nowrap;
+  flex-wrap: nowrap !important;
+  padding-left: 5px !important;
+  // Vuetify 2 : padding 18px 12px (Vuetify 4 n'en met plus)
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+// Vuetify 2 : les <img> posees directement dans un v-avatar prenaient la taille de l'avatar
+// (Vuetify 4 les laisse a leur taille naturelle : logos coupes)
+.v-avatar > img {
+  display: inline-flex;
+  width: inherit;
+  height: inherit;
+}
+
+.v-expansion-panel {
+  &:before {
+    box-shadow: none !important;
+  }
+}
+
+.smallest-table-column {
+  width: 10px;
+  white-space: nowrap;
+}
+
+.full-height {
+  height: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.w-50 {
+  width: 50%;
+}
+
+.app-height {
+  height: calc(100vh - 65px);
+}
+@media only screen and (max-width: 600px) {
+  .app-height {
+    height: calc(100vh - 60px);
+  }
+}
+.big-font-size {
+  font-size: 4em;
+}
+
+.clear-both {
+  clear: both;
+}
+
+.span-comma {
+  span:after {
+    content: ', ';
+  }
+  span:last-child:after {
+    content: '';
+  }
+}
+
+.a-comma {
+  a:after {
+    content: ', ';
+  }
+  a:last-child:after {
+    content: '';
+  }
+}
+
+.hoverable {
+  cursor: pointer;
+}
+
+.hoverable-card {
+  transition: background-color 0.3s;
+}
+
+.no-hover-table .v-table__wrapper {
+  table {
+    tr {
+      &:hover {
+        background: none !important;
+      }
+    }
+  }
+}
+
+.discrete-link {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+.list-style-none {
+  list-style: none;
+}
+.smooth-elevation {
+  transition: box-shadow 0.2s;
+}
+
+.climbs-pastille {
+  &:before {
+    content: '';
+    display: inline-block;
+    height: 12px;
+    width: 12px;
+    vertical-align: inherit;
+    margin-right: 0.5em;
+    border-radius: 50%;
+  }
+  &.pastille-x-small:before {
+    height: 9px;
+    width: 9px;
+    margin-right: 1px;
+  }
+  &.sport_climbing:before { background-color: #3a71c7; }
+  &.bouldering:before { background-color: #ffcb00; }
+  &.multi_pitch:before { background-color: #ff5656; }
+  &.trad_climbing:before { background-color: #e92b2b; }
+  &.aid_climbing:before { background-color: #d40000; }
+  &.deep_water:before { background-color: #86ccdd; }
+  &.via_ferrata:before { background-color: #3cc770; }
+  &.fun_climbing:before { background-color: #ff80b2; }
+}
+
+.leaflet-pane {
+  z-index: 5 !important;
+}
+.leaflet-top {
+  z-index: 8 !important;
+}
+.leaflet-bottom {
+  z-index: 5 !important;
+}
+
+.required-field .v-label::after {
+  content: " *";
+  color: #f44336;
+  font-size: 1.4em;
+  vertical-align: text-top;
+}
+
+.v-theme--dark {
+  .v-btn.primary {
+    background-color: black !important;
+    border-style: solid;
+    border-width: 2px;
+  }
+  .v-badge__badge.bg-primary {
+    background-color: black !important;
+  }
+}
+
+.activable-v-sheet {
+  border-style: solid;
+  border-width: 3px;
+  cursor: pointer;
+  &:hover {
+    background: rgba(150, 150, 150, 0.2);
+    border-color: rgba(150, 150, 150, 0.3);
+  }
+  &.--inactive {
+    border-color: rgba(100, 100, 100, 0.1);
+  }
+}
+.v-theme--dark {
+  .activable-v-sheet {
+    &.--active {
+      border-color: rgb(255, 255, 255);
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+.v-theme--light {
+  .activable-v-sheet {
+    &.--active {
+      border-color: rgb(0, 0, 0);
+      background: rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+.rounded-list-item {
+  &.v-list-item {
+    border-radius: 15px;
+    &:before {
+      border-radius: 15px;
+    }
+  }
+}
+.remove-btn-active-before {
+  .v-btn--active > .v-btn__overlay {
+    opacity: 0 !important;
+  }
+}
+
+.page-header-sheet {
+  position: sticky;
+  top: 64px;
+  z-index: 1;
+  .page-header-container {
+    display: flex;
+    margin: 0 auto;
+    transition: max-width 0.3s;
+    &:not(.--fluid-container) {
+      max-width: 1185px;
+    }
+    &.--fluid-container {
+      max-width: 100%;
+    }
+  }
+  .page-header-sheet-back-btn {
+    height: 63px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  .page-header-sheet-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-content: stretch;
+    overflow-y: hidden;
+    .page-header-sheet-title {
+      flex-grow: 1;
+      display: flex;
+      h1 {
+        position: relative;
+        overflow: hidden;
+        font-size: 1.05rem !important;
+        line-height: 1.5rem !important;
+        max-width: 100%;
+        &:before {
+          content: '';
+          display: block;
+          position: absolute;
+          right: 0;
+          width: 30px;
+          height: 100%;
+          background: linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 1) 90%);
+        }
+      }
+      &:not(.--with-links) {
+        flex-direction: column;
+        justify-content: center;
+      }
+      &.--with-links {
+        flex-direction: column;
+        justify-content: end;
+      }
+    }
+    .page-header-sheet-tabs {
+      max-height: 30px;
+      .v-slide-group__prev, .v-slide-group__next {
+        display: none !important;
+      }
+      .v-tab {
+        padding: 8px;
+        min-width: 20px;
+      }
+      .v-tab__slider {
+        border-radius: 2px;
+      }
+    }
+  }
+  &.page-header-sheet-outdoor {
+    h1 {
+      background: linear-gradient(to right, #31994e, #46d96e);
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+  &.page-header-sheet-indoor {
+    h1 {
+      background: linear-gradient(to right, #743ad5, #ae3ad5);
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+  &.page-header-sheet-community {
+    h1 {
+      background: linear-gradient(to right, #007b8b, #23e6ff);
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+
+.v-theme--dark {
+  .page-header-sheet {
+    background-color: #121212;
+    .v-tabs {
+      background-color: #121212;
+    }
+    .page-header-sheet-content {
+      h1 {
+        &:before {
+          background: linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, #121212 90%);
+        }
+      }
+    }
+  }
+}
+
+.inset-box-shadow {
+  box-shadow: inset 0 0 10px 1px rgba(0, 0, 0, 0.2) !important;
+}
+
+.scrollbar-width-none {
+  scrollbar-width: none;
+}
+
+.scroll-snap-type-x-mandatory {
+  scroll-snap-type: x mandatory;
+  .--snap-align-start {
+    scroll-snap-align: start;
+  }
+}
+
+@media only screen and (max-width: 839px) {
+  .page-header-sheet {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.rounded-focus {
+  &:focus::before {
+    border-radius: 40px;
+  }
+}
+
+.beta-background {
+  background: linear-gradient(-45deg, #1E88E5 12.5%, #208be9 12.5%, #208be9 37.5%, #1E88E5 37.5%, #1E88E5 62.5%, #208be9 62.5%, #208be9 87.5%, #1E88E5 87.5%);
+  background-size: 50px 50px;
+  background-position: 50px 50px;
+}
+
+.missing-background {
+  background: linear-gradient(-45deg, rgba(0, 0, 0, 0) 12.5%, rgba(150, 150, 150, 0.05) 12.5%, rgba(150, 150, 150, 0.05) 37.5%, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 0) 62.5%, rgba(150, 150, 150, 0.05) 62.5%, rgba(150, 150, 150, 0.05) 87.5%, rgba(0, 0, 0, 0) 87.5%);
+  background-size: 50px 50px;
+  background-position: 50px 50px;
+}
+
+.admin-background {
+  background: linear-gradient(-45deg, rgba(0, 0, 0, 0) 12.5%, rgba(116, 58, 213, 0.05) 12.5%, rgba(116, 58, 213, 0.05) 37.5%, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 0) 62.5%, rgba(116, 58, 213, 0.05) 62.5%, rgba(116, 58, 213, 0.05) 87.5%, rgba(0, 0, 0, 0) 87.5%);
+  background-size: 50px 50px;
+  background-position: 50px 50px;
+}
+
+.border {
+  border-style: solid;
+  border-width: 1px;
+  &.--current-color-border {
+    border-color: currentColor !important;
+  }
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.border-x {
+  border-left-style: solid;
+  border-right-style: solid;
+  border-width: 1px;
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.border-bottom {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.border-top {
+  border-top-style: solid;
+  border-top-width: 1px;
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.border-right {
+  border-right-style: solid;
+  border-right-width: 1px;
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.border-left {
+  border-left-style: solid;
+  border-left-width: 1px;
+  &.--border-bold {
+    border-width: 2px;
+  }
+}
+
+.hover-border {
+  &:hover {
+    border-style: solid;
+    border-width: 1px;
+  }
+}
+
+.custom-fieldset {
+  .custom-fieldset-label {
+    font-size: 13px;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-left: 6px;
+  }
+  .v-field__outline {
+    display: none;
+  }
+}
+
+.pointer-event-insensitive {
+  pointer-events: none;
+}
+
+.v-data-table tbody tr[data-selected] {
+  background-color: rgba(49, 153, 78, 0.2) !important;
+}
+
+.row.v-row-gutters-12 {
+  margin: -6px;
+  > div {
+    padding: 6px;
+  }
+}
+
+.v-theme--dark {
+  .border-bottom, .border-top, .border, .border-right, .border-left, .border-x {
+    border-color: rgb(50, 50, 50);
+    &.--border-bold {
+      border-color: white;
+    }
+  }
+  .back-app-color {
+    background-color: rgb(18, 18, 18) !important;
+  }
+  .hoverable-card {
+    &:hover {
+      background-color: rgb(18, 18, 18);
+    }
+  }
+  .sheet-background-color {
+    background-color: rgb(22, 22, 22);
+  }
+  .custom-fieldset {
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    .custom-fieldset-label {
+     color: rgba(255, 255, 255, 0.7)
+    }
+  }
+  .v-stepper-item--selected {
+    .v-stepper-item__avatar.v-avatar {
+      background-color: black !important;
+    }
+  }
+  .v-dialog {
+    &:not(.v-dialog--fullscreen) {
+      border-style: solid;
+      border-width: 2px;
+      border-color: rgb(75, 75, 75);
+    }
+  }
+}
+
+.v-theme--light {
+  .border-bottom, .border-top, .border, .border-right, .border-left, .border-x {
+    border-color: rgb(230, 230, 230);
+    &.--border-bold {
+      border-color: rgb(50, 50, 50);
+    }
+  }
+  .back-app-color {
+    background-color: rgb(240, 240, 245) !important;
+  }
+  .hoverable-card {
+    &:hover {
+      background-color: rgb(240, 240, 245);
+    }
+  }
+  .sheet-background-color {
+    background-color: rgb(255, 255, 255);
+  }
+  .custom-fieldset {
+    border-color: rgba(0, 0, 0, 0.38) !important;
+    .custom-fieldset-label {
+      color: rgba(0, 0, 0, 0.7)
+    }
+  }
+}
+
+.span-separated-by-dot {
+  span:before {
+    content: '';
+  }
+
+  span:after {
+    content: '\00a0\2022';
+    font-weight: bolder;
+  }
+
+  span:last-child:after {
+    content: '';
+  }
+
+  span:first-child {
+    margin-left: 0;
+  }
+}

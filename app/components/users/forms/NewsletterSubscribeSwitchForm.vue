@@ -1,0 +1,83 @@
+<template>
+  <div>
+    <p v-if="loadingNewsletterSubscribe" class="text-grey mb-4">
+      {{ $t('components.user.recoveryNewsletterSettings') }}
+    </p>
+    <v-switch
+      v-if="!loadingNewsletterSubscribe"
+      v-model="subscribeToNewsletter"
+      color="#31994e"
+      :label="$t('components.user.receiveNewsletter')"
+    />
+  </div>
+</template>
+
+<script>
+import OblykApi from '~/services/oblyk-api/OblykApi'
+
+export default {
+  name: 'NewsletterSubscribeSwitchForm',
+  props: {
+    user: {
+      type: Object,
+      default: null
+    }
+  },
+
+  data () {
+    return {
+      loadingNewsletterSubscribe: true,
+      subscribeToNewsletter: null
+    }
+  },
+
+  watch: {
+    subscribeToNewsletter () {
+      if (this.loadingNewsletterSubscribe === false) {
+        this.changeParameter()
+      }
+    }
+  },
+
+  mounted () {
+    this.getSubscribeToNewsletter()
+  },
+
+  methods: {
+    getSubscribeToNewsletter () {
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/subscribe_to_newsletter')
+        .then((resp) => {
+          this.subscribeToNewsletter = resp.data
+        })
+        .finally(() => {
+          this.loadingNewsletterSubscribe = false
+        })
+    },
+
+    changeParameter () {
+      if (this.subscribeToNewsletter === false) {
+        this.unsubscribe()
+      } else {
+        this.subscribe()
+      }
+    },
+
+    unsubscribe () {
+      new OblykApi(this.$axios, this.$auth)
+        .delete('/subscribes', { email: this.user.email })
+        .then(() => {
+          this.$bus.emit('alertSimpleSuccess', this.$t('components.user.youAreUnsubscribedToTheNewsletter'))
+        })
+    },
+
+    subscribe () {
+      new OblykApi(this.$axios, this.$auth)
+        .post('/subscribes', { email: this.user.email })
+        .then(() => {
+          this.$bus.emit('alertSimpleSuccess', this.$t('components.user.youAreSubscribedToTheNewsletter'))
+        })
+    }
+  }
+}
+</script>
