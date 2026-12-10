@@ -1698,8 +1698,8 @@ export default {
       detectingHolds: 'Détéction des prises...',
       status: {
         initialised: 'Initialisation...',
-        queuing: 'Mise en queue...',
-        ai_running: 'Segmentation...',
+        queuing: 'Démarrage...',
+        ai_running: 'Détourage...',
         holds_creating: 'Création des prises...',
         completed: 'Fini',
         failed: 'Échec',
@@ -1710,6 +1710,14 @@ export default {
       problems: 'Blocs',
       clickAroundHold: "Cliquez autour d'une prise",
       deactiveHolds: 'Certaines prises de ce bloc ont été démontées',
+      legend: {
+        title: 'Légende',
+        hand: 'Main',
+        foot: 'Pied',
+        handOrFoot: 'Main ou pied',
+        start: 'Départ',
+        top: 'Top'
+      },
       problemsPluralised: 'Bloc | Blocs',
       settersPluralised: 'Ouvreur | Ouvreurs',
       sorts: {
@@ -2562,7 +2570,8 @@ export default {
       hardness_status: 'Appréciation de la difficulté'
     },
     sprayWall: {
-      sector: 'Secteur'
+      sector: 'Secteur',
+      picture: 'Photo'
     },
     sprayWallHold: {
       points: 'Le contour de la prise'

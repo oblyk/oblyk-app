@@ -14,7 +14,7 @@
     <v-card-text class="text-center pt-5 pb-7 d-flex justify-space-around">
       <div>
         <p class="big-font-size font-weight-bold">
-          {{ sprayWalls.length }}
+          {{ figures.unarchvied_spray_walls_count }}
         </p>
       </div>
     </v-card-text>
@@ -50,7 +50,7 @@ export default {
   data () {
     return {
       loadingSprayWalls: true,
-      sprayWalls: [],
+      figures: [],
 
       oblykSprayWall
     }
@@ -68,8 +68,10 @@ export default {
     getSprayWalls () {
       this.loadingSprayWalls = true
       new OblykApi(this.$axios, this.$auth)
-        .get(`/gyms/${this.gym.id}/spray_walls`)
-        .then((resp) => { this.sprayWalls = resp.data })
+        .get(`/gyms/${this.gym.id}/figures`, {
+          figures: ['unarchvied_spray_walls_count']
+        })
+        .then((resp) => { this.figures = resp.data })
         .finally(() => {
           this.loadingSprayWalls = false
         })

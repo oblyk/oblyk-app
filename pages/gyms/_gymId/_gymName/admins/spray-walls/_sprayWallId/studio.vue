@@ -89,16 +89,11 @@ export default {
             this.sprayWallHolds.splice(index, 1)
           }
         } else {
-          const hold = new Jsona().deserialize(data)
-          const index = this.sprayWallHolds.findIndex(item => item.id === hold.id)
-          if (index !== -1) {
-            this.sprayWallHolds.splice(index, 1, hold)
-          } else {
-            this.sprayWallHolds.push(hold)
-          }
-        }
-        if (this.sprayWallHolds.length > 1) {
-          this.sprayWallHolds.sort((a, b) => b.area - a.area)
+          const result = new Jsona().deserialize(data)
+          const holds = Array.isArray(result) ? result : [result]
+          const byId = new Map(this.sprayWallHolds.map(hold => [hold.id, hold]))
+          holds.forEach(hold => byId.set(hold.id, hold))
+          this.sprayWallHolds = [...byId.values()].sort((a, b) => b.area - a.area)
         }
       },
       disconnected () {}

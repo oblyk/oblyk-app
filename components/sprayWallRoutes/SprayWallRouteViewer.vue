@@ -48,6 +48,7 @@
           fill="black"
           :fill-opacity="overlayOpacity"
           class="rounded"
+          style="transition: fill-opacity 0.3s"
           mask="url(#veil-mask)"
           pointer-events="none"
         />
@@ -161,7 +162,6 @@ export default {
 
   data () {
     return {
-      overlayOpacity: 0.5,
       selectedHold: null,
       routeHolds: [],
       dashPathLengths: {},
@@ -174,6 +174,14 @@ export default {
   computed: {
     markedHolds () {
       return this.routeHolds.filter(hold => hold !== this.selectedHold)
+    },
+
+    overlayOpacity () {
+      if (this.sprayWallRoute || this.selectedHold) {
+        return 0.5
+      } else {
+        return 0
+      }
     }
   },
 
@@ -216,7 +224,10 @@ export default {
     },
 
     setSprayWallRouteHolds () {
-      if (this.sprayWallRoute === null) { return }
+      if (this.sprayWallRoute === null) {
+        this.routeHolds = this.selectedHold ? [this.selectedHold] : []
+        return
+      }
       this.routeHolds = []
 
       for (const routeHold of this.sprayWallRoute.spray_wall_route_holds || []) {
@@ -279,7 +290,7 @@ export default {
       }
       .selected-hold {
         stroke-dasharray: 15 35;
-        fill: rgba(101, 31, 255, 0.3);
+        fill: rgba(101, 31, 255, 0.1);
         stroke: #B388FF;
         animation: selectedHoldAnimation 1.5s linear infinite;
       }

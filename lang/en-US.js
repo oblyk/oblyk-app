@@ -1699,7 +1699,7 @@ export default {
       status: {
         initialised: 'Initialization...',
         queuing: 'Queuing...',
-        ai_running: 'Segmentation...',
+        ai_running: 'Cut-out...',
         holds_creating: 'Creating holds...',
         completed: 'Completed',
         failed: 'Failed',
@@ -1710,6 +1710,14 @@ export default {
       problems: 'Problèms',
       clickAroundHold: 'Click around a hold',
       deactiveHolds: 'Some of the holds on this boulder have been removed',
+      legend: {
+        title: 'Legend',
+        hand: 'Hand hold',
+        foot: 'Foot hold',
+        handOrFoot: 'Hand or foot',
+        start: 'Start',
+        top: 'Top'
+      },
       problemsPluralised: 'Problem | Problems',
       settersPluralised: 'Setter | Setters',
       sorts: {
@@ -2562,7 +2570,8 @@ export default {
       hardness_status: 'Difficulty appreciation'
     },
     sprayWall: {
-      sector: 'Sector'
+      sector: 'Sector',
+      picture: 'Picture'
     },
     sprayWallHold: {
       points: 'The hold outline'

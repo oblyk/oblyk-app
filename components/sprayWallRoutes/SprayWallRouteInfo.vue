@@ -262,6 +262,27 @@
           </template>
         </description-line>
 
+        <!-- Legend -->
+        <description-line
+          :icon="mdiMapLegend"
+          :item-title="$t('components.sprayWallRoute.legend.title')"
+        >
+          <template #content>
+            <div class="d-flex flex-wrap">
+              <v-chip
+                v-for="legendItem in legendItems"
+                :key="legendItem.key"
+                class="d-flex align-center mr-4 my-1"
+              >
+                <v-icon :color="legendItem.color" left>
+                  {{ legendItem.icon }}
+                </v-icon>
+                {{ $t(`components.sprayWallRoute.legend.${legendItem.key}`) }}
+              </v-chip>
+            </div>
+          </template>
+        </description-line>
+
         <description-line
           v-if="sprayWallRoute.spray_wall_route_parent_id"
           :icon="mdiArrowRightTopBold"
@@ -395,8 +416,10 @@ import {
   mdiFootPrint,
   mdiCancel,
   mdiCheck,
-  mdiArrowRightTopBold
+  mdiArrowRightTopBold,
+  mdiMapLegend
 } from '@mdi/js'
+import { oblykHold, oblykTopHold, oblykStartHold } from '~/assets/oblyk-icons'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SprayWallRouteViewer from '~/components/sprayWallRoutes/SprayWallRouteViewer'
@@ -413,8 +436,8 @@ import GymCreateYourAccount from '~/components/gyms/GymCreateYourAccount'
 import SubLevelScale from '~/components/ui/SubLevelScale'
 import AscentsDialog from '~/components/gyms/AscentsDialog'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import SprayWallRouteVariantesDialog from '~/components/sprayWallRoutes/SprayWallRouteVariantesDialog.vue'
-import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem.vue'
+import SprayWallRouteVariantesDialog from '~/components/sprayWallRoutes/SprayWallRouteVariantesDialog'
+import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
 
 const GymRoutesVideoList = () => import('@/components/gyms/GymRoutesVideoList')
 const CommentList = () => import('@/components/comments/CommentList')
@@ -480,7 +503,16 @@ export default {
       mdiGauge,
       mdiFootPrint,
       mdiCancel,
-      mdiArrowRightTopBold
+      mdiArrowRightTopBold,
+      mdiMapLegend,
+
+      legendItems: [
+        { key: 'hand', color: '#00E5FF', icon: oblykHold },
+        { key: 'foot', color: '#00E676', icon: oblykHold },
+        { key: 'handOrFoot', color: '#FFFFFF', icon: oblykHold },
+        { key: 'start', color: '#FF1744', icon: oblykStartHold },
+        { key: 'top', color: '#FF1744', icon: oblykTopHold }
+      ]
     }
   },
 

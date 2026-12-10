@@ -257,7 +257,7 @@
         <v-btn
           v-model="holdMasked"
           text
-          :color="holdMasked ? 'deep-purple accent-3' : null"
+          :color="holdMasked ? 'deep-purple accent-3' : 'green green-accent-3'"
           style="min-width: 36px"
           class="px-0"
           @click="toggleMask"

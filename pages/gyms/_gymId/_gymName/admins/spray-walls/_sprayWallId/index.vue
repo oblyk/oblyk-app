@@ -220,6 +220,19 @@
               </v-icon>
               {{ $t(sprayWall.draft ? 'actions.publish' : 'actions.unPublish') }}
             </v-btn>
+            <v-btn
+              v-if="sprayWall.spray_wall_routes_count === 0"
+              text
+              outlined
+              color="red"
+              class="mb-1"
+              @click="deleteSprayWall"
+            >
+              <v-icon left>
+                {{ mdiTrashCan }}
+              </v-icon>
+              {{ $t('actions.delete') }}
+            </v-btn>
           </div>
         </v-col>
       </v-row>
@@ -242,7 +255,8 @@ import {
   mdiFileEditOutline,
   mdiMapMarkerOutline,
   mdiSourceBranch,
-  mdiAccountGroupOutline
+  mdiAccountGroupOutline,
+  mdiTrashCan
 } from '@mdi/js'
 import { oblykSprayWall, oblykAddHold } from 'assets/oblyk-icons'
 import { GymFetchConcern } from '~/concerns/GymFetchConcern'
@@ -286,7 +300,8 @@ export default {
       mdiChevronRight,
       mdiEyeOutline,
       mdiFileEditOutline,
-      mdiMapMarkerOutline
+      mdiMapMarkerOutline,
+      mdiTrashCan
     }
   },
 
@@ -380,6 +395,17 @@ export default {
         .then(() => {
           this.getSprayWall()
         })
+    },
+
+    deleteSprayWall () {
+      if (confirm(this.$t('actions.areYouSur'))) {
+        this.loadingDelete = true
+        new OblykApi(this.$axios, this.$auth)
+          .delete(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}`)
+          .then(() => {
+            this.$router.push(`${this.gym.app_paths.admin}/spray-walls`)
+          })
+      }
     }
   }
 }

@@ -15,6 +15,7 @@
         outlined
         truncate-length="15"
         label="Photo du Spray Wall"
+        class="required-field"
         :placeholder="$t('actions.browse')"
       />
 
