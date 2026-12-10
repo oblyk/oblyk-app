@@ -28,7 +28,7 @@
           :ref="`polygon-hold-${hold.id}`"
           :fill-opacity="0.2"
           :fill-color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
-          class-name="spray-wall-hold-polygon"
+          :class-name="`spray-wall-hold-polygon spray-wall-hold-id-${hold.id}`"
           :color="hold.id === selectedHold?.id ? '#3388ff' : holdColor(hold)"
           :weight="3"
           :dash-array="hold.hidden_hold ? '6, 6' : null"
@@ -262,7 +262,7 @@
           class="px-0"
           @click="toggleMask"
         >
-          <v-icon color="primary">
+          <v-icon :color="!holdMasked ? 'green green-accent-3' : 'primary'">
             {{ mdiCircleOpacity }}
           </v-icon>
         </v-btn>
