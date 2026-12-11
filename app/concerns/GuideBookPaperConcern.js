@@ -12,10 +12,10 @@ export const GuideBookPaperConcern = {
 
   computed: {
     guideBookPaperMetaTitle () {
-      return this.$t('metaTitle', { name: this.guideBookPaper?.name })
+      return this.$t('meta.concerns.guideBookPaper.title', { name: this.guideBookPaper?.name })
     },
     guideBookPaperMetaDescription () {
-      return this.$t('metaDescription', { name: this.guideBookPaper?.name })
+      return this.$t('meta.concerns.guideBookPaper.description', { name: this.guideBookPaper?.name })
     },
     guideBookPaperMetaImage () {
       if (this.guideBookPaper && this.guideBookPaper.attachments.cover.attached) {
@@ -26,19 +26,6 @@ export const GuideBookPaperConcern = {
     },
     guideBookPaperMetaUrl () {
       return `${AppEnv.appUrl}${this.guideBookPaper?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name}, topo d'escalade",
-        metaDescription: "Voir les informations du topo d'escalade {name}. Détail des sites, localisations, photos, carte, etc."
-      },
-      en: {
-        metaTitle: '{name}, climbing guide book',
-        metaDescription: 'See the information of {name}. Crag details, location, photos, map, etc.'
-      }
     }
   },
 

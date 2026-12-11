@@ -23,20 +23,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { VideoForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une video'
-      },
-      en: {
-        metaTitle: 'Add a video'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.videos.viewable.new.title')
     }
   }
 }

@@ -21,20 +21,9 @@
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Enregistrer mon organisation'
-      },
-      en: {
-        metaTitle: 'Register my organization'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.organizations.new.title')
     }
   }
 }

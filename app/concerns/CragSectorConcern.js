@@ -13,7 +13,7 @@ export const CragSectorConcern = {
   computed: {
     cragSectorMetaTitle () {
       if (this.cragSector) {
-        return this.$t('metaTitle', {
+        return this.$t('meta.concerns.cragSector.title', {
           name: this.cragSector.name,
           crag: this.cragSector.crag.name
         })
@@ -21,7 +21,7 @@ export const CragSectorConcern = {
     },
     cragSectorMetaDescription () {
       if (this.cragSector) {
-        return this.$t('metaDescription', {
+        return this.$t('meta.concerns.cragSector.description', {
           name: this.cragSector.name,
           crag: this.cragSector.crag.name,
           region: this.cragSector.crag.region,
@@ -39,19 +39,6 @@ export const CragSectorConcern = {
     cragSectorMetaUrl () {
       if (this.cragSector) {
         return `${AppEnv.appUrl}${this.cragSector.app_path}`
-      }
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name}, secteur d'escalade de {crag}",
-        metaDescription: "{name}, secteur d'escalade {crag} situé à {city} en {region}. Détail des voies, localisation, photos, etc."
-      },
-      en: {
-        metaTitle: '{name}, climbing sector of {crag}',
-        metaDescription: '{name}, climbing sector of {crag} located at {city} in {region}. Details of the routes, location, photos, etc.'
       }
     }
   },

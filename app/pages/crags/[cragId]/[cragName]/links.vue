@@ -24,28 +24,15 @@ export default {
 
   data () {
     return {
-      cragLinksMetaTitle: this.$t('metaTitle', {
+      cragLinksMetaTitle: this.$t('meta.crags.crag.links.title', {
         name: this.crag?.name,
         region: this.crag?.region
       }),
-      cragLinksMetaDescription: this.$t('metaDescription', {
+      cragLinksMetaDescription: this.$t('meta.crags.crag.links.description', {
         name: this.crag?.name,
         region: this.crag?.region,
         city: this.crag?.city
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les liens de {name}, escalade en {region}',
-        metaDescription: "Les liens de {name} : site d'escalade à {city} en {region}"
-      },
-      en: {
-        metaTitle: 'Links of {name}, climb in {region}',
-        metaDescription: 'Links of {name} : climbing crag in {city} in {region}'
-      }
     }
   },
 

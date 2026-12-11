@@ -34,20 +34,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une ligne'
-      },
-      en: {
-        metaTitle: 'Add crag route'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.routes.new.title')
     }
   }
 }

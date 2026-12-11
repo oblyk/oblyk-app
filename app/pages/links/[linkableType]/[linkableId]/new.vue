@@ -21,20 +21,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { LinkForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un nouveau lien'
-      },
-      en: {
-        metaTitle: 'Add a new link'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.links.linkable.new.title')
     }
   }
 }

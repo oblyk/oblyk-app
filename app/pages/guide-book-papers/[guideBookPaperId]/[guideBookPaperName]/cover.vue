@@ -27,20 +27,9 @@ export default {
     return useGuideBookPaperConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Changer la couverture de {name}'
-      },
-      en: {
-        metaTitle: 'Change cover of {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.guideBookPaper?.name })
+      title: this.$t('meta.guideBookPapers.guideBookPaper.cover.title', { name: this.guideBookPaper?.name })
     }
   }
 }

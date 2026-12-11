@@ -12,10 +12,10 @@ export const UserConcern = {
 
   computed: {
     userMetaTitle () {
-      return this.$t('metaTitle', { name: this.user?.first_name })
+      return this.$t('meta.concerns.user.title', { name: this.user?.first_name })
     },
     userMetaDescription () {
-      return this.$t('metaDescription', { name: this.user?.first_name })
+      return this.$t('meta.concerns.user.description', { name: this.user?.first_name })
     },
     userMetaImage () {
       if (this.user && this.user.attachments.banner) {
@@ -27,19 +27,6 @@ export const UserConcern = {
     userMetaUrl () {
       if (this.user) {
         return `${AppEnv.appUrl}${this.user?.app_path}`
-      }
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} son profil de grimpeur·euse',
-        metaDescription: 'Consulter le profil de {name}, grimpeur·euse de la communauté Oblyk'
-      },
-      en: {
-        metaTitle: '{name} his climbing profile',
-        metaDescription: 'View the profile of  {name}, climber of the community Oblyk'
       }
     }
   },

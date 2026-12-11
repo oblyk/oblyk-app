@@ -139,19 +139,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} - Spray Wall de {gym}',
-        metaDescription: "Voir les blocs du Spray Wall {name} de la salle d'escalade {gym}"
-      },
-      en: {
-        metaTitle: "{name} - {gym} Spray Wall's",
-        metaDescription: 'See the problems of the {name} Spray Wall in the climbing gym {gym}'
-      }
-    }
-  },
-
   setup () {
     return {
       mdiArchive,
@@ -173,11 +160,11 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.sprayWall?.title, gym: this.gym?.name }),
+      title: this.$t('meta.gyms.gym.sprayWalls.sprayWall.title', { name: this.sprayWall?.title, gym: this.gym?.name }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription', { name: this.sprayWall?.title, gym: this.gym?.name }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle', { name: this.sprayWall?.title, gym: this.gym?.name }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription', { name: this.sprayWall?.title, gym: this.gym?.name }) }
+        { hid: 'description', name: 'description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.title', { name: this.sprayWall?.title, gym: this.gym?.name }) },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) }
       ]
     }
   },

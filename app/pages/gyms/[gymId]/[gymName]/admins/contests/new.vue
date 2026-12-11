@@ -29,20 +29,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer un contest'
-      },
-      en: {
-        metaTitle: 'Create contest'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.contests.new.title')
     }
   },
 

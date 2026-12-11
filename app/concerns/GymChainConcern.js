@@ -12,7 +12,7 @@ export const GymChainConcern = {
 
   computed: {
     gymChainMetaTitle () {
-      return this.$t('metaTitle', { name: this.gymChain?.name })
+      return this.$t('meta.concerns.gymChain.title', { name: this.gymChain?.name })
     },
     gymChainMetaDescription () {
       return this.gymChain?.description
@@ -26,17 +26,6 @@ export const GymChainConcern = {
     },
     gymChainMetaUrl () {
       return `${AppEnv.appUrl}${this.gymChain?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name}, réseaux de salles d'escalades"
-      },
-      en: {
-        metaTitle: '{name}, climbing gyms chains'
-      }
     }
   },
 

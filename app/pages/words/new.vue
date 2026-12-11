@@ -20,20 +20,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { WordForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Nouvelle définition'
-      },
-      en: {
-        metaTitle: 'New definition'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.words.new.title')
     }
   }
 }

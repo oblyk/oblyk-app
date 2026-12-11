@@ -126,17 +126,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Photo'
-      },
-      en: {
-        metaTitle: 'Photo'
-      }
-    }
-  },
-
   data () {
     return {
       deletingPhoto: false
@@ -145,7 +134,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.photos.photo.title')
     }
   },
 

@@ -30,20 +30,9 @@ export default {
   components: { PageHeader, UserPrivacyForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes paramètres de confidentialité'
-      },
-      en: {
-        metaTitle: 'My privacy parameters'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.privacy.title')
     }
   }
 }

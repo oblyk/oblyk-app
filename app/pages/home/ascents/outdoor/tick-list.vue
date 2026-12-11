@@ -36,20 +36,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma tick-list'
-      },
-      en: {
-        metaTitle: 'My tick-list'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.ascents.outdoor.tickList.title')
     }
   },
 

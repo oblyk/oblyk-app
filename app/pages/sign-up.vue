@@ -46,26 +46,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Me créer un compte',
-        metaDescription: "Me créer un mon compte pour suivre ma progression, trouver des partenaire d'escalade et avoir des infos local de la communauté de la grimpe"
-      },
-      en: {
-        metaTitle: 'Create an account',
-        metaDescription: 'Create an account to track my progress, find climbing partners and get local info from the climbing community'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.signUp.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.signUp.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.signUp.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.signUp.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
       ]
     }

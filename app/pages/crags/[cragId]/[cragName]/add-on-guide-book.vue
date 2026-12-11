@@ -27,20 +27,9 @@ export default {
     return useCragConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un topo à {name}'
-      },
-      en: {
-        metaTitle: 'Add paper guide at {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.crag?.name })
+      title: this.$t('meta.crags.crag.addOnGuideBook.title', { name: this.crag?.name })
     }
   }
 }

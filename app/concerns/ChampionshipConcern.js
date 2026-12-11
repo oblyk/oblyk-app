@@ -12,11 +12,11 @@ export const ChampionshipConcern = {
 
   computed: {
     championshipMetaTitle () {
-      return this.$t('metaTitle', { name: this.championship?.name })
+      return this.$t('meta.concerns.championship.title', { name: this.championship?.name })
     },
     championshipMetaDescription () {
       return this.$t(
-        'metaDescription',
+        'meta.concerns.championship.description',
         {
           name: this.championship?.name,
           description: this.championship?.description
@@ -34,19 +34,6 @@ export const ChampionshipConcern = {
     },
     championshipMetaUrl () {
       return `${AppEnv.appUrl}${this.championship?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name}',
-        metaDescription: '{name}, {description}'
-      },
-      en: {
-        metaTitle: '{name}',
-        metaDescription: '{name}, {description}'
-      }
     }
   },
 

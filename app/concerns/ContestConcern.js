@@ -12,11 +12,11 @@ export const ContestConcern = {
 
   computed: {
     contestMetaTitle () {
-      return this.$t('metaTitle', { name: this.contest?.name, gymName: this.contest?.gym?.name })
+      return this.$t('meta.concerns.contest.title', { name: this.contest?.name, gymName: this.contest?.gym?.name })
     },
     contestMetaDescription () {
       return this.$t(
-        'metaDescription',
+        'meta.concerns.contest.description',
         {
           name: this.contest?.name,
           gymName: this.contest?.gym?.name
@@ -34,19 +34,6 @@ export const ContestConcern = {
     },
     contestMetaUrl () {
       return `${AppEnv.appUrl}${this.contest?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name}, contest de {gymName}',
-        metaDescription: "{name}, inscrivez-vous au contest d'escalade de la salle de {gymName}"
-      },
-      en: {
-        metaTitle: "{gymName}'s {name} contest",
-        metaDescription: '{name} sign up for the {gymName} climbing contest'
-      }
     }
   },
 

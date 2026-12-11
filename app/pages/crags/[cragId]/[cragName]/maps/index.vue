@@ -139,28 +139,15 @@ export default {
     return {
       geoJsons: null,
       approaches: [],
-      cragMapMetaTitle: this.$t('metaTitle', {
+      cragMapMetaTitle: this.$t('meta.crags.crag.maps.title', {
         name: this.crag?.name,
         region: this.crag?.region
       }),
-      cragMapMetaDescription: this.$t('metaDescription', {
+      cragMapMetaDescription: this.$t('meta.crags.crag.maps.description', {
         name: this.crag?.name,
         region: this.crag?.region,
         city: this.crag?.city
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'La carte de {name}, escalade en {region}',
-        metaDescription: "La carte de {name} : site d'escalade à {city} en {region}"
-      },
-      en: {
-        metaTitle: 'Map of {name}, climb in {region}',
-        metaDescription: 'Map of {name} : climbing crag in {city} in {region}'
-      }
     }
   },
 

@@ -29,20 +29,9 @@ export default {
     return useGymConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Changer le logo'
-      },
-      en: {
-        metaTitle: 'Edit logo'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.logo.title')
     }
   }
 }

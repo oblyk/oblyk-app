@@ -12,11 +12,11 @@ export const SprayWallConcern = {
 
   computed: {
     sprayWallMetaTitle () {
-      return this.$t('metaTitle', { name: this.sprayWall?.name })
+      return this.$t('meta.concerns.sprayWall.title', { name: this.sprayWall?.name })
     },
     sprayWallMetaDescription () {
       return this.$t(
-        'metaDescription',
+        'meta.concerns.sprayWall.description',
         { name: this.sprayWall?.name }
       )
     },
@@ -29,19 +29,6 @@ export const SprayWallConcern = {
     },
     sprayWallMetaUrl () {
       return `${AppEnv.appUrl}${this.gym?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name}',
-        metaDescription: 'Consulte les blocs de la communauté et crée les tiens sur le {name}'
-      },
-      en: {
-        metaTitle: '{name}',
-        metaDescription: 'Check out the community problem and create your own on {name}'
-      }
     }
   },
 

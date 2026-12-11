@@ -37,20 +37,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier {name}'
-      },
-      en: {
-        metaTitle: 'Edit {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gymSpaceGroup?.name })
+      title: this.$t('meta.gyms.gym.admins.spaceGroups.gymSpaceGroup.edit.title', { name: this.gymSpaceGroup?.name })
     }
   },
 

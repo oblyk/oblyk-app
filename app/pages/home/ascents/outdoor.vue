@@ -26,17 +26,6 @@ export default {
   components: { PageHeader, Spinner },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes croix outdoor'
-      },
-      en: {
-        metaTitle: 'My outdoor ascents'
-      }
-    }
-  },
-
   data () {
     return {
       headerLinks: [
@@ -66,7 +55,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.ascents.outdoor.title')
     }
   }
 }

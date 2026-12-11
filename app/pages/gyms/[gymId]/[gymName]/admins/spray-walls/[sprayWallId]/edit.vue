@@ -31,17 +31,6 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Éditer le Spray Wall {name}'
-      },
-      en: {
-        metaTitle: 'Edit Spray Wall {name}'
-      }
-    }
-  },
-
   data () {
     return {
       sprayWall: null
@@ -50,7 +39,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.sprayWall?.title })
+      title: this.$t('meta.gyms.gym.admins.sprayWalls.sprayWall.edit.title', { name: this.sprayWall?.title })
     }
   },
 

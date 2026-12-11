@@ -47,26 +47,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Vous êtes abonnées à la newsletter',
-        metaDescription: 'Vous êtes désormais inscrit à notre newsletter, à bientôt dans votre boîte mail'
-      },
-      en: {
-        metaTitle: 'You are subscribed to the newsletter',
-        metaDescription: 'You are now subscribed to our newsletter, see you soon in your mailbox'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.newsletters.successfulSubscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.successfulSubscribe.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.successfulSubscribe.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.successfulSubscribe.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/successful-subscribe` }
       ]
     }

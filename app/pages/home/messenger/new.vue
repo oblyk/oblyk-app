@@ -43,20 +43,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Nouvelle conversation'
-      },
-      en: {
-        metaTitle: 'New conversation'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.messenger.new.title')
     }
   }
 }

@@ -28,20 +28,9 @@ export default {
     return useCragConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un parking'
-      },
-      en: {
-        metaTitle: 'Add a park'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.parks.new.title')
     }
   }
 }

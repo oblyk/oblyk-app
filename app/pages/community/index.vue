@@ -177,27 +177,14 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Communauté',
-        metaDescription: "La communauté d'Oblyk, les grimpeurs et grimpeuses et recherche de partenaire"
-      },
-      en: {
-        metaTitle: 'Community',
-        metaDescription: 'The Oblyk community, climbers and partner search'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.community.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.community.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.community.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.community.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }

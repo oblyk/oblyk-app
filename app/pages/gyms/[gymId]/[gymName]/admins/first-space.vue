@@ -64,19 +64,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer le premier espace de {name}',
-        metaDescription: "commencez à créer votre topo d'escalade indoor en créant le première espace de {name}"
-      },
-      en: {
-        metaTitle: 'Create the first space for {name}',
-        metaDescription: 'Start creating your indoor climbing map by creating the first {name} space'
-      }
-    }
-  },
-
   head () {
     return {
       title: this.firstSpaceMetaTitle,
@@ -91,11 +78,11 @@ export default {
 
   computed: {
     firstSpaceMetaTitle () {
-      return this.$t('metaTitle', { name: this.gym?.name })
+      return this.$t('meta.gyms.gym.admins.firstSpace.title', { name: this.gym?.name })
     },
 
     firstSpaceMetaDescription () {
-      return this.$t('metaDescription', { name: this.gym?.name })
+      return this.$t('meta.gyms.gym.admins.firstSpace.description', { name: this.gym?.name })
     },
 
     firstSpaceMetaUrl () {

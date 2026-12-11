@@ -46,20 +46,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Premier système de difficulté'
-      },
-      en: {
-        metaTitle: 'First difficulty system'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.firstDifficultySystem.title')
     }
   }
 }

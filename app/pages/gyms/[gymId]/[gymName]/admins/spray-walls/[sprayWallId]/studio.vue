@@ -42,17 +42,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Studio du Spray Wall {name}'
-      },
-      en: {
-        metaTitle: '{name} Spray Wall studio'
-      }
-    }
-  },
-
   data () {
     return {
       sprayWall: null,
@@ -66,7 +55,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.sprayWall?.title })
+      title: this.$t('meta.gyms.gym.admins.sprayWalls.sprayWall.studio.title', { name: this.sprayWall?.title })
     }
   },
 

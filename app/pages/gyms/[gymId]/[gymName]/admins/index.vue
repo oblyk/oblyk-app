@@ -163,20 +163,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} - Dashboard'
-      },
-      en: {
-        metaTitle: '{name} - Dashboard'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gym?.name })
+      title: this.$t('meta.gyms.gym.admins.title', { name: this.gym?.name })
     }
   },
 

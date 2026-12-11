@@ -30,20 +30,9 @@ export default {
   components: { PageHeader, ConnectionForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes paramètres de connexion'
-      },
-      en: {
-        metaTitle: 'My connection parameters'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.connection.title')
     }
   }
 }

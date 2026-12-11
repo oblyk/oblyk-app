@@ -170,10 +170,10 @@ export default {
     },
 
     gymSpaceMetaTitle () {
-      return this.$t('metaTitle', { name: this.gymSpace?.name, gym: this.gymSpace?.gym?.name })
+      return this.$t('meta.gyms.gym.spaces.gymSpace.title', { name: this.gymSpace?.name, gym: this.gymSpace?.gym?.name })
     },
     gymSpaceMetaDescription () {
-      return this.$t('metaDescription', { gym: this.gymSpace?.gym?.name })
+      return this.$t('meta.gyms.gym.spaces.gymSpace.description', { gym: this.gymSpace?.gym?.name })
     },
     gymSpaceMetaImage () {
       if (this.gymSpace && this.gymSpace.gym.attachments.banner.attached) {
@@ -184,19 +184,6 @@ export default {
     },
     gymSpaceMetaUrl () {
       return `${AppEnv.appUrl}${this.gymSpace?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name} topo indoor de la salle d'escalade {gym}",
-        metaDescription: "Consulter le détail des voies d'escalade de {gym}, ajoutez vos croix pour suivre votre progression"
-      },
-      en: {
-        metaTitle: '{name} indoor guide book of climbing gym {gym}',
-        metaDescription: 'Consult the details of the climbing routes of {gym}, add your ascents to track your progress'
-      }
     }
   },
 

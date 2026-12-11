@@ -332,20 +332,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Étiquette : {name}'
-      },
-      en: {
-        metaTitle: 'Label : {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gymLabelTemplate?.name })
+      title: this.$t('meta.gyms.gym.admins.labelTemplates.gymLabelTemplate.title', { name: this.gymLabelTemplate?.name })
     }
   },
 

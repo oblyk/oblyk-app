@@ -172,20 +172,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Les fiches d'ouvertures"
-      },
-      en: {
-        metaTitle: 'Opening sheets'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.openingSheets.title')
     }
   },
 

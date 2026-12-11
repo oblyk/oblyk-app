@@ -84,27 +84,14 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Supprimer mon compte',
-        metaDescription: "Supprimez votre compte et toutes les données qui s'y rapportent"
-      },
-      en: {
-        metaTitle: 'Delete my account',
-        metaDescription: 'Delete your account and all related data'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.deleteAccount.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.deleteAccount.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.deleteAccount.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.deleteAccount.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }

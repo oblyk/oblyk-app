@@ -21,20 +21,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { AlertForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer une alerte'
-      },
-      en: {
-        metaTitle: 'Create alert'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.alerts.alertable.new.title')
     }
   }
 }

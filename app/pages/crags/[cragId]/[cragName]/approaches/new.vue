@@ -30,20 +30,9 @@ export default {
     return useCragConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer une approche'
-      },
-      en: {
-        metaTitle: 'Create approach'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.approaches.new.title')
     }
   }
 }

@@ -119,20 +119,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Modèle d'étiquettes"
-      },
-      en: {
-        metaTitle: 'Label templates'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.labelTemplates.title')
     }
   },
 

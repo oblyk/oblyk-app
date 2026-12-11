@@ -54,20 +54,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Choisissez un espace'
-      },
-      en: {
-        metaTitle: 'Choose a space'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.selectSpace.title')
     }
   },
 

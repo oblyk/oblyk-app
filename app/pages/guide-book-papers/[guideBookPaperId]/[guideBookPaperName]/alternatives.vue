@@ -80,21 +80,8 @@ export default {
 
   data () {
     return {
-      guideBookPaperMetaTitle: this.$t('metaTitle', { name: this.guideBookPaper?.name }),
-      guideBookPaperMetaDescription: this.$t('metaDescription', { name: this.guideBookPaper?.name })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Topos alternatifs à {name}',
-        metaDescription: "Liste des autres topos d'escalades qui traitent des mêmes sites que le topo {name}"
-      },
-      en: {
-        metaTitle: 'Alternative guides to {name}',
-        metaDescription: 'List of other climbing guidebooks that deal with the same crags as the guidebook {name}'
-      }
+      guideBookPaperMetaTitle: this.$t('meta.guideBookPapers.guideBookPaper.alternatives.title', { name: this.guideBookPaper?.name }),
+      guideBookPaperMetaDescription: this.$t('meta.guideBookPapers.guideBookPaper.alternatives.description', { name: this.guideBookPaper?.name })
     }
   },
 

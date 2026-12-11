@@ -22,20 +22,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { GuideBookWebForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un topo web'
-      },
-      en: {
-        metaTitle: 'Add web guide'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.newWebGuideBook.title')
     }
   }
 }

@@ -29,20 +29,9 @@ export default {
     return useGymSpaceConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le plan de fond'
-      },
-      en: {
-        metaTitle: 'Modify the background schema'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.uploadPlan.title')
     }
   }
 }

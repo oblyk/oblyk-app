@@ -35,28 +35,15 @@ export default {
     return {
       crags: [],
       loadingCrags: true,
-      areaCragsMetaTitle: this.$t('metaTitle', {
+      areaCragsMetaTitle: this.$t('meta.areas.area.crags.title', {
         name: this.area?.name,
         region: this.area?.region
       }),
-      areaCragsMetaDescription: this.$t('metaDescription', {
+      areaCragsMetaDescription: this.$t('meta.areas.area.crags.description', {
         name: this.area?.name,
         region: this.area?.region,
         city: this.area?.city
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Les falaises de {name}, Groupe de sites d'escalade",
-        metaDescription: "Voir les falaises du groupe de sites d'escalade de {name}, quels spots de grimpe il présente ou encore quelle variété de cotations on y trouve"
-      },
-      en: {
-        metaTitle: 'Crags of {name}, climbing crags group',
-        metaDescription: 'See the crags of the group of climbing sites of {name}, what kind of climbing spots it offers or what variety of grades can be found there'
-      }
     }
   },
 

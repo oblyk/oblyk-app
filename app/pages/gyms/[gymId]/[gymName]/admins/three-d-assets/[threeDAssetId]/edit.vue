@@ -47,17 +47,6 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Éditer la décoration'
-      },
-      en: {
-        metaTitle: 'Edit asset'
-      }
-    }
-  },
-
   data () {
     return {
       loadingAsset: true,
@@ -67,7 +56,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.threeDAssets.threeDAsset.edit.title')
     }
   },
 

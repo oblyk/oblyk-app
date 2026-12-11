@@ -25,28 +25,15 @@ export default {
 
   data () {
     return {
-      cragLinksMetaTitle: this.$t('metaTitle', {
+      cragLinksMetaTitle: this.$t('meta.crags.crag.publications.title', {
         name: this.crag?.name,
         region: this.crag?.region
       }),
-      cragLinksMetaDescription: this.$t('metaDescription', {
+      cragLinksMetaDescription: this.$t('meta.crags.crag.publications.description', {
         name: this.crag?.name,
         region: this.crag?.region,
         city: this.crag?.city
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les dernières informations de {name}, escalade en {region}',
-        metaDescription: "Le panneau d'infos, retrouver les dernières actualité de {name} : site d'escalade à {city} en {region}"
-      },
-      en: {
-        metaTitle: 'The latest news from {name}, climb in {region}',
-        metaDescription: 'The information board, find the latest news about {name} : climbing crag in {city} in {region}'
-      }
     }
   },
 

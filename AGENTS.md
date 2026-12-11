@@ -49,7 +49,7 @@ Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to
 |---|---|
 | `app/pages/` | Nuxt routes (file-based routing, `[id]`, `[slug]` params) |
 | `app/components/` | Components, organized by domain (`crags/`, `gymRoutes/`, `sprayWalls/`, `contests/`…). `forms/` = reusable inputs, `ui/` = small generic components, `layouts/` = header, footer, alerts, skeletons |
-| `app/concerns/` | **Page** mixins: resource loading (`fetch`), `head()`/SEO tags, specific i18n messages (e.g. `CragConcern`, `GymConcern`) |
+| `app/concerns/` | **Page** mixins: resource loading (`fetch`), `head()`/SEO tags (e.g. `CragConcern`, `GymConcern`) |
 | `app/mixins/` | Utility mixins (`FormHelpers`, `DateHelpers`, `GradeMixin`, `ImageVariantHelpers`, `LoadingMoreHelpers`…) as named exports |
 | `app/services/oblyk-api/` | Oblyk API access (see below) |
 | `app/services/osm-nominatim/` | OpenStreetMap geocoding |
@@ -58,7 +58,7 @@ Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to
 | `app/plugins/` | Numbered to fix the order: `$bus`, `$axios` (token refresh on 401, redirects on 403), `$auth`, `head()` option, persisted state, ActionCable, localforage, Matomo |
 | `app/middleware/` | `maintenance` (global), `admin`, `gymAdmin` |
 | `modules/router.orphan.js` | Moves child pages marked `meta: { orphanRoute: true }` up to root routes |
-| `i18n/locales/` | `fr-FR.js` and `en-US.js` translations |
+| `i18n/locales/` | `fr-FR.js` and `en-US.js` translations; `meta/fr-FR.js` and `meta/en-US.js` for page titles and descriptions (`meta.*` keys) |
 | `app/layouts/` | `default`, `blank`, `contest`, `print`, `error` |
 | `config/`, `Capfile`, `Gemfile` | Capistrano deployment (build on server, rolling restart of systemd `oblyk-app@<port>` units) |
 
@@ -126,7 +126,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 ### Pages
 
-- A resource page uses a **concern** split in two: a composable that loads the resource (`setup () { return useCragConcern() }`, built on `useApiResource`, `useAsyncData` underneath) and a mixin (`mixins: [CragConcern]`) that provides `head()` (title, description, Open Graph) and the i18n messages. A mixin cannot carry `setup` in Vue 3, hence the split. `$fetchState` no longer exists: use `<resource>Pending` and `refresh<Resource>()`.
+- A resource page uses a **concern** split in two: a composable that loads the resource (`setup () { return useCragConcern() }`, built on `useApiResource`, `useAsyncData` underneath) and a mixin (`mixins: [CragConcern]`) that provides `head()` (title, description, Open Graph), with its texts under `meta.concerns.<resource>` in `i18n/locales/meta/`. A mixin cannot carry `setup` in Vue 3, hence the split. `$fetchState` no longer exists: use `<resource>Pending` and `refresh<Resource>()`.
 - Use the `<resource>Pending` value returned by the concern's composable to display a skeleton (`app/components/layouts/SkeletonLoader*`).
 - Pages live in `app/pages/` with `[param]` file names. Page options go through `definePageMeta({ middleware, layout, scrollToTop, orphanRoute: true })` (also valid in a classic `<script>`). Nested pages: `<nuxt-page>`; for a sub-page that must not render inside its parent (e.g. `edit.vue`), add `orphanRoute: true` to `definePageMeta`.
 - Always define `head()` (at least the title) on a new page.
@@ -141,7 +141,8 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 - `no_prefix` strategy, default locale `fr`.
 - **Every new key must be added to both `i18n/locales/fr-FR.js` AND `i18n/locales/en-US.js`** (both files share the same structure and line count).
-- Texts specific to a concern can be declared locally via `i18n: { messages: { fr: {...}, en: {...} } }`.
+- **No local `i18n: { messages }` block** in components, pages or concerns: in legacy mode, it creates one vue-i18n instance per component and every global `$t` then logs two warnings (« Not found … » and « Fall back to translate … with root locale »).
+- Page titles and descriptions (`head()`) go in `i18n/locales/meta/fr-FR.js` and `meta/en-US.js` (same structure and line count), under `meta.<path>.title` / `.description`, the path mirroring `app/pages/`: static segments in camelCase, final `index` dropped, a group of dynamic segments named after the resource (`crags/[cragId]/[cragName]/guide-books.vue` → `meta.crags.crag.guideBooks.title`), home page `meta.index`, concerns `meta.concerns.<resource>` (e.g. `meta.concerns.crag.title`).
 - Use inclusive writing with the middle dot in French (`Ajouté·e`).
 
 ### SSR

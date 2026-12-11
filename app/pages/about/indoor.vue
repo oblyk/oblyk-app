@@ -769,26 +769,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Créer le topo indoor de votre salle d'escalade",
-        metaDescription: "Organisez votre salle d'escalade en espace et secteur, permettez à vos grimpeurs et grimpeuses de noter leur croix, supervisez vos ouvertures, et pleins d'autres fonctionnalités"
-      },
-      en: {
-        metaTitle: 'Create the indoor guidebook of your climbing gym',
-        metaDescription: 'Organize your climbing gym in space and sector, allow your climbers to rate their ascents, supervise your openings, and many other features'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.about.indoor.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.about.indoor.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.about.indoor.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.about.indoor.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/indoor/og-indoor-presentation-banner.webp` }
       ]
     }

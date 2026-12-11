@@ -23,26 +23,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Les voies de {name}, site d'escalade en {region}",
-        metaDescription: "Retrouvez toutes les voies et blocs du site d'escalade de {name}, les cotations et les avis des grimpeurs"
-      },
-      en: {
-        metaTitle: 'The routes of {name}, climbing site in {region}',
-        metaDescription: "Find all the routes and boulders of the {name} climbing site, the quotations and the climbers' opinions"
-      }
-    }
-  },
-
   data () {
     return {
-      cragRoutesTitle: this.$t('metaTitle', {
+      cragRoutesTitle: this.$t('meta.crags.crag.routes.title', {
         name: this.crag?.name,
         region: this.crag?.regions
       }),
-      cragRoutesDescription: this.$t('metaDescription', {
+      cragRoutesDescription: this.$t('meta.crags.crag.routes.description', {
         name: this.crag?.name
       })
     }

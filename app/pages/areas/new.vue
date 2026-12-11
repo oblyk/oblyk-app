@@ -21,20 +21,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { AreaForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer un groupe de site'
-      },
-      en: {
-        metaTitle: 'Create crags group'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.areas.new.title')
     }
   }
 }

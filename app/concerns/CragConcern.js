@@ -18,10 +18,10 @@ export const CragConcern = {
 
   computed: {
     cragMetaTitle () {
-      return this.$t('metaTitle', { name: this.crag?.name, region: this.crag?.region })
+      return this.$t('meta.concerns.crag.title', { name: this.crag?.name, region: this.crag?.region })
     },
     cragMetaDescription () {
-      return this.$t('metaDescription', { name: this.crag?.name, region: this.crag?.region, city: this.crag?.city })
+      return this.$t('meta.concerns.crag.description', { name: this.crag?.name, region: this.crag?.region, city: this.crag?.city })
     },
     cragMetaImage () {
       if (this.crag && this.crag.attachments.cover.attached) {
@@ -32,19 +32,6 @@ export const CragConcern = {
     },
     cragMetaUrl () {
       return `${AppEnv.appUrl}${this.crag?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name}, escalade en {region}',
-        metaDescription: "{name} : site d'escalade à {city} en {region}. Détail des voies, localisation, topos, photos, etc."
-      },
-      en: {
-        metaTitle: '{name}, climb in {region}',
-        metaDescription: '{name} : climbing crag in {city} in {region}. Details of the routes, location, guide books, photos, etc.'
-      }
     }
   },
 

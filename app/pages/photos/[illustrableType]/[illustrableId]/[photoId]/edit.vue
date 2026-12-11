@@ -28,20 +28,9 @@ export default {
     return usePhotoConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier la photo'
-      },
-      en: {
-        metaTitle: 'Edit photo'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.photos.illustrable.photo.edit.title')
     }
   }
 }

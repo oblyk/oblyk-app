@@ -103,17 +103,6 @@ export default {
   },
   mixins: [VideoConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Vidéo'
-      },
-      en: {
-        metaTitle: 'Video'
-      }
-    }
-  },
-
   setup () {
     return {
       mdiVideo,
@@ -131,7 +120,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.videos.video.title')
     }
   },
 

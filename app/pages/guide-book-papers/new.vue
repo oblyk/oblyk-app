@@ -21,20 +21,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { GuideBookPaperForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un topo'
-      },
-      en: {
-        metaTitle: 'Add guide book'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.guideBookPapers.new.title')
     }
   }
 }

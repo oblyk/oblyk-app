@@ -124,20 +124,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} - Statistique'
-      },
-      en: {
-        metaTitle: '{name} - Statistic'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gym?.name })
+      title: this.$t('meta.gyms.gym.admins.routes.statistics.title', { name: this.gym?.name })
     }
   },
 

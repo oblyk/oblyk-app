@@ -84,20 +84,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes notifications'
-      },
-      en: {
-        metaTitle: 'My notifications'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.notifications.title')
     }
   },
 

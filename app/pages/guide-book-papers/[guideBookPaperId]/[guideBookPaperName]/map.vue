@@ -36,25 +36,12 @@ export default {
     return {
       isMounted: false,
       geoJsons: null,
-      guideBookPaperMetaTitle: this.$t('metaTitle', {
+      guideBookPaperMetaTitle: this.$t('meta.guideBookPapers.guideBookPaper.map.title', {
         name: this.guideBookPaper?.name
       }),
-      guideBookPaperMetaDescription: this.$t('metaDescription', {
+      guideBookPaperMetaDescription: this.$t('meta.guideBookPapers.guideBookPaper.map.description', {
         name: this.guideBookPaper?.name
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "La carte de {name}, topo d'escalade",
-        metaDescription: "Voir la carte du topo d'escalade {name}."
-      },
-      en: {
-        metaTitle: 'Map of {name}, climbing guide book',
-        metaDescription: 'See the map of {name} climbing guide book'
-      }
     }
   },
 

@@ -28,20 +28,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} - Gestion des ouvertures'
-      },
-      en: {
-        metaTitle: '{name} - Routes management'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gym?.name })
+      title: this.$t('meta.gyms.gym.admins.routes.tables.title', { name: this.gym?.name })
     }
   },
 

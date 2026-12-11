@@ -24,25 +24,12 @@ export default {
 
   data () {
     return {
-      guideBookPaperMetaTitle: this.$t('metaTitle', {
+      guideBookPaperMetaTitle: this.$t('meta.guideBookPapers.guideBookPaper.links.title', {
         name: this.guideBookPaper?.name
       }),
-      guideBookPaperMetaDescription: this.$t('metaDescription', {
+      guideBookPaperMetaDescription: this.$t('meta.guideBookPapers.guideBookPaper.links.description', {
         name: this.guideBookPaper?.name
       })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Les liens de {name}, topo d'escalade",
-        metaDescription: "Voir les liens du topo d'escalade {name}."
-      },
-      en: {
-        metaTitle: 'Links of {name}, climbing guide book',
-        metaDescription: 'See the links of {name} climbing guide book'
-      }
     }
   },
 

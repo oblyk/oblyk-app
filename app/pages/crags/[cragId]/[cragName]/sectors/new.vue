@@ -28,20 +28,9 @@ export default {
     return useCragConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un secteur'
-      },
-      en: {
-        metaTitle: 'Add sector'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.sectors.new.title')
     }
   }
 }

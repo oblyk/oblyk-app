@@ -145,20 +145,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les vidéos'
-      },
-      en: {
-        metaTitle: 'Videos'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.videos.title')
     }
   },
 

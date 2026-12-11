@@ -81,20 +81,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma messagerie'
-      },
-      en: {
-        metaTitle: 'My messenger'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.messenger.title')
     }
   },
 

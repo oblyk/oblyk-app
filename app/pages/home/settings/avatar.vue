@@ -30,20 +30,9 @@ export default {
   components: { PageHeader, UserImageForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Changer mon avatar'
-      },
-      en: {
-        metaTitle: 'Change my avatar'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.avatar.title')
     }
   }
 }

@@ -36,17 +36,6 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Éditer le bloc {name}'
-      },
-      en: {
-        metaTitle: 'Edit problem {name}'
-      }
-    }
-  },
-
   data () {
     return {
       sprayWall: null,
@@ -58,7 +47,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.sprayWallRoute?.name })
+      title: this.$t('meta.gyms.gym.sprayWalls.sprayWall.sprayWallRoutes.sprayWallRoute.edit.title', { name: this.sprayWallRoute?.name })
     }
   },
 

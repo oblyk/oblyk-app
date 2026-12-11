@@ -30,20 +30,9 @@ export default {
     return useCragRouteConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter à mon carnet'
-      },
-      en: {
-        metaTitle: 'Add to my logbook'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.routes.cragRoute.ascents.new.title')
     }
   }
 }

@@ -252,27 +252,14 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Indoor',
-        metaDescription: "Tous l'indoor sur oblyk, vos favoris, cartes de salles, salles proches"
-      },
-      en: {
-        metaTitle: 'Indoor',
-        metaDescription: 'All indoor activities on oblyk, your favourites, venue maps, nearby venues'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.indoor.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.indoor.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.indoor.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.indoor.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }

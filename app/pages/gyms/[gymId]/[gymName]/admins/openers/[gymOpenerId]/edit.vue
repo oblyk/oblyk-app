@@ -32,20 +32,9 @@ export default {
   components: { GymOpenerForm, Spinner },
   mixins: [GymOpenerConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier {name}'
-      },
-      en: {
-        metaTitle: 'Edit {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gymOpener?.name })
+      title: this.$t('meta.gyms.gym.admins.openers.gymOpener.edit.title', { name: this.gymOpener?.name })
     }
   },
 

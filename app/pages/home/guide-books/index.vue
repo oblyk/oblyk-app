@@ -77,20 +77,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Topothèque'
-      },
-      en: {
-        metaTitle: 'Library'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.guideBooks.title')
     }
   },
 

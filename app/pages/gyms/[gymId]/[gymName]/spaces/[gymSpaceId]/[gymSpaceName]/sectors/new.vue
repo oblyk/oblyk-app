@@ -38,20 +38,9 @@ export default {
     return useGymSpaceConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un secteur'
-      },
-      en: {
-        metaTitle: 'Add a sector'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.sectors.new.title')
     }
   }
 }

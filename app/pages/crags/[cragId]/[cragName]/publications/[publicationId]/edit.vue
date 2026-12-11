@@ -36,17 +36,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Éditer la publication'
-      },
-      en: {
-        metaTitle: 'Edit publication'
-      }
-    }
-  },
-
   data () {
     return {
       loadingPublication: false,
@@ -56,7 +45,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.publications.publication.edit.title')
     }
   },
 

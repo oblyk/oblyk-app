@@ -26,20 +26,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { PageHeader, GymForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Ajouter une nouvelle salle d'escalade"
-      },
-      en: {
-        metaTitle: 'Add a new climbing gym'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.new.title')
     }
   }
 }

@@ -386,11 +386,11 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.gym?.name }),
+      title: this.$t('meta.gyms.gym.ranking.title', { name: this.gym?.name }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription', { name: this.gym?.name }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle', { name: this.gym?.name }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription', { name: this.gym?.name }) }
+        { hid: 'description', name: 'description', content: this.$t('meta.gyms.gym.ranking.description', { name: this.gym?.name }) },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.gym.ranking.title', { name: this.gym?.name }) },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.gym.ranking.description', { name: this.gym?.name }) }
       ]
     }
   },
@@ -433,19 +433,6 @@ export default {
         types.push({ text: this.$t(`models.climbs.${this.gymLevels[level].climbing_type}`), value: this.gymLevels[level].climbing_type })
       }
       return types
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Le classement de {name}',
-        metaDescription: "Voir le classement des grimpeurs et grimpeuses de la salle d'escalade {name}"
-      },
-      en: {
-        metaTitle: "{name}'s ranking",
-        metaDescription: 'See the ranking of climbers in the climbing gym {name}'
-      }
     }
   },
 

@@ -45,26 +45,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Carte des topos de France et ailleurs',
-        metaDescription: 'Voir la carte interactive des topos de grimpe sur Oblyk, que ce soit en France, ou dans le Monde, et voir leurs informations détaillées'
-      },
-      en: {
-        metaTitle: 'Map of climbing guide books in France and elsewhere',
-        metaDescription: 'See the interactive map of climbing guide books on Oblyk, either in France, or in the World, and see their detailed information'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.maps.guideBookPapers.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.maps.guideBookPapers.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.maps.guideBookPapers.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.maps.guideBookPapers.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/gyms` }
       ]
     }

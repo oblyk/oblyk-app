@@ -32,20 +32,9 @@ definePageMeta({ orphanRoute: true })
 export default {
   components: { GymSpaceForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer un nouvel espace'
-      },
-      en: {
-        metaTitle: 'Create a new space'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.new.title')
     }
   }
 }

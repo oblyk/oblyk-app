@@ -31,20 +31,9 @@ export default {
   components: { GymRouteThumbnailForm, Spinner },
   mixins: [GymRouteConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Définir une miniature'
-      },
-      en: {
-        metaTitle: 'Define thumbnail'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.routes.gymRoute.thumbnail.title')
     }
   }
 }

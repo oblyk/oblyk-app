@@ -48,7 +48,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.labelTemplates.new.title')
     }
   },
 
@@ -80,17 +80,6 @@ export default {
 
   mounted () {
     this.getModel()
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Créer un modèle d'étiquette"
-      },
-      en: {
-        metaTitle: 'Create label template'
-      }
-    }
   },
 
   methods: {

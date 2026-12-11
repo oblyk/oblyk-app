@@ -28,20 +28,9 @@ export default {
   components: { AlertForm, Spinner },
   mixins: [AlertConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Modifier l'alerte"
-      },
-      en: {
-        metaTitle: 'Edit alert'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.alerts.alert.edit.title')
     }
   }
 }

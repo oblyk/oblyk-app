@@ -90,20 +90,9 @@ export default {
   },
   mixins: [CommentConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Commentaire'
-      },
-      en: {
-        metaTitle: 'Comment'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.comments.comment.title')
     }
   }
 }

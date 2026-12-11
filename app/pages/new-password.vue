@@ -22,20 +22,9 @@ import AppFooter from '@/components/layouts/AppFooter'
 export default {
   components: { AppFooter, NewPasswordForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Changer mon mot de passe'
-      },
-      en: {
-        metaTitle: 'Change my password'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.newPassword.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' }
       ]

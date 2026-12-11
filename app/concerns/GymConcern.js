@@ -12,11 +12,11 @@ export const GymConcern = {
 
   computed: {
     gymMetaTitle () {
-      return this.$t('metaTitle', { name: this.gym?.name, city: this.gym?.city })
+      return this.$t('meta.concerns.gym.title', { name: this.gym?.name, city: this.gym?.city })
     },
     gymMetaDescription () {
       return this.$t(
-        'metaDescription',
+        'meta.concerns.gym.description',
         {
           name: this.gym?.name,
           city: this.gym?.city,
@@ -34,19 +34,6 @@ export const GymConcern = {
     },
     gymMetaUrl () {
       return `${AppEnv.appUrl}${this.gym?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name}, salle d'escalade à {city}",
-        metaDescription: "{name} est une salle d'escalade à {city} en {region} (proche de {big_city}). consultez la localisation, les photos, le topo, etc."
-      },
-      en: {
-        metaTitle: '{name}, climbing gym in  {city}',
-        metaDescription: '{name} is a climbing gym in  {city} in {region} (near to {big_city}). consult the location, photos, indoor guide, etc.'
-      }
     }
   },
 

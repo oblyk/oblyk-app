@@ -30,20 +30,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un administrateur'
-      },
-      en: {
-        metaTitle: 'Add administrator'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.administrators.new.title')
     }
   },
 

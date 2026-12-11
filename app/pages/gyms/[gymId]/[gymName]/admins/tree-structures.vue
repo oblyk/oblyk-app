@@ -178,7 +178,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.treeStructures.title')
     }
   },
 
@@ -203,17 +203,6 @@ export default {
 
   mounted () {
     this.getStructures()
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'La structure'
-      },
-      en: {
-        metaTitle: 'Structure'
-      }
-    }
   },
 
   methods: {

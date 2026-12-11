@@ -127,10 +127,12 @@ export default defineNuxtConfig({
     defaultLocale: 'fr',
     strategy: 'no_prefix',
     locales: [
-      { code: 'en', file: 'en-US.js' },
-      { code: 'fr', file: 'fr-FR.js' }
+      { code: 'en', files: ['en-US.js', 'meta/en-US.js'] },
+      { code: 'fr', files: ['fr-FR.js', 'meta/fr-FR.js'] }
     ],
-    // Fichiers de traduction dans i18n/locales/ (dossier par défaut du module)
+    // Fichiers de traduction dans i18n/locales/ (dossier par défaut du module), fusionnés par langue :
+    // meta/ contient les titres et descriptions des pages (clés `meta.*`), plus aucun bloc `i18n: {}` local
+    // (un bloc local crée une instance vue-i18n par composant et double chaque $t global d'un warning)
     vueI18n: './i18n.config.ts',
     // API legacy de vue-i18n ($t sur this, blocs `i18n: {}` des composants) : décision phase 0
     bundle: { compositionOnly: false },

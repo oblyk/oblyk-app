@@ -27,20 +27,9 @@ export default {
   components: { PlaceOfSaleForm, Spinner },
   mixins: [PlaceOfSaleConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le point de vente'
-      },
-      en: {
-        metaTitle: 'Edit place of sale'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.guideBookPapers.guideBookPaper.placeOfSales.placeOfSale.edit.title')
     }
   }
 }

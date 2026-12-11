@@ -58,19 +58,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Videos de {name}',
-        metaDescription: "Voir les vidéos d'escalade prise par {name} sur les différentes falaises qu'iel a parcourut"
-      },
-      en: {
-        metaTitle: 'Videos of {name}',
-        metaDescription: 'See the climbing videos taken by {name} on the different cliffs he climbed'
-      }
-    }
-  },
-
   head () {
     return {
       title: this.userMetaTitle,
@@ -85,10 +72,10 @@ export default {
 
   computed: {
     userMetaTitle () {
-      return this.$t('metaTitle', { name: this.user?.first_name })
+      return this.$t('meta.climbers.user.media.videos.title', { name: this.user?.first_name })
     },
     userMetaDescription () {
-      return this.$t('metaDescription', { name: this.user?.first_name })
+      return this.$t('meta.climbers.user.media.videos.description', { name: this.user?.first_name })
     },
     userMetaUrl () {
       if (this.user) {

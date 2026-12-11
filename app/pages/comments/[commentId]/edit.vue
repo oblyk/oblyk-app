@@ -27,20 +27,9 @@ export default {
   components: { CommentForm, Spinner },
   mixins: [CommentConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le commentaire'
-      },
-      en: {
-        metaTitle: 'Edit comment'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.comments.comment.edit.title')
     }
   }
 }

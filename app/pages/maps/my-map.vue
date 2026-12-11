@@ -42,20 +42,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma carte'
-      },
-      en: {
-        metaTitle: 'My map'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.maps.myMap.title')
     }
   },
 

@@ -138,18 +138,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes abonnements'
-      },
-      en: {
-        metaTitle: 'My subscriptions'
-      }
+      title: this.$t('meta.gyms.gym.admins.indoorSubscriptions.title')
     }
   },
 

@@ -56,20 +56,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'System de classement'
-      },
-      en: {
-        metaTitle: 'Ranking system'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.rankingSystems.title')
     }
   },
 

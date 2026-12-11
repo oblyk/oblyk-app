@@ -35,20 +35,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier ma croix'
-      },
-      en: {
-        metaTitle: 'Edit my ascent'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.routes.cragRoute.ascents.ascentCragRoute.edit.title')
     }
   }
 }

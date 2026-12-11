@@ -25,20 +25,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Publier'
-      },
-      en: {
-        metaTitle: 'Write'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.publications.new.title')
     }
   }
 }

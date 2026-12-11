@@ -23,20 +23,9 @@ export default {
   components: { AuthorCoverForm },
   mixins: [AuthorConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Ajouter une couverture à l'auteur"
-      },
-      en: {
-        metaTitle: 'Add author cover'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.authors.author.cover.title')
     }
   }
 }

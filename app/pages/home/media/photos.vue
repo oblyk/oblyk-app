@@ -17,20 +17,9 @@ export default {
     user: { type: Object, required: true }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes photos'
-      },
-      en: {
-        metaTitle: 'My pictures'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.media.photos.title')
     }
   }
 }

@@ -30,20 +30,9 @@ export default {
   components: { PageHeader, PartnerForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma présence sur la carte des grimpeurs'
-      },
-      en: {
-        metaTitle: "My presence on the climbers' map"
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.partner.title')
     }
   }
 }

@@ -27,20 +27,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Publier'
-      },
-      en: {
-        metaTitle: 'Write'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.publications.new.title')
     }
   }
 }

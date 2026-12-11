@@ -22,20 +22,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { GuideBookPdfForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un topo PDF'
-      },
-      en: {
-        metaTitle: 'Add PDF guide'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.newPdfGuideBook.title')
     }
   }
 }

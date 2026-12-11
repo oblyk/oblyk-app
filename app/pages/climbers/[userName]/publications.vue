@@ -35,21 +35,8 @@ export default {
 
   data () {
     return {
-      userLinksMetaTitle: this.$t('metaTitle', { name: this.user?.first_name }),
-      userLinksMetaDescription: this.$t('metaDescription', { name: this.user?.first_name })
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les publications et actualités de {name}',
-        metaDescription: 'Les publications et actualités de {name}'
-      },
-      en: {
-        metaTitle: "{name}'s publications and news",
-        metaDescription: "{name}'s publications and news"
-      }
+      userLinksMetaTitle: this.$t('meta.climbers.user.publications.title', { name: this.user?.first_name }),
+      userLinksMetaDescription: this.$t('meta.climbers.user.publications.description', { name: this.user?.first_name })
     }
   },
 

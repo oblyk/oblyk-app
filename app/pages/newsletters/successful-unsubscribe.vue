@@ -20,26 +20,13 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 export default {
   components: { AppFooter },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Vous n'êtes plus inscrit à la newsletter",
-        metaDescription: 'Vous être désinscrit de la newsletter, à bientôt'
-      },
-      en: {
-        metaTitle: 'You are no longer subscribed to the newsletter',
-        metaDescription: 'You are unsubscribed from the newsletter, see you soon'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.newsletters.successfulUnsubscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.successfulUnsubscribe.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.successfulUnsubscribe.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.successfulUnsubscribe.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/successful-unsubscribe` }
       ]
     }

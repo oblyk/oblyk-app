@@ -29,20 +29,9 @@ export default {
   components: { PageHeader, GymRouteForm, Spinner },
   mixins: [GymRouteConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier la ligne'
-      },
-      en: {
-        metaTitle: 'Edit route'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.routes.gymRoute.edit.title')
     }
   }
 }

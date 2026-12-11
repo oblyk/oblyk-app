@@ -38,17 +38,6 @@ export default {
   components: { PublicationForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Éditer la publication'
-      },
-      en: {
-        metaTitle: 'Edit publication'
-      }
-    }
-  },
-
   setup () {
     return {
       mdiPen
@@ -64,7 +53,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.publications.publication.edit.title')
     }
   },
 

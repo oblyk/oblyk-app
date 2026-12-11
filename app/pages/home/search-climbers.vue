@@ -77,20 +77,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma recherche de partenaire'
-      },
-      en: {
-        metaTitle: 'My partner search'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.searchClimbers.title')
     }
   },
 

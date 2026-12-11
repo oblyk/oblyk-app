@@ -27,26 +27,13 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 export default {
   components: { AppFooter, NewsletterSubscribeForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Recevoir la newsletter d'Oblyk",
-        metaDescription: "Abonnez vous à la newsletter d'Oblyk pour recevoir de temps en temps des nouvelles de la communauté grimpante"
-      },
-      en: {
-        metaTitle: 'Receive the Oblyk newsletter',
-        metaDescription: 'Subscribe to the Oblyk newsletter to receive occasional news from the climbing community'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.newsletters.subscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.subscribe.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.subscribe.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.subscribe.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/subscribe` }
       ]
     }

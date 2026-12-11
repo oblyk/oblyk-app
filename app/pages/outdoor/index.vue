@@ -266,27 +266,14 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Outdoor',
-        metaDescription: "Tous l'outdoor sur oblyk, vos favoris, cartes de falaises, falaises proches"
-      },
-      en: {
-        metaTitle: 'Outdoor',
-        metaDescription: 'All outdoor activities on oblyk, your favourites, crags maps, nearby cliffs'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.outdoor.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.outdoor.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.outdoor.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.outdoor.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }

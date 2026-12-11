@@ -9,7 +9,7 @@
     <spinner v-if="!currentUser" />
     <div v-else>
       <v-container>
-        <router-view :user="currentUser" />
+        <nuxt-page :user="currentUser" />
       </v-container>
     </div>
   </div>
@@ -25,17 +25,6 @@ definePageMeta({ middleware: ['auth'] })
 export default {
   components: { PageHeader, Spinner },
   mixins: [CurrentUserConcern],
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma communauté'
-      },
-      en: {
-        metaTitle: 'My community'
-      }
-    }
-  },
 
   data () {
     return {
@@ -56,7 +45,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.community.title')
     }
   }
 }

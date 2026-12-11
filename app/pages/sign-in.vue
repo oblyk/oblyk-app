@@ -52,26 +52,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Me connecter',
-        metaDescription: 'Me connecter à mon compte Oblyk et retrouver toutes les infos de la grimpes autour de chez moi'
-      },
-      en: {
-        metaTitle: 'Connect me',
-        metaDescription: 'Connect me to my Oblyk account and find all informations about the climbing around me'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.signIn.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.signIn.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.signIn.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.signIn.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
       ]
     }

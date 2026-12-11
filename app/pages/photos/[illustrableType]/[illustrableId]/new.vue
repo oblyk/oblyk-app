@@ -27,20 +27,9 @@ definePageMeta({ middleware: ['auth'] })
 export default {
   components: { PhotoForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une photo'
-      },
-      en: {
-        metaTitle: 'Add a photo'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.photos.illustrable.new.title')
     }
   }
 }

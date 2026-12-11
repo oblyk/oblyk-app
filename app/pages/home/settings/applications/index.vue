@@ -32,20 +32,9 @@ export default {
   components: { PageHeader, AddUserApplication, UserApplicationUserList },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier mon profil'
-      },
-      en: {
-        metaTitle: 'Edit my profile'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.applications.title')
     }
   }
 }

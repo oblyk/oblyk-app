@@ -29,20 +29,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Importer une décoration'
-      },
-      en: {
-        metaTitle: 'Import asset'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.threeDAssets.new.title')
     }
   },
 

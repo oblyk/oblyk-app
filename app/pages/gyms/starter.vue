@@ -217,26 +217,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer le topo de ma salle',
-        metaDescription: "Créer le topo de votre salle d'escalade gratuitement en quelques minutes"
-      },
-      en: {
-        metaTitle: 'Create a guidebook of my climbing gym',
-        metaDescription: 'Create a free climbing gym guidebook in a few minutes'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.gyms.starter.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.gyms.starter.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.starter.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.starter.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/indoor/og-indoor-presentation-banner.webp` }
       ]
     }

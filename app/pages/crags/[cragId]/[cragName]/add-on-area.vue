@@ -27,20 +27,9 @@ export default {
     return useCragConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter {name} à une zone'
-      },
-      en: {
-        metaTitle: 'Add {name} in area'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.crag?.name })
+      title: this.$t('meta.crags.crag.addOnArea.title', { name: this.crag?.name })
     }
   }
 }

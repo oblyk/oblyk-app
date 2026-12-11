@@ -35,27 +35,14 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes sessions de grimpe',
-        metaDescription: 'La liste de toutes mes sessions de grimpe'
-      },
-      en: {
-        metaTitle: 'My climbing sessions',
-        metaDescription: 'The list of all my climbing sessions'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.home.climbingSessions.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.home.climbingSessions.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.home.climbingSessions.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.home.climbingSessions.description') },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }

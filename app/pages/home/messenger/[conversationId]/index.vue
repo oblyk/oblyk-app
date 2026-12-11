@@ -155,20 +155,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Conversation avec {name}'
-      },
-      en: {
-        metaTitle: 'Conversation with {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.conversationTitle })
+      title: this.$t('meta.home.messenger.conversation.title', { name: this.conversationTitle })
     }
   },
 

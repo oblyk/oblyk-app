@@ -29,17 +29,6 @@ export default {
   components: { PublicationForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Publier'
-      },
-      en: {
-        metaTitle: 'Write'
-      }
-    }
-  },
-
   setup () {
     return {
       mdiPen
@@ -48,7 +37,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.publications.new.title')
     }
   }
 }

@@ -108,19 +108,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: '{name} {grade}, {cragName}',
-        metaDescription: "{name} {grade}, {type} faisant partie du site d'escalade {cragName}. voir le detail de la ligne : cotation, photo, avis, etc."
-      },
-      en: {
-        metaTitle: '{name} {grade}, {cragName}',
-        metaDescription: '{name} {grade}, {type} forming part of the climbing site {cragName}. see the details of the line: grade, photo, opinion, etc.'
-      }
-    }
-  },
-
   head () {
     return {
       title: this.cragMetaTitle,
@@ -137,7 +124,7 @@ export default {
   computed: {
     cragMetaTitle () {
       return this.$t(
-        'metaTitle',
+        'meta.cragRoutes.cragRoute.title',
         {
           name: this.cragRoute?.name,
           grade: this.cragRoute?.grade_to_s,
@@ -147,7 +134,7 @@ export default {
     },
     cragMetaDescription () {
       return this.$t(
-        'metaDescription',
+        'meta.cragRoutes.cragRoute.description',
         {
           name: this.cragRoute?.name,
           grade: this.cragRoute?.grade_to_s,

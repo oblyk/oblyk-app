@@ -31,20 +31,9 @@ export default {
     return useApproachConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Modifier l'approche"
-      },
-      en: {
-        metaTitle: 'Edit approach'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.approaches.approach.edit.title')
     }
   }
 }

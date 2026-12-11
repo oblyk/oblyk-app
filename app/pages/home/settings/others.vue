@@ -47,20 +47,9 @@ export default {
   components: { PageHeader, ExportAscentsOrProjectsForm, DeleteUserForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Autre paramètres'
-      },
-      en: {
-        metaTitle: 'Other parameters'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.others.title')
     }
   }
 }

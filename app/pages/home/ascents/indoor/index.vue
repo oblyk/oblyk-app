@@ -212,20 +212,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes croix indoor'
-      },
-      en: {
-        metaTitle: 'My indoor ascents'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.ascents.indoor.title')
     }
   },
 

@@ -26,20 +26,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { PageHeader, CragForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une falaise'
-      },
-      en: {
-        metaTitle: 'Create new crag'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.new.title')
     }
   }
 }

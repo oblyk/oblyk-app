@@ -43,20 +43,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le 3D'
-      },
-      en: {
-        metaTitle: 'Modify the 3D'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.upload3d.title')
     }
   },
 

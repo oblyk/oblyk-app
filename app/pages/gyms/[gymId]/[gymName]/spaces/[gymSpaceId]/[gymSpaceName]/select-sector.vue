@@ -62,20 +62,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Choisissez un secteur'
-      },
-      en: {
-        metaTitle: 'Choose a sector'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.selectSector.title')
     }
   }
 }

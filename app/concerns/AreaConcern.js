@@ -12,10 +12,10 @@ export const AreaConcern = {
 
   computed: {
     areaMetaTitle () {
-      return this.$t('metaTitle', { name: this.area?.name })
+      return this.$t('meta.concerns.area.title', { name: this.area?.name })
     },
     areaMetaDescription () {
-      return this.$t('metaDescription', { name: this.area?.name })
+      return this.$t('meta.concerns.area.description', { name: this.area?.name })
     },
     areaMetaImage () {
       if (this.area && this.area.photo.attachments.picture.attached) {
@@ -26,19 +26,6 @@ export const AreaConcern = {
     },
     areaMetaUrl () {
       return `${AppEnv.appUrl}${this.area?.app_path}`
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "{name}, Groupe de sites d'escalade",
-        metaDescription: "Voir le résumé du groupe de sites d'escalade de {name}, quels spots de grimpe il présente ou encore quelle variété de cotations on y trouve"
-      },
-      en: {
-        metaTitle: '{name}, climbing crags group',
-        metaDescription: 'See the summary of the group of climbing sites of {name}, what kind of climbing spots it offers or what variety of grades can be found there'
-      }
     }
   },
 

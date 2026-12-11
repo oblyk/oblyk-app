@@ -29,20 +29,9 @@ export default {
     return useGuideBookPdfConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le topo PDF'
-      },
-      en: {
-        metaTitle: 'Edit PDF guide'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.guideBookPdfs.guideBookPdf.edit.title')
     }
   }
 }

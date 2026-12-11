@@ -19,20 +19,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { PlaceOfSaleForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un point de vente'
-      },
-      en: {
-        metaTitle: 'Add a place of sale'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.guideBookPapers.guideBookPaper.placeOfSales.new.title')
     }
   }
 }

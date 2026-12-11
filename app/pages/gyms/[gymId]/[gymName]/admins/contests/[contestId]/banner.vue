@@ -29,20 +29,9 @@ export default {
     return useContestConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Illustration du contest'
-      },
-      en: {
-        metaTitle: 'Contest picture'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.contests.contest.banner.title')
     }
   }
 }

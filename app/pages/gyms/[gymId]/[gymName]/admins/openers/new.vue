@@ -22,20 +22,9 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un ouvreur'
-      },
-      en: {
-        metaTitle: 'Add opener'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.openers.new.title')
     }
   },
 

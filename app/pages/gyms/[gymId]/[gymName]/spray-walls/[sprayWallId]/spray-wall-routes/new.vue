@@ -36,17 +36,6 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Créer un bloc sur {name}'
-      },
-      en: {
-        metaTitle: 'Create a problem on {name}'
-      }
-    }
-  },
-
   data () {
     return {
       sprayWall: null,
@@ -60,7 +49,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.sprayWall?.title })
+      title: this.$t('meta.gyms.gym.sprayWalls.sprayWall.sprayWallRoutes.new.title', { name: this.sprayWall?.title })
     }
   },
 

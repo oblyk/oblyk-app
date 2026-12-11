@@ -56,19 +56,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "La carte de {name}, secteur d'escalade de {crag}",
-        metaDescription: "La carte de  {name}, secteur d'escalade {crag} situé à {city} en {region}."
-      },
-      en: {
-        metaTitle: 'Map of {name}, climbing sector of {crag}',
-        metaDescription: 'Map of {name}, climbing sector of {crag} located at {city} in {region}'
-      }
-    }
-  },
-
   head () {
     return {
       title: this.cragSectorMetaTitle,
@@ -100,7 +87,7 @@ export default {
   computed: {
     cragSectorMetaTitle () {
       if (this.cragSector) {
-        return this.$t('metaTitle', {
+        return this.$t('meta.cragSectors.cragSector.maps.title', {
           name: this.cragSector.name,
           crag: this.cragSector.crag.name
         })
@@ -109,7 +96,7 @@ export default {
     },
     cragSectorMetaDescription () {
       if (this.cragSector) {
-        return this.$t('metaDescription', {
+        return this.$t('meta.cragSectors.cragSector.maps.description', {
           name: this.cragSector.name,
           crag: this.cragSector.crag.name,
           region: this.cragSector.crag.region,

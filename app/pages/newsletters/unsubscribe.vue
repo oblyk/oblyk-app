@@ -42,26 +42,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Se désinscrire de la newsletter',
-        metaDescription: "Vous ne voulez plus recevoir notre newsletter, c'est ici que ça se passe"
-      },
-      en: {
-        metaTitle: 'Unsubscribe from the newsletter',
-        metaDescription: "You don't want to receive our newsletter anymore, this is where it happens"
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.newsletters.unsubscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.unsubscribe.description') },
+        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.unsubscribe.title') },
+        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.unsubscribe.description') },
         { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/unsubscribe` }
       ]
     }

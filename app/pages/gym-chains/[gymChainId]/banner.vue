@@ -28,20 +28,9 @@ export default {
     return useGymChainConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Changer le bandeau'
-      },
-      en: {
-        metaTitle: 'Edit banner'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gymChains.gymChain.banner.title')
     }
   }
 }

@@ -89,18 +89,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
-    }
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mon profil Oblyk'
-      },
-      en: {
-        metaTitle: 'My Oblyk profile'
-      }
+      title: this.$t('meta.home.title')
     }
   },
 

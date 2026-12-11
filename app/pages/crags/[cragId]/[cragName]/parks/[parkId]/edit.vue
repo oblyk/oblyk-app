@@ -29,20 +29,9 @@ export default {
     return useParkConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le parking'
-      },
-      en: {
-        metaTitle: 'Edit park'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.parks.park.edit.title')
     }
   }
 }

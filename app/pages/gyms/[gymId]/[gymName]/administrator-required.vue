@@ -34,20 +34,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Administrateur requis'
-      },
-      en: {
-        metaTitle: 'Required administrator'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.administratorRequired.title')
     }
   }
 }

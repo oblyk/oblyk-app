@@ -44,20 +44,9 @@ export default {
   components: { PageHeader, GymEmailingReportForm, EmailNotificationForm, NewsletterSubscribeSwitchForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Mes paramètres de notification'
-      },
-      en: {
-        metaTitle: 'My notification parameters'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.home.settings.notifications.title')
     }
   }
 }

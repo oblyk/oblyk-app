@@ -57,26 +57,13 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "La carte des grimpeur·euse·s d'Oblyk",
-        metaDescription: "La carte des grimpeur·euse·s te permet de trouver un·e partenaire d'escalade près de chez toi. localise toi, trouve un·e grimpeur·euse, contact le·la et allez grimper ensemble !"
-      },
-      en: {
-        metaTitle: 'Map of Oblyk climbers',
-        metaDescription: 'The climber map allows you to find a climbing partner near you. Locate yourself, find a climber, contact him and go climbing together!'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.maps.climbers.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('metaDescription') },
-        { hid: 'o:title', property: 'og:title', content: this.$t('metaTitle') },
-        { hid: 'o:description', property: 'og:description', content: this.$t('metaDescription') },
+        { hid: 'description', name: 'description', content: this.$t('meta.maps.climbers.description') },
+        { hid: 'o:title', property: 'og:title', content: this.$t('meta.maps.climbers.title') },
+        { hid: 'o:description', property: 'og:description', content: this.$t('meta.maps.climbers.description') },
         { hid: 'o:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/climbers` }
       ]
     }

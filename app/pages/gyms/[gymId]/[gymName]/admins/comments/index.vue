@@ -132,20 +132,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les commentaires'
-      },
-      en: {
-        metaTitle: 'Comments'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.comments.title')
     }
   },
 

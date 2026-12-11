@@ -30,17 +30,6 @@ export default {
     return useCragSectorConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une ligne'
-      },
-      en: {
-        metaTitle: 'Add crag route'
-      }
-    }
-  },
-
   data () {
     return {
       crag: null
@@ -49,7 +38,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.crags.crag.sectors.cragSector.routes.new.title')
     }
   },
 

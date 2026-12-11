@@ -21,20 +21,9 @@ definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 export default {
   components: { CommentForm },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un commentaire'
-      },
-      en: {
-        metaTitle: 'Add comment'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.comments.commentable.new.title')
     }
   }
 }

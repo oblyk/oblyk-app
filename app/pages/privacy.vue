@@ -34,17 +34,6 @@ export default {
   components: { AppFooter, UserPrivacyForm },
   mixins: [CurrentUserConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ma confidentialité'
-      },
-      en: {
-        metaTitle: 'My privacy'
-      }
-    }
-  },
-
   data () {
     return {
       redirectTo: null
@@ -53,7 +42,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle'),
+      title: this.$t('meta.privacy.title'),
       meta: [
         { hid: 'robots', name: 'robots', content: 'noindex' }
       ]

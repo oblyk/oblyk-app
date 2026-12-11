@@ -94,20 +94,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les championnats'
-      },
-      en: {
-        metaTitle: 'Championships'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.championships.title')
     }
   },
 

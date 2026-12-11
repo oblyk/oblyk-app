@@ -146,19 +146,6 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les croix outdoor de {name}',
-        metaDescription: 'Consulter les croix outdoor faites par {name} tout au long de sa vie de grimpeur·euse'
-      },
-      en: {
-        metaTitle: 'The outdoor ascents of {name}',
-        metaDescription: 'Consult the outdoor ascents made by {name} throughout his climbing life'
-      }
-    }
-  },
-
   head () {
     return {
       title: this.userMetaTitle,
@@ -173,10 +160,10 @@ export default {
 
   computed: {
     userMetaTitle () {
-      return this.$t('metaTitle', { name: this.user?.first_name })
+      return this.$t('meta.climbers.user.ascents.outdoor.title', { name: this.user?.first_name })
     },
     userMetaDescription () {
-      return this.$t('metaDescription', { name: this.user?.first_name })
+      return this.$t('meta.climbers.user.ascents.outdoor.description', { name: this.user?.first_name })
     },
     userMetaUrl () {
       if (this.user) {

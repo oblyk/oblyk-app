@@ -28,20 +28,9 @@ export default {
   components: { PageHeader, GymRouteForm, Spinner },
   mixins: [GymSectorConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter une ligne'
-      },
-      en: {
-        metaTitle: 'Add a new route'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.sectors.gymSector.routes.new.title')
     }
   }
 }

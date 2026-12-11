@@ -29,20 +29,9 @@ export default {
   components: { VideoForm, Spinner },
   mixins: [VideoConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier la video'
-      },
-      en: {
-        metaTitle: 'Edit video'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.videos.viewable.video.edit.title')
     }
   }
 }

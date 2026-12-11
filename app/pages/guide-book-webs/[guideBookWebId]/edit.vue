@@ -29,20 +29,9 @@ export default {
     return useGuideBookWebConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Modifier le topo web'
-      },
-      en: {
-        metaTitle: 'Edit web guide'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.guideBookWebs.guideBookWeb.edit.title')
     }
   }
 }

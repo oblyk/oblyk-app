@@ -28,20 +28,9 @@ export default {
     return useGuideBookPaperConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un site à {name}'
-      },
-      en: {
-        metaTitle: 'Add crag in {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.guideBookPaper?.name })
+      title: this.$t('meta.guideBookPapers.guideBookPaper.addCrag.title', { name: this.guideBookPaper?.name })
     }
   }
 }

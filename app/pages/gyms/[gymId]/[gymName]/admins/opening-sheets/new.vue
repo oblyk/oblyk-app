@@ -46,17 +46,6 @@ export default {
     return useGymFetchConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Créer une fiche d'ouverture"
-      },
-      en: {
-        metaTitle: 'Create opening sheet'
-      }
-    }
-  },
-
   data () {
     return {
       loadingTreeRoutes: true,
@@ -66,7 +55,7 @@ export default {
 
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.admins.openingSheets.new.title')
     }
   },
 

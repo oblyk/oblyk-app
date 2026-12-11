@@ -90,20 +90,9 @@ export default {
     }
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Enrichir Oblyk'
-      },
-      en: {
-        metaTitle: 'Enrich Oblyk'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.new.title')
     }
   },
 

@@ -28,20 +28,9 @@ export default {
   components: { GymRoutePictureForm, Spinner },
   mixins: [GymRouteConcern],
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Définir une photo'
-      },
-      en: {
-        metaTitle: 'Define the picture'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle')
+      title: this.$t('meta.gyms.gym.spaces.gymSpace.routes.gymRoute.picture.title')
     }
   }
 }

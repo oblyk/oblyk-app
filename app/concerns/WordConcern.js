@@ -7,23 +7,12 @@ export function useWordConcern () {
 }
 
 export const WordConcern = {
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: "Lexique des terms d'escalade"
-      },
-      en: {
-        metaTitle: 'Glossary of climbing terms'
-      }
-    }
-  },
-
   head () {
     return {
-      title: `${this.word?.name} - ${this.$t('metaTitle')}`,
+      title: `${this.word?.name} - ${this.$t('meta.concerns.word.title')}`,
       meta: [
         { hid: 'description', name: 'description', content: this.word?.definition },
-        { hid: 'og:title', property: 'og:title', content: `${this.word?.name} - ${this.$t('metaTitle')}` },
+        { hid: 'og:title', property: 'og:title', content: `${this.word?.name} - ${this.$t('meta.concerns.word.title')}` },
         { hid: 'og:description', property: 'og:description', content: this.word?.definition },
         { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]

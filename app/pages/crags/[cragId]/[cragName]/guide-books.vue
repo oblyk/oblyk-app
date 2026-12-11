@@ -33,11 +33,11 @@ export default {
 
   data () {
     return {
-      cragGuidesMetaTitle: this.$t('metaTitle', {
+      cragGuidesMetaTitle: this.$t('meta.crags.crag.guideBooks.title', {
         name: (this.crag || {}).name,
         region: (this.crag || {}).region
       }),
-      cragGuidesMetaDescription: this.$t('metaDescription', {
+      cragGuidesMetaDescription: this.$t('meta.crags.crag.guideBooks.description', {
         name: (this.crag || {}).name,
         region: (this.crag || {}).region,
         city: (this.crag || {}).city
@@ -51,19 +51,6 @@ export default {
 
   created () {
     this.oblykEnvironmentStore.pushHubs({ hub: this.crag.app_path, page: this.$route.path })
-  },
-
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Les topos de {name}, escalade en {region}',
-        metaDescription: "Les topos de {name} : site d'escalade à {city} en {region}"
-      },
-      en: {
-        metaTitle: 'Climbing guide book of {name}, climb in {region}',
-        metaDescription: 'Climbing guide book of {name} : climbing crag in {city} in {region}'
-      }
-    }
   },
 
   head () {

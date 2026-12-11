@@ -32,20 +32,9 @@ export default {
     return useAreaConcern()
   },
 
-  i18n: {
-    messages: {
-      fr: {
-        metaTitle: 'Ajouter un site à {name}'
-      },
-      en: {
-        metaTitle: 'Add crag in {name}'
-      }
-    }
-  },
-
   head () {
     return {
-      title: this.$t('metaTitle', { name: this.area?.name })
+      title: this.$t('meta.areas.area.addCrag.title', { name: this.area?.name })
     }
   }
 }
