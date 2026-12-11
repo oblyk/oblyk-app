@@ -1,6 +1,6 @@
 <template>
   <div>
-    <p class="mb-1">
+    <p>
       <small class="font-weight-medium">
         <v-icon color="primary" start size="small" class="vertical-align-sub">
           {{ mdiCheckboxOutline }}
@@ -70,14 +70,23 @@
       <div
         v-if="!noMoreDataToLoad"
         v-intersect="onBottomPage"
-        class="d-inline-block mr-1"
+        class="text-center d-inline-block mr-1 hoverable mr-1"
+        style="width: 65px"
       >
-        <div
-          class="text-center"
-          style="width: 55px"
-        >
-          <v-skeleton-loader type="avatar" class="mb-1" />
-          <v-skeleton-loader type="text" />
+        <div style="position: relative;">
+          <v-avatar size="60">
+            <v-img
+              alt="avatar"
+              width="60"
+              height="60"
+              cover
+            />
+          </v-avatar>
+          <div class="text-center">
+            <small class="font-weight-medium text-truncate d-block">
+              ...
+            </small>
+          </div>
         </div>
       </div>
     </div>

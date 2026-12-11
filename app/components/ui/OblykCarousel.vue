@@ -178,6 +178,7 @@ export default {
   .oblyk-carousel-slide-count {
     position: absolute;
     top: 5px;
+    color: white;
     right: 5px;
   }
   .oblyk-carousel-items {

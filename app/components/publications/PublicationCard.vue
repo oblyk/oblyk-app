@@ -54,6 +54,7 @@
             <template #activator="{ props }">
               <v-btn
                 icon
+                size="40"
                 variant="text"
                 :loading="loadingAction"
                 v-bind="props"

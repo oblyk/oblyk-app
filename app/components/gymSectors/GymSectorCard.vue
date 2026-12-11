@@ -1,11 +1,13 @@
 <template>
   <v-list-item
     :class="bindClass"
-    class="rounded"
+    rounded="sm"
+    class="pl-2"
+    prepend-gap="10"
     :to="!callback ? gymSector.app_path : null"
   >
     <template #prepend>
-      <v-avatar rounded="0">
+      <v-avatar rounded="sm">
         <gym-sector-avatar :gym-sector="gymSector" />
       </v-avatar>
     </template>

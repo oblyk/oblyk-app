@@ -77,7 +77,6 @@
           :label="$t(`components.publication.${publishableType}.writeLabel`, { name: publishable.name})"
           hide-details
           variant="outlined"
-          rounded
           :append-icon="mdiPenPlus"
         />
       </v-card>

@@ -23,6 +23,7 @@
             v-else
             :to="gym.app_path"
             class="px-2"
+            prepend-gap="0"
             density="compact"
           >
             <template v-if="gym.attachments.avatar.attached" #prepend>
@@ -30,12 +31,12 @@
                 <v-img :src="imageVariant(gym.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" cover />
               </v-avatar>
             </template>
-              <v-list-item-title>
-                {{ gym.name }}
-              </v-list-item-title>
-              <v-list-item-subtitle>
-                {{ gym.city }}
-              </v-list-item-subtitle>
+            <v-list-item-title>
+              {{ gym.name }}
+            </v-list-item-title>
+            <v-list-item-subtitle class="mt-n1">
+              {{ gym.city }}
+            </v-list-item-subtitle>
             <template #append>
               <v-list-item-action
                 v-if="gymsCount >= 2"
@@ -44,6 +45,7 @@
                 <v-btn
                   icon
                   variant="text"
+                  size="small"
                   to="/home/favorites/gyms"
                 >
                   <v-icon>
@@ -68,6 +70,7 @@
           <v-list-item
             v-else
             :to="crag.app_path"
+            prepend-gap="0"
             class="px-2"
             density="compact"
           >
@@ -79,7 +82,7 @@
               <v-list-item-title>
                 {{ crag.name }}
               </v-list-item-title>
-              <v-list-item-subtitle>
+              <v-list-item-subtitle class="mt-n1">
                 {{ crag.city }}
               </v-list-item-subtitle>
             <template #append>
@@ -89,6 +92,7 @@
               >
                 <v-btn
                   icon
+                  size="small"
                   variant="text"
                   to="/home/favorites/crags"
                 >

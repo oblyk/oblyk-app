@@ -10,7 +10,7 @@
     </p>
     <v-card class="d-flex align-center mb-1 py-0" to="/outdoor">
       <div>
-        <v-card-title>
+        <v-card-title class="pb-0">
           <v-icon color="primary" start>
             {{ mdiTerrain }}
           </v-icon>
@@ -40,7 +40,7 @@
     </v-card>
     <v-card class="d-flex align-center mb-1 py-0" to="/indoor">
       <div>
-        <v-card-title>
+        <v-card-title class="pb-0">
           <v-icon color="primary" start>
             {{ oblykIndoor }}
           </v-icon>
@@ -70,7 +70,7 @@
     </v-card>
     <v-card class="d-flex align-center py-0" to="/community">
       <div>
-        <v-card-title>
+        <v-card-title class="pb-0">
           <v-icon color="primary" start>
             {{ oblykPartner }}
           </v-icon>

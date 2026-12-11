@@ -16,14 +16,14 @@
       >
         <template #prepend>
           <v-avatar
-            tile
+            rounded="sm"
             size="28"
           >
-            <img
+            <v-img
               :src="imageVariant(gym.attachments.logo, { fit: 'crop', width: 50, height: 50 })"
               :alt="`logo ${gym.name}`"
-              class="rounded-sm"
-            >
+              rounded="sm"
+            />
           </v-avatar>
         </template>
         <v-list-item-title>

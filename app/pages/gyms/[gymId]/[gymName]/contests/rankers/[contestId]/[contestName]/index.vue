@@ -285,10 +285,8 @@
         width="500"
       >
         <v-card>
-          <v-card-title>
-            <div class="ml-auto mr-auto">
-              🎲 Tombola !! 🎲
-            </div>
+          <v-card-title class="text-center">
+            🎲 Tombola !! 🎲
           </v-card-title>
           <div class="px-4 pb-4 pt-0">
             <p>

@@ -1,11 +1,14 @@
 <template>
   <v-list-item
     :to="callback ? null : gymSpace.app_path"
-    :class="bordered ? 'border rounded' : null"
+    :class="bordered ? 'border' : null"
+    rounded="sm"
+    class="pl-2"
+    prepend-gap="10"
     @click="callback ? callback(gymSpace) : null"
   >
     <template v-if="gymSpace.attachments.avatar.attached" #prepend>
-      <v-avatar rounded="0" size="60">
+      <v-avatar rounded="sm" size="60">
         <v-img
           :src="imageVariant(gymSpace.attachments.avatar, { fit: 'scale-down', height: 100, width: 100 })"
         />

@@ -158,10 +158,6 @@ strong {
   display: none !important;
 }
 
-.transparent-tabs {
-  background: none !important;
-}
-
 .light-primary-hoverable {
   &:hover {
     background-color: rgba(150, 150, 150, 0.2) !important;
@@ -484,9 +480,6 @@ strong {
 .v-theme--dark {
   .page-header-sheet {
     background-color: #121212;
-    .v-tabs {
-      background-color: #121212;
-    }
     .page-header-sheet-content {
       h1 {
         &:before {

@@ -1,13 +1,12 @@
 <template>
   <v-list-item
-    lines="three"
     :to="callback ? null : sprayWallPath()"
-    class="rounded pl-0"
+    class="rounded pl-0 py-0"
     :class="bordered ? 'border' : null"
     @click="callback ? callback(sprayWall) : null"
   >
     <template #prepend>
-      <v-avatar rounded="0" size="88" class="my-0 mr-4 pl-0">
+      <v-avatar rounded="0" size="88" class="my-0 pl-0">
         <v-img
           :src="imageVariant(sprayWall.attachments.picture, { fit: 'scale-down', width: 720, height: 720 })"
           max-height="88"

@@ -1,112 +1,114 @@
 <template>
   <div style="width: 450px; max-width: 100%">
-    <v-tabs
-      v-model="tab"
-      style="border-radius: 10px 10px 0 0"
-      selected-class="text-deep-purple-accent-4"
-      slider-color="#743ad5"
-    >
-      <v-tab>{{ $t('actions.write') }}</v-tab>
-      <v-tab>
-        <v-icon>
-          {{ mdiEye }}
-        </v-icon>
-      </v-tab>
-      <v-tab>
-        <v-icon>
-          {{ mdiScaleBalance }}
-        </v-icon>
-      </v-tab>
-    </v-tabs>
-    <v-tabs-window
-      v-model="tab"
-      style="border-radius: 0 0 10px 10px"
-    >
-      <v-tabs-window-item class="pa-4">
-        <div class="mb-1 d-flex px-1">
-          <v-chip
-            v-if="isDraft"
-            size="small"
-            color="amber"
-            variant="outlined"
-          >
-            {{ $t('common.draft') }}
-          </v-chip>
-          <div class="ml-auto">
-            <small class="text-disabled d-none d-sm-inline-block">
-              {{ isNewPublication ? $t('components.publication.newMessage') : $t('common.updatedAt', { date: humanizeDate(lastSaveAt, 'DATETIME_MED') }) }}
-            </small>
-            <v-btn
+    <v-sheet rounded>
+      <v-tabs
+        v-model="tab"
+        style="border-radius: 10px 10px 0 0"
+        selected-class="text-deep-purple-accent-4"
+        slider-color="#743ad5"
+      >
+        <v-tab>{{ $t('actions.write') }}</v-tab>
+        <v-tab>
+          <v-icon>
+            {{ mdiEye }}
+          </v-icon>
+        </v-tab>
+        <v-tab>
+          <v-icon>
+            {{ mdiScaleBalance }}
+          </v-icon>
+        </v-tab>
+      </v-tabs>
+      <v-tabs-window
+        v-model="tab"
+        style="border-radius: 0 0 10px 10px"
+      >
+        <v-tabs-window-item class="pa-4">
+          <div class="mb-1 d-flex px-1">
+            <v-chip
               v-if="isDraft"
-              :loading="loadingSaveDraft"
-              :disabled="!haveChanges"
-              size="x-small"
+              size="small"
+              color="amber"
               variant="outlined"
-              @click="saveDraft"
             >
-              <v-icon start size="x-small">
-                {{ mdiContentSave }}
+              {{ $t('common.draft') }}
+            </v-chip>
+            <div class="ml-auto">
+              <small class="text-disabled d-none d-sm-inline-block">
+                {{ isNewPublication ? $t('components.publication.newMessage') : $t('common.updatedAt', { date: humanizeDate(lastSaveAt, 'DATETIME_MED') }) }}
+              </small>
+              <v-btn
+                v-if="isDraft"
+                :loading="loadingSaveDraft"
+                :disabled="!haveChanges"
+                size="x-small"
+                variant="outlined"
+                @click="saveDraft"
+              >
+                <v-icon start size="x-small">
+                  {{ mdiContentSave }}
+                </v-icon>
+                {{ $t('actions.save') }}
+              </v-btn>
+            </div>
+          </div>
+          <markdown-input
+            v-model="data.body"
+            :disabled="loadingSaveDraft"
+            :hide-detail="false"
+            persistent-hint
+            :counter="data.body.length > 3500 ? 4000 : null"
+            :placeholder="$t(`components.publication.placeholder.${publishableType}`)"
+            auto-grow
+          />
+
+          <!-- ATTACHEMENT LIST -->
+          <publication-attachment-list-form
+            v-if="editingPublication && editingPublication.publication_attachments.length > 0"
+            class="mb-4"
+            :editing-publication="editingPublication"
+            :delete-attachment-callback="deleteAttachment"
+          />
+
+          <!-- ADD ATTACHMENTS BUTTON -->
+          <div class="text-right">
+            <v-btn
+              :loading="waitAddAttachments"
+              variant="outlined"
+              size="small"
+              @click="openAttachModal"
+            >
+              <v-icon start>
+                {{ mdiPaperclipPlus }}
               </v-icon>
-              {{ $t('actions.save') }}
+              {{ $t('actions.add') }} ...
             </v-btn>
           </div>
-        </div>
-        <markdown-input
-          v-model="data.body"
-          :disabled="loadingSaveDraft"
-          :hide-detail="false"
-          persistent-hint
-          :counter="data.body.length > 3500 ? 4000 : null"
-          :placeholder="$t(`components.publication.placeholder.${publishableType}`)"
-          auto-grow
-        />
-
-        <!-- ATTACHEMENT LIST -->
-        <publication-attachment-list-form
-          v-if="editingPublication && editingPublication.publication_attachments.length > 0"
-          class="mb-4"
-          :editing-publication="editingPublication"
-          :delete-attachment-callback="deleteAttachment"
-        />
-
-        <!-- ADD ATTACHMENTS BUTTON -->
-        <div class="text-right">
-          <v-btn
-            :loading="waitAddAttachments"
-            variant="outlined"
-            size="small"
-            @click="openAttachModal"
-          >
-            <v-icon start>
-              {{ mdiPaperclipPlus }}
-            </v-icon>
-            {{ $t('actions.add') }} ...
-          </v-btn>
-        </div>
-      </v-tabs-window-item>
-      <v-tabs-window-item class="pa-4">
-        <v-sheet class="py-2 px-4 rounded-sm back-app-color">
-          <markdown-text :text="data.body" />
-        </v-sheet>
-      </v-tabs-window-item>
-      <v-tabs-window-item class="pa-4">
-        <h4 class="mb-2">
-          {{ $t('components.publication.regulations.title') }}
-        </h4>
-        <p class="mb-4">
-          {{ $t(`components.publication.regulations.intro.${publishableType}`) }}
-        </p>
-        <p class="mb-4">
-          {{ $t('components.publication.regulations.body') }}
-        </p>
-        <p class="mb-4">
-          {{ $t('components.publication.regulations.limitation', { count: publishableType === 'Gym' ? 2 : 1 }) }}
-        </p>
-        <p class="mb-4">
-          {{ $t('components.publication.regulations.thanks') }}
-        </p>
-      </v-tabs-window-item>
-    </v-tabs-window>
+        </v-tabs-window-item>
+        <v-tabs-window-item class="pa-4">
+          <v-sheet class="py-2 px-4 rounded-sm back-app-color">
+            <markdown-text :text="data.body" />
+          </v-sheet>
+        </v-tabs-window-item>
+        <v-tabs-window-item class="pa-4">
+          <h4 class="mb-2">
+            {{ $t('components.publication.regulations.title') }}
+          </h4>
+          <p class="mb-4">
+            {{ $t(`components.publication.regulations.intro.${publishableType}`) }}
+          </p>
+          <p class="mb-4">
+            {{ $t('components.publication.regulations.body') }}
+          </p>
+          <p class="mb-4">
+            {{ $t('components.publication.regulations.limitation', { count: publishableType === 'Gym' ? 2 : 1 }) }}
+          </p>
+          <p class="mb-4">
+            {{ $t('components.publication.regulations.thanks') }}
+          </p>
+        </v-tabs-window-item>
+      </v-tabs-window>
+    </v-sheet>
     <div class="d-flex mt-4">
       <v-btn
         icon

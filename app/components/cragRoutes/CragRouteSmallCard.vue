@@ -6,7 +6,7 @@
       :class="bordered ? 'border' : null"
       :to="linkable ? cragRoute.app_path : null"
     >
-      <v-list-item>
+      <v-list-item class="pl-2">
         <template #prepend>
           <crag-route-avatar
             :crag-route="cragRoute"

@@ -1,15 +1,16 @@
 <template>
   <v-list-item
     :to="callback ? null : contestPath()"
-    :class="bordered ? 'rounded border' : null"
+    :class="bordered ? 'border' : null"
+    class="pl-2"
     @click="callback ? callback(contest) : null"
   >
     <template #prepend>
-      <v-avatar rounded="0" size="60">
+      <v-avatar rounded="sm" size="60">
         <v-img
           v-if="contest.attachments.banner.attached"
           :src="imageVariant(contest.attachments.banner, { fit: 'crop', width: 100, height: 100 })"
-          class="rounded-sm"
+          rounded="sm"
           cover
         />
         <v-icon v-else>

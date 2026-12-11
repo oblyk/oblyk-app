@@ -2,7 +2,6 @@
   <div class="mt-2">
     <v-tabs
       height="30"
-      class="transparent-tabs"
     >
       <v-tab
         :to="`${user.app_path}/ascents/outdoor`"
