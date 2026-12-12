@@ -8,7 +8,6 @@
         :crag-sector="cragSector"
         :card-elevation="0"
       />
-      <crag-route-drawer />
     </client-only>
   </div>
 </template>
@@ -17,14 +16,12 @@
 import CragSectorDescription from '~/components/cragSectors/CragSectorDescription'
 import CragSectorHead from '~/components/cragSectors/layout/CragSectorHead'
 const CragRoutes = defineAsyncComponent(() => import('~/components/cragRoutes/CragRoutes'))
-const CragRouteDrawer = defineAsyncComponent(() => import('@/components/cragRoutes/CragRouteDrawer'))
 
 definePageMeta({ scrollToTop: true })
 
 export default {
   components: {
     CragSectorHead,
-    CragRouteDrawer,
     CragRoutes,
     CragSectorDescription
   },

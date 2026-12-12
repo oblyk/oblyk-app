@@ -1,6 +1,8 @@
 <template>
   <v-list-item
     link
+    :to="callback ? undefined : route.app_path"
+    :aria-haspopup="callback ? undefined : 'dialog'"
     class="pl-1"
     @click="click"
   >
@@ -48,7 +50,7 @@
           {{ mdiComment }}
         </v-icon>
       </v-list-item-title>
-      <v-list-item-subtitle class="span-comma">
+      <v-list-item-subtitle class="span-comma --single-line">
         <span>
           <v-icon size="x-small">
             {{ mdiTerrain }}
@@ -78,6 +80,7 @@ import GradeRouteNote from '@/components/cragRoutes/partial/CragRouteNote'
 import CragRouteAvatar from '@/components/cragRoutes/partial/CragRouteAvatar'
 import AscentCragRouteStatusIcon from '@/components/ascentCragRoutes/AscentCragRouteStatusIcon'
 import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon.vue'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'CragRouteSmallLine',
@@ -87,6 +90,7 @@ export default {
     CragRouteAvatar,
     GradeRouteNote
   },
+  mixins: [PreviewDialogHelpers],
 
   props: {
     route: {
@@ -110,11 +114,11 @@ export default {
   },
 
   methods: {
-    click () {
+    click (event) {
       if (this.callback) {
         this.callback(this.route)
       } else {
-        this.$bus.emit('getCragRouteInDrawer', this.route.crag.id, this.route.id)
+        this.previewLinkClick(event, 'crag_route', this.route.id)
       }
     }
   }

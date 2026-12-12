@@ -252,9 +252,7 @@
 
     <!-- Dialog for climber results -->
     <down-to-close-dialog
-      ref="dialog"
       v-model="dialog"
-      wait-signal
       environment="indoor"
     >
       <v-list-item v-if="ascentScoreAndUser">
@@ -309,7 +307,6 @@
         :gym="gym"
         :score-and-user="ascentScoreAndUser"
         :climbing-type="ascentClimbingType"
-        :signal-callback="dialogSignal"
       />
     </down-to-close-dialog>
   </v-container>
@@ -477,10 +474,6 @@ export default {
         })
     },
 
-    dialogSignal () {
-      this.$refs.dialog.signal()
-    },
-
     getAscents (scoreAndUser, climbingType = null) {
       if (climbingType === null) {
         this.ascentClimbingType = this.climbingTabs[0].value
@@ -489,7 +482,6 @@ export default {
       }
       this.ascentScoreAndUser = scoreAndUser
       this.dialog = true
-      this.$refs.dialog.signal()
     },
 
     goToRank (rank) {

@@ -81,9 +81,6 @@
         <v-card-text>
           <log-book-list :user="user" :filters="filters" />
         </v-card-text>
-        <client-only>
-          <crag-route-drawer />
-        </client-only>
       </v-card>
     </div>
   </div>
@@ -101,12 +98,10 @@ import LogBookList from '~/components/logBooks/outdoors/LogBookList'
 import ClimbingTypeLegend from '~/components/ui/ClimbingTypeLegend'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer'))
 
 export default {
   components: {
     ClimbingTypeLegend,
-    CragRouteDrawer,
     LogBookList,
     LogBookGradeChart,
     LogBookClimbingTypeChart,

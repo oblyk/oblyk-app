@@ -25,7 +25,7 @@
         </v-icon>
         {{ $t('components.gym.upcomingContests', { count: gym.upcoming_contests.length }, gym.upcoming_contests.length) }}
       </p>
-      <v-list>
+      <v-list lines="two">
         <contest-item-list
           v-for="(contest, contestIndex) in gym.upcoming_contests"
           :key="`contest-index-${contestIndex}`"

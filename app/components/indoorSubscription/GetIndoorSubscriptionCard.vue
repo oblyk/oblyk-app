@@ -149,6 +149,7 @@
             class="px-0"
             active-color="deep-purple-accent-4"
             :selected="[data.indoor_subscription_product_id]"
+            lines="two"
             @update:selected="data.indoor_subscription_product_id = $event[0]"
           >
             <v-list-item

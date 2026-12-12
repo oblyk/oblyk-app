@@ -170,15 +170,19 @@ strong {
   }
 }
 
-.oblyk-navigation-drawer {
-  z-index: 9;
-}
-
 .v-list-item-subtitle {
   &.--full-subtitle {
     overflow-y: auto;
     text-overflow: initial;
     white-space: initial;
+  }
+
+  /* Comportement Vuetify 2 : une seule ligne, tronquée avec « … » */
+  &.--single-line {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

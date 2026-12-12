@@ -1,0 +1,116 @@
+<template>
+  <down-to-close-dialog
+    v-model="dialog"
+    :width="700"
+    padding-x="px-0"
+    :loading="loading"
+    :environment="environment"
+    :close-callback="closePreview"
+  >
+    <component
+      :is="preview.component"
+      v-if="preview"
+      :key="`${type}:${resourceId}`"
+      v-bind="{ [preview.prop]: resourceId }"
+      @loaded="loading = false"
+      @error="previewError"
+    />
+  </down-to-close-dialog>
+</template>
+
+<script>
+import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
+
+// Types d'aperçu : ?preview_dialog=<type>:<id>
+// - component : contenu affiché, chargé seulement au premier aperçu de ce type. Il charge lui-même
+//   sa ressource, puis émet `loaded` (ou `error` en cas d'échec)
+// - prop : nom de la prop qui reçoit l'id
+// - environment : couleur du logo de chargement (outdoor, indoor, community)
+const PREVIEWS = {
+  crag_route: {
+    component: defineAsyncComponent(() => import('~/components/cragRoutes/CragRoutePreview')),
+    prop: 'cragRouteId',
+    environment: 'outdoor'
+  }
+}
+
+export default {
+  name: 'PreviewDialog',
+  components: { DownToCloseDialog },
+
+  data () {
+    return {
+      dialog: false,
+      loading: true,
+      type: null,
+      resourceId: null
+    }
+  },
+
+  computed: {
+    previewDialogQuery () {
+      return this.$route.query.preview_dialog
+    },
+
+    preview () {
+      return PREVIEWS[this.type] || null
+    },
+
+    environment () {
+      return this.preview?.environment || 'outdoor'
+    }
+  },
+
+  watch: {
+    previewDialogQuery () {
+      this.syncWithQuery()
+    }
+  },
+
+  mounted () {
+    // Lien direct ou rechargement de page avec ?preview_dialog=…
+    this.syncWithQuery()
+  },
+
+  methods: {
+    syncWithQuery () {
+      const [type, id] = (this.previewDialogQuery || '').split(':')
+      if (!PREVIEWS[type] || !id) {
+        this.dialog = false
+        return
+      }
+
+      // Nouvelle ressource, ou réouverture (le contenu a été démonté à la fermeture et se recharge)
+      if (!this.dialog || type !== this.type || id !== this.resourceId) {
+        this.loading = true
+      }
+      this.type = type
+      this.resourceId = id
+      this.dialog = true
+    },
+
+    previewError (err) {
+      this.$bus.emit('alertFromApiError', err, this.preview.prop)
+      this.closePreview()
+    },
+
+    // Fermeture par l'utilisateur (glissement vers le bas, clic à côté) : on retire ?preview_dialog de l'URL
+    closePreview () {
+      this.dialog = false
+      if (!this.previewDialogQuery) { return }
+
+      const query = { ...this.$route.query }
+      delete query.preview_dialog
+      const target = this.$router.resolve({ path: this.$route.path, query, hash: this.$route.hash }).fullPath
+
+      // L'aperçu a été ouvert par un push depuis la même page : on revient en arrière pour garder un historique propre.
+      // Sinon (lien partagé, rechargement), on remplace l'URL : un retour arrière quitterait la page.
+      if (window.history.state?.back === target) {
+        this.$router.back()
+      } else {
+        this.$router.replace(target)
+      }
+    }
+  }
+}
+</script>

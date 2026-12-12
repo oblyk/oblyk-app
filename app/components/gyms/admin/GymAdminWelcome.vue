@@ -9,7 +9,7 @@
     <div class="d-block d-md-inline-block pa-2 pa-md-3 pa-lg-4">
       <v-card>
         <v-card-title class="py-1">
-          <v-list class="py-0">
+          <v-list class="py-0" lines="two">
             <v-list-item class="pl-0">
               <template #prepend>
                 <v-avatar rounded="0" size="48">

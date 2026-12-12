@@ -246,6 +246,7 @@
                 v-if="!loadingTeams"
                 rounded
                 :selected="[data.contest_team_id]"
+                lines="two"
                 @update:selected="data.contest_team_id = $event[0]"
               >
                 <v-list-item

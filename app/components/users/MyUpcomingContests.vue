@@ -7,7 +7,7 @@
       {{ $t('components.user.upcomingContests') }}
     </p>
     <v-sheet class="rounded">
-      <v-list rounded>
+      <v-list rounded lines="two">
         <contest-item-list
           v-for="(contest, contestIndex) in contests"
           :key="`contest-index-${contestIndex}`"

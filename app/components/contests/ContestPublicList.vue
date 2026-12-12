@@ -1,5 +1,5 @@
 <template>
-  <v-list class="rounded-sm">
+  <v-list class="rounded-sm" lines="two">
     <contest-item-list
       v-for="(contest, contestIndex) in contests"
       :key="`is-coming-contest-index-${contestIndex}`"

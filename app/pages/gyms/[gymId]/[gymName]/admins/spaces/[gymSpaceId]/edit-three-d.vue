@@ -104,7 +104,7 @@
             type="list-item,list-item"
           />
           <div v-else>
-            <v-list class="mx-n4">
+            <v-list class="mx-n4" lines="two">
               <v-list-item
                 v-for="(sector, sectorIndex) in gymSectors"
                 :key="`sector-${sectorIndex}`"

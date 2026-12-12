@@ -128,7 +128,7 @@
                 {{ $t(`models.contestCombinedRanking.type.${contest.combined_ranking_type}`) }}
               </v-btn>
             </template>
-            <v-list>
+            <v-list lines="two">
               <v-list-item @click="updateCombinedRankingType('addition')">
                   <v-list-item-title>
                     <v-icon

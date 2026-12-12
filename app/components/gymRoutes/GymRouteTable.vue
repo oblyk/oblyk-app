@@ -408,11 +408,10 @@
 
     <!-- Popup for gym route -->
     <down-to-close-dialog
-      ref="GymRouteDialog"
       v-model="gymRouteDialog"
       padding-x="px-2"
       :close-callback="closeGymRouteModal"
-      wait-signal
+      :loading="loadingGymRoute"
       environment="indoor"
     >
       <gym-route-info
@@ -978,7 +977,6 @@ export default {
         .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = resp.data
-          this.$refs.GymRouteDialog?.signal()
         })
         .finally(() => {
           this.loadingGymRoute = false

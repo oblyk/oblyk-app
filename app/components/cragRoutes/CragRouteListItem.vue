@@ -1,6 +1,8 @@
 <template>
   <v-list-item
     link
+    :to="callback ? undefined : route.app_path"
+    :aria-haspopup="callback ? undefined : 'dialog'"
     @click="cragRouteClick"
   >
     <template #prepend>
@@ -96,10 +98,12 @@ import AscentCragRouteStatusIcon from '@/components/ascentCragRoutes/AscentCragR
 import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon'
 import CragRouteAvatar from '@/components/cragRoutes/partial/CragRouteAvatar'
 import CragRouteNote from '~/components/cragRoutes/partial/CragRouteNote'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'CragRouteListItem',
   components: { CragRouteNote, ClimbingStyleIcon, AscentCragRouteStatusIcon, CragRouteAvatar },
+  mixins: [PreviewDialogHelpers],
   props: {
     route: {
       type: Object,
@@ -122,11 +126,11 @@ export default {
   },
 
   methods: {
-    cragRouteClick () {
+    cragRouteClick (event) {
       if (this.callback) {
         this.callback(this.route)
       } else {
-        this.$bus.emit('getCragRouteInDrawer', this.route.crag.id, this.route.id)
+        this.previewLinkClick(event, 'crag_route', this.route.id)
       }
     }
   }

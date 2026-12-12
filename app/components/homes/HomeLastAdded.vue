@@ -138,11 +138,10 @@
       {{ $t('home.lastObjects.cragRoutes') }}
     </h3>
 
-    <v-row>
+    <v-row :gap="[16, 0]">
       <v-col
         v-for="(cragRoute, index) in lastObjects.cragRoutes"
         :key="`crag-route-ascent-${index}`"
-        class="pa-1"
         cols="12"
         md="6"
         lg="4"
@@ -150,23 +149,18 @@
         <crag-route-small-line :route="cragRoute" />
       </v-col>
     </v-row>
-
-    <client-only>
-      <crag-route-drawer />
-    </client-only>
   </div>
 </template>
 
 <script>
 import { mdiArrowRight, mdiTerrain, mdiOfficeBuildingMarker, mdiSourceBranch } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import CragRouteDrawer from '~/components/cragRoutes/CragRouteDrawer'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'HomeLastAdded',
-  components: { CragRouteSmallLine, CragRouteDrawer },
+  components: { CragRouteSmallLine },
   mixins: [ImageVariantHelpers],
   setup () {
     return {

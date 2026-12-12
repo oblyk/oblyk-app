@@ -10,6 +10,7 @@
       <v-list
         v-if="championships.length > 0"
         class="mb-4"
+        lines="two"
       >
         <div
           v-for="(championship, championshipIndex) in championships"

@@ -10,6 +10,7 @@
       <v-list
         v-if="contests.length > 0"
         class="mb-4"
+        lines="two"
       >
         <div
           v-for="(contest, contestIndex) in contests"

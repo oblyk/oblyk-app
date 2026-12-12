@@ -92,10 +92,6 @@ export default {
       type: Object,
       required: true
     },
-    signalCallback: {
-      type: Function,
-      default: null
-    },
     date: {
       type: String,
       required: true
@@ -111,8 +107,7 @@ export default {
   data () {
     return {
       ascents: [],
-      privateIndoorAscents: false,
-      firstLoadingAscents: true
+      privateIndoorAscents: false
     }
   },
 
@@ -120,7 +115,6 @@ export default {
     climbingType () {
       this.ascents = []
       this.resetLoadMorePageNumber()
-      this.firstLoadingAscents = true
       this.getAscents()
     }
   },
@@ -162,10 +156,6 @@ export default {
           this.failureToLoadingMore()
         })
         .finally(() => {
-          if (this.firstLoadingAscents) {
-            this.signalCallback()
-          }
-          this.firstLoadingAscents = false
           this.finallyMoreIsLoaded()
         })
     }

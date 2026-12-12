@@ -95,7 +95,7 @@
       v-model="sprayWallRouteDialog"
       padding-x="px-2"
       :close-callback="closeSprayWallRouteModal"
-      wait-signal
+      :loading="loadingSprayWallRoute"
       environment="indoor"
     >
       <spray-wall-route-info
@@ -234,7 +234,6 @@ export default {
         .get(`/gyms/${this.gym.id}/spray_walls/${this.$route.params.sprayWallId}/spray_wall_routes/${this.activeSprayWallRouteGymRouteId}`)
         .then((resp) => {
           this.sprayWallRoute = resp.data
-          this.$refs.SprayWallRouteDialog?.signal()
         })
         .catch(() => {
           this.sprayWallRouteDialog = false

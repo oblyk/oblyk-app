@@ -50,9 +50,6 @@
         </v-btn>
       </v-card-actions>
     </v-card>
-    <crag-route-drawer
-      v-if="ascents.length > 0"
-    />
   </div>
 </template>
 
@@ -60,11 +57,10 @@
 import { mdiFormatListChecks, mdiPlusBoxOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer'))
 
 export default {
   name: 'CragUserAscents',
-  components: { CragRouteDrawer, CragRouteSmallLine },
+  components: { CragRouteSmallLine },
   props: {
     crag: {
       type: Object,

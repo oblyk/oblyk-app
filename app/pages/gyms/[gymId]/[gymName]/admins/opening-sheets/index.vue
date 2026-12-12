@@ -59,6 +59,7 @@
       <v-list
         v-if="!loadingSheets && sheets.length > 0"
         rounded
+        lines="two"
       >
         <v-list-item
           v-for="(sheet, sheetIndex) in sheets"

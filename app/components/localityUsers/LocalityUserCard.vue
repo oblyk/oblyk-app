@@ -2,7 +2,7 @@
   <v-card
     class="mb-5 border"
   >
-    <v-list class="pb-0">
+    <v-list class="pb-0" lines="two">
       <v-list-item>
         <template #prepend>
           <v-avatar size="55">

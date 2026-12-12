@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-list class="rounded">
+    <v-list class="rounded" lines="two">
       <v-slide-y-transition group>
         <template
           v-for="participant in participantsList"

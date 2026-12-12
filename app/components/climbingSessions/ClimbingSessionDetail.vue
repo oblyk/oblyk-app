@@ -167,7 +167,6 @@
         </v-col>
       </v-row>
     </div>
-    <crag-route-drawer v-if="cragAscents.length > 0" />
   </div>
 </template>
 
@@ -184,13 +183,11 @@ import EditClimbingSessionBtn from '~/components/climbingSessions/EditClimbingSe
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SprayWallRouteItem from '~/components/sprayWallRoutes/SprayWallRouteItem'
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   name: 'ClimbingSessionDetail',
   components: {
     SprayWallRouteItem,
-    CragRouteDrawer,
     CragRouteSmallLine,
     EditClimbingSessionBtn,
     AscentGymRouteLine,

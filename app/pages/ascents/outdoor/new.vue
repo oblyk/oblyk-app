@@ -136,7 +136,7 @@
                   variant="outlined"
                   color="primary"
                   size="small"
-                  @click="openRouteInDrawer(cragRoute)"
+                  @click="openPreviewDialog('crag_route', cragRoute.id)"
                 >
                   {{ cragRoute.grade_to_s }},
                   {{ cragRoute.name }}
@@ -234,10 +234,6 @@
           </div>
         </div>
       </div>
-
-      <client-only>
-        <crag-route-drawer />
-      </client-only>
     </v-container>
   </div>
 </template>
@@ -257,21 +253,21 @@ import CragSearchForm from '~/components/crags/forms/CragSearchForm'
 import AscentCragRouteForm from '~/components/ascentCragRoutes/forms/AscentCragRouteForm'
 import CragRoutes from '~/components/cragRoutes/CragRoutes'
 import MyFollowedCrags from '~/components/users/MyFollowedCrags'
-import CragRouteDrawer from '~/components/cragRoutes/CragRouteDrawer'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 definePageMeta({ orphanRoute: true })
 
 export default {
   components: {
     PageHeader,
-    CragRouteDrawer,
     MyFollowedCrags,
     CragRoutes,
     AscentCragRouteForm,
     CragSearchForm
   },
+  mixins: [PreviewDialogHelpers],
 
   setup () {
     return {
@@ -422,10 +418,6 @@ export default {
 
     ascentAdded () {
       this.successAdded = true
-    },
-
-    openRouteInDrawer (cragRoute) {
-      this.$bus.emit('getCragRouteInDrawer', cragRoute.crag.id, cragRoute.id)
     }
   }
 }

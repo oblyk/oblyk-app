@@ -11,9 +11,6 @@
     >
       {{ $t('components.logBook.emptyProject') }}
     </p>
-    <client-only>
-      <crag-route-drawer />
-    </client-only>
   </v-container>
 </template>
 
@@ -21,12 +18,10 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner.vue'
 import CragRouteByCragList from '~/components/cragRoutes/CragRouteByCragList.vue'
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   components: {
     CragRouteByCragList,
-    CragRouteDrawer,
     Spinner
   },
   props: {

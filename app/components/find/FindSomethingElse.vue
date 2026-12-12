@@ -7,6 +7,7 @@
       <v-col v-if="exclude !== 'crags'">
         <v-sheet class="rounded-sm" border>
           <v-list-item
+            lines="two"
             link
             to="/find/crags"
           >
@@ -27,6 +28,7 @@
       <v-col v-if="exclude !== 'gyms'">
         <v-sheet class="rounded-sm" border>
           <v-list-item
+            lines="two"
             link
             to="/find/gyms"
           >
@@ -47,6 +49,7 @@
       <v-col v-if="exclude !== 'guide-books'">
         <v-sheet class="rounded-sm" border>
           <v-list-item
+            lines="two"
             link
             to="/find/guide-books"
           >
@@ -67,6 +70,7 @@
       <v-col v-if="exclude !== 'climbers'">
         <v-sheet class="rounded-sm" border>
           <v-list-item
+            lines="two"
             link
             to="/find/climbers"
           >

@@ -1,8 +1,7 @@
 <template>
   <down-to-close-dialog
-    ref="dialog"
     v-model="isOpen"
-    wait-signal
+    :loading="isLoading"
     environment="indoor"
   >
     <h3 class="text-headline-small">
@@ -79,7 +78,6 @@ export default {
     async open () {
       this.isOpen = true
       await this.load()
-      this.$refs.dialog.signal()
     },
 
     close () {

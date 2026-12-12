@@ -126,7 +126,7 @@
               {{ $t('components.town.gymsAround', { count: town.gyms.around.length, name: town.name }, town.gyms.around.length) }}
             </h2>
 
-            <v-list rounded>
+            <v-list rounded lines="two">
               <v-list-item
                 v-for="(gym, index) in town.gyms.around"
                 :key="`gym-${index}`"

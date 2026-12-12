@@ -59,7 +59,7 @@
       v-else
       class="px-2"
     >
-      <v-list class="py-1">
+      <v-list class="py-1" lines="two">
         <div
           v-for="(sprayWallRoute, sprayWallRouteIndex) in sprayWallRoutes"
           :key="`spray-wall-route-index-${sprayWallRouteIndex}`"

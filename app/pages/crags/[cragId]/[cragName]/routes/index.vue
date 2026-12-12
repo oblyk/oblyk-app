@@ -1,21 +1,17 @@
 <template>
   <div>
     <crag-routes :crag="crag" />
-    <client-only>
-      <crag-route-drawer />
-    </client-only>
   </div>
 </template>
 
 <script>
 import CragRoutes from '~/components/cragRoutes/CragRoutes'
 import { AppEnv } from '~/services/app-env/AppEnv'
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer'))
 
 definePageMeta({ scrollToTop: true })
 
 export default {
-  components: { CragRouteDrawer, CragRoutes },
+  components: { CragRoutes },
   props: {
     crag: {
       type: Object,

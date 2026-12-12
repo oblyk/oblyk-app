@@ -370,7 +370,7 @@
                         Chargement des décorations
                       </div>
                       <div v-else>
-                        <v-list>
+                        <v-list lines="two">
                           <v-list-item
                             v-for="(asset, assetIndex) in threeDAssets"
                             :key="`asset-${assetIndex}`"

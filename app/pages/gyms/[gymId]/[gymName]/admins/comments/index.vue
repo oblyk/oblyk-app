@@ -58,11 +58,10 @@
 
       <!-- Popup for gym route -->
       <down-to-close-dialog
-        ref="RouteDialog"
         v-model="routeDialog"
         padding-x="px-2"
         :close-callback="closeGymRouteModal"
-        wait-signal
+        :loading="!gymRoute && !sprayWallRoute"
         environment="indoor"
       >
         <gym-route-info
@@ -201,7 +200,6 @@ export default {
         .get(`/gyms/${this.gym.id}/gym_spaces/${route.gym_space.id}/gym_routes/${route.id}`)
         .then((resp) => {
           this.gymRoute = resp.data
-          this.$refs.RouteDialog?.signal()
         })
         .finally(() => {
           this.loadingGymRoute = false
@@ -215,7 +213,6 @@ export default {
         .get(`/gyms/${this.gym.id}/spray_walls/${route.spray_wall.id}/spray_wall_routes/${route.id}`)
         .then((resp) => {
           this.sprayWallRoute = resp.data
-          this.$refs.RouteDialog?.signal()
         })
         .finally(() => {
           this.loadingSprayWallRoute = false

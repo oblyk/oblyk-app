@@ -2,7 +2,6 @@
   <v-overlay
     ref="down-to-close-overlay"
     :model-value="overlay"
-    :z-index="9"
     class="down-to-close-overlay align-start"
     @click="close"
   >
@@ -13,6 +12,7 @@
       />
       <v-sheet
         v-if="dialog"
+        ref="down-to-close-sheet"
         :theme="!$vuetify.theme.current.dark ? 'light' : undefined"
         rounded
         class="pb-4 rounded-bs-0 rounded-be-0 mx-auto down-to-close-sheet"
@@ -32,22 +32,34 @@
             :color="environmentColor()"
           />
         </div>
-        <slot v-else />
+        <!-- Le contenu est monté pendant le chargement (il peut charger lui-même ses données), mais masqué.
+             Pas de v-show : son display n'est appliqué qu'après le mounted des enfants, qui mesureraient alors 0 px
+             (ex. panzoom du spray wall). La classe est posée pendant le rendu et garde de vraies dimensions. -->
+        <div :class="{ 'down-to-close-content--loading': loading }">
+          <slot />
+        </div>
       </v-sheet>
     </div>
   </v-overlay>
 </template>
 
 <script>
-// Offset (in px) left at the top when the sheet is open
+// Feuille qui monte depuis le bas de l'écran et se ferme en la faisant glisser vers le bas.
+// Le contenu défile dans .v-overlay__content : la feuille commence sous l'écran (margin-top: 100vh)
+// et on la fait apparaître en faisant défiler ce conteneur ; revenir tout en haut la ferme.
+// Tant que l'utilisateur n'a pas pris la main, la feuille suit la hauteur de son contenu
+// (chargement terminé, composant asynchrone, images…) : aucun signal à envoyer depuis le parent.
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo.vue'
 
+// Espace (en px) laissé en haut quand la feuille est ouverte
 const TOP_GAP = 50
-// Distance (in px) traveled by the sheet when it opens
+// Distance (en px) parcourue par la feuille à l'ouverture
 const SLIDE = 150
-// The distance (in px) by which the sheet moves back down before disappearing
+// Distance (en px) dont la feuille redescend avant de disparaître
 const NUDGE = 20
-// Color by environment
+// Événements qui montrent que l'utilisateur prend la main : la feuille arrête de suivre son contenu
+const USER_EVENTS = ['touchstart', 'wheel', 'pointerdown', 'keydown']
+// Couleur du logo de chargement selon l'environnement
 const ENVIRONMENT_COLORS = {
   community: '#007b8b',
   outdoor: '#31994e',
@@ -66,7 +78,7 @@ export default {
       type: Number,
       default: 600
     },
-    waitSignal: {
+    loading: {
       type: Boolean,
       default: false
     },
@@ -90,7 +102,6 @@ export default {
     return {
       dialog: false,
       overlay: false,
-      loading: true,
       readyToClose: false
     }
   },
@@ -107,11 +118,18 @@ export default {
 
   created () {
     this.runId = 0
-    this.pendingSignal = false
+    this.resizeObserver = null
+    this.observedScroller = null
+  },
+
+  mounted () {
+    // Ouverte dès le montage (v-model déjà à true)
+    if (this.modelValue) { this.open() }
   },
 
   beforeUnmount () {
     this.runId++
+    this.stopFollowing()
   },
 
   methods: {
@@ -125,8 +143,8 @@ export default {
       return overlay?.contentEl ?? null
     },
 
-    nextFrame () {
-      return new Promise(resolve => requestAnimationFrame(() => resolve()))
+    getSheet () {
+      return this.$refs['down-to-close-sheet']?.$el ?? null
     },
 
     waitScrollEnd (scroller, max = 600) {
@@ -154,56 +172,71 @@ export default {
       return this.waitScrollEnd(scroller, max)
     },
 
-    reveal (scroller) {
+    // Position de défilement où la feuille est entièrement visible, sans dépasser TOP_GAP du haut de l'écran
+    targetScrollTop (scroller) {
       const max = scroller.scrollHeight - scroller.clientHeight
-      const final = Math.max(0, Math.min(scroller.clientHeight - TOP_GAP, max))
-      scroller.scrollTo({ top: Math.max(0, final - SLIDE), behavior: 'auto' })
-      return this.smoothScrollTo(scroller, final)
+      return Math.max(0, Math.min(scroller.clientHeight - TOP_GAP, max))
     },
 
     async open () {
       const id = ++this.runId
       this.readyToClose = false
-      this.loading = true
       this.overlay = true
       this.dialog = true
 
       await this.$nextTick()
       if (id !== this.runId) { return }
 
-      if (!this.waitSignal || this.pendingSignal) {
-        await this.signal()
-        return
-      }
-
-      const scroller = this.getScroller()
-      if (scroller) { this.reveal(scroller) }
-    },
-
-    async signal (callback = null) {
-      if (!this.dialog) {
-        this.pendingSignal = true
-        return
-      }
-      this.pendingSignal = false
-      const id = this.runId
-
-      this.loading = false
-      await this.$nextTick()
-
-      if (id !== this.runId) { return }
-      await this.nextFrame()
-
-      if (id !== this.runId) { return }
-
       const scroller = this.getScroller()
       if (!scroller) { return }
 
-      await this.reveal(scroller)
+      // Entrée : la feuille part un peu plus bas et remonte en douceur
+      const target = this.targetScrollTop(scroller)
+      scroller.scrollTo({ top: Math.max(0, target - SLIDE), behavior: 'auto' })
+      this.startFollowing(scroller)
+      await this.smoothScrollTo(scroller, target)
       if (id !== this.runId) { return }
 
       this.readyToClose = true
-      if (typeof callback === 'function') { callback() }
+    },
+
+    // Suit la hauteur de la feuille jusqu'à ce que l'utilisateur prenne la main
+    startFollowing (scroller) {
+      this.stopFollowing()
+      const sheet = this.getSheet()
+      if (!sheet || typeof ResizeObserver === 'undefined') { return }
+
+      this.observedScroller = scroller
+      this.resizeObserver = new ResizeObserver(() => this.follow())
+      this.resizeObserver.observe(sheet)
+      USER_EVENTS.forEach(event => scroller.addEventListener(event, this.stopFollowing, { passive: true }))
+    },
+
+    stopFollowing () {
+      if (this.resizeObserver) {
+        this.resizeObserver.disconnect()
+        this.resizeObserver = null
+      }
+      if (this.observedScroller) {
+        USER_EVENTS.forEach(event => this.observedScroller.removeEventListener(event, this.stopFollowing))
+        this.observedScroller = null
+      }
+    },
+
+    follow () {
+      const scroller = this.observedScroller
+      if (!scroller || !this.dialog) { return }
+
+      // La feuille a grandi : on la remonte (jamais plus haut que TOP_GAP). Si elle a rétréci, le navigateur la recale seul.
+      // Comme à l'ouverture : saut instantané jusqu'à SLIDE px de l'arrivée, puis glissement doux sur ces derniers px,
+      // pour ne pas faire attendre un long défilement.
+      const target = this.targetScrollTop(scroller)
+      if (target <= scroller.scrollTop + 1) { return }
+
+      if (target - scroller.scrollTop > SLIDE) {
+        scroller.scrollTo({ top: target - SLIDE, behavior: 'auto' })
+      }
+      scroller.scrollTo({ top: target, behavior: 'smooth' })
     },
 
     close () {
@@ -214,7 +247,7 @@ export default {
       if (!this.dialog) { return }
       const id = ++this.runId
       this.readyToClose = false
-      this.pendingSignal = false
+      this.stopFollowing()
 
       const scroller = this.getScroller()
       if (scroller && scroller.scrollTop > 1) {
@@ -253,11 +286,23 @@ export default {
     overflow-y: auto;
     overscroll-behavior: none;
     .down-to-close-sheet {
+      position: relative;
       box-shadow: 0 7px 60px 20px rgba(0, 0, 0, 0.2), 0 13px 19px 2px rgba(0, 0, 0, 0.14), 0 5px 24px 4px rgba(0, 0, 0, 0.12);
       margin-top: 100vh;
       margin-top: 100dvh;
       width: 100vw;
     }
+  }
+  /* Contenu masqué pendant le chargement : hors du flux (la feuille garde la hauteur du logo) mais avec sa vraie largeur */
+  .down-to-close-content--loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-left: inherit;
+    padding-right: inherit;
+    visibility: hidden;
+    pointer-events: none;
   }
   .down-to-close-intersect {
     height: 1px;

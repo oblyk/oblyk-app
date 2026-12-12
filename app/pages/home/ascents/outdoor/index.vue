@@ -50,9 +50,6 @@
         <log-book-list :filters="filters" />
       </v-card-text>
     </v-card>
-    <client-only>
-      <crag-route-drawer />
-    </client-only>
   </v-container>
 </template>
 
@@ -66,14 +63,12 @@ import LogBookGradeChart from '~/components/logBooks/outdoors/LogBookGradeChart.
 import LogBookList from '~/components/logBooks/outdoors/LogBookList.vue'
 import ClimbingTypeLegend from '~/components/ui/ClimbingTypeLegend.vue'
 
-const CragRouteDrawer = defineAsyncComponent(() => import('~/components/cragRoutes/CragRouteDrawer.vue'))
 
 export default {
   name: 'CurrentUserSendListView',
   components: {
     AscentFiltersForm,
     ClimbingTypeLegend,
-    CragRouteDrawer,
     LogBookList,
     LogBookGradeChart,
     LogBookClimbingTypeChart,

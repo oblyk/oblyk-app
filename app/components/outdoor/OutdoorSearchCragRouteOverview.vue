@@ -61,15 +61,14 @@
         />
       </div>
     </v-container>
-    <crag-route-drawer />
   </div>
 </template>
 <script>
 import OutdoorSearchField from '~/components/outdoor/OutdoorSearchField'
-import CragRouteDrawer from '~/components/cragRoutes/CragRouteDrawer'
 import CragRouteSmallCard from '~/components/cragRoutes/CragRouteSmallCard'
 import SuggestedCragRoutes from '~/components/cragRoutes/SuggestedCragRoutes'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import LoadingMore from '~/components/layouts/LoadingMore'
 
@@ -79,10 +78,9 @@ export default {
     LoadingMore,
     SuggestedCragRoutes,
     CragRouteSmallCard,
-    CragRouteDrawer,
     OutdoorSearchField
   },
-  mixins: [LoadingMoreHelpers],
+  mixins: [LoadingMoreHelpers, PreviewDialogHelpers],
 
   data () {
     return {
@@ -186,7 +184,7 @@ export default {
     },
 
     openCragRoute (cragRoute) {
-      this.$bus.emit('getCragRouteInDrawer', cragRoute.crag_id, cragRoute.id)
+      this.openPreviewDialog('crag_route', cragRoute.id)
     }
   }
 }

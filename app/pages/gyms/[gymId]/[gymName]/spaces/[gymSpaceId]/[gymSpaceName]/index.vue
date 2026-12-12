@@ -74,11 +74,10 @@
 
     <!-- Open gym route in full screen on mobile -->
     <down-to-close-dialog
-      ref="GymRouteDialog"
       v-model="gymRouteDialog"
       padding-x="px-2"
       :close-callback="closeGymRouteModal"
-      wait-signal
+      :loading="loadingGymRoute"
       environment="indoor"
     >
       <gym-route-info
@@ -252,14 +251,12 @@ export default {
       const localRoute = await this.$localforage.gymRoutes.getItem(routeId)
       if (localRoute) {
         this.gymRoute = localRoute
-        this.$refs.GymRouteDialog?.signal()
         this.loadingGymRoute = false
       } else {
         new OblykApi(this.$axios, this.$auth)
           .get(`/gyms/${this.$route.params.gymId}/gym_spaces/${this.$route.params.gymSpaceId}/gym_routes/${routeId}`)
           .then((resp) => {
             this.gymRoute = resp.data
-            this.$refs.GymRouteDialog?.signal()
           }).finally(() => {
             this.loadingGymRoute = false
           })

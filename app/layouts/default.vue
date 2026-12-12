@@ -33,6 +33,9 @@
 
       <!-- Control my geolocation -->
       <localization-popup />
+
+      <!-- Aperçu d'une ressource (?preview_dialog=<type>:<id>) -->
+      <preview-dialog />
     </client-only>
 
     <!-- Update Pwa-->
@@ -108,12 +111,14 @@ import { useNotificationStore } from '~/stores/notification'
 import { useLikesStore } from '~/stores/likes'
 const AppDrawer = defineLazyHydrationComponent('if', () => import('~/components/layouts/AppDrawer'))
 const LocalizationPopup = defineAsyncComponent(() => import('~/components/maps/LocalizationPopup'))
+const PreviewDialog = defineAsyncComponent(() => import('~/components/previews/PreviewDialog'))
 
 export default {
   components: {
     AppBottomNavigation,
     AppDrawer,
     LocalizationPopup,
+    PreviewDialog,
     AppAlert,
     AppBar
   },
