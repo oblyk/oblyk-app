@@ -13,7 +13,7 @@
         class="px-0"
       >
         <template #prepend>
-          <v-avatar class="my-0" size="72" rounded>
+          <v-avatar class="my-0" size="72" rounded variant="text">
             <gym-route-avatar :gym-route="ascent.gym_route" />
           </v-avatar>
         </template>

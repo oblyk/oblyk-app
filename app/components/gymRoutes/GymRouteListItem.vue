@@ -22,26 +22,26 @@
         :style="`color: ${MM_myAscentColorBuilder(0.5)}; position: relative`"
       >
         <v-icon
-          size="80"
+          size="70"
           :color="MM_myAscentColorBuilder(0.4)"
         >
           {{ mdiSync }}
         </v-icon>
         <strong
-          style="position: absolute; top: 45px; left: 54px; font-size: 1.4em"
+          style="position: absolute; top: 39px; left: 47px; font-size: 1.4em"
         >
           x{{ MD_myAscentRepetitionCount }}
         </strong>
       </span>
       <v-icon
         v-if="MD_myAscentRopingStatus"
-        size="80"
+        size="70"
         :color="MM_myAscentColorBuilder(0.4)"
       >
         {{ MD_myAscentRopingStatus.icon }}
       </v-icon>
       <v-icon
-        size="80"
+        size="70"
         :color="MM_myAscentColorBuilder(0.4)"
       >
         {{ MD_myAscentStatus.icon }}
@@ -63,7 +63,7 @@
           @click.stop
         />
       </v-list-item-action>
-      <v-avatar rounded size="72" class="mr-2">
+      <v-avatar rounded size="72" variant="text" class="mr-2">
         <gym-route-avatar :gym-route="gymRoute" />
       </v-avatar>
     </template>

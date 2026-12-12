@@ -8,6 +8,7 @@
     >
       <v-img
         class="sheet-background-color"
+        style="border-radius: inherit"
         :max-width="size - 10"
         :max-height="size - 10"
         :src="imageVariant(gymRoute.attachments.thumbnail, { fit: 'crop', height: 100, width: 100 })"
