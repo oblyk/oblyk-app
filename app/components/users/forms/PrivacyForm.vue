@@ -2,30 +2,33 @@
   <v-form @submit.prevent="submit()">
     <v-checkbox
       v-model="data.public_profile"
-      hide-details
-      class="mb-2"
       :label="$t('models.user.public_profile')"
-    />
-    <p v-if="data.public_profile" class="text-disabled mb-4" v-html="$t('components.user.public_explain.profile')" />
-    <p v-if="!data.public_profile" class="text-disabled mb-4" v-html="$t('components.user.private_explain.profile')" />
+    >
+      <template #description>
+        <span v-if="data.public_profile" v-html="$t('components.user.public_explain.profile')" />
+        <span v-if="!data.public_profile" v-html="$t('components.user.private_explain.profile')" />
+      </template>
+    </v-checkbox>
 
     <v-checkbox
       v-model="data.public_outdoor_ascents"
-      class="mt-10 mb-2"
-      hide-details
       :label="$t('models.user.public_outdoor_ascents')"
-    />
-    <p v-if="data.public_outdoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.public_explain.outdoor_ascents')" />
-    <p v-if="!data.public_outdoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.private_explain.outdoor_ascents')" />
+    >
+      <template #description>
+        <span v-if="data.public_outdoor_ascents" v-html="$t('components.user.public_explain.outdoor_ascents')" />
+        <span v-if="!data.public_outdoor_ascents" v-html="$t('components.user.private_explain.outdoor_ascents')" />
+      </template>
+    </v-checkbox>
 
     <v-checkbox
       v-model="data.public_indoor_ascents"
-      class="mt-10 mb-2"
-      hide-details
       :label="$t('models.user.public_indoor_ascents')"
-    />
-    <p v-if="data.public_indoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.public_explain.indoor_ascents')" />
-    <p v-if="!data.public_indoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.private_explain.indoor_ascents')" />
+    >
+      <template #description>
+        <span v-if="data.public_indoor_ascents" v-html="$t('components.user.public_explain.indoor_ascents')" />
+        <span v-if="!data.public_indoor_ascents" v-html="$t('components.user.private_explain.indoor_ascents')" />
+      </template>
+    </v-checkbox>
 
     <submit-form
       class="mt-10"

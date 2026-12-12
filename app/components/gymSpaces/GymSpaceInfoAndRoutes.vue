@@ -14,7 +14,7 @@
         <div />
       </div>
 
-      <div class="border-bottom pl-2 mb-2 d-flex">
+      <div class="border-bottom pl-2 mb-2 d-flex align-center">
         <h3
           v-if="gym.gym_spaces.length > 1"
           class="py-1"

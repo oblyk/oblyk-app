@@ -8,7 +8,7 @@
         :gym="gym"
       />
       <h1 class="mb-2">
-        <v-icon start size="large" color="primary">
+        <v-icon start size="40" color="primary">
           {{ oblykSprayWall }}
         </v-icon>
         Spray Wall

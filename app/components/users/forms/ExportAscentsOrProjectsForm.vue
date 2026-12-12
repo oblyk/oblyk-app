@@ -8,37 +8,28 @@
         {{ $t('common.pages.grade.title') }}
       </nuxt-link>
     </p>
-    <v-row>
-      <v-col>
-        <v-btn
-          block
-          class="w-100"
-          color="primary"
-          variant="outlined"
-          :loading="exportingAscents"
-          @click="exportToCsv('ascents')"
-        >
-          <v-icon start>
-            {{ mdiCheckAll }}
-          </v-icon>
-          {{ $t('components.user.exportAscents') }}
-        </v-btn>
-      </v-col>
-      <v-col>
-        <v-btn
-          block
-          color="primary"
-          variant="outlined"
-          :loading="exportingProjects"
-          @click="exportToCsv('projects')"
-        >
-          <v-icon start>
-            {{ mdiCodeBrackets }}
-          </v-icon>
-          {{ $t('components.user.exportProjects') }}
-        </v-btn>
-      </v-col>
-    </v-row>
+    <div class="d-flex justify-end ga-2">
+      <v-btn
+        variant="text"
+        :loading="exportingAscents"
+        @click="exportToCsv('ascents')"
+      >
+        <v-icon start>
+          {{ mdiCheckAll }}
+        </v-icon>
+        {{ $t('components.user.exportAscents') }}
+      </v-btn>
+      <v-btn
+        variant="text"
+        :loading="exportingProjects"
+        @click="exportToCsv('projects')"
+      >
+        <v-icon start>
+          {{ mdiCodeBrackets }}
+        </v-icon>
+        {{ $t('components.user.exportProjects') }}
+      </v-btn>
+    </div>
   </div>
 </template>
 

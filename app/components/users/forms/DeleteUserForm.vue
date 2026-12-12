@@ -1,7 +1,7 @@
 <template>
   <v-btn
     color="red-lighten-2"
-    variant="outlined"
+    variant="tonal"
     to="/delete-account"
   >
     {{ $t('components.user.deleteMyAccount') }}

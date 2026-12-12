@@ -6,10 +6,10 @@
     />
 
     <v-container class="pt-6">
-      <v-expansion-panels v-if="currentUser">
+      <v-expansion-panels v-if="currentUser" flat gap="8">
         <!-- Export ascents and projects -->
         <v-expansion-panel>
-          <v-expansion-panel-title>
+          <v-expansion-panel-title class="font-weight-medium">
             {{ $t('components.user.exportAscentsOrProject') }}
           </v-expansion-panel-title>
           <v-expansion-panel-text>
@@ -19,7 +19,7 @@
 
         <!-- Delete account -->
         <v-expansion-panel>
-          <v-expansion-panel-title>
+          <v-expansion-panel-title class="font-weight-medium">
             {{ $t('components.user.deleteMyAccount') }}
           </v-expansion-panel-title>
           <v-expansion-panel-text>

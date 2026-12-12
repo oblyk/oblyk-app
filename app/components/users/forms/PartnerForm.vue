@@ -76,9 +76,7 @@
           <p class="mb-2 mt-3 font-weight-bold text-decoration-underline">
             {{ $t('components.user.partnerLocalitiesTitle') }}
           </p>
-          <search-place-input
-            v-model="newLocality"
-          />
+          <search-place-input v-model="newLocality" />
           <div
             v-if="localityUsers.length > 0"
             class="mb-8 mt-10"

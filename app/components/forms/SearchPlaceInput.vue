@@ -6,9 +6,7 @@
       :prepend-inner-icon="mdiMapSearchOutline"
       :label="$t('components.searchPlace.placeholder')"
       :loading="searching"
-      :variant="soloStyle ? 'solo' : 'filled'"
-      :rounded="!soloStyle"
-      density="compact"
+      variant="outlined"
       hide-details
       clearable
       @keyup="search()"
@@ -47,11 +45,6 @@ export default {
     modelValue: {
       type: Object,
       default: null
-    },
-
-    soloStyle: {
-      type: Boolean,
-      default: false
     },
 
     callback: {

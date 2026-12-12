@@ -1,9 +1,10 @@
 <template>
   <v-list-item
-    class="rounded-list-item pl-2"
+    class="rounded-list-item pl-2 py-0"
     :class="bordered ? 'border' : null"
     :style="backgroundColor"
     style="position: relative"
+    prepend-gap="3"
     @click="openSprayWallRoute"
   >
     <!-- Background Ascent Icon -->
@@ -90,7 +91,7 @@
         <div class="mr-auto">
           <v-chip
             v-if="sprayWallRoute.spray_wall_route_variants_count > 0"
-            class="px-1"
+            class="px-1 mr-1"
             size="x-small"
           >
             <v-avatar class="back-app-color" start>
@@ -102,7 +103,7 @@
           </v-chip>
           <v-chip
             v-if="sprayWallRoute.spray_wall_route_parent_id != null"
-            class="px-0"
+            class="px-0 mr-1"
             size="x-small"
           >
             <v-icon size="17" style="margin-top: 2px">

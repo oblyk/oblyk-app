@@ -23,8 +23,8 @@
       max-width="500"
     >
       <v-card>
-        <v-card-title>
-          <v-icon start>
+        <v-card-title class="d-flex align-center">
+          <v-icon size="sm" start>
             {{ mdiFilter }}
           </v-icon>
           {{ $t('actions.filter') }}
@@ -32,14 +32,14 @@
         <v-card-text>
           <v-skeleton-loader v-if="loadingAvailableFilters" type="chip" />
           <div v-else>
-            <p class="mb-2">
+            <p class="mb-1 font-weight-medium">
               {{ $t('components.gymAdmin.styles') }}
             </p>
             <div class="mx-n1">
               <v-chip
                 v-for="(styleCount, style) in styles"
                 :key="`style-index-${style}`"
-                variant="outlined"
+                variant="tonal"
                 style="margin: 2px"
                 @click="pushStyleFilter(style)"
               >
@@ -55,13 +55,13 @@
                 </v-avatar>
               </v-chip>
             </div>
-            <p class="mb-2 mt-4">
+            <p class="mb-1 mt-5 font-weight-medium">
               {{ $t('components.input.gymOpener') }}
             </p>
             <v-chip
               v-for="(climber, climberIndex) in climbers"
               :key="`climber-${climberIndex}`"
-              variant="outlined"
+              variant="tonal"
               class="mr-1"
               @click="pushClimberFilter(climber)"
             >
@@ -85,14 +85,14 @@
               </v-avatar>
             </v-chip>
 
-            <p class="mt-4">
+            <p class="mt-5 mb-0 font-weight-medium">
               {{ $t('common.options') }}
             </p>
             <v-switch
               v-model="hideSprayWallVariante"
               :label="$t('actions.hideVariants')"
               color="deep-purple-accent-4"
-              class="mt-1"
+              class="mt-n3"
               @update:model-value="pushHideSprayWallRouteVariantes"
             />
           </div>

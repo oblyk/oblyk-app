@@ -42,7 +42,7 @@
           <div />
         </div>
 
-        <div class="d-flex border-bottom pl-3">
+        <div class="d-flex border-bottom align-center pl-3">
           <h3>
             {{ $t('components.gym.guidebook') }}
           </h3>

@@ -14,7 +14,7 @@
         :type="showPassword ? 'text' : 'password'"
         required
         :append-icon="showPassword ? mdiEyeOff : mdiEye"
-        class="required-field"
+        class="required-field mb-4"
         :hint="$t('models.password.rules')"
         persistent-hint
         @click:append="showPassword = !showPassword"

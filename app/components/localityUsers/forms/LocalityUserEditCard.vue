@@ -4,16 +4,13 @@
     :loading="loading"
   >
     <v-list-item>
-        <v-list-item-title
-          class="text-headline-medium"
-          :class="isActivate ? '' : 'text-disabled'"
-        >
-          {{ locality.locality.name }}
-        </v-list-item-title>
-        <v-list-item-subtitle>
-          {{ locality.locality.region }},
-          {{ locality.locality.country }}
-        </v-list-item-subtitle>
+      <v-list-item-title :class="isActivate ? 'font-weight-medium' : 'text-disabled'">
+        {{ locality.locality.name }}
+      </v-list-item-title>
+      <v-list-item-subtitle>
+        {{ locality.locality.region }},
+        {{ locality.locality.country }}
+      </v-list-item-subtitle>
       <template #append>
         <v-list-item-action>
           <v-menu>
@@ -88,7 +85,7 @@
     </v-list-item>
     <div
       v-if="locality.description"
-      class="px-4"
+      class="px-4 mb-4"
       :class="isActivate ? '' : 'text-disabled'"
     >
       <markdown-text :text="locality.description" />
@@ -105,7 +102,6 @@
         item-title="text"
         :disabled="!isActivate"
         class="mb-2"
-        density="compact"
         variant="outlined"
         hide-details
         @update:model-value="updateRadius()"
@@ -123,7 +119,7 @@
       </v-btn>
       <v-btn
         v-if="isActivate"
-        variant="outlined"
+        variant="text"
         color="primary"
         @click="dialog = !dialog"
       >

@@ -1,33 +1,31 @@
 <template>
   <v-sheet class="rounded">
-    <v-list-item>
+    <v-list-item prepend-gap="10" :lines="application.status ? 'three' : 'two'">
       <template #prepend>
-        <v-avatar>
-          <v-img
-            src="/images/my-compet.png"
-            alt="Logo my compet"
-          />
-        </v-avatar>
+        <v-img
+          width="40"
+          height="40"
+          src="/images/my-compet.png"
+          alt="Logo my compet"
+        />
       </template>
-        <v-list-item-title>
-          FFME MyCompet
-        </v-list-item-title>
-        <v-list-item-subtitle class="d-block text-wrap">
-          <p>
-            {{ $t('models.userApplication.ffmeMyCompet.ffme_licence_number') }} : {{ application.ffme_licence_number }}
-          </p>
-          <p v-if="application.status">
-            <v-icon
-              size="small"
-              class="vertical-align-text-bottom"
-              :color="statusIcon[application.status].color"
-            >
-              {{ statusIcon[application.status].icon }}
-            </v-icon>
-            {{ $t('models.userApplication.status') }} :
-            {{ $t(`models.userApplication.ffmeMyCompet.status.${application.status}`) }}
-          </p>
-        </v-list-item-subtitle>
+      <v-list-item-title>
+        FFME MyCompet
+      </v-list-item-title>
+      <v-list-item-subtitle class="d-block text-wrap">
+        {{ $t('models.userApplication.ffmeMyCompet.ffme_licence_number') }} : {{ application.ffme_licence_number }}
+      </v-list-item-subtitle>
+      <v-list-item-subtitle v-if="application.status">
+        <v-icon
+          size="small"
+          class="vertical-align-text-bottom"
+          :color="statusIcon[application.status].color"
+        >
+          {{ statusIcon[application.status].icon }}
+        </v-icon>
+        {{ $t('models.userApplication.status') }} :
+        {{ $t(`models.userApplication.ffmeMyCompet.status.${application.status}`) }}
+      </v-list-item-subtitle>
       <template #append>
         <v-list-item-action>
           <v-menu>

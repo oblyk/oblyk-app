@@ -15,8 +15,8 @@
       max-width="500"
     >
       <v-card>
-        <v-card-title>
-          <v-icon start>
+        <v-card-title class="d-flex align-center">
+          <v-icon size="md" start>
             {{ mdiFilter }}
           </v-icon>
           {{ $t('actions.filter') }}
@@ -33,7 +33,7 @@
             <v-chip
               v-for="(styleCount, style) in styles"
               :key="`style-index-${style}`"
-              variant="outlined"
+              variant="tonal"
               style="margin: 2px"
               @click="pushStyleFilter(style)"
             >

@@ -9,14 +9,12 @@
         label="Nom (facultatif)"
         variant="outlined"
       />
-      <v-file-input
+      <v-file-upload
         v-if="!isEditingForm()"
         v-model="file"
-        variant="outlined"
-        truncate-length="15"
-        label="Photo du Spray Wall"
+        inset-file-list
+        :title="$t('components.sprayWall.dragOrBrowser')"
         class="required-field"
-        :placeholder="$t('actions.browse')"
       />
 
       <gym-sector-select-input
@@ -110,7 +108,8 @@ export default {
 
     defaultName () {
       const date = new Date()
-      return `${this.$t('common.indexMonthsName')[date.getMonth()]} ${date.getFullYear()}`
+      const month = this.$tm('common.indexMonthsName')[date.getMonth()]
+      return `${this.$rt(month)} ${date.getFullYear()}`
     }
   }
 }

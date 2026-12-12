@@ -7,12 +7,12 @@
           ({{ $t('common.optional') }})
         </span>
       </legend>
-      <v-expansion-panels v-if="!loadingSectorsTree" variant="accordion">
+      <v-expansion-panels v-if="!loadingSectorsTree" gap="4" flat variant="accordion">
         <v-expansion-panel
           v-for="(space, spaceIndex) in spacesTree"
           :key="`space-${spaceIndex}`"
         >
-          <v-expansion-panel-title>
+          <v-expansion-panel-title class="back-app-color">
             <div
               class="font-weight-medium"
               :class="space.children.some((child) => child.id === gymSectorId) ? 'text-deep-purple-accent-3' : ''"
@@ -26,7 +26,7 @@
               </v-badge>
             </div>
           </v-expansion-panel-title>
-          <v-expansion-panel-text>
+          <v-expansion-panel-text class="back-app-color">
             <v-radio-group
               v-model="gymSectorId"
               class="mt-0"

@@ -37,6 +37,7 @@
             density="compact"
             color="warning"
             :icon="mdiArchive"
+            class="mb-3"
           >
             {{ $t('components.sprayWall.archived') }}
           </v-alert>
@@ -45,6 +46,7 @@
             variant="tonal"
             color="amber-darken-2"
             :icon="mdiFileEditOutline"
+            class="mb-3"
           >
             Ce spray wall est en brouillon
           </v-alert>
@@ -122,7 +124,7 @@
             rounded
             class="mt-3 py-0 rounded"
           >
-            <v-list-item>
+            <v-list-item lines="two">
               <template #prepend>
                 <div class="mr-3 pt-1">
                   <v-icon>{{ mdiMapMarkerOutline }}</v-icon>
@@ -146,7 +148,7 @@
             rounded
             class="mt-3 py-0 rounded"
           >
-            <v-list-item>
+            <v-list-item lines="two">
               <template #prepend>
                 <div class="mr-3 pt-1">
                   <v-icon>{{ oblykSprayWall }}</v-icon>
@@ -184,7 +186,7 @@
 
           <!-- SECONDARY ACTIONS -->
           <v-divider class="my-4" />
-          <div class="text-center text-md-left">
+          <div class="d-flex justify-center justify-md-start flex-wrap ga-1">
             <v-btn
               variant="outlined"
               class="mb-1"
@@ -196,7 +198,7 @@
               {{ $t('actions.edit') }}
             </v-btn>
             <v-btn
-              variant="outlined"
+              variant="tonal"
               class="mb-1"
               :color="sprayWall.archived_at ? null : 'warning'"
               :loading="loadingToggleArchived"
@@ -209,7 +211,7 @@
             </v-btn>
             <v-btn
               v-if="sprayWall.archived_at === null"
-              variant="outlined"
+              variant="tonal"
               class="mb-1"
               color="warning"
               :loading="loadingTogglePublish"
@@ -222,10 +224,10 @@
             </v-btn>
             <v-btn
               v-if="sprayWall.spray_wall_routes_count === 0"
-              text
-              outlined
+              variant="tonal"
               color="red"
               class="mb-1"
+              :loading="loadingDelete"
               @click="deleteSprayWall"
             >
               <v-icon left>
@@ -295,7 +297,8 @@ export default {
     return {
       sprayWall: null,
       loadingTogglePublish: false,
-      loadingToggleArchived: false
+      loadingToggleArchived: false,
+      loadingDelete: false
     }
   },
 

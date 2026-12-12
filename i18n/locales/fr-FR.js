@@ -1697,7 +1697,8 @@ export default {
       editHold: 'Modifier la prise',
       deleteHold: 'Supprimer la prise',
       deactivateHold: 'Désactiver la prise',
-      reactivateHold: 'Réactiver la prise'
+      reactivateHold: 'Réactiver la prise',
+      dragOrBrowser: 'Glissez-déposez la photo du Spray Wall',
     },
     sprayWallPipeline: {
       detectingHolds: 'Détéction des prises...',

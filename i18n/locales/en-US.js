@@ -1697,7 +1697,8 @@ export default {
       editHold: 'Edit hold',
       deleteHold: 'Delete hold',
       deactivateHold: 'Deactivate hold',
-      reactivateHold: 'Reactivate hold'
+      reactivateHold: 'Reactivate hold',
+      dragOrBrowser: 'Drag and drop the Spray Wall picture',
     },
     sprayWallPipeline: {
       detectingHolds: 'Detecting holds...',
