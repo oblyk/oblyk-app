@@ -58,7 +58,9 @@
         {{ mdiAccount }}
       </v-icon>
       <nuxt-link
-        :to="`/climbers/${photo.creator.slug_name}`"
+        :to="photo.creator.app_path"
+        aria-haspopup="dialog"
+        @click.capture="previewLinkClick($event, 'user', photo.creator.uuid)"
       >
         {{ photo.creator.full_name }}
       </nuxt-link>
@@ -68,11 +70,14 @@
 
 <script>
 import { mdiTerrain, mdiLink, mdiCopyright, mdiCamera, mdiAccount } from '@mdi/js'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
+
 const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {
   name: 'PhotoDescription',
   components: { MarkdownText },
+  mixins: [PreviewDialogHelpers],
   props: {
     photo: {
       type: Object,

@@ -139,11 +139,18 @@
         </div>
         <div class="mb-0">
           Par:
+          <!-- Compte du demandeur·euse supprimé : nom saisi dans la demande, sans lien -->
           <nuxt-link
+            v-if="requestedGym.user"
             :to="requestedGym.user.app_path"
+            aria-haspopup="dialog"
+            @click.capture="previewLinkClick($event, 'user', requestedGym.user.uuid)"
           >
             {{ requestedGym.first_name }} {{ requestedGym.last_name }}
           </nuxt-link>
+          <span v-else>
+            {{ requestedGym.first_name }} {{ requestedGym.last_name }}
+          </span>
         </div>
         <div>
           Email : {{ requestedGym.email }}
@@ -194,12 +201,13 @@ import {
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymSmallCard from '~/components/gyms/GymSmallCard.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 definePageMeta({ middleware: ['auth', 'admin'] })
 
 export default {
   components: { GymSmallCard },
-  mixins: [DateHelpers],
+  mixins: [DateHelpers, PreviewDialogHelpers],
 
   setup () {
     return {

@@ -27,6 +27,8 @@
           <nuxt-link
             class="text-decoration-none"
             :to="ascent.user.app_path"
+            aria-haspopup="dialog"
+            @click.capture="previewLinkClick($event, 'user', ascent.user.uuid)"
           >
             {{ ascent.user.full_name }}
           </nuxt-link>
@@ -75,6 +77,7 @@
 <script>
 import { mdiClose, mdiCircle } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import AscentGymRouteHardnessIcon from '@/components/ascentGymRoutes/AscentGymRouteHardnessIcon'
 import AscentGymRouteIcon from '@/components/ascentGymRoutes/AscentGymRouteIcon'
 import DownToCloseDialog from '@/components/ui/DownToCloseDialog'
@@ -93,7 +96,7 @@ export default {
     AscentGymRouteIcon,
     AscentGymRouteHardnessIcon
   },
-  mixins: [DateHelpers],
+  mixins: [DateHelpers, PreviewDialogHelpers],
 
   props: {
     gymRoute: {

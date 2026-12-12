@@ -15,7 +15,11 @@
           {{ humanizeDate(versionItem.created_at) }}
           <span v-if="versionItem.user">
             {{ $t('common.by').toLowerCase() }}
-            <nuxt-link :to="`/climbers/${versionItem.user.slug_name}`">
+            <nuxt-link
+              :to="versionItem.user.app_path"
+              aria-haspopup="dialog"
+              @click.capture="previewLinkClick($event, 'user', versionItem.user.uuid)"
+            >
               {{ versionItem.user.name }}
             </nuxt-link>
           </span>
@@ -74,6 +78,7 @@
 <script>
 import { mdiArrowRight } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import Spinner from '@/components/layouts/Spiner'
 import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -81,7 +86,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 export default {
   name: 'VersionsView',
   components: { CloseForm, Spinner },
-  mixins: [DateHelpers],
+  mixins: [DateHelpers, PreviewDialogHelpers],
 
   setup () {
     return {

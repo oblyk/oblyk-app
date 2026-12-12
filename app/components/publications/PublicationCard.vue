@@ -33,7 +33,7 @@
             >
               {{ publication.publishable.name }}
             </nuxt-link>
-            <div class="mt-n2">
+            <div class="mt-n2 space-separated">
               <small
                 class="text-disabled"
                 :title="humanizeDate(publication.published_at || publication.last_updated_at, 'DATETIME_MED')"
@@ -42,9 +42,16 @@
               </small>
               <small
                 v-if="publication.publishable_type !== 'Gym' && publication.author !== null && (!publication.generated || publication.publishable_subject === 'new_photo')"
-                class="text-disabled mt-n2"
+                class="text-disabled"
               >
-                {{ $t('common.by').toLowerCase() }} <nuxt-link :to="publication.author.app_path">{{ publication.author.name }}</nuxt-link>
+                {{ $t('common.by').toLowerCase() }}
+                <nuxt-link
+                  :to="publication.author.app_path"
+                  :aria-haspopup="embed ? undefined : 'dialog'"
+                  @click.capture="authorLinkClick"
+                >
+                  {{ publication.author.name }}
+                </nuxt-link>
               </small>
             </div>
           </div>
@@ -320,6 +327,7 @@ import {
   mdiFlag
 } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import MarkdownText from '~/components/ui/MarkdownText'
@@ -342,7 +350,7 @@ export default {
     CommentList,
     MarkdownText
   },
-  mixins: [DateHelpers, ImageVariantHelpers],
+  mixins: [DateHelpers, ImageVariantHelpers, PreviewDialogHelpers],
   props: {
     publication: {
       type: Object,
@@ -449,6 +457,11 @@ export default {
             this.loadingAction = false
           })
       }
+    },
+
+    authorLinkClick (event) {
+      if (this.embed) { return }
+      this.previewLinkClick(event, 'user', this.publication.author.uuid)
     },
 
     openComments () {

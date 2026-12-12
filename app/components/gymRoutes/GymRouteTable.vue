@@ -354,7 +354,9 @@
             <p>
               <nuxt-link
                 class="text-decoration-none"
-                :to="`/climbers/${ascent.user.slug_name}`"
+                :to="ascent.user.app_path"
+                aria-haspopup="dialog"
+                @click.capture="previewLinkClick($event, 'user', ascent.user.uuid)"
               >
                 {{ ascent.user.full_name }}
               </nuxt-link> -
@@ -447,6 +449,7 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRouteTagAndHold from '@/components/gymRoutes/partial/GymRouteTagAndHold'
 import Note from '~/components/notes/Note'
@@ -471,7 +474,7 @@ export default {
     Note,
     GymRouteTagAndHold
   },
-  mixins: [DateHelpers, GymRolesHelpers, ImageVariantHelpers, ClimbingStylesMixin],
+  mixins: [DateHelpers, GymRolesHelpers, ImageVariantHelpers, ClimbingStylesMixin, PreviewDialogHelpers],
   props: {
     gym: {
       type: Object,

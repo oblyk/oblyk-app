@@ -138,6 +138,11 @@ strong {
   vertical-align: sub !important;
 }
 
+/* Enfants en ligne séparés par un espace : le compilateur Vue retire les espaces entre deux balises écrites sur des lignes différentes */
+.space-separated > * + *::before {
+  content: ' ';
+}
+
 .vertical-align-top {
   vertical-align: top !important;
 }

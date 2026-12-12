@@ -11,6 +11,8 @@
       <nuxt-link
         class="owner-label-link text-decoration-none font-weight-bold"
         :to="user.app_path"
+        aria-haspopup="dialog"
+        @click.capture="previewLinkClick($event, 'user', user.uuid)"
       >
         <span v-text="user.full_name" />
       </nuxt-link>
@@ -79,10 +81,11 @@
 import { mdiPencil, mdiDelete, mdiFlag, mdiDotsVertical } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'OwnerLabel',
-  mixins: [DateHelpers, ImageVariantHelpers],
+  mixins: [DateHelpers, ImageVariantHelpers, PreviewDialogHelpers],
 
   props: {
     owner: {

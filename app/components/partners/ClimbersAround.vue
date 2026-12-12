@@ -37,7 +37,9 @@
             class="d-inline-block text-center mb-2 pa-1 pt-2 text-center light-primary-hoverable"
             style="width: 80px"
             :to="climber.app_path"
+            aria-haspopup="dialog"
             elevation="0"
+            @click.capture="previewLinkClick($event, 'user', climber.uuid)"
           >
             <v-avatar size="40">
               <v-img :src="imageVariant(climber.attachments.avatar, { fit: 'crop', width: 100, height: 100 })" cover />
@@ -89,10 +91,11 @@
 import { mdiAccountGroup, mdiMap } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'ClimbersAround',
-  mixins: [ImageVariantHelpers],
+  mixins: [ImageVariantHelpers, PreviewDialogHelpers],
   props: {
     latitude: {
       type: [Number, String],

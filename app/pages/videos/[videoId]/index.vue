@@ -44,7 +44,11 @@
               :item-title="$t('components.video.postedBy')"
             >
               <template #content>
-                <nuxt-link :to="`/climbers/${video.creator.slug_name}`">
+                <nuxt-link
+                  :to="video.creator.app_path"
+                  aria-haspopup="dialog"
+                  @click.capture="previewLinkClick($event, 'user', video.creator.uuid)"
+                >
                   {{ video.creator.first_name }}
                 </nuxt-link>
               </template>
@@ -93,6 +97,7 @@ import { VideoConcern } from '~/concerns/VideoConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import LikeBtn from '~/components/forms/LikeBtn'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
 export default {
@@ -101,7 +106,7 @@ export default {
     DescriptionLine,
     MarkdownText
   },
-  mixins: [VideoConcern],
+  mixins: [VideoConcern, PreviewDialogHelpers],
 
   setup () {
     return {

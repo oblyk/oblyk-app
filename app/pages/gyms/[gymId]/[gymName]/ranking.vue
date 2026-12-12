@@ -272,7 +272,9 @@
             <v-btn
               size="small"
               elevation="0"
-              :to="`/climbers/${ascentScoreAndUser.user.slug_name}`"
+              :to="ascentScoreAndUser.user.app_path"
+              aria-haspopup="dialog"
+              @click.capture="previewLinkClick($event, 'user', ascentScoreAndUser.user.uuid)"
             >
               {{ $t('actions.see') }}
             </v-btn>
@@ -317,6 +319,7 @@ import { mdiMedal } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import ContestUpComing from '~/components/gyms/ContestUpComing'
@@ -325,7 +328,7 @@ import AscentGymRoutePoints from '~/components/ascentGymRoutes/AscentGymRoutePoi
 
 export default {
   components: { AscentGymRoutePoints, Sparkbar, ContestUpComing, DownToCloseDialog },
-  mixins: [DateHelpers, TextHelpers, ImageVariantHelpers],
+  mixins: [DateHelpers, TextHelpers, ImageVariantHelpers, PreviewDialogHelpers],
 
   props: {
     gym: {

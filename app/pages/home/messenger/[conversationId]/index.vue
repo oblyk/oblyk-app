@@ -30,7 +30,9 @@
             v-for="conversationUser in conversationUsers"
             :key="`user-${conversationUser.uuid}`"
             :to="conversationUser.app_path"
+            aria-haspopup="dialog"
             class="d-flex align-center discrete-link flex-shrink-0 mr-4"
+            @click.capture="previewLinkClick($event, 'user', conversationUser.uuid)"
           >
             <v-avatar size="40" class="mr-2">
               <v-img
@@ -116,6 +118,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import ConversationMessageList from '~/components/messengers/ConversationMessageList.vue'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 definePageMeta({ middleware: ['auth'] })
 
@@ -128,7 +131,8 @@ export default {
   mixins: [
     ConversationConcern,
     DateHelpers,
-    ImageVariantHelpers
+    ImageVariantHelpers,
+    PreviewDialogHelpers
   ],
   props: {
     user: {

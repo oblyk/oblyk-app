@@ -6,6 +6,8 @@
       class="hoverable-card"
       :class="bordered ? 'border' : ''"
       :to="linkable ? user.app_path : null"
+      :aria-haspopup="linkable ? 'dialog' : undefined"
+      @click.capture="openUserPreview"
       @click="callback ? callback(user) : null"
     >
       <v-list-item lines="two">
@@ -56,11 +58,12 @@
 import { mdiAccountOutline, mdiAccount } from '@mdi/js'
 import SubscribeBtn from '@/components/forms/SubscribeBtn'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'UserSmallCard',
   components: { SubscribeBtn },
-  mixins: [ImageVariantHelpers],
+  mixins: [ImageVariantHelpers, PreviewDialogHelpers],
   props: {
     user: {
       type: Object,
@@ -93,6 +96,15 @@ export default {
     return {
       mdiAccountOutline,
       mdiAccount
+    }
+  },
+
+  methods: {
+    // Vrai lien vers le profil ; un clic simple ouvre l'aperçu (intercepté en capture, avant la navigation).
+    // Un clic sur un bouton de la carte (« Suivre ») est laissé à ce bouton
+    openUserPreview (event) {
+      if (!this.linkable || event.target.closest('.v-btn')) { return }
+      this.previewLinkClick(event, 'user', this.user.uuid)
     }
   }
 }

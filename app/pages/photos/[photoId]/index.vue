@@ -60,7 +60,11 @@
               :item-title="$t('components.photo.postedBy')"
             >
               <template #content>
-                <nuxt-link :to="`/climbers/${photo.creator.slug_name}`">
+                <nuxt-link
+                  :to="photo.creator.app_path"
+                  aria-haspopup="dialog"
+                  @click.capture="previewLinkClick($event, 'user', photo.creator.uuid)"
+                >
                   {{ photo.creator.first_name }}
                 </nuxt-link>
               </template>
@@ -110,11 +114,12 @@ import DescriptionLine from '~/components/ui/DescriptionLine.vue'
 import LikeBtn from '~/components/forms/LikeBtn.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
 export default {
   components: { LikeBtn, DescriptionLine, MarkdownText },
-  mixins: [PhotoConcern, ImageVariantHelpers],
+  mixins: [PhotoConcern, ImageVariantHelpers, PreviewDialogHelpers],
 
   setup () {
     return {

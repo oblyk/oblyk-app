@@ -66,7 +66,9 @@
               class="d-inline-block text-center mb-2 pa-1 pt-2 text-center light-primary-hoverable"
               style="width: 100px"
               :to="climber.app_path"
+              aria-haspopup="dialog"
               elevation="0"
+              @click.capture="previewLinkClick($event, 'user', climber.uuid)"
             >
               <v-avatar size="60">
                 <v-img :src="imageVariant(climber.attachments.avatar, { fit: 'crop', height: 100, width: 100 })" cover />
@@ -149,10 +151,11 @@
 import { mdiAccountMultipleCheckOutline, mdiArrowRight, mdiMap, mdiCogOutline } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'MyPartnerFigures',
-  mixins: [ImageVariantHelpers],
+  mixins: [ImageVariantHelpers, PreviewDialogHelpers],
 
   setup () {
     return {

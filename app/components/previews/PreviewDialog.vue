@@ -1,6 +1,7 @@
 <template>
   <down-to-close-dialog
     v-model="dialog"
+    class="preview-dialog-overlay"
     :width="700"
     padding-x="px-0"
     :loading="loading"
@@ -129,9 +130,15 @@ export default {
       delete query.preview_dialog
       const target = this.$router.resolve({ path: this.$route.path, query, hash: this.$route.hash }).fullPath
 
+      // Autre fenêtre ouverte sous l'aperçu (lightbox, liste des croix…) : Vuetify ferme la fenêtre du dessus sur un retour
+      // arrière et annule la navigation. L'aperçu étant déjà masqué, c'est cette fenêtre qui se fermerait et ?preview_dialog
+      // reviendrait dans l'URL : on remplace donc l'URL (le retour arrière suivant fermera cette fenêtre, comme attendu).
+      const otherOverlayOpen = [...document.querySelectorAll('.v-overlay--active')]
+        .some(el => !el.classList.contains('preview-dialog-overlay'))
+
       // L'aperçu a été ouvert par un push depuis la même page : on revient en arrière pour garder un historique propre.
       // Sinon (lien partagé, rechargement), on remplace l'URL : un retour arrière quitterait la page.
-      if (window.history.state?.back === target) {
+      if (!otherOverlayOpen && window.history.state?.back === target) {
         this.$router.back()
       } else {
         this.$router.replace(target)

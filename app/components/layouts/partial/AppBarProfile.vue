@@ -55,7 +55,7 @@
       </v-list-item-title>
     </v-list-item>
     <v-divider />
-    <v-list-item :to="`/climbers/${$auth.user.slug_name}`">
+    <v-list-item :to="$auth.user.app_path">
       <template #prepend>
         <v-icon>
           {{ mdiEarth }}

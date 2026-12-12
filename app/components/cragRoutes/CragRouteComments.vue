@@ -37,7 +37,11 @@
           <div>
             <note v-if="comment.comment.note !== null" :note="comment.comment.note" />
             <small>
-              <nuxt-link :to="`/climbers/${comment.comment.creator.slug_name}`">
+              <nuxt-link
+                :to="comment.comment.creator.app_path"
+                aria-haspopup="dialog"
+                @click.capture="previewLinkClick($event, 'user', comment.comment.creator.uuid)"
+              >
                 {{ comment.comment.creator.full_name }}
               </nuxt-link>
               {{ $t('common.at') }} {{ humanizeDate(comment.comment.released_at) }}
@@ -79,6 +83,7 @@
 <script>
 import { mdiCommentAccount, mdiCommentPlus } from '@mdi/js'
 import { DateHelpers } from '@/mixins/DateHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import CommentCard from '@/components/comments/CommentCard'
 import Note from '@/components/notes/Note'
@@ -87,7 +92,7 @@ const MarkdownText = defineAsyncComponent(() => import('@/components/ui/Markdown
 export default {
   name: 'CragRouteComments',
   components: { MarkdownText, Note, CommentCard },
-  mixins: [DateHelpers],
+  mixins: [DateHelpers, PreviewDialogHelpers],
   props: {
     cragRoute: {
       type: Object,
