@@ -13,6 +13,7 @@
           subscribe-type="Gym"
           :large="false"
           small
+          :size="28"
           :icon-size="20"
           :incrementable="true"
           class="vertical-align-sub"

@@ -451,15 +451,32 @@ strong {
     }
     .page-header-sheet-tabs {
       max-height: 30px;
+      /* Décolle l'onglet sélectionné de la bordure basse (28 px + 2 px : hauteur inchangée) */
+      margin-bottom: 2px;
       .v-slide-group__prev, .v-slide-group__next {
         display: none !important;
       }
       .v-tab {
         padding: 8px;
         min-width: 20px;
+        border-radius: 8px;
+        /* Badge rapproché du bord droit de l'onglet */
+        &.--with-badge {
+          padding-right: 2px;
+        }
+        .v-chip {
+          --v-chip-height: 24px;
+        }
       }
-      .v-tab__slider {
-        border-radius: 2px;
+      /* Onglet sélectionné en bouton tonal de la couleur de l'environnement */
+      .v-tab--selected .v-btn__underlay {
+        background-color: currentColor;
+        border-radius: inherit;
+        opacity: .12;
+      }
+      /* Contenu au-dessus du fond tonal (en position absolue, il voilait le texte) */
+      .v-tab--selected .v-btn__content {
+        position: relative;
       }
     }
   }
@@ -489,6 +506,20 @@ strong {
 .v-theme--dark {
   .page-header-sheet {
     background-color: #121212;
+    /* Onglet sélectionné : fond tonal plus marqué, 12 % ne se voit pas assez sur fond sombre */
+    .page-header-sheet-tabs .v-tab--selected .v-btn__underlay {
+      opacity: .3;
+    }
+    /* Texte de l'onglet sélectionné en teinte claire de l'environnement, plus lisible sur fond sombre */
+    &.page-header-sheet-outdoor .page-header-sheet-tabs .v-tab--selected .v-btn__content {
+      color: #8ee6a6;
+    }
+    &.page-header-sheet-indoor .page-header-sheet-tabs .v-tab--selected .v-btn__content {
+      color: #c9adf7;
+    }
+    &.page-header-sheet-community .page-header-sheet-tabs .v-tab--selected .v-btn__content {
+      color: #7fe9f7;
+    }
     .page-header-sheet-content {
       h1 {
         &:before {

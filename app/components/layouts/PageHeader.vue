@@ -40,12 +40,19 @@
           v-if="links"
           :key="`refresh-key-${refreshKey}`"
           class="page-header-sheet-tabs"
-          height="30"
+          :model-value="activeLinkIndex"
+          :mandatory="false"
+          height="28"
+          hide-slider
           :color="iconColors[oblykEnvironment] || 'primary'"
+          @update:model-value="ignoreTabsSelection"
         >
           <v-tab
             v-for="(link, linkIndex) in links"
             :key="`link-index-${linkIndex}`"
+            :value="linkIndex"
+            :class="link.badge ? '--with-badge' : null"
+            :base-color="linkIndex === activeLinkIndex ? (iconColors[oblykEnvironment] || 'primary') : undefined"
             :to="link.to"
             :exact="link.exactPath === null || link.exactPath === undefined ? true : link.exactPath"
           >
@@ -126,6 +133,28 @@ export default {
       return !!this.$slots.title
     },
 
+    // Onglet actif calculé sur le chemin : avec vue-router 4, un lien non exact n'est actif
+    // que pour ses routes enfants, et non pour tout chemin qui commence par le sien
+    // (ex. : `spaces/[gymSpaceId]/…` n'est pas une route enfant de `spaces/index.vue`).
+    // Vuetify ne colore un onglet-lien que si le lien du routeur est actif : la couleur
+    // de l'onglet actif passe donc par `base-color`
+    activeLinkIndex () {
+      if (!this.links) { return null }
+      const currentPath = this.normalizePath(this.$route.path)
+      let activeIndex = null
+      let activeLength = -1
+      this.links.forEach((link, linkIndex) => {
+        const linkPath = this.normalizePath(this.$router.resolve(link.to).path)
+        const exact = link.exactPath === null || link.exactPath === undefined ? true : link.exactPath
+        const match = currentPath === linkPath || (!exact && currentPath.startsWith(`${linkPath}/`))
+        if (match && linkPath.length > activeLength) {
+          activeIndex = linkIndex
+          activeLength = linkPath.length
+        }
+      })
+      return activeIndex
+    },
+
     oblykEnvironment () {
       return this.oblykEnvironmentStore.getOblykEnvironment || 'no-environment'
     }
@@ -138,6 +167,16 @@ export default {
       const url = new URL(window.location.href)
       url.searchParams.delete('back_to')
       window.history.replaceState({}, '', url.toString())
+    }
+  },
+
+  methods: {
+    // L'écouteur rend `model-value` contrôlé (Vuetify l'exige) : la sélection faite par les liens
+    // des onglets est ignorée, seul `activeLinkIndex` (calculé sur la route) compte
+    ignoreTabsSelection () {},
+
+    normalizePath (path) {
+      return path.length > 1 ? path.replace(/\/+$/, '') : path
     }
   }
 }
