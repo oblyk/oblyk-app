@@ -619,6 +619,12 @@ import { mapStores } from 'pinia'
 import { useGeolocationStore } from '~/stores/geolocation'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
+// Types de marqueurs dont le clic ouvre un aperçu (PreviewDialog) au lieu d'une popup, avec leur type d'aperçu
+const PREVIEW_TYPES = {
+  Crag: 'crag',
+  Gym: 'gym',
+  GuideBookPaper: 'guide_book_paper'
+}
 
 export default {
   name: 'LeafletMap',
@@ -1421,10 +1427,15 @@ export default {
           layer.on('click', () => {
             this.$router.push({ path: this.$route.path, query: { locality: feature.properties.id } })
           })
-        } else if (['Crag', 'Gym'].includes(feature.properties.type) && !this.options?.openOnNewTab) {
-          // Falaise ou salle : ouverture de l'aperçu (sauf cartes embarquées, sans PreviewDialog dans leur layout)
-          const previewType = feature.properties.type === 'Crag' ? 'crag' : 'gym'
-          layer.on('click', () => { this.openPreviewDialog(previewType, feature.properties.id) })
+        } else if (PREVIEW_TYPES[feature.properties.type] && !this.options?.openOnNewTab) {
+          // Falaise, salle ou topo : ouverture de l'aperçu (sauf cartes embarquées, sans PreviewDialog dans leur layout)
+          layer.on('click', () => {
+            this.openPreviewDialog(PREVIEW_TYPES[feature.properties.type], feature.properties.id)
+            // Topo : tracé des lignes vers ses sites, comme avec la popup
+            if (feature.properties.type === 'GuideBookPaper') {
+              this.buildGuideBookCragsGeoJson({ id: feature.properties.id }, layer)
+            }
+          })
         } else {
           layer.on('click', () => { this.buildPopup(layer, feature.properties) })
         }

@@ -45,6 +45,12 @@ const PREVIEWS = {
     prop: 'gymId',
     model: 'gym',
     environment: 'indoor'
+  },
+  guide_book_paper: {
+    component: defineAsyncComponent(() => import('~/components/guideBookPapers/GuideBookPaperPreview')),
+    prop: 'guideBookPaperId',
+    model: 'guideBookPaper',
+    environment: 'outdoor'
   }
 }
 
