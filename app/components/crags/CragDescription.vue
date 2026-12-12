@@ -190,14 +190,14 @@
           <v-col cols="12">
             <description-line
               :icon="mdiWalk"
-              item-title="Temps d'approche"
+              :item-title="$t('components.crag.walkingTime')"
             >
               <template #content>
                 <strong v-if="crag.approaches.min_time !== crag.approaches.max_time">
-                  de {{ crag.approaches.min_time }} à {{ crag.approaches.max_time }} minutes.
+                  {{ $t('components.crag.walkingTimeRange', { min: crag.approaches.min_time, max: crag.approaches.max_time }) }}
                 </strong>
                 <strong v-if="crag.approaches.min_time !== null && crag.approaches.min_time === crag.approaches.max_time">
-                  {{ crag.approaches.min_time }} minutes.
+                  {{ $t('components.crag.walkingTimeValue', { time: crag.approaches.min_time }) }}
                 </strong>
                 <span
                   v-if="crag.approaches.min_time === null"

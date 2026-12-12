@@ -607,6 +607,7 @@ import 'leaflet/dist/leaflet.css'
 import SunCalc from 'suncalc'
 import { MapPopupHelpers } from '@/mixins/MapPopupHelpers'
 import { MapMarkerHelpers } from '@/mixins/MapMarkerHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import LeafletLayerSelector from '@/components/maps/leafletControls/LeafletLayerSelector'
 import LeafletLegend from '@/components/maps/leafletControls/LeafletLegend'
 import LeafletLocalizationCenter from '~/components/maps/leafletControls/LeafletLocalizationCenter'
@@ -627,7 +628,7 @@ export default {
     LeafletLegend,
     LeafletLayerSelector
   },
-  mixins: [MapPopupHelpers, MapMarkerHelpers],
+  mixins: [MapPopupHelpers, MapMarkerHelpers, PreviewDialogHelpers],
 
   props: {
     mapStyle: {
@@ -1420,6 +1421,10 @@ export default {
           layer.on('click', () => {
             this.$router.push({ path: this.$route.path, query: { locality: feature.properties.id } })
           })
+        } else if (['Crag', 'Gym'].includes(feature.properties.type) && !this.options?.openOnNewTab) {
+          // Falaise ou salle : ouverture de l'aperçu (sauf cartes embarquées, sans PreviewDialog dans leur layout)
+          const previewType = feature.properties.type === 'Crag' ? 'crag' : 'gym'
+          layer.on('click', () => { this.openPreviewDialog(previewType, feature.properties.id) })
         } else {
           layer.on('click', () => { this.buildPopup(layer, feature.properties) })
         }

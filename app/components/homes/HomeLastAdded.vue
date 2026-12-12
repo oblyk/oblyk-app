@@ -28,8 +28,13 @@
           v-for="(crag, cragIndex) in lastObjects.crags"
           :key="`crag-index-${cragIndex}`"
           class="last-objects-item"
+          @click.capture="previewLinkClick($event, 'crag', crag.id)"
         >
-          <nuxt-link :to="crag.app_path">
+          <!-- Vrai lien pour l'indexation ; le clic (intercepté en capture, avant la navigation du lien) ouvre l'aperçu -->
+          <nuxt-link
+            :to="crag.app_path"
+            aria-haspopup="dialog"
+          >
             <v-img
               class="rounded"
               :src="imageVariant(crag.attachments.cover, { fit: 'scale-down', width: 720, height: 720 })"
@@ -93,8 +98,13 @@
           v-for="(gym, gymIndex) in lastObjects.gyms"
           :key="`gym-index-${gymIndex}`"
           class="last-objects-item"
+          @click.capture="previewLinkClick($event, 'gym', gym.id)"
         >
-          <nuxt-link :to="gym.app_path">
+          <!-- Vrai lien pour l'indexation ; le clic (intercepté en capture, avant la navigation du lien) ouvre l'aperçu -->
+          <nuxt-link
+            :to="gym.app_path"
+            aria-haspopup="dialog"
+          >
             <v-img
               class="rounded"
               :src="imageVariant(gym.attachments.banner, { fit: 'scale-down', width: 720, height: 720 })"
@@ -155,13 +165,14 @@
 <script>
 import { mdiArrowRight, mdiTerrain, mdiOfficeBuildingMarker, mdiSourceBranch } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import CragRouteSmallLine from '~/components/cragRoutes/CragRouteSmallLine'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'HomeLastAdded',
   components: { CragRouteSmallLine },
-  mixins: [ImageVariantHelpers],
+  mixins: [ImageVariantHelpers, PreviewDialogHelpers],
   setup () {
     return {
       mdiArrowRight,

@@ -25,12 +25,26 @@ import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 // - component : contenu affiché, chargé seulement au premier aperçu de ce type. Il charge lui-même
 //   sa ressource, puis émet `loaded` (ou `error` en cas d'échec)
 // - prop : nom de la prop qui reçoit l'id
+// - model : nom du modèle pour les messages d'erreur de l'API (models.<model>.* dans les traductions)
 // - environment : couleur du logo de chargement (outdoor, indoor, community)
 const PREVIEWS = {
   crag_route: {
     component: defineAsyncComponent(() => import('~/components/cragRoutes/CragRoutePreview')),
     prop: 'cragRouteId',
+    model: 'cragRoute',
     environment: 'outdoor'
+  },
+  crag: {
+    component: defineAsyncComponent(() => import('~/components/crags/CragPreview')),
+    prop: 'cragId',
+    model: 'crag',
+    environment: 'outdoor'
+  },
+  gym: {
+    component: defineAsyncComponent(() => import('~/components/gyms/GymPreview')),
+    prop: 'gymId',
+    model: 'gym',
+    environment: 'indoor'
   }
 }
 
@@ -90,7 +104,7 @@ export default {
     },
 
     previewError (err) {
-      this.$bus.emit('alertFromApiError', err, this.preview.prop)
+      this.$bus.emit('alertFromApiError', err, this.preview.model)
       this.closePreview()
     },
 
