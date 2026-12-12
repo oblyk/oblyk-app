@@ -8,7 +8,7 @@
       :loading="requesting"
       :title="label()"
       :color="textColor"
-      :size="small ? 'small' : undefined"
+      :size="size !== null ? size : small ? 'small' : undefined"
       @click.prevent="changeSubscription()"
     >
       <v-icon
@@ -96,6 +96,12 @@ export default {
     small: {
       type: Boolean,
       default: false
+    },
+    // Taille du bouton (prioritaire sur `small`) : nom Vuetify ('x-small'…'x-large') ou nombre de pixels
+    // (bouton icône carré de cette taille, par exemple 36 pour s'aligner sur un bouton texte)
+    size: {
+      type: [String, Number],
+      default: null
     },
     iconSize: {
       type: Number,

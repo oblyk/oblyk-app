@@ -1,9 +1,9 @@
 <template>
   <v-btn
-    variant="outlined"
+    :variant="variant"
     :block="block"
     :loading="loadingStartConversation"
-    color="primary"
+    :color="color"
     @click="startConversation()"
   >
     <v-icon
@@ -30,6 +30,14 @@ export default {
     block: {
       type: Boolean,
       required: false
+    },
+    variant: {
+      type: String,
+      default: 'outlined'
+    },
+    color: {
+      type: String,
+      default: 'primary'
     }
   },
 

@@ -28,10 +28,13 @@
           </v-list-item-subtitle>
         <template #append>
           <v-list-item-action>
+            <!-- Vrai lien vers le profil ; un clic simple ouvre l'aperçu (Ctrl/Cmd + clic : nouvel onglet) -->
             <v-btn
               variant="outlined"
               color="primary"
               :to="climberLocality.user.app_path"
+              aria-haspopup="dialog"
+              @click.capture="previewLinkClick($event, 'user', climberLocality.user.uuid)"
             >
               {{ $t('actions.see') }}
             </v-btn>
@@ -75,10 +78,11 @@ import { DateHelpers } from '~/mixins/DateHelpers'
 import { GradeMixin } from '~/mixins/GradeMixin'
 import { ClimbingTypeMixin } from '~/mixins/ClimbingTypeMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 
 export default {
   name: 'LocalityUserCard',
-  mixins: [DateHelpers, GradeMixin, ClimbingTypeMixin, ImageVariantHelpers],
+  mixins: [DateHelpers, GradeMixin, ClimbingTypeMixin, ImageVariantHelpers, PreviewDialogHelpers],
 
   props: {
     climberLocality: {

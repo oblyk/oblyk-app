@@ -51,6 +51,12 @@ const PREVIEWS = {
     prop: 'guideBookPaperId',
     model: 'guideBookPaper',
     environment: 'outdoor'
+  },
+  user: {
+    component: defineAsyncComponent(() => import('~/components/users/UserPreview')),
+    prop: 'userId',
+    model: 'user',
+    environment: 'community'
   }
 }
 
