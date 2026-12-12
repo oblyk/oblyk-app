@@ -3,7 +3,8 @@
     v-model="localityDrawer"
     class="locality-user-drawer"
     temporary
-    absolute
+    disable-route-watcher
+    :order="-2"
     location="right"
     :touchless="!localityDrawer"
   >
@@ -238,14 +239,5 @@ export default {
 .locality-user-drawer {
   width: 700px !important;
   max-width: calc(100vw - 50px);
-  position: fixed;
-  height: 100vh !important;
-  &.v-navigation-drawer {
-    z-index: 300;
-  }
-}
-
-.v-theme--light {
-  .locality-user-drawer {}
 }
 </style>
