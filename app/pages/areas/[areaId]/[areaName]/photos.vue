@@ -44,22 +44,18 @@ export default {
       titleTemplate: this.areaPhotosMetaTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.areaPhotosMetaTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.areaPhotosMetaDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.areaPhotosMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.area?.app_path}/photos`
         }

@@ -25,10 +25,10 @@ export default {
     return {
       title: this.$t('meta.resetPassword.title'),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('meta.resetPassword.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.resetPassword.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.resetPassword.description') }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: this.$t('meta.resetPassword.description') },
+        { property: 'og:title', content: this.$t('meta.resetPassword.title') },
+        { property: 'og:description', content: this.$t('meta.resetPassword.description') }
       ]
     }
   }

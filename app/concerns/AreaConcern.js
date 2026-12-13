@@ -34,27 +34,22 @@ export const AreaConcern = {
       title: this.areaMetaTitle,
       meta: [
         {
-          hid: 'description',
           name: 'description',
           content: this.areaMetaDescription
         },
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.areaMetaTitle
         },
         {
-          hid: 'og-description',
           property: 'og:description',
           content: this.areaMetaDescription
         },
         {
-          hid: 'og:image',
           property: 'og:image',
           content: this.areaMetaImage
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: this.areaMetaUrl
         }

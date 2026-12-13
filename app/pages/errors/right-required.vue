@@ -60,7 +60,7 @@ export default {
     return {
       title: 'Droits requis',
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' }
+        { name: 'robots', content: 'noindex' }
       ]
     }
   },

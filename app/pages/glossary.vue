@@ -101,10 +101,10 @@ export default {
     return {
       title: this.$t('meta.glossary.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.glossary.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.glossary.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.glossary.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'description', content: this.$t('meta.glossary.description') },
+        { property: 'og:title', content: this.$t('meta.glossary.title') },
+        { property: 'og:description', content: this.$t('meta.glossary.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

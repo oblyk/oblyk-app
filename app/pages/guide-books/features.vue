@@ -182,10 +182,10 @@ export default {
     return {
       title: this.$t('meta.guideBooks.features.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.guideBooks.features.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.guideBooks.features.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.guideBooks.features.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'description', content: this.$t('meta.guideBooks.features.description') },
+        { property: 'og:title', content: this.$t('meta.guideBooks.features.title') },
+        { property: 'og:description', content: this.$t('meta.guideBooks.features.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

@@ -50,10 +50,10 @@ export default {
     return {
       title: this.$t('meta.signUp.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.signUp.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.signUp.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.signUp.description') },
-        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
+        { name: 'description', content: this.$t('meta.signUp.description') },
+        { property: 'og:title', content: this.$t('meta.signUp.title') },
+        { property: 'og:description', content: this.$t('meta.signUp.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
       ]
     }
   },

@@ -114,22 +114,18 @@ export default {
       titleTemplate: this.cragPhotoMetaTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.cragPhotoMetaTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.cragPhotoMetaDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.cragPhotoMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.crag.app_path}/photos`
         }

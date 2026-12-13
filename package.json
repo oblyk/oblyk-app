@@ -19,7 +19,6 @@
     "@chenfengyuan/vue-qrcode": "^2.0.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^1.0.3",
-    "@sentry/nuxt": "^11.23.0",
     "@vite-pwa/nuxt": "^2.0.5",
     "actioncable-vue": "^3.1.2",
     "axios": "^1.22.0",
@@ -47,6 +46,7 @@
   "devDependencies": {
     "@mdi/js": "^6.5.95",
     "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^24.19.5",
     "eslint": "^10.16.0",
     "eslint-plugin-vuetify": "^2.7.3",
     "sass": "^1.108.2"

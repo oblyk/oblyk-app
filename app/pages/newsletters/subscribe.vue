@@ -31,10 +31,10 @@ export default {
     return {
       title: this.$t('meta.newsletters.subscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.subscribe.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.subscribe.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.subscribe.description') },
-        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/subscribe` }
+        { name: 'description', content: this.$t('meta.newsletters.subscribe.description') },
+        { property: 'og:title', content: this.$t('meta.newsletters.subscribe.title') },
+        { property: 'og:description', content: this.$t('meta.newsletters.subscribe.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/newsletters/subscribe` }
       ]
     }
   }

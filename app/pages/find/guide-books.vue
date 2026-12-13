@@ -225,9 +225,9 @@ export default {
     return {
       title: this.$t('meta.find.guideBooks.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.find.guideBooks.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.find.guideBooks.title') },
-        { hid: 'og-description', property: 'og:description', content: this.$t('meta.find.guideBooks.description') }
+        { name: 'description', content: this.$t('meta.find.guideBooks.description') },
+        { property: 'og:title', content: this.$t('meta.find.guideBooks.title') },
+        { property: 'og:description', content: this.$t('meta.find.guideBooks.description') }
       ]
     }
   }

@@ -335,10 +335,10 @@ export default {
     return {
       title: this.$t('meta.escaladeEn.france.department.title', { name: this.metaTitleName }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.escaladeEn.france.department.description', { name: this.metaDescriptionName }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.escaladeEn.france.department.title', { name: this.metaTitleName }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.escaladeEn.france.department.description', { name: this.metaDescriptionName }) },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
+        { name: 'description', content: this.$t('meta.escaladeEn.france.department.description', { name: this.metaDescriptionName }) },
+        { property: 'og:title', content: this.$t('meta.escaladeEn.france.department.title', { name: this.metaTitleName }) },
+        { property: 'og:description', content: this.$t('meta.escaladeEn.france.department.description', { name: this.metaDescriptionName }) },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
       ]
     }
   },

@@ -1,7 +1,7 @@
-// vuetify-nuxt-module branche automatiquement Vuetify sur @nuxtjs/i18n, mais son adaptateur
-// suppose vue-i18n en mode composition (`i18n.locale.value`) : avec le mode legacy, la locale est
-// une chaîne, l'adaptateur reçoit undefined et createVuetify plante (weekInfo).
-// On remplace donc l'adaptateur par les traductions de Vuetify, comme en Nuxt 2 (vuetify.options.js).
+// vuetify-nuxt-module branche automatiquement Vuetify sur @nuxtjs/i18n : son adaptateur irait chercher les
+// textes de Vuetify dans nos fichiers de traduction (clés `$vuetify.*`), qui ne les contiennent pas.
+// On le remplace donc par les traductions fournies par Vuetify, comme en Nuxt 2 (vuetify.options.js).
+// `nuxtApp.$i18n` est le composer global (mode composition) : sa locale est une ref.
 import { fr, en } from 'vuetify/locale'
 
 export default defineNuxtPlugin({
@@ -10,8 +10,8 @@ export default defineNuxtPlugin({
   order: 20,
   setup (nuxtApp) {
     nuxtApp.hook('vuetify:before-create', ({ vuetifyOptions }) => {
-      const current = nuxtApp.$i18n?.locale || 'fr'
-      vuetifyOptions.locale = { locale: typeof current === 'string' ? current : 'fr', fallback: 'fr', messages: { fr, en } }
+      const current = unref(nuxtApp.$i18n?.locale) || 'fr'
+      vuetifyOptions.locale = { locale: current, fallback: 'fr', messages: { fr, en } }
     })
   }
 })

@@ -95,11 +95,11 @@ export default {
     return {
       title: 'Cookie & Audience measurement',
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
-        { hid: 'og:title', property: 'og:title', content: 'Cookie & Audience measurement' },
-        { hid: 'og:description', property: 'og:description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
+        { property: 'og:title', content: 'Cookie & Audience measurement' },
+        { property: 'og:description', content: 'What cookies are used by Oblyk and how is the audience measured?' },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

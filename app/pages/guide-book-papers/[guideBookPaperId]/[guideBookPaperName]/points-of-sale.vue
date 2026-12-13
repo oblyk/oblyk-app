@@ -26,22 +26,18 @@ export default {
       title: this.$t('meta.guideBookPapers.guideBookPaper.pointsOfSale.title', { name: this.guideBookPaper.name }),
       meta: [
         {
-          hid: 'description',
           name: 'description',
           content: this.$t('meta.guideBookPapers.guideBookPaper.pointsOfSale.description', { name: this.guideBookPaper.name })
         },
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.$t('meta.guideBookPapers.guideBookPaper.pointsOfSale.title', { name: this.guideBookPaper.name })
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.$t('meta.guideBookPapers.guideBookPaper.pointsOfSale.description', { name: this.guideBookPaper.name })
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/points-of-sales`
         }

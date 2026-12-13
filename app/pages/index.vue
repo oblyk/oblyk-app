@@ -17,10 +17,10 @@ export default {
     return {
       title: this.$t('meta.index.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.index.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.index.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.index.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'description', content: this.$t('meta.index.description') },
+        { property: 'og:title', content: this.$t('meta.index.title') },
+        { property: 'og:description', content: this.$t('meta.index.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

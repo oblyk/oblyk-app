@@ -394,9 +394,9 @@ export default {
     return {
       title: this.contest?.name,
       meta: [
-        { hid: 'description', name: 'description', content: this.contest?.name },
-        { hid: 'og:title', property: 'og:title', content: this.contest?.name },
-        { hid: 'og:description', property: 'og:description', content: this.contest?.name }
+        { name: 'description', content: this.contest?.name },
+        { property: 'og:title', content: this.contest?.name },
+        { property: 'og:description', content: this.contest?.name }
       ]
     }
   },

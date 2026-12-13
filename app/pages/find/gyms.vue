@@ -131,9 +131,9 @@ export default {
     return {
       title: this.$t('meta.find.gyms.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.find.gyms.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.find.gyms.title') },
-        { hid: 'og-description', property: 'og:description', content: this.$t('meta.find.gyms.description') }
+        { name: 'description', content: this.$t('meta.find.gyms.description') },
+        { property: 'og:title', content: this.$t('meta.find.gyms.title') },
+        { property: 'og:description', content: this.$t('meta.find.gyms.description') }
       ]
     }
   }

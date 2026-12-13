@@ -51,10 +51,10 @@ export default {
     return {
       titleTemplate: this.areaCragsMetaTitle,
       meta: [
-        { hid: 'og:title', property: 'og:title', content: this.areaCragsMetaTitle },
-        { hid: 'description', name: 'description', content: this.areaCragsMetaDescription },
-        { hid: 'og:description', property: 'og:description', content: this.areaCragsMetaDescription },
-        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}${this.area?.app_path}/crags` }
+        { property: 'og:title', content: this.areaCragsMetaTitle },
+        { name: 'description', content: this.areaCragsMetaDescription },
+        { property: 'og:description', content: this.areaCragsMetaDescription },
+        { property: 'og:url', content: `${AppEnv.appUrl}${this.area?.app_path}/crags` }
       ]
     }
   },

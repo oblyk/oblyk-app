@@ -155,10 +155,10 @@ export default {
     return {
       title: this.$t('meta.about.partnerSearch.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.about.partnerSearch.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.about.partnerSearch.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.about.partnerSearch.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'description', content: this.$t('meta.about.partnerSearch.description') },
+        { property: 'og:title', content: this.$t('meta.about.partnerSearch.title') },
+        { property: 'og:description', content: this.$t('meta.about.partnerSearch.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

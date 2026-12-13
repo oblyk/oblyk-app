@@ -115,11 +115,11 @@ export default {
     return {
       title: this.$t('meta.home.climbingSessions.session.title', { date: this.humanizeDate(this.climbingSession?.session_date) }),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('meta.home.climbingSessions.session.description', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.home.climbingSessions.session.title', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.home.climbingSessions.session.description', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: this.$t('meta.home.climbingSessions.session.description', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
+        { property: 'og:title', content: this.$t('meta.home.climbingSessions.session.title', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
+        { property: 'og:description', content: this.$t('meta.home.climbingSessions.session.description', { date: this.humanizeDate(this.climbingSession?.session_date) }) },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

@@ -68,10 +68,10 @@ export default {
     return {
       title: this.firstSpaceMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.firstSpaceMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.firstSpaceMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.firstSpaceMetaDescription },
-        { hid: 'og:url', property: 'og:url', content: this.firstSpaceMetaUrl }
+        { name: 'description', content: this.firstSpaceMetaDescription },
+        { property: 'og:title', content: this.firstSpaceMetaTitle },
+        { property: 'og:description', content: this.firstSpaceMetaDescription },
+        { property: 'og:url', content: this.firstSpaceMetaUrl }
       ]
     }
   },

@@ -221,10 +221,10 @@ export default {
     return {
       title: this.$t('meta.gyms.starter.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.gyms.starter.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.starter.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.starter.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/indoor/og-indoor-presentation-banner.webp` }
+        { name: 'description', content: this.$t('meta.gyms.starter.description') },
+        { property: 'og:title', content: this.$t('meta.gyms.starter.title') },
+        { property: 'og:description', content: this.$t('meta.gyms.starter.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/indoor/og-indoor-presentation-banner.webp` }
       ]
     }
   },

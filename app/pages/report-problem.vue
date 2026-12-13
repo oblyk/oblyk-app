@@ -33,11 +33,11 @@ export default {
     return {
       title: this.$t('meta.reportProblem.title'),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('meta.reportProblem.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.reportProblem.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.reportProblem.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: this.$t('meta.reportProblem.description') },
+        { property: 'og:title', content: this.$t('meta.reportProblem.title') },
+        { property: 'og:description', content: this.$t('meta.reportProblem.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

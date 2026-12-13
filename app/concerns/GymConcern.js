@@ -41,11 +41,11 @@ export const GymConcern = {
     return {
       title: this.gymMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.gymMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.gymMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.gymMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.gymMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.gymMetaUrl }
+        { name: 'description', content: this.gymMetaDescription },
+        { property: 'og:title', content: this.gymMetaTitle },
+        { property: 'og:description', content: this.gymMetaDescription },
+        { property: 'og:image', content: this.gymMetaImage },
+        { property: 'og:url', content: this.gymMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.gymMetaImage, as: 'image' }

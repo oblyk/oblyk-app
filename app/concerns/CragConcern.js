@@ -39,11 +39,11 @@ export const CragConcern = {
     return {
       title: this.cragMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.cragMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.cragMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.cragMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.cragMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.cragMetaUrl }
+        { name: 'description', content: this.cragMetaDescription },
+        { property: 'og:title', content: this.cragMetaTitle },
+        { property: 'og:description', content: this.cragMetaDescription },
+        { property: 'og:image', content: this.cragMetaImage },
+        { property: 'og:url', content: this.cragMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.cragMetaImage, as: 'image' }

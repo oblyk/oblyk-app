@@ -1744,7 +1744,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import "assets/leaflet-marker-cluster";
+@use "assets/leaflet-marker-cluster";
 .leaflet-map {
   height: 100%;
   width: 100%;

@@ -106,7 +106,7 @@ export default {
     return {
       title: 'Versions',
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' }
+        { name: 'robots', content: 'noindex' }
       ]
     }
   },

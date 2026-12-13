@@ -61,10 +61,10 @@ export default {
     return {
       title: this.$t('meta.maps.climbers.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.maps.climbers.description') },
-        { hid: 'o:title', property: 'og:title', content: this.$t('meta.maps.climbers.title') },
-        { hid: 'o:description', property: 'og:description', content: this.$t('meta.maps.climbers.description') },
-        { hid: 'o:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/climbers` }
+        { name: 'description', content: this.$t('meta.maps.climbers.description') },
+        { property: 'og:title', content: this.$t('meta.maps.climbers.title') },
+        { property: 'og:description', content: this.$t('meta.maps.climbers.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/maps/climbers` }
       ]
     }
   },

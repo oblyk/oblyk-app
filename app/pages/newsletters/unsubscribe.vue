@@ -46,10 +46,10 @@ export default {
     return {
       title: this.$t('meta.newsletters.unsubscribe.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.newsletters.unsubscribe.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.newsletters.unsubscribe.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.newsletters.unsubscribe.description') },
-        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/newsletters/unsubscribe` }
+        { name: 'description', content: this.$t('meta.newsletters.unsubscribe.description') },
+        { property: 'og:title', content: this.$t('meta.newsletters.unsubscribe.title') },
+        { property: 'og:description', content: this.$t('meta.newsletters.unsubscribe.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/newsletters/unsubscribe` }
       ]
     }
   },

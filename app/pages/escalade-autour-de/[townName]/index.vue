@@ -339,10 +339,10 @@ export default {
     return {
       title: this.$t('meta.escaladeAutourDe.town.title', { name: this.town.name }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.escaladeAutourDe.town.description', { name: this.town.name, department_number: this.town.department?.department_number }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.escaladeAutourDe.town.title', { name: this.town.name }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.escaladeAutourDe.town.description', { name: this.town.name, department_number: this.town.department?.department_number }) },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
+        { name: 'description', content: this.$t('meta.escaladeAutourDe.town.description', { name: this.town.name, department_number: this.town.department?.department_number }) },
+        { property: 'og:title', content: this.$t('meta.escaladeAutourDe.town.title', { name: this.town.name }) },
+        { property: 'og:description', content: this.$t('meta.escaladeAutourDe.town.description', { name: this.town.name, department_number: this.town.department?.department_number }) },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
       ]
     }
   },

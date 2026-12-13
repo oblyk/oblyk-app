@@ -55,7 +55,7 @@ export default {
     return {
       title: 'Votre session a expirée',
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' }
+        { name: 'robots', content: 'noindex' }
       ]
     }
   }

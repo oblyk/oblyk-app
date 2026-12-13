@@ -130,9 +130,9 @@ export default {
     return {
       title: this.$t('meta.find.climbers.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.find.climbers.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.find.climbers.title') },
-        { hid: 'og-description', property: 'og:description', content: this.$t('meta.find.climbers.description') }
+        { name: 'description', content: this.$t('meta.find.climbers.description') },
+        { property: 'og:title', content: this.$t('meta.find.climbers.title') },
+        { property: 'og:description', content: this.$t('meta.find.climbers.description') }
       ]
     }
   }

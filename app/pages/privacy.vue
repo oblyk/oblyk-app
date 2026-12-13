@@ -44,7 +44,7 @@ export default {
     return {
       title: this.$t('meta.privacy.title'),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' }
+        { name: 'robots', content: 'noindex' }
       ]
     }
   },

@@ -139,11 +139,11 @@ export default {
     return {
       title: this.gymSpaceMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.gymSpaceMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.gymSpaceMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.gymSpaceMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.gymSpaceMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.gymSpaceMetaUrl }
+        { name: 'description', content: this.gymSpaceMetaDescription },
+        { property: 'og:title', content: this.gymSpaceMetaTitle },
+        { property: 'og:description', content: this.gymSpaceMetaDescription },
+        { property: 'og:image', content: this.gymSpaceMetaImage },
+        { property: 'og:url', content: this.gymSpaceMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.gymSpaceMetaImage, as: 'image' }

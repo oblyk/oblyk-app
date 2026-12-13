@@ -53,10 +53,10 @@ export default {
     return {
       title: this.$t('meta.maps.gyms.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.maps.gyms.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.maps.gyms.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.maps.gyms.description') },
-        { hid: 'og:url', property: 'og:url', content: `${AppEnv.appUrl}/maps/gyms` }
+        { name: 'description', content: this.$t('meta.maps.gyms.description') },
+        { property: 'og:title', content: this.$t('meta.maps.gyms.title') },
+        { property: 'og:description', content: this.$t('meta.maps.gyms.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/maps/gyms` }
       ]
     }
   },

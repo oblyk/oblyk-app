@@ -34,9 +34,9 @@ export default {
     return {
       title: this.$t('meta.reports.reportable.new.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.reports.reportable.new.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.reports.reportable.new.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.reports.reportable.new.description') }
+        { name: 'description', content: this.$t('meta.reports.reportable.new.description') },
+        { property: 'og:title', content: this.$t('meta.reports.reportable.new.title') },
+        { property: 'og:description', content: this.$t('meta.reports.reportable.new.description') }
       ]
     }
   }

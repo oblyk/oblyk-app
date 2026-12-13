@@ -41,11 +41,11 @@ export const ContestConcern = {
     return {
       title: this.contestMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.contestMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.contestMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.contestMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.contestMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.contestMetaUrl }
+        { name: 'description', content: this.contestMetaDescription },
+        { property: 'og:title', content: this.contestMetaTitle },
+        { property: 'og:description', content: this.contestMetaDescription },
+        { property: 'og:image', content: this.contestMetaImage },
+        { property: 'og:url', content: this.contestMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.contestMetaImage, as: 'image' }

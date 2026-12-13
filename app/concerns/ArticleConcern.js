@@ -41,52 +41,42 @@ export const ArticleConcern = {
       title: this.article?.name,
       meta: [
         {
-          hid: 'description',
           name: 'description',
           content: this.article?.description
         },
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.article?.name
         },
         {
-          hid: 'og:type',
           property: 'og:type',
           content: 'article'
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.article?.description
         },
         {
-          hid: 'og:image',
           property: 'og:image',
           content: this.articleMetaImage
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: this.articleMetaUrl
         },
         {
-          hid: 'article-published-time',
           property: 'article:published_time',
           content: this.articleMetaPublishTime
         },
         {
-          hid: 'article-published-author',
           property: 'article:author',
           content: this.articleMetaAuthor
         },
         {
-          hid: 'article-section',
           property: 'article:section',
           content: 'Sport'
         },
         {
-          hid: 'article-tag',
           property: 'article:tag',
           content: 'Climbing'
         }

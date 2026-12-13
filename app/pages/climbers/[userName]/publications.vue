@@ -45,22 +45,18 @@ export default {
       titleTemplate: this.userLinksMetaTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.userLinksMetaTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.userLinksMetaDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.userLinksMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.user?.app_path}/publications`
         }

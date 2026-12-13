@@ -88,10 +88,10 @@ export default {
     return {
       title: this.adminRequestMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.adminRequestMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.adminRequestMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.adminRequestMetaDescription },
-        { hid: 'og:url', property: 'og:url', content: this.adminRequestMetaUrl }
+        { name: 'description', content: this.adminRequestMetaDescription },
+        { property: 'og:title', content: this.adminRequestMetaTitle },
+        { property: 'og:description', content: this.adminRequestMetaDescription },
+        { property: 'og:url', content: this.adminRequestMetaUrl }
       ]
     }
   },

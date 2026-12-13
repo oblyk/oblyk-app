@@ -41,11 +41,11 @@ export const ChampionshipConcern = {
     return {
       title: this.championshipMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.championshipMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.championshipMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.championshipMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.championshipMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.championshipMetaUrl }
+        { name: 'description', content: this.championshipMetaDescription },
+        { property: 'og:title', content: this.championshipMetaTitle },
+        { property: 'og:description', content: this.championshipMetaDescription },
+        { property: 'og:image', content: this.championshipMetaImage },
+        { property: 'og:url', content: this.championshipMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.championshipMetaImage, as: 'image' }

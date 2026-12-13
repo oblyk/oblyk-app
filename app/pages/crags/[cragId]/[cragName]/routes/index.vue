@@ -36,22 +36,18 @@ export default {
       titleTemplate: this.cragRoutesTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.cragRoutesTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.cragRoutesDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.cragRoutesDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.crag.app_path}/routes`
         }

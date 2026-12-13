@@ -94,9 +94,9 @@ export default {
     return {
       title: this.$t('meta.gyms.gym.followers.title', { name: this.gym?.name }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.gym.followers.title', { name: this.gym?.name }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) }
+        { name: 'description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) },
+        { property: 'og:title', content: this.$t('meta.gyms.gym.followers.title', { name: this.gym?.name }) },
+        { property: 'og:description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) }
       ]
     }
   },

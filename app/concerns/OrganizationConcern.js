@@ -22,8 +22,8 @@ export const OrganizationConcern = {
     return {
       title: this.organizationMetaTitle,
       meta: [
-        { hid: 'og:title', property: 'og:title', content: this.organizationMetaTitle },
-        { hid: 'og:url', property: 'og:url', content: this.organizationMetaUrl }
+        { property: 'og:title', content: this.organizationMetaTitle },
+        { property: 'og:url', content: this.organizationMetaUrl }
       ]
     }
   }

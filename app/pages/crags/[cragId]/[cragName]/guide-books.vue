@@ -58,22 +58,18 @@ export default {
       titleTemplate: this.cragGuidesMetaTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.cragGuidesMetaTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.cragGuidesMetaDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.cragGuidesMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.crag.app_path}/guide-books`
         }

@@ -15,14 +15,26 @@ const APP_ENV_KEYS = [
   'VUE_APP_MAPBOX_TERRAIN_STYLE',
   'VUE_APP_MAPBOX_SATELLITE_STYLE',
   'VUE_APP_MATOMO_URL',
-  'VUE_APP_MATOMO_SITE_ID',
-  'VUE_APP_SENTRY_DNS',
-  'VUE_APP_SENTRY_DISABLED',
-  'VUE_APP_SENTRY_ENVIRONMENT'
+  'VUE_APP_MATOMO_SITE_ID'
 ]
 const appEnvDefine = Object.fromEntries(
   APP_ENV_KEYS.map(key => [`process.env.${key}`, process.env[key] === undefined ? 'undefined' : JSON.stringify(process.env[key])])
 )
+
+// Nuxt 4.7 passe toujours `css.devSourcemap` à Vite (@nuxt/vite-builder), option dépréciée en Vite 8 :
+// avertissement à chaque build. Ce plugin déplace la valeur vers `dev.sourcemap.css` (même effet) avant que
+// Vite ne la vérifie. À retirer quand Nuxt ne la passera plus.
+const cssDevSourcemapPlugin = {
+  name: 'oblyk:css-dev-sourcemap',
+  config (config: { css?: { devSourcemap?: boolean }, dev?: { sourcemap?: boolean | { js?: boolean, css?: boolean } } }) {
+    if (config.css?.devSourcemap === undefined) { return }
+    const sourcemap = config.dev?.sourcemap
+    if (typeof sourcemap !== 'boolean' && sourcemap?.css === undefined) {
+      config.dev = { ...config.dev, sourcemap: { ...sourcemap, css: config.css.devSourcemap } }
+    }
+    delete config.css.devSourcemap
+  }
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -39,8 +51,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no' },
-        // Clé `hid` gardée : les head() des pages la remplacent (voir plugins/04.options-head.js)
-        { hid: 'description', name: 'description', content: '' },
+        { name: 'description', content: '' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'apple-itunes-app', content: 'app-id=id6569245391' },
         // Posée par le module PWA en Nuxt 2, modifiée par ThemeColorMixin (lot 2.6 : module PWA)
@@ -65,8 +76,7 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
     '@nuxtjs/i18n',
     '@pinia/nuxt',
-    '@vite-pwa/nuxt',
-    '@sentry/nuxt/module'
+    '@vite-pwa/nuxt'
   ],
 
   vuetify: {
@@ -134,9 +144,6 @@ export default defineNuxtConfig({
     // meta/ contient les titres et descriptions des pages (clés `meta.*`), plus aucun bloc `i18n: {}` local
     // (un bloc local crée une instance vue-i18n par composant et double chaque $t global d'un warning)
     vueI18n: './i18n.config.ts',
-    // API legacy de vue-i18n ($t sur this, blocs `i18n: {}` des composants) : décision phase 0
-    bundle: { compositionOnly: false },
-    types: 'legacy',
     // Des messages de i18n/locales/ contiennent du HTML (affiché avec v-html, comme en Nuxt 2) : sans cette option,
     // la locale entière est refusée en dev (« Detected HTML in … message »)
     compilation: { strictMessage: false }
@@ -166,7 +173,7 @@ export default defineNuxtConfig({
       categories: ['social', 'sports'],
       ...pwaIcons
     },
-    workbox: {
+    generateSW: {
       // Application rendue côté serveur : pas de page de secours, pas de précache complet
       navigateFallback: null,
       globPatterns: [],
@@ -181,9 +188,9 @@ export default defineNuxtConfig({
     devOptions: { enabled: false }
   },
 
-  // Sentry (remplace @nuxtjs/sentry) : initialisation dans sentry.client.config.ts
-  sentry: {
-    telemetry: false
+  // Types de Node (process…) pour nuxt.config.ts seulement : Nuxt génère .nuxt/tsconfig.node.json avec `types: []`
+  typescript: {
+    nodeTsConfig: { compilerOptions: { types: ['node'] } }
   },
 
   runtimeConfig: {
@@ -192,7 +199,8 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    define: appEnvDefine
+    define: appEnvDefine,
+    plugins: [cssDevSourcemapPlugin]
   },
 
   eslint: {

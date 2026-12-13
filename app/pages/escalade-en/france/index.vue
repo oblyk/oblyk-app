@@ -127,10 +127,10 @@ export default {
     return {
       title: this.$t('meta.escaladeEn.france.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.escaladeEn.france.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.escaladeEn.france.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.escaladeEn.france.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
+        { name: 'description', content: this.$t('meta.escaladeEn.france.description') },
+        { property: 'og:title', content: this.$t('meta.escaladeEn.france.title') },
+        { property: 'og:description', content: this.$t('meta.escaladeEn.france.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/meta-image-escalade-en-france.jpg` }
       ]
     }
   },

@@ -145,10 +145,10 @@ export default {
     return {
       title: this.userMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.userMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.userMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.userMetaDescription },
-        { hid: 'og:url', property: 'og:url', content: this.userMetaUrl }
+        { name: 'description', content: this.userMetaDescription },
+        { property: 'og:title', content: this.userMetaTitle },
+        { property: 'og:description', content: this.userMetaDescription },
+        { property: 'og:url', content: this.userMetaUrl }
       ]
     }
   },

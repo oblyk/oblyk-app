@@ -41,22 +41,18 @@ export default {
       title: this.guideBookPaperMetaTitle,
       meta: [
         {
-          hid: 'description',
           name: 'description',
           content: this.guideBookPaperMetaDescription
         },
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.guideBookPaperMetaTitle
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.guideBookPaperMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.guideBookPaper.app_path}/photos`
         }

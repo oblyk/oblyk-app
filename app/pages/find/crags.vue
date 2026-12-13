@@ -178,9 +178,9 @@ export default {
     return {
       title: this.$t('meta.find.crags.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.find.crags.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.find.crags.title') },
-        { hid: 'og-description', property: 'og:description', content: this.$t('meta.find.crags.description') }
+        { name: 'description', content: this.$t('meta.find.crags.description') },
+        { property: 'og:title', content: this.$t('meta.find.crags.title') },
+        { property: 'og:description', content: this.$t('meta.find.crags.description') }
       ]
     }
   }

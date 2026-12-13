@@ -56,10 +56,10 @@ export default {
     return {
       title: this.$t('meta.articles.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.articles.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.articles.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.articles.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/img/images/oblyk-og-image.jpg` }
+        { name: 'description', content: this.$t('meta.articles.description') },
+        { property: 'og:title', content: this.$t('meta.articles.title') },
+        { property: 'og:description', content: this.$t('meta.articles.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/img/images/oblyk-og-image.jpg` }
       ]
     }
   }

@@ -26,7 +26,7 @@ export default {
     return {
       title: this.$t('meta.newPassword.title'),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' }
+        { name: 'robots', content: 'noindex' }
       ]
     }
   }

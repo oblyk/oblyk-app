@@ -256,11 +256,11 @@ export default {
     return {
       title: this.$t('meta.indoor.title'),
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: this.$t('meta.indoor.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.indoor.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.indoor.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: this.$t('meta.indoor.description') },
+        { property: 'og:title', content: this.$t('meta.indoor.title') },
+        { property: 'og:description', content: this.$t('meta.indoor.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   },

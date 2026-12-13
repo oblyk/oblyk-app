@@ -42,22 +42,18 @@ export default {
       titleTemplate: this.cragLinksMetaTitle,
       meta: [
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.cragLinksMetaTitle
         },
         {
-          hid: 'description',
           name: 'description',
           content: this.cragLinksMetaDescription
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.cragLinksMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: `${AppEnv.appUrl}${this.crag.app_path}/publications`
         }

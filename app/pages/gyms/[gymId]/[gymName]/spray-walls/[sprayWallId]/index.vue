@@ -162,9 +162,9 @@ export default {
     return {
       title: this.$t('meta.gyms.gym.sprayWalls.sprayWall.title', { name: this.sprayWall?.title, gym: this.gym?.name }),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.title', { name: this.sprayWall?.title, gym: this.gym?.name }) },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) }
+        { name: 'description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) },
+        { property: 'og:title', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.title', { name: this.sprayWall?.title, gym: this.gym?.name }) },
+        { property: 'og:description', content: this.$t('meta.gyms.gym.sprayWalls.sprayWall.description', { name: this.sprayWall?.title, gym: this.gym?.name }) }
       ]
     }
   },

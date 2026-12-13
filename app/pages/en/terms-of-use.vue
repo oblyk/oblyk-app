@@ -342,11 +342,11 @@ export default {
     return {
       title: 'Terms and conditions of use',
       meta: [
-        { hid: 'robots', name: 'robots', content: 'noindex' },
-        { hid: 'description', name: 'description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
-        { hid: 'og:title', property: 'og:title', content: 'Terms and conditions of use' },
-        { hid: 'og:description', property: 'og:description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
+        { name: 'robots', content: 'noindex' },
+        { name: 'description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
+        { property: 'og:title', content: 'Terms and conditions of use' },
+        { property: 'og:description', content: 'See the general terms of use of Oblyk, the climbing community website : our privacy policy and our legal notice' },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
   }

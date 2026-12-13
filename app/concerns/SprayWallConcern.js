@@ -36,11 +36,11 @@ export const SprayWallConcern = {
     return {
       title: this.sprayWallMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.sprayWallMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.sprayWallMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.sprayWallMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.sprayWallMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.sprayWallMetaUrl }
+        { name: 'description', content: this.sprayWallMetaDescription },
+        { property: 'og:title', content: this.sprayWallMetaTitle },
+        { property: 'og:description', content: this.sprayWallMetaDescription },
+        { property: 'og:image', content: this.sprayWallMetaImage },
+        { property: 'og:url', content: this.sprayWallMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.sprayWallMetaImage, as: 'image' }

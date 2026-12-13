@@ -543,10 +543,10 @@ export default {
     return {
       title: this.$t('meta.crags.search.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.crags.search.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.crags.search.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.crags.search.description') },
-        { hid: 'og:image', property: 'og:image', content: `${AppEnv.appUrl}/images/meta-advanced-search.jpg` }
+        { name: 'description', content: this.$t('meta.crags.search.description') },
+        { property: 'og:title', content: this.$t('meta.crags.search.title') },
+        { property: 'og:description', content: this.$t('meta.crags.search.description') },
+        { property: 'og:image', content: `${AppEnv.appUrl}/images/meta-advanced-search.jpg` }
       ]
     }
   },

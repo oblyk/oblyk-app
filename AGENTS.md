@@ -8,7 +8,7 @@ This repository contains **only the web application**; the Rails API lives in [o
 - **Nuxt 4** (`nuxt ^4.7`, SSR, Vite) + **Vue 3** (Options API kept) + **Pinia**
 - **Vuetify 4** via `vuetify-nuxt-module` (variables in `app/assets/variables.scss`, themes and options in `nuxt.config.ts`)
 - Icons: `@mdi/js` (SVG path imports, no webfont)
-- `$auth` and `$axios` are home-made plugins (`app/plugins/02.axios.js`, `03.auth.js`) that keep the `@nuxtjs/auth-next` / `@nuxtjs/axios` interface; `@nuxtjs/i18n` (legacy API), `@vite-pwa/nuxt`, `@sentry/nuxt`, `localforage` (plugin `07.localforage.client.js`), Matomo (plugin `08.matomo.client.js`)
+- `$auth` and `$axios` are home-made plugins (`app/plugins/02.axios.js`, `03.auth.js`) that keep the `@nuxtjs/auth-next` / `@nuxtjs/axios` interface; `@nuxtjs/i18n` (vue-i18n in composition mode; `$t`, `this.$i18n` stay available in Options API through `globalInjection`), `@vite-pwa/nuxt`, `localforage` (plugin `07.localforage.client.js`), Matomo (plugin `08.matomo.client.js`)
 - Maps: Leaflet used directly (+ markercluster, editable); 3D: `three`; charts: `chart.js` 4 / `vue-chartjs` 5
 - Real time: ActionCable (`actioncable-vue`, see `channels/`)
 - Dates: `luxon`; Markdown: `marked`; JSON:API responses deserialized with `jsona`
@@ -39,7 +39,7 @@ With Docker: `make install`, `make dev`, `make lint` (see `Makefile`).
 
 There are **no automated tests**. CI (`.github/workflows/PR.yml`) only runs `npm ci`, `npm run lint` and `npm run build`. After a change, run at least `npm run lint` (or `npx eslint <files>`).
 
-Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, Sentry, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.ts`, `sentry.server.config.ts` and `server/` do, as they run in Node). A variable read through `AppEnv` must also be listed in `APP_ENV_KEYS` in `nuxt.config.ts` (values are fixed at build time). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
+Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.ts` and `server/` do, as they run in Node). A variable read through `AppEnv` must also be listed in `APP_ENV_KEYS` in `nuxt.config.ts` (values are fixed at build time). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
 
 ## Project structure
 
@@ -130,6 +130,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 - Use the `<resource>Pending` value returned by the concern's composable to display a skeleton (`app/components/layouts/SkeletonLoader*`).
 - Pages live in `app/pages/` with `[param]` file names. Page options go through `definePageMeta({ middleware, layout, scrollToTop, orphanRoute: true })` (also valid in a classic `<script>`). Nested pages: `<nuxt-page>`; for a sub-page that must not render inside its parent (e.g. `edit.vue`), add `orphanRoute: true` to `definePageMeta`.
 - Always define `head()` (at least the title) on a new page.
+- No `hid` / `vmid` in `head()` meta tags: unhead deduplicates `<meta>` by `name` / `property` (a page's `description` or `og:*` replaces the layout's); `hid` is a deprecated Nuxt 2 key.
 
 ### Forms
 
@@ -141,7 +142,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 - `no_prefix` strategy, default locale `fr`.
 - **Every new key must be added to both `i18n/locales/fr-FR.js` AND `i18n/locales/en-US.js`** (both files share the same structure and line count).
-- **No local `i18n: { messages }` block** in components, pages or concerns: in legacy mode, it creates one vue-i18n instance per component and every global `$t` then logs two warnings (« Not found … » and « Fall back to translate … with root locale »).
+- **No local `i18n: { messages }` block** in components, pages or concerns: it is a legacy-API feature (the app runs vue-i18n in composition mode); all messages live in `i18n/locales/`.
 - Page titles and descriptions (`head()`) go in `i18n/locales/meta/fr-FR.js` and `meta/en-US.js` (same structure and line count), under `meta.<path>.title` / `.description`, the path mirroring `app/pages/`: static segments in camelCase, final `index` dropped, a group of dynamic segments named after the resource (`crags/[cragId]/[cragName]/guide-books.vue` → `meta.crags.crag.guideBooks.title`), home page `meta.index`, concerns `meta.concerns.<resource>` (e.g. `meta.concerns.crag.title`).
 - Use inclusive writing with the middle dot in French (`Ajouté·e`).
 

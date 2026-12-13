@@ -32,9 +32,9 @@ export default {
     return {
       title: this.$t('meta.error.title'),
       meta: [
-        { hid: 'description', name: 'description', content: this.$t('meta.error.description') },
-        { hid: 'og:title', property: 'og:title', content: this.$t('meta.error.title') },
-        { hid: 'og:description', property: 'og:description', content: this.$t('meta.error.description') }
+        { name: 'description', content: this.$t('meta.error.description') },
+        { property: 'og:title', content: this.$t('meta.error.title') },
+        { property: 'og:description', content: this.$t('meta.error.description') }
       ]
     }
   }

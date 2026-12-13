@@ -35,11 +35,11 @@ export const UserConcern = {
     return {
       title: this.userMetaTitle,
       meta: [
-        { hid: 'description', name: 'description', content: this.userMetaDescription },
-        { hid: 'og:title', property: 'og:title', content: this.userMetaTitle },
-        { hid: 'og:description', property: 'og:description', content: this.userMetaDescription },
-        { hid: 'og:image', property: 'og:image', content: this.userMetaImage },
-        { hid: 'og:url', property: 'og:url', content: this.userMetaUrl }
+        { name: 'description', content: this.userMetaDescription },
+        { property: 'og:title', content: this.userMetaTitle },
+        { property: 'og:description', content: this.userMetaDescription },
+        { property: 'og:image', content: this.userMetaImage },
+        { property: 'og:url', content: this.userMetaUrl }
       ],
       link: [
         { rel: 'preload', href: this.userMetaImage, as: 'image' }

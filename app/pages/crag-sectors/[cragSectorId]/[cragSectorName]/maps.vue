@@ -61,22 +61,18 @@ export default {
       title: this.cragSectorMetaTitle,
       meta: [
         {
-          hid: 'description',
           name: 'description',
           content: this.cragSectorMetaDescription
         },
         {
-          hid: 'og:title',
           property: 'og:title',
           content: this.cragSectorMetaTitle
         },
         {
-          hid: 'og:description',
           property: 'og:description',
           content: this.cragSectorMetaDescription
         },
         {
-          hid: 'og:url',
           property: 'og:url',
           content: this.cragSectorMetaUrl
         }
