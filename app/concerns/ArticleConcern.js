@@ -3,9 +3,9 @@ import { DateHelpers } from '@/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `article` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useArticleConcern () {
-  return useApiResource('article', params => `/articles/${params.articleId}`)
+  const { article, articlePending, articleError, refreshArticle } = useApiResource('article', params => `/articles/${params.articleId}`)
+  return { article, articlePending, articleError, refreshArticle }
 }
 
 export const ArticleConcern = {

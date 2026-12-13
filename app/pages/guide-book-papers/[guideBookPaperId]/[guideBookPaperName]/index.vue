@@ -79,8 +79,9 @@ export default {
   },
 
   setup () {
+    const { crags, cragsPending, cragsError, refreshCrags } = useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/crags_figures`)
     return {
-      ...useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/crags_figures`),
+      crags, cragsPending, cragsError, refreshCrags,
       mdiComment,
       mdiTerrain
     }

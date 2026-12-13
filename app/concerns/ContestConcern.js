@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `contest` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useContestConcern () {
-  return useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`)
+  const { contest, contestPending, contestError, refreshContest } = useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`)
+  return { contest, contestPending, contestError, refreshContest }
 }
 
 export const ContestConcern = {

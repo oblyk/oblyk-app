@@ -45,8 +45,9 @@ export default {
   components: { ArticleCard, AppFooter },
 
   setup () {
+    const { articles, articlesPending, articlesError, refreshArticles } = useApiResource('articles', () => '/articles', { initial: () => [] })
     return {
-      ...useApiResource('articles', () => '/articles', { initial: () => [] }),
+      articles, articlesPending, articlesError, refreshArticles,
       mdiFountainPenTip
     }
   },

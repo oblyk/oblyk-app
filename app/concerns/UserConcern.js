@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `user` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useUserConcern () {
-  return useApiResource('user', params => `/users/${params.userName}`)
+  const { user, userPending, userError, refreshUser } = useApiResource('user', params => `/users/${params.userName}`)
+  return { user, userPending, userError, refreshUser }
 }
 
 export const UserConcern = {

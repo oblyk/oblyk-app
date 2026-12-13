@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `area` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useAreaConcern () {
-  return useApiResource('area', params => `/public/areas/${params.areaId}`)
+  const { area, areaPending, areaError, refreshArea } = useApiResource('area', params => `/public/areas/${params.areaId}`)
+  return { area, areaPending, areaError, refreshArea }
 }
 
 export const AreaConcern = {

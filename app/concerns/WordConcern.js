@@ -1,9 +1,9 @@
 import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `word` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useWordConcern () {
-  return useApiResource('word', params => `/public/words/${params.wordId}`)
+  const { word, wordPending, wordError, refreshWord } = useApiResource('word', params => `/public/words/${params.wordId}`)
+  return { word, wordPending, wordError, refreshWord }
 }
 
 export const WordConcern = {

@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `photo` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function usePhotoConcern () {
-  return useApiResource('photo', params => `/photos/${params.photoId}`)
+  const { photo, photoPending, photoError, refreshPhoto } = useApiResource('photo', params => `/photos/${params.photoId}`)
+  return { photo, photoPending, photoError, refreshPhoto }
 }
 
-export const PhotoConcern = {
-}
+export const PhotoConcern = {}

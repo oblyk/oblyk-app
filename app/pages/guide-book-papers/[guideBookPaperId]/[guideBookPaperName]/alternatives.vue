@@ -75,7 +75,8 @@ export default {
   },
 
   setup () {
-    return useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/alternatives`, { initial: () => [] })
+    const { crags, cragsPending, cragsError, refreshCrags } = useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/alternatives`, { initial: () => [] })
+    return { crags, cragsPending, cragsError, refreshCrags }
   },
 
   data () {

@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `ascentCragRoute` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useAscentCragRouteConcern () {
-  return useApiResource('ascentCragRoute', params => `/ascent_crag_routes/${params.ascentCragRouteId}`)
+  const { ascentCragRoute, ascentCragRoutePending, ascentCragRouteError, refreshAscentCragRoute } = useApiResource('ascentCragRoute', params => `/ascent_crag_routes/${params.ascentCragRouteId}`)
+  return { ascentCragRoute, ascentCragRoutePending, ascentCragRouteError, refreshAscentCragRoute }
 }
 
-export const AscentCragRouteConcern = {
-}
+export const AscentCragRouteConcern = {}

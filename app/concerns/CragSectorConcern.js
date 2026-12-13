@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `cragSector` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useCragSectorConcern () {
-  return useApiResource('cragSector', params => params.cragSectorId ? `/public/crag_sectors/${params.cragSectorId}` : null)
+  const { cragSector, cragSectorPending, cragSectorError, refreshCragSector } = useApiResource('cragSector', params => params.cragSectorId ? `/public/crag_sectors/${params.cragSectorId}` : null)
+  return { cragSector, cragSectorPending, cragSectorError, refreshCragSector }
 }
 
 export const CragSectorConcern = {

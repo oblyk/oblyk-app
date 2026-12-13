@@ -3,10 +3,19 @@
 // Une option `setup` n'est pas fusionnée depuis un mixin (Vue 3) : le chargement passe donc par ce composable,
 // appelé dans le setup() de la page. Le reste du concern (computed, head(), messages i18n) reste un mixin.
 //
+//   export function useCragConcern () {
+//     const { crag, cragPending, cragError, refreshCrag } = useApiResource('crag', params => `/public/crags/${params.cragId}`)
+//     return { crag, cragPending, cragError, refreshCrag }
+//   }
+//
 //   export default {
 //     mixins: [CragConcern],
-//     setup () { return useCragConcern() }   // = useApiResource('crag', params => `/public/crags/${params.cragId}`)
+//     setup () { return useCragConcern() }
 //   }
+//
+// Les clés renvoyées sont calculées à partir de `name` : l'IDE ne peut pas les deviner. Toujours les lire par
+// décomposition puis les renvoyer sous leur nom (comme ci-dessus), jamais `return useApiResource(…)` ni
+// `...useApiResource(…)` dans un setup(), sinon `crag`, `cragPending`… sont signalés « unresolved » dans la page.
 //
 // Correspondances avec Nuxt 2 :
 //   - this.crag              → `crag` (ref renvoyée par setup, lue et modifiable via this.crag comme avant) ;

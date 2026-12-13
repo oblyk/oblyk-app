@@ -3,9 +3,9 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `gymSpace` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useGymSpaceConcern () {
-  return useApiResource('gymSpace', params => `/gyms/${params.gymId}/gym_spaces/${params.gymSpaceId}`)
+  const { gymSpace, gymSpacePending, gymSpaceError, refreshGymSpace } = useApiResource('gymSpace', params => `/gyms/${params.gymId}/gym_spaces/${params.gymSpaceId}`)
+  return { gymSpace, gymSpacePending, gymSpaceError, refreshGymSpace }
 }
 
 export const GymSpaceConcern = {

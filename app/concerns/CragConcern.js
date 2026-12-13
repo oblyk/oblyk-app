@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `crag` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useCragConcern () {
-  return useApiResource('crag', params => `/public/crags/${params.cragId}`)
+  const { crag, cragPending, cragError, refreshCrag } = useApiResource('crag', params => `/public/crags/${params.cragId}`)
+  return { crag, cragPending, cragError, refreshCrag }
 }
 
 export const CragConcern = {

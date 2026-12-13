@@ -106,8 +106,9 @@ export default {
   mixins: [LocalizationHelpers, TextHelpers],
 
   setup () {
+    const { departments, departmentsPending, departmentsError, refreshDepartments } = useApiResource('departments', () => '/public/countries/fr/departments', { initial: () => [] })
     return {
-      ...useApiResource('departments', () => '/public/countries/fr/departments', { initial: () => [] }),
+      departments, departmentsPending, departmentsError, refreshDepartments,
       mdiMagnify,
       mdiHomeSearchOutline,
       mdiMap,

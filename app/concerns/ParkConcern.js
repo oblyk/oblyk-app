@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `park` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useParkConcern () {
-  return useApiResource('park', params => `/public/crags/${params.cragId}/parks/${params.parkId}`)
+  const { park, parkPending, parkError, refreshPark } = useApiResource('park', params => `/public/crags/${params.cragId}/parks/${params.parkId}`)
+  return { park, parkPending, parkError, refreshPark }
 }
 
-export const ParkConcern = {
-}
+export const ParkConcern = {}

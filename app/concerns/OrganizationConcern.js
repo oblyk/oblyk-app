@@ -1,9 +1,9 @@
 import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `organization` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useOrganizationConcern () {
-  return useApiResource('organization', params => `/organizations/${params.organizationId}`)
+  const { organization, organizationPending, organizationError, refreshOrganization } = useApiResource('organization', params => `/organizations/${params.organizationId}`)
+  return { organization, organizationPending, organizationError, refreshOrganization }
 }
 
 export const OrganizationConcern = {

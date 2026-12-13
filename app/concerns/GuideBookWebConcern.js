@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `guideBookWeb` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useGuideBookWebConcern () {
-  return useApiResource('guideBookWeb', params => `/public/guide_book_webs/${params.guideBookWebId}`)
+  const { guideBookWeb, guideBookWebPending, guideBookWebError, refreshGuideBookWeb } = useApiResource('guideBookWeb', params => `/public/guide_book_webs/${params.guideBookWebId}`)
+  return { guideBookWeb, guideBookWebPending, guideBookWebError, refreshGuideBookWeb }
 }
 
-export const GuideBookWebConcern = {
-}
+export const GuideBookWebConcern = {}

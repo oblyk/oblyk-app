@@ -17,7 +17,8 @@
 </template>
 
 <script>
-import { useApiResource } from '~/composables/useApiResource'
+import { useCragRouteConcern } from '~/concerns/CragRouteConcern'
+import { useCragConcern } from '~/concerns/CragConcern'
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
@@ -27,8 +28,8 @@ export default {
 
   setup () {
     return {
-      ...useApiResource('cragRoute', params => `/public/crags/${params.cragId}/crag_routes/${params.cragRouteId}`),
-      ...useApiResource('crag', params => `/public/crags/${params.cragId}`)
+      ...useCragRouteConcern(),
+      ...useCragConcern()
     }
   },
 

@@ -312,8 +312,9 @@ export default {
   mixins: [ImageVariantHelpers],
 
   setup () {
+    const { town, townPending, townError, refreshTown } = useApiResource('town', params => `/public/towns/${params.townName}`, { initial: () => ({}) })
     return {
-      ...useApiResource('town', params => `/public/towns/${params.townName}`, { initial: () => ({}) }),
+      town, townPending, townError, refreshTown,
       mdiMagnify,
       mdiTerrain,
       mdiBookshelf,

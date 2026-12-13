@@ -265,8 +265,9 @@ export default {
   mixins: [TextHelpers, ImageVariantHelpers],
 
   setup () {
+    const { department, departmentPending, departmentError, refreshDepartment } = useApiResource('department', params => `/public/countries/fr/departments/${params.departmentNumber}`, { initial: () => ({}) })
     return {
-      ...useApiResource('department', params => `/public/countries/fr/departments/${params.departmentNumber}`, { initial: () => ({}) }),
+      department, departmentPending, departmentError, refreshDepartment,
       mdiMagnify,
       mdiSourceBranch,
       mdiTerrain,

@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `gymAdministrator` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useGymAdministratorConcern () {
-  return useApiResource('gymAdministrator', params => `/gyms/${params.gymId}/gym_administrators/${params.gymAdministratorId}`)
+  const { gymAdministrator, gymAdministratorPending, gymAdministratorError, refreshGymAdministrator } = useApiResource('gymAdministrator', params => `/gyms/${params.gymId}/gym_administrators/${params.gymAdministratorId}`)
+  return { gymAdministrator, gymAdministratorPending, gymAdministratorError, refreshGymAdministrator }
 }
 
-export const GymAdministratorConcern = {
-}
+export const GymAdministratorConcern = {}

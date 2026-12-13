@@ -33,7 +33,8 @@ export default {
   },
 
   setup () {
-    return useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/crags_figures`, { initial: () => [] })
+    const { crags, cragsPending, cragsError, refreshCrags } = useApiResource('crags', params => `/public/guide_book_papers/${params.guideBookPaperId}/crags_figures`, { initial: () => [] })
+    return { crags, cragsPending, cragsError, refreshCrags }
   },
 
   data () {

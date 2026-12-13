@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `guideBookPaper` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useGuideBookPaperConcern () {
-  return useApiResource('guideBookPaper', params => `/public/guide_book_papers/${params.guideBookPaperId}`)
+  const { guideBookPaper, guideBookPaperPending, guideBookPaperError, refreshGuideBookPaper } = useApiResource('guideBookPaper', params => `/public/guide_book_papers/${params.guideBookPaperId}`)
+  return { guideBookPaper, guideBookPaperPending, guideBookPaperError, refreshGuideBookPaper }
 }
 
 export const GuideBookPaperConcern = {

@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `gymChain` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useGymChainConcern () {
-  return useApiResource('gymChain', params => `/gym_chains/${params.gymChainId}`)
+  const { gymChain, gymChainPending, gymChainError, refreshGymChain } = useApiResource('gymChain', params => `/gym_chains/${params.gymChainId}`)
+  return { gymChain, gymChainPending, gymChainError, refreshGymChain }
 }
 
 export const GymChainConcern = {

@@ -1,9 +1,8 @@
 import { useApiResource } from '~/composables/useApiResource'
 
-// Chargement de `climbingSession` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useClimbingSessionConcern () {
-  return useApiResource('climbingSession', params => `/current_users/climbing_sessions/${params.sessionDate}`)
+  const { climbingSession, climbingSessionPending, climbingSessionError, refreshClimbingSession } = useApiResource('climbingSession', params => `/current_users/climbing_sessions/${params.sessionDate}`)
+  return { climbingSession, climbingSessionPending, climbingSessionError, refreshClimbingSession }
 }
 
-export const ClimbingSessionConcern = {
-}
+export const ClimbingSessionConcern = {}

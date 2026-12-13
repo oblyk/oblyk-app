@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `championship` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useChampionshipConcern () {
-  return useApiResource('championship', params => `/gyms/${params.gymId}/championships/${params.championshipId}`)
+  const { championship, championshipPending, championshipError, refreshChampionship } = useApiResource('championship', params => `/gyms/${params.gymId}/championships/${params.championshipId}`)
+  return { championship, championshipPending, championshipError, refreshChampionship }
 }
 
 export const ChampionshipConcern = {

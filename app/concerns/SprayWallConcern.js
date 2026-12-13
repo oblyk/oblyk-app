@@ -2,9 +2,9 @@ import { useApiResource } from '~/composables/useApiResource'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Chargement de `sprayWall` (ancien fetch() du concern) : à appeler dans setup() de la page
 export function useSprayWallConcern () {
-  return useApiResource('sprayWall', params => `/gyms/${params.gymId}/spray_walls/${params.sprayWallId}`)
+  const { sprayWall, sprayWallPending, sprayWallError, refreshSprayWall } = useApiResource('sprayWall', params => `/gyms/${params.gymId}/spray_walls/${params.sprayWallId}`)
+  return { sprayWall, sprayWallPending, sprayWallError, refreshSprayWall }
 }
 
 export const SprayWallConcern = {

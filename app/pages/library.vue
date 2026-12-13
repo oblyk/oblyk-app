@@ -103,7 +103,8 @@ export default {
   },
 
   setup () {
-    return useApiResource('groupGuides', () => '/public/guide_book_papers/grouped', { query: { group: 'publication_year', direction: 'desc' }, initial: () => [] })
+    const { groupGuides, groupGuidesPending, groupGuidesError, refreshGroupGuides } = useApiResource('groupGuides', () => '/public/guide_book_papers/grouped', { query: { group: 'publication_year', direction: 'desc' }, initial: () => [] })
+    return { groupGuides, groupGuidesPending, groupGuidesError, refreshGroupGuides }
   },
 
   data () {
