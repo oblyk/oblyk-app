@@ -9,14 +9,13 @@
       {{ $t('components.user.myFollowedCrag', crags.length) }}
     </h3>
     <v-sheet class="rounded pa-1">
-      <v-row>
+      <v-row :gap="[24, 0]" :gap-lg="24">
         <v-col
           v-for="(crag, index) in crags"
           :key="`crag-${index}`"
           cols="12"
           md="6"
           lg="4"
-          class="py-0 py-lg-3"
         >
           <crag-small-card
             :crag="crag"

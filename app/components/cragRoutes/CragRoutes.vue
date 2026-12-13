@@ -242,18 +242,21 @@ export default {
 
   mounted () {
     this.$bus.on('searchCragRoutesResults', this.haveSearchResults)
-    this.$bus.on('reloadCragRouteList', () => {
-      this.reloadRoutes()
-    })
+    this.$bus.on('reloadCragRouteList', this.onReloadCragRouteList)
     this.getRoutes()
   },
 
   beforeUnmount () {
     this.$bus.off('searchCragRoutesResults', this.haveSearchResults)
-    this.$bus.off('reloadCragRouteList')
+    this.$bus.off('reloadCragRouteList', this.onReloadCragRouteList)
   },
 
   methods: {
+    // Handler du bus : reloadRoutes attend un filtre facultatif, l'événement n'en passe pas
+    onReloadCragRouteList () {
+      this.reloadRoutes()
+    },
+
     areaResize () {
       const area = this.$refs['crag-route-area']
       if (area) {

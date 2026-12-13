@@ -6,42 +6,30 @@
     :to="linkable && !callback ? crag.app_path : null"
     @click="callback ? callback(crag) : null"
   >
-    <v-list-item
-      :lines="small ? 'two' : 'three'"
-    >
+    <v-list-item lines="two">
       <template #prepend>
-        <v-avatar :size="small ? 45 : 70" :class="small ? 'mt-1 mb-1' : ''">
-          <v-avatar
-            :size="small ? 45 : 70"
-            tile
-          >
-            <v-img
-              v-if="crag.attachments.cover.attached"
-              :src="imageVariant(crag.attachments.cover, { fit: 'crop', height: 100, width: 100 })"
-              cover
-            />
-            <v-icon
-              v-else
-              class="px-1 mt-n1"
-            >
-              {{ mdiTerrain }}
-            </v-icon>
-          </v-avatar>
+        <v-avatar :size="small ? 45 : 70">
+          <v-img
+            v-if="crag.attachments.cover.attached"
+            :src="imageVariant(crag.attachments.cover, { fit: 'crop', height: 100, width: 100 })"
+            cover
+          />
+          <v-icon v-else>
+            {{ mdiTerrain }}
+          </v-icon>
         </v-avatar>
       </template>
-      <div :class="small ? 'pt-1 pb-0' : ''">
-        <v-list-item-title class="font-weight-bold">
+      <v-list-item-title class="font-weight-bold">
           <span class="vertical-align-middle">
             {{ crag.name }}
           </span>
-        </v-list-item-title>
-        <v-list-item-subtitle :class="small ? 'mb-2' : 'mt-n3 mb-4'">
-          {{ crag.country }}, {{ crag.city }}
-          <client-only>
-            <cite v-if="IAmGeolocated"> - {{ $t('common.is') }} {{ distance }} km</cite>
-          </client-only>
-        </v-list-item-subtitle>
-      </div>
+      </v-list-item-title>
+      <v-list-item-subtitle :class="small ? '--single-line' : ''">
+        {{ crag.country }}, {{ crag.city }}
+        <client-only>
+          <cite v-if="IAmGeolocated"> - {{ $t('common.is') }} {{ distance }} km</cite>
+        </client-only>
+      </v-list-item-subtitle>
       <template #append>
         <v-list-item-action v-if="subscribable">
           <subscribe-btn subscribe-type="Crag" :subscribe-id="crag.id" :large="false" />

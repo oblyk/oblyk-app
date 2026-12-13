@@ -26,14 +26,13 @@
       <spinner v-if="loadingFollowers" />
 
       <div v-if="!loadingFollowers">
-        <v-row>
+        <v-row :gap="[24, 0]">
           <v-col
             v-for="(user, index) in followers"
             :key="`user-${index}`"
             cols="12"
             md="6"
             lg="4"
-            class="py-0"
           >
             <user-small-card
               small

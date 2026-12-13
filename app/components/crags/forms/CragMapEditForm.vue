@@ -46,7 +46,6 @@
               <template #activator="{ props }">
                 <v-btn
                   variant="outlined"
-                  color="primary"
                   v-bind="props"
                 >
                   <v-icon start>
@@ -450,16 +449,12 @@ export default {
       this.setTileLayer()
     },
 
-    geoJsons: {
-      handler () {
-        this.setGeoJsons()
-      },
-      deep: true
+    geoJsons () {
+      this.setGeoJsons()
     }
   },
 
   created () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
     this.map = null
     this.editableMarker = null
     this.editableIcon = L.icon({
@@ -522,7 +517,7 @@ export default {
           minimalistic: true
         })
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
         })
         .finally(() => {
           this.loadingGeoJson = false
@@ -567,7 +562,7 @@ export default {
     },
 
     saveGeoJson () {
-      this.savedGeoJsons = JSON.parse(JSON.stringify(this.geoJsons))
+      this.savedGeoJsons = markRaw(JSON.parse(JSON.stringify(this.geoJsons)))
     },
 
     autoCollapse () {
@@ -610,7 +605,7 @@ export default {
       if (getGeoJson) {
         this.getCragGeoJson()
       } else {
-        this.geoJsons = JSON.parse(JSON.stringify(this.savedGeoJsons))
+        this.geoJsons = markRaw(JSON.parse(JSON.stringify(this.savedGeoJsons)))
       }
     },
 

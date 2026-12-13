@@ -30,7 +30,6 @@
           <v-btn
             elevation="0"
             variant="outlined"
-            color="primary"
             :to="`${gymSpace.app_path}/sectors/new?redirect_to=add-route`"
           >
             <v-icon start>

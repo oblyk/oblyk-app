@@ -59,7 +59,7 @@
           hide-details
           :disabled="gymRoute.sections.length > 1"
           class="mt-0"
-          color="#743ad5"
+          color="indoor"
           @click.stop
         />
       </v-list-item-action>

@@ -1,9 +1,12 @@
+/* Roboto en WOFF2, limitée aux alphabets latins (sous-ensemble fait avec fonttools/pyftsubset, voir migration_nuxt4.md).
+   Hors de ces plages (grec, cyrillique…), le navigateur utilise la police sans-serif du système. */
 @font-face {
   font-family: 'Roboto';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('~/assets/fonts/Roboto-Regular.ttf') format('truetype');
+  src: url('~/assets/fonts/Roboto-Regular.woff2') format('woff2');
+  unicode-range: U+0000-024F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2260, U+2264-2265, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -11,7 +14,8 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('~/assets/fonts/Roboto-Medium.ttf') format('truetype');
+  src: url('~/assets/fonts/Roboto-Medium.woff2') format('woff2');
+  unicode-range: U+0000-024F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2260, U+2264-2265, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -19,7 +23,8 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('~/assets/fonts/Roboto-Italic.ttf') format('truetype');
+  src: url('~/assets/fonts/Roboto-Italic.woff2') format('woff2');
+  unicode-range: U+0000-024F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2260, U+2264-2265, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -27,7 +32,8 @@
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url('~/assets/fonts/Roboto-MediumItalic.ttf') format('truetype');
+  src: url('~/assets/fonts/Roboto-MediumItalic.woff2') format('woff2');
+  unicode-range: U+0000-024F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2260, U+2264-2265, U+FEFF, U+FFFD;
 }
 
 // Police du texte : Vuetify 2 la posait sur .v-application, Vuetify 4 ne la pose plus (seuls les titres et les classes text-* l'utilisent)
@@ -42,6 +48,13 @@ body {
   h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, figure {
     margin: 0;
     padding: 0;
+  }
+
+  /* Liens : Vuetify 2 les colorait avec la couleur de theme anchor, Vuetify 4 laisse le bleu du navigateur.
+     Couleur reglable par theme (anchor dans nuxt.config.ts). Dans cette couche, les composants (v-btn, v-list-item…)
+     et les classes text-* passent devant. */
+  a {
+    color: rgb(var(--v-theme-anchor));
   }
 
   // Contenu HTML injecte (v-html : Markdown rendu par l'API, corps d'article…) : pas de classes possibles sur ses balises
@@ -482,21 +495,21 @@ strong {
   }
   &.page-header-sheet-outdoor {
     h1 {
-      background: linear-gradient(to right, #31994e, #46d96e);
+      background: linear-gradient(to right, rgb(var(--v-theme-outdoor)), #46d96e);
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
   }
   &.page-header-sheet-indoor {
     h1 {
-      background: linear-gradient(to right, #743ad5, #ae3ad5);
+      background: linear-gradient(to right, rgb(var(--v-theme-indoor)), #ae3ad5);
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
   }
   &.page-header-sheet-community {
     h1 {
-      background: linear-gradient(to right, #007b8b, #23e6ff);
+      background: linear-gradient(to right, rgb(var(--v-theme-community)), #23e6ff);
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
@@ -653,13 +666,6 @@ strong {
 
 .v-data-table tbody tr[data-selected] {
   background-color: rgba(49, 153, 78, 0.2) !important;
-}
-
-.row.v-row-gutters-12 {
-  margin: -6px;
-  > div {
-    padding: 6px;
-  }
 }
 
 .v-theme--dark {

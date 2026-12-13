@@ -111,7 +111,7 @@
         class="text-center mt-4"
       >
         <v-btn
-          color="deep-purple-accent-4"
+          color="indoor"
           elevation="0"
           variant="outlined"
           size="large"
@@ -131,7 +131,7 @@
         <v-btn
           variant="outlined"
           :to="`${gym.app_path}/administration-request?back_to=${gym.app_path}`"
-          color="deep-purple-accent-3"
+          color="indoor"
         >
           {{ $t('components.gym.IAmManager') }}
         </v-btn>

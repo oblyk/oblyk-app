@@ -1,7 +1,7 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ mdiTrophy }}
       </v-icon>
       {{ $t('components.gymAdmin.contests') }} & {{ $t('components.gymAdmin.championships') }}
@@ -10,9 +10,9 @@
         :gym="gym"
       />
     </v-card-title>
-    <v-card-text class="text-center pt-5 pb-7 d-flex justify-space-around">
+    <v-card-text class="text-center align-center d-flex justify-space-around">
       <div>
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.contests_count !== null ? figures.contests_count : '...' }}
         </p>
         <small>
@@ -20,7 +20,7 @@
         </small>
       </div>
       <div>
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.championships_count !== null ? figures.championships_count : '...' }}
         </p>
         <small>
@@ -31,15 +31,15 @@
     <v-card-actions>
       <v-spacer />
       <v-btn
-        elevation="0"
-        variant="outlined"
+        color="indoor"
+        variant="tonal"
         :to="`${gym.app_paths.admin}/championships`"
       >
         {{ $t('components.gymAdmin.championships') }}
       </v-btn>
       <v-btn
-        elevation="0"
-        color="primary"
+        color="indoor"
+        variant="tonal"
         :to="`${gym.app_paths.admin}/contests`"
       >
         {{ $t('components.gymAdmin.contests') }}

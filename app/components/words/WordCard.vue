@@ -41,7 +41,7 @@
   </v-card>
 </template>
 <script>
-import ContributionsLabel from '@/components/globals/ContributionsLable'
+import ContributionsLabel from '@/components/globals/ContributionsLabel'
 const MarkdownText = defineAsyncComponent(() => import('@/components/ui/MarkdownText'))
 
 export default {

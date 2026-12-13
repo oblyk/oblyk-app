@@ -19,7 +19,6 @@
         <v-col class="text-right">
           <v-btn
             variant="outlined"
-            color="primary"
             :to="`${gym.app_paths.admin}/space-groups/new`"
           >
             <v-icon start>

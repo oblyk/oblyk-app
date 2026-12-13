@@ -1,9 +1,8 @@
 <template>
   <v-form @submit.prevent="submit()">
-    <v-row no-gutters>
+    <v-row density="comfortable">
       <v-col
         v-if="isEditingForm()"
-        class="pr-4"
         cols="5"
         lg="3"
       >
@@ -102,15 +101,13 @@
     <v-checkbox
       v-model="data.unisex"
       :label="$t('models.contestCategory.unisex')"
-      :hint="$t('models.contestCategory.unisex_explain')"
-      persistent-hint
+      :description="$t('models.contestCategory.unisex_explain')"
     />
 
     <v-checkbox
       v-model="data.parity"
       :label="$t('models.contestCategory.parity')"
-      :hint="$t('models.contestCategory.parity_explain')"
-      persistent-hint
+      :description="$t('models.contestCategory.parity_explain')"
     />
 
     <v-checkbox

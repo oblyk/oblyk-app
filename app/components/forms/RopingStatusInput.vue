@@ -18,7 +18,8 @@
             v-for="(item, itemIndex) in ropingStatuses"
             :key="`item-index-${itemIndex}`"
             :value="item.value"
-            variant="outlined"
+            variant="tonal"
+            color="outdoor"
           >
             <v-icon
               :color="ropingStatus === item.value ? 'green' : null"
@@ -37,6 +38,7 @@
       icon
       variant="text"
       size="large"
+      class="mt-2"
       @click="switchSelection()"
     >
       <v-icon>

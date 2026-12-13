@@ -3,11 +3,12 @@
     enctype="multipart/form-data"
     @submit.prevent="submit()"
   >
-    <v-file-input
+    <v-file-upload
       v-if="!isEditingForm()"
       v-model="file"
-      variant="outlined"
-      truncate-length="15"
+      inset-file-list
+      filter-by-type="image/*"
+      :title="$t('actions.dragAndDropPicture')"
       :placeholder="$t('actions.browse')"
     />
 
@@ -22,21 +23,27 @@
       :label="$t('models.photo.source')"
     />
 
-    <p class="text-body-small mb-4">
+    <p class="mb-0 mt-1 font-weight-medium">
       {{ $t('models.photo.licence') }}
     </p>
     <v-checkbox
       v-model="data.copyright_by"
+      hide-details
+      color="outdoor"
       :label="$t('models.photo.copyright_by')"
     />
 
     <v-checkbox
       v-model="data.copyright_nc"
+      hide-details
+      color="outdoor"
       :label="$t('models.photo.copyright_nc')"
     />
 
     <v-checkbox
       v-model="data.copyright_nd"
+      hide-details
+      color="outdoor"
       :label="$t('models.photo.copyright_nd')"
     />
 

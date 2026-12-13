@@ -60,7 +60,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get(`/gym_chains/${this.gymChain.slug_name}/gyms_geo_json`)
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
           setTimeout(() => {
             this.$bus.emit('fitMapOnGeoJsonBounds')
           }, 1000)

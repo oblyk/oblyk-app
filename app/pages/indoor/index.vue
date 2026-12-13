@@ -11,7 +11,7 @@
     <v-container class="common-page-container align-center">
       <div class="d-none d-sm-flex mb-5">
         <h1 class="font-weight-black indoor-big-title">
-          <v-icon size="35" color="#743ad5" start class="vertical-align-sub">
+          <v-icon size="35" color="indoor" start class="vertical-align-sub">
             {{ oblykIndoor }}
           </v-icon>
           <span>
@@ -117,7 +117,7 @@
           </v-icon>
           {{ $t('components.indoor.moreIndoor') }}
         </p>
-        <v-row class="v-row-gutters-12 mb-2">
+        <v-row density="compact" class="mb-2">
           <v-col cols="6" md="4" lg="3">
             <v-card to="/maps/gyms">
               <v-img
@@ -195,7 +195,7 @@
             </div>
           </template>
             <v-list-item-title>
-              <v-icon color="#743ad5" class="vertical-align-bottom mr-1">
+              <v-icon color="indoor" class="vertical-align-bottom mr-1">
                 {{ mdiProfessionalHexagon }}
               </v-icon>
               Vous êtes gérant d'une salle ?
@@ -290,20 +290,20 @@ export default {
 }
 .indoor-big-title {
   span {
-    background: linear-gradient(to right, #743ad5, #d53a9d);
+    background: linear-gradient(to right, rgb(var(--v-theme-indoor)), #d53a9d);
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 }
 .indoor-join-us {
   h1 {
-    background: linear-gradient(to right, #d53a9d, #743ad5);
+    background: linear-gradient(to right, #d53a9d, rgb(var(--v-theme-indoor)));
     -webkit-text-fill-color: transparent;
     background-clip: text;
     font-size: 32px;
   }
   strong {
-    color: #743ad5;
+    color: rgb(var(--v-theme-indoor));
   }
 }
 </style>

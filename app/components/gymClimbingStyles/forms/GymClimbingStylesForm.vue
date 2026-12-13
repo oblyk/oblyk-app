@@ -92,7 +92,6 @@
           </v-btn>
           <v-btn
             variant="outlined"
-            color="primary"
             :loading="changingColor"
             @click="submitColor()"
           >

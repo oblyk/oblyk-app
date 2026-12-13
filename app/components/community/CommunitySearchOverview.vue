@@ -9,7 +9,7 @@
           <svg style="width: 100%; height: 100%;">
             <defs>
               <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color: #007b8b;" />
+                <stop offset="0%" style="stop-color: rgb(var(--v-theme-community));" />
                 <stop offset="100%" style="stop-color: #23e6ff;" />
               </linearGradient>
             </defs>
@@ -27,7 +27,7 @@
         </div>
         <div class="d-flex pl-3 pr-2 align-center full-height" style="margin-top: -45px">
           <div class="search-icon">
-            <v-icon color="#007b8b">
+            <v-icon color="community">
               {{ oblykPartner }}
             </v-icon>
           </div>
@@ -71,7 +71,7 @@
           </v-icon>
           {{ $t('common.findAnotherWay') }}
         </p>
-        <v-row class="v-row-gutters-12 mb-4">
+        <v-row density="compact" class="mb-4">
           <v-col cols="6" md="4">
             <v-card to="/maps/climbers?back_to=/community/search">
               <v-img
@@ -288,7 +288,7 @@ export default {
     height: 45px;
     .query-search-input {
       all: unset;
-      caret-color: #007b8b;
+      caret-color: rgb(var(--v-theme-community));
       border-radius: 0 !important;
       margin-left: 5px;
     }

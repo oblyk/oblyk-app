@@ -16,7 +16,7 @@
         >
           <template #placeholder>
             <v-row
-              class="fill-height ma-0 align-center justify-center"
+              class="fill-height align-center justify-center"
             >
               <v-progress-circular
                 indeterminate

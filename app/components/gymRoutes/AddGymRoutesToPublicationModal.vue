@@ -82,7 +82,6 @@
           <v-btn
             elevation="0"
             variant="outlined"
-            color="primary"
             :loading="loadingAdd"
             @click="createPublication"
           >

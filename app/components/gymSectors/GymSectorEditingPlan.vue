@@ -14,7 +14,6 @@
     <p class="text-center mt-10 mb-4">
       <v-btn
         variant="outlined"
-        color="primary"
         @click="stopEditingSectorPolygon()"
       >
         {{ $t('actions.finish') }}

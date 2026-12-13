@@ -150,7 +150,7 @@
       <v-card-actions class="justify-center">
         <v-btn
           variant="outlined"
-          color="deep-purple-accent-4"
+          color="indoor"
           @click="helpDialog = false"
         >
           OK

@@ -35,8 +35,8 @@
               {{ (Math.round((statistics.participants.by_ages?.average ?? 0) * 10) / 10).toLocaleString() }} ans d'âge moyen
             </small>
           </v-sheet>
-          <v-row no-gutters class="flex-shrink-0">
-            <v-col cols="6" class="pr-1">
+          <v-row density="compact" class="flex-shrink-0">
+            <v-col cols="6">
               <v-sheet class="pa-2 text-center rounded-sm back-app-color full-width">
                 <p class="text-no-wrap">
                   <strong>{{ statistics.participants.figures.male }}</strong>
@@ -47,7 +47,7 @@
                 Hommes
               </v-sheet>
             </v-col>
-            <v-col cols="6" class="pl-1">
+            <v-col cols="6">
               <v-sheet class="pa-2 text-center rounded-sm back-app-color full-width">
                 <p>
                   <strong>

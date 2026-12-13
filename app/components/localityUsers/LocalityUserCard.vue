@@ -30,8 +30,8 @@
           <v-list-item-action>
             <!-- Vrai lien vers le profil ; un clic simple ouvre l'aperçu (Ctrl/Cmd + clic : nouvel onglet) -->
             <v-btn
-              variant="outlined"
-              color="primary"
+              variant="tonal"
+              color="community"
               :to="climberLocality.user.app_path"
               aria-haspopup="dialog"
               @click.capture="previewLinkClick($event, 'user', climberLocality.user.uuid)"

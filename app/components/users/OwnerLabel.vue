@@ -2,21 +2,21 @@
   <div class="text-disabled d-flex">
     <v-avatar
       v-if="user?.attachments"
-      size="30"
-      class="mr-3 align-self-center"
+      size="32"
+      class="mr-3 mt-1"
     >
       <v-img :src="imageVariant(user.attachments.avatar, { fit: 'crop', height: 50, width: 50 })" cover />
     </v-avatar>
     <div>
       <nuxt-link
-        class="owner-label-link text-decoration-none font-weight-bold"
+        class="owner-label-link text-decoration-none"
         :to="user.app_path"
         aria-haspopup="dialog"
         @click.capture="previewLinkClick($event, 'user', user.uuid)"
       >
         <span v-text="user.full_name" />
       </nuxt-link>
-      <div class="mt-n3 mb-0">
+      <div class="mt-n2 mb-0">
         <small>
           {{ $t('common.at') }} {{ humanizeDate(history.created_at) }}
         </small>
@@ -26,7 +26,7 @@
               <v-btn
                 class="vertical-align-sub"
                 size="small"
-                icon
+                min-width="20"
                 variant="text"
                 v-bind="props"
               >

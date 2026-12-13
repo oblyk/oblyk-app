@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useContestConcern () {
-  const { contest, contestPending, contestError, refreshContest } = useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`)
+  const { contest, contestPending, contestError, refreshContest } = useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`, { notFoundError: true })
   return { contest, contestPending, contestError, refreshContest }
 }
 

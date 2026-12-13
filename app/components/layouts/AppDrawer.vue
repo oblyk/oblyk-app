@@ -126,13 +126,7 @@ export default {
     },
 
     environmentColor () {
-      if (this.oblykEnvironment === 'indoor') {
-        return '#743ad5'
-      } else if (this.oblykEnvironment === 'community') {
-        return '#007b8b'
-      } else {
-        return '#31994e'
-      }
+      return ['indoor', 'community'].includes(this.oblykEnvironment) ? this.oblykEnvironment : 'outdoor'
     }
   },
 
@@ -208,7 +202,7 @@ export default {
     .v-list-item--active {
       &:not(.v-list-group__header) {
         .v-list-item__prepend .v-icon__svg {
-          fill: #31994e;
+          fill: rgb(var(--v-theme-outdoor));
         }
       }
     }
@@ -217,7 +211,7 @@ export default {
     .v-list-item--active {
       &:not(.v-list-group__header) {
         .v-list-item__prepend .v-icon__svg {
-          fill: #743ad5;
+          fill: rgb(var(--v-theme-indoor));
         }
       }
     }
@@ -226,7 +220,7 @@ export default {
     .v-list-item--active {
       &:not(.v-list-group__header) {
         .v-list-item__prepend .v-icon__svg {
-          fill: #007b8b;
+          fill: rgb(var(--v-theme-community));
         }
       }
     }

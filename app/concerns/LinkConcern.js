@@ -21,7 +21,13 @@ export const LinkConcern = {
           this.link = resp.data
         })
         .catch((err) => {
-          this.$bus.emit('alertFromApiError', err, 'link')
+          if (err?.response?.status === 404) {
+            showError({ statusCode: 404 })
+            // Stay loading: the error page is loaded asynchronously and this page would render meanwhile
+            return new Promise(() => {})
+          } else {
+            this.$bus.emit('alertFromApiError', err, 'link')
+          }
         }).finally(() => {
           this.loadingLink = false
         })

@@ -128,7 +128,6 @@
 
         <v-btn
           class="float-right"
-          color="primary"
           variant="outlined"
           :to="`${gym.app_paths.admin}/administrators/new`"
         >

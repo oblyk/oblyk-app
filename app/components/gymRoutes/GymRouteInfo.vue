@@ -57,28 +57,31 @@
     <!-- TABS -->
     <v-tabs
       v-model="tab"
-      color="#743ad5"
+      color="indoor"
       class="border-bottom"
     >
       <v-tab>
         Info
       </v-tab>
       <v-tab>
-        <v-badge
-          :model-value="route.all_comments_count > 0"
-          :content="route.all_comments_count"
-          color="#743ad5"
-        >
-          {{ $t('common.comments') }}
-        </v-badge>
+        {{ $t('common.comments') }}
+        <template v-if="route.all_comments_count > 0" #append>
+          <v-badge
+            :content="route.all_comments_count"
+            color="indoor"
+            inline
+          />
+        </template>
       </v-tab>
       <v-tab>
-        <v-badge
-          :model-value="route.videos_count > 0"
-          :content="route.videos_count"
-        >
-          {{ $t('common.videos') }}
-        </v-badge>
+        {{ $t('common.videos') }}
+        <template v-if="route.videos_count > 0" #append>
+          <v-badge
+            :content="route.videos_count"
+            color="indoor"
+            inline
+          />
+        </template>
       </v-tab>
     </v-tabs>
     <v-tabs-window v-model="tab">
@@ -113,7 +116,7 @@
         <!-- ROUTE INFORMATIONS -->
         <div class="rounded pa-2 my-3 border">
           <p class="font-weight-bold mb-1">
-            <v-icon size="small" color="#743ad5" class="mr-1 vertical-align-text-top">
+            <v-icon size="small" color="indoor" class="mr-1 vertical-align-text-top">
               {{ mdiInformation }}
             </v-icon>
             {{ $t('common.informations') }}
@@ -318,7 +321,7 @@
             class="border pa-2 mb-2 admin-background rounded"
           >
             <p class="font-weight-bold mb-1">
-              <v-icon size="small" color="#743ad5" class="mr-1 vertical-align-text-top">
+              <v-icon size="small" color="indoor" class="mr-1 vertical-align-text-top">
                 {{ mdiShield }}
               </v-icon>
               {{ $t('components.gymAdmin.administration') }}

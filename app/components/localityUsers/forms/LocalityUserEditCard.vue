@@ -112,7 +112,6 @@
       <v-btn
         v-if="!isActivate"
         variant="outlined"
-        color="primary"
         @click="activateLocalityUser()"
       >
         {{ $t('actions.activate') }}

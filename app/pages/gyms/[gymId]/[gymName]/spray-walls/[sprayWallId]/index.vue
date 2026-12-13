@@ -51,7 +51,7 @@
                 v-if="!archived"
                 block
                 variant="outlined"
-                color="deep-purple-accent-3"
+                color="indoor"
                 :to="`${sprayWall.app_path}/spray-wall-routes/new`"
               >
                 <v-icon start>

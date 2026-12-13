@@ -12,7 +12,7 @@
     <v-container class="common-page-container">
       <div class="d-none d-sm-flex mb-5">
         <h1 class="font-weight-black outdoor-big-title">
-          <v-icon size="35" color="#31994e" start class="vertical-align-sub">
+          <v-icon size="35" color="outdoor" start class="vertical-align-sub">
             {{ mdiTerrain }}
           </v-icon>
           <span>
@@ -123,7 +123,7 @@
           </v-icon>
           {{ $t('components.outdoor.moreOutdoor') }}
         </p>
-        <v-row class="v-row-gutters-12">
+        <v-row density="compact">
           <v-col cols="6" md="4" lg="3">
             <v-card to="/maps/crags">
               <v-img
@@ -304,14 +304,14 @@ export default {
 }
 .outdoor-big-title {
   span {
-    background: linear-gradient(to right, #31994e, #51fd8b);
+    background: linear-gradient(to right, rgb(var(--v-theme-outdoor)), #51fd8b);
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 }
 .outdoor-join-us {
   h1 {
-    background: linear-gradient(to right, #51fd8b, #31994e);
+    background: linear-gradient(to right, #51fd8b, rgb(var(--v-theme-outdoor)));
     -webkit-text-fill-color: transparent;
     background-clip: text;
     font-size: 32px;
@@ -320,7 +320,7 @@ export default {
 .v-theme--light {
   .outdoor-join-us {
     strong {
-      color: #31994e;
+      color: rgb(var(--v-theme-outdoor));
     }
   }
 }

@@ -171,7 +171,7 @@
           <!-- MAIN ACTIONS -->
           <div class="mt-4 d-flex flex-column flex-sm-row">
             <v-btn
-              color="deep-purple-accent-3"
+              color="indoor"
               class="text-white"
               elevation="0"
               size="large"

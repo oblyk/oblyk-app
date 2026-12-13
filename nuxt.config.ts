@@ -1,10 +1,7 @@
-// Configuration Nuxt 4 (phase 2 de la migration, voir migration_nuxt4.md).
-// Structure Nuxt 4 : sources dans app/, fichiers statiques dans public/, traductions dans i18n/locales/.
-
 import pwaIcons from './pwa-icons.options'
 
-// Variables d'environnement lues par services/app-env/AppEnv.js : valeurs fixées au build,
-// comme le faisait webpack en Nuxt 2 (lot 1.6). Nuxt lit le fichier .env en dev et au build.
+// Environment variables read through AppEnv (services/app-env/AppEnv.js) are inlined at build time:
+// changing them in .env requires a rebuild (or a `nuxt dev` restart).
 const APP_ENV_KEYS = [
   'VUE_APP_OBLYK_APP_URL',
   'VUE_APP_OBLYK_API_URL',
@@ -21,9 +18,9 @@ const appEnvDefine = Object.fromEntries(
   APP_ENV_KEYS.map(key => [`process.env.${key}`, process.env[key] === undefined ? 'undefined' : JSON.stringify(process.env[key])])
 )
 
-// Nuxt 4.7 passe toujours `css.devSourcemap` à Vite (@nuxt/vite-builder), option dépréciée en Vite 8 :
-// avertissement à chaque build. Ce plugin déplace la valeur vers `dev.sourcemap.css` (même effet) avant que
-// Vite ne la vérifie. À retirer quand Nuxt ne la passera plus.
+// Nuxt 4.7 still passes `css.devSourcemap` to Vite (@nuxt/vite-builder), an option deprecated in Vite 8:
+// a warning on every build. This plugin moves the value to `dev.sourcemap.css` (same effect) before
+// Vite checks it. Remove it once Nuxt stops passing that option.
 const cssDevSourcemapPlugin = {
   name: 'oblyk:css-dev-sourcemap',
   config (config: { css?: { devSourcemap?: boolean }, dev?: { sourcemap?: boolean | { js?: boolean, css?: boolean } } }) {
@@ -54,7 +51,7 @@ export default defineNuxtConfig({
         { name: 'description', content: '' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'apple-itunes-app', content: 'app-id=id6569245391' },
-        // Posée par le module PWA en Nuxt 2, modifiée par ThemeColorMixin (lot 2.6 : module PWA)
+        // Updated at runtime by ThemeColorMixin
         { name: 'theme-color', content: '#ffffff' }
       ],
       link: [
@@ -66,10 +63,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/main.scss'],
 
-  // Pas d'auto-import de composants (components: false en Nuxt 2)
+  // No component auto-import: components are imported explicitly
   components: { dirs: [] },
 
-  // Barre de chargement entre les pages (loading: { color, height } en Nuxt 2) : voir app.vue
+  // Page loading bar: <NuxtLoadingIndicator> in app.vue
 
   modules: [
     '@nuxt/eslint',
@@ -81,15 +78,13 @@ export default defineNuxtConfig({
 
   vuetify: {
     moduleOptions: {
-      // Variables SASS de Vuetify (arrondis, élévation des cartes, largeur du conteneur) : app/assets/variables.scss
+      // Vuetify SASS variables (border radius, card elevation, container width): app/assets/variables.scss
       styles: { configFile: 'assets/variables.scss' }
     },
-    // Port de vuetify.options.js (Vuetify 2)
     vuetifyOptions: {
       icons: { defaultSet: 'mdi-svg' },
-      display: { mobileBreakpoint: 'md' }, // mobile sous 840 px (seuil md de Vuetify 4)
-      // Vuetify 2 colorait par defaut les controles de selection en `primary` (noir en clair, blanc en sombre) ;
-      // Vuetify 4 les laisse gris
+      display: { mobileBreakpoint: 'md' }, // mobile below the md threshold (840 px)
+      // Selection controls use `primary` (black in light theme, white in dark) instead of the default grey
       defaults: {
         VSwitch: { color: 'primary' },
         VCheckbox: { color: 'primary' },
@@ -107,12 +102,16 @@ export default defineNuxtConfig({
             colors: {
               primary: '#000000',
               secondary: '#ffffff',
+              anchor: '#0d0440',
               third: '#bdbdbd',
               accent: '#2979ff',
               error: '#b71c1c',
               warning: '#fb8c00',
               myMessage: '#f5f5f5',
-              backCardColor: '#ffffff'
+              backCardColor: '#ffffff',
+              indoor: '#6200EA',
+              community: '#007b8b',
+              outdoor: '#31994e'
             }
           },
           dark: {
@@ -120,12 +119,16 @@ export default defineNuxtConfig({
             colors: {
               primary: '#ffffff',
               secondary: '#000000',
+              anchor: '#ede7f6',
               third: '#424242',
               accent: '#448aff',
               error: '#b71c1c',
               warning: '#fb8c00',
               myMessage: '#121212',
-              backCardColor: '#1e1e1e'
+              backCardColor: '#1e1e1e',
+              indoor: '#B388FF',
+              community: '#009fb5',
+              outdoor: '#3ab75c'
             }
           }
         }
@@ -140,17 +143,15 @@ export default defineNuxtConfig({
       { code: 'en', files: ['en-US.js', 'meta/en-US.js'] },
       { code: 'fr', files: ['fr-FR.js', 'meta/fr-FR.js'] }
     ],
-    // Fichiers de traduction dans i18n/locales/ (dossier par défaut du module), fusionnés par langue :
-    // meta/ contient les titres et descriptions des pages (clés `meta.*`), plus aucun bloc `i18n: {}` local
-    // (un bloc local crée une instance vue-i18n par composant et double chaque $t global d'un warning)
+    // Translation files in i18n/locales/, merged per locale; meta/ holds page titles and descriptions (`meta.*` keys)
     vueI18n: './i18n.config.ts',
-    // Des messages de i18n/locales/ contiennent du HTML (affiché avec v-html, comme en Nuxt 2) : sans cette option,
-    // la locale entière est refusée en dev (« Detected HTML in … message »)
+    // Some messages contain HTML (rendered with v-html): without this option, the whole locale is rejected in dev
+    // ("Detected HTML in … message")
     compilation: { strictMessage: false }
   },
 
-  // PWA (remplace @nuxtjs/pwa) : manifeste repris de Nuxt 2, service worker généré par Workbox.
-  // Mise à jour « sur demande » : le layout par défaut affiche un message et appelle $pwa.updateServiceWorker().
+  // PWA: service worker generated by Workbox. "Prompt" updates: the default layout shows a message and calls
+  // $pwa.updateServiceWorker().
   pwa: {
     registerType: 'prompt',
     manifest: {
@@ -174,11 +175,11 @@ export default defineNuxtConfig({
       ...pwaIcons
     },
     generateSW: {
-      // Application rendue côté serveur : pas de page de secours, pas de précache complet
+      // Server-rendered app: no fallback page, no full precache
       navigateFallback: null,
       globPatterns: [],
       cleanupOutdatedCaches: true,
-      // Mêmes stratégies qu'en Nuxt 2 : fichiers de l'application en cache d'abord, pages d'abord par le réseau
+      // Cache first for app files (hashed names), network first for pages
       runtimeCaching: [
         { urlPattern: /\/_nuxt\//, handler: 'CacheFirst', method: 'GET' },
         { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst', method: 'GET' }
@@ -188,13 +189,13 @@ export default defineNuxtConfig({
     devOptions: { enabled: false }
   },
 
-  // Types de Node (process…) pour nuxt.config.ts seulement : Nuxt génère .nuxt/tsconfig.node.json avec `types: []`
+  // Node types (process…) for nuxt.config.ts only: Nuxt generates .nuxt/tsconfig.node.json with `types: []`
   typescript: {
     nodeTsConfig: { compilerOptions: { types: ['node'] } }
   },
 
   runtimeConfig: {
-    // robots.txt (server/routes/robots.txt.js) : tout interdire en staging, comme en Nuxt 2
+    // robots.txt (server/routes/robots.txt.js): disallow everything on staging
     robotsDisallowAll: process.env.VUE_APP_OBLYK_APP_STAGING === 'true'
   },
 

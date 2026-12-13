@@ -10,7 +10,6 @@
         <v-col
           cols="12"
           lg="7"
-          class="pr-lg-1"
         >
           <v-sheet class="pa-2 rounded full-height d-flex flex-column">
             <div>
@@ -422,7 +421,6 @@
         <v-col
           cols="12"
           lg="5"
-          class="pl-lg-1"
         >
           <v-sheet class="pa-2 rounded full-height d-flex flex-column">
             <div>
@@ -435,7 +433,7 @@
               >
                 <template #placeholder>
                   <v-row
-                    class="fill-height ma-0 align-center justify-center"
+                    class="fill-height align-center justify-center"
                   >
                     <v-progress-circular
                       indeterminate
@@ -486,7 +484,7 @@
       <!-- Tabs -->
       <v-tabs
         id="contest-tabs"
-        class="rounded mt-2"
+        class="mt-2"
       >
         <v-tab
           exact

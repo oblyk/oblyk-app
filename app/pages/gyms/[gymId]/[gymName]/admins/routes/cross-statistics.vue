@@ -2,21 +2,28 @@
   <v-container fluid>
     <div v-if="gym">
       <v-breadcrumbs :items="breadcrumbs" />
-      <gym-admin-routes-tabs :gym="gym" />
+      <div class="d-flex align-center">
+        <v-btn variant="text" :to="gym.app_paths.admin" icon>
+          <v-icon>
+            {{ mdiArrowLeft }}
+          </v-icon>
+        </v-btn>
+        <v-spacer />
+        <gym-admin-routes-tabs :gym="gym" />
+      </div>
       <indoor-subscription-lock-alert
         feature="statistics"
         :gym="gym"
-        class="mt-4"
+        class="my-4"
       />
       <div v-if="gym.plan !== 'free'">
         <!-- Statistic -->
-        <v-card class="mt-3">
-          <v-row class="pt-2 px-2 mt-3 mb-3">
+        <v-card>
+          <v-row class="pt-2 px-2 mt-3 mb-2">
             <v-col>
               <date-picker-menu-input
                 v-model="openedAt"
                 :label="$t('components.gymStatistic.filterDate')"
-                dense
                 hide-details
                 :disabled="loading"
                 @update:model-value="getResults"
@@ -33,7 +40,6 @@
                 :items="spacesList"
                 hide-details
                 multiple
-                density="compact"
                 clearable
                 :disabled="loading"
                 item-title="text"
@@ -102,7 +108,7 @@
                       />
                     </th>
                     <th
-                      class="text-right text-deep-purple-accent-3 border-top border-left"
+                      class="text-right text-indoor border-top border-left"
                       style="background-color: rgba(101, 31, 255, 0.08)"
                     />
                     <th
@@ -144,21 +150,21 @@
                 <tbody>
                   <tr>
                     <th
-                      class="text-right text-deep-purple-accent-3"
+                      class="text-right text-indoor"
                       style="background-color: rgba(101, 31, 255, 0.08)"
                     />
                     <td
                       style="background-color: rgba(101, 31, 255, 0.08)"
                       class="border-left text-center smallest-table-column"
                     >
-                      <v-icon color="deep-purple --accent-3">
+                      <v-icon color="indoor">
                         {{ mdiSigma }}
                       </v-icon>
                     </td>
                     <td
                       v-for="(headerTotal, headerTotalIndex) of headersTotal"
                       :key="`headerTotal-index-${headerTotalIndex}`"
-                      class="text-center text-deep-purple-accent-3 border-left"
+                      class="text-center text-indoor border-left"
                       style="background-color: rgba(101, 31, 255, 0.08)"
                     >
                       <strong>{{ headerTotal }}</strong><br>
@@ -202,7 +208,7 @@
                       </span>
                     </th>
                     <td
-                      class="text-center text-deep-purple-accent-3"
+                      class="text-center text-indoor"
                       style="background-color: rgba(101, 31, 255, 0.08)"
                     >
                       <strong>{{ row.data.reduce((total, current) => { return total + current }, 0) }}</strong>
@@ -227,7 +233,7 @@
 </template>
 
 <script>
-import { mdiCached, mdiTableArrowRight, mdiTableArrowDown, mdiSigma, mdiCircle } from '@mdi/js'
+import { mdiCached, mdiTableArrowRight, mdiTableArrowDown, mdiSigma, mdiCircle, mdiArrowLeft } from '@mdi/js'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 import { GradeMixin } from '~/mixins/GradeMixin'
@@ -259,7 +265,8 @@ export default {
       mdiTableArrowRight,
       mdiTableArrowDown,
       mdiSigma,
-      mdiCircle
+      mdiCircle,
+      mdiArrowLeft
     }
   },
 

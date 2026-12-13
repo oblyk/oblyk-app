@@ -1,8 +1,8 @@
 <template>
-  <v-row class="app-height">
+  <v-row class="app-height" no-gutters>
     <v-col
       cols="4"
-      class="full-height overflow-y-auto pr-0"
+      class="full-height overflow-y-auto"
     >
       <v-sheet class="rounded pa-4 ma-1">
         <div
@@ -371,7 +371,7 @@
         </div>
       </v-sheet>
     </v-col>
-    <v-col cols="8" class="pb-0 pl-0">
+    <v-col cols="8">
       <client-only>
         <gym-space-three-d-editor
           v-if="gymSpace && gymSpace.three_d_gltf_url"

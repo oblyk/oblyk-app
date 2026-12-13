@@ -1,13 +1,13 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ mdiSourceBranch }}
       </v-icon>
       {{ $t('components.gymAdmin.routes') }}
     </v-card-title>
-    <v-card-text class="text-center pt-5 pb-7">
-      <strong class="big-font-size">
+    <v-card-text class="d-flex align-center justify-center pb-0">
+      <strong class="big-font-size font-weight-bold">
         {{ figures.mounted_gym_routes_count !== null ? figures.mounted_gym_routes_count : '...' }}
       </strong>
     </v-card-text>
@@ -15,8 +15,8 @@
       <v-menu>
         <template #activator="{ props }">
           <v-btn
-            icon
             variant="text"
+            min-width="25"
             class="ml-auto"
             v-bind="props"
           >
@@ -41,8 +41,8 @@
         </v-list>
       </v-menu>
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         :to="`${gym.app_paths.admin}/routes/tables`"
       >
         <v-icon start>
@@ -54,8 +54,8 @@
         <template #activator="{ props }">
           <v-btn
             class="ml-2"
-            elevation="0"
-            color="primary"
+            variant="tonal"
+            color="indoor"
             v-bind="props"
           >
             <v-icon start>
@@ -90,14 +90,6 @@
             </template>
               <v-list-item-title>
                 {{ $t('components.gym.tabs.crossStatistics') }}
-                <v-chip
-                  size="small"
-                  color="blue-darken-2"
-                  class="ml-1 font-weight-bold"
-                  variant="flat"
-                >
-                  new
-                </v-chip>
               </v-list-item-title>
           </v-list-item>
         </v-list>

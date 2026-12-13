@@ -15,7 +15,6 @@
           size="small"
           variant="outlined"
           :to="`${guideBookPaper.app_path}/add-crag`"
-          color="primary"
         >
           <v-icon
             start

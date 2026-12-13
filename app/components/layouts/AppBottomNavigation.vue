@@ -23,7 +23,7 @@
       value="indoor"
       class="indoor-btn"
     >
-      <v-icon size="26" :color="oblykEnvironment === 'indoor' ? '#743ad5' : 'primary'">
+      <v-icon size="26" :color="oblykEnvironment === 'indoor' ? 'indoor' : 'primary'">
         {{ oblykIndoor }}
       </v-icon>
       <span>
@@ -36,7 +36,7 @@
       value="outdoor"
       class="outdoor-btn"
     >
-      <v-icon size="26" :color="oblykEnvironment === 'outdoor' ? '#31994e' : 'primary'">
+      <v-icon size="26" :color="oblykEnvironment === 'outdoor' ? 'outdoor' : 'primary'">
         {{ mdiTerrain }}
       </v-icon>
       <span>
@@ -49,7 +49,7 @@
       value="community"
       class="community-btn"
     >
-      <v-icon size="26" :color="oblykEnvironment === 'community' ? '#007b8b' : 'primary'">
+      <v-icon size="26" :color="oblykEnvironment === 'community' ? 'community' : 'primary'">
         {{ oblykPartner }}
       </v-icon>
       <span>

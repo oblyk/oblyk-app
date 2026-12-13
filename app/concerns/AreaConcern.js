@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useAreaConcern () {
-  const { area, areaPending, areaError, refreshArea } = useApiResource('area', params => `/public/areas/${params.areaId}`)
+  const { area, areaPending, areaError, refreshArea } = useApiResource('area', params => `/public/areas/${params.areaId}`, { notFoundError: true })
   return { area, areaPending, areaError, refreshArea }
 }
 

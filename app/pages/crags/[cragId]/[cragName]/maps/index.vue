@@ -9,7 +9,6 @@
           <v-btn
             variant="outlined"
             size="small"
-            color="primary"
             :to="`${crag.app_path}/maps/edit`"
           >
             <v-icon start>
@@ -20,7 +19,6 @@
           <v-btn
             variant="outlined"
             size="small"
-            color="primary"
             :to="`${crag.app_path}/maps/edit`"
           >
             <v-icon start>
@@ -77,7 +75,7 @@
           cover
         >
           <v-row
-            class="fill-height ma-0 align-center justify-center"
+            class="fill-height align-center justify-center"
           >
             <v-col class="text-center">
               <div>
@@ -137,7 +135,6 @@ export default {
 
   data () {
     return {
-      geoJsons: null,
       approaches: [],
       cragMapMetaTitle: this.$t('meta.crags.crag.maps.title', {
         name: this.crag?.name,

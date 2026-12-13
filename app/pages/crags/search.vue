@@ -98,8 +98,8 @@
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-row>
-            <v-col cols="8" md="3" class="pt-5 text-right">
+          <v-row align="center">
+            <v-col cols="8" md="3" class="text-right">
               <div v-html="$t('common.pages.cragSearch.cragMustContain')" />
             </v-col>
             <v-col cols="4" md="2">
@@ -115,7 +115,7 @@
             <v-col
               cols="8"
               md="1"
-              class="pt-5 text-right font-weight-bold"
+              class="text-right font-weight-bold"
             >
               {{ $t('common.and') }} :
             </v-col>
@@ -199,8 +199,8 @@
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-row>
-            <v-col cols="3" md="1" class="pr-0">
+          <v-row density="compact" align="center">
+            <v-col cols="3" md="1">
               <v-text-field
                 v-model="maxApproachTime"
                 density="compact"
@@ -208,7 +208,7 @@
                 hide-details
               />
             </v-col>
-            <v-col cols="9" md="10" class="pt-lg-5">
+            <v-col cols="9" md="10">
               <div v-html="$t('common.pages.cragSearch.minutesToReach')" />
             </v-col>
           </v-row>

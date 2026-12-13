@@ -29,7 +29,7 @@
     />
 
     <!-- Picture viewer -->
-    <v-col class="full-height pb-0 pt-0">
+    <v-col class="full-height">
       <photo-viewer-v-img
         v-if="photo"
         :photo="photo"

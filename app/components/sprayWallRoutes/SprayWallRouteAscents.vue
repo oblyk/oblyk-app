@@ -60,19 +60,15 @@ export default {
     ...mapStores(useAscentsPusherStore),
 
     storeAscents () {
-      return this.ascentsPusherStore.sprayWallRoutesAscents
+      return this.sprayWallRoute ? this.ascentsPusherStore.sprayWallRoutesAscents[this.sprayWallRoute.id] : null
     }
   },
 
   watch: {
-    storeAscents: {
-      handler () {
-        const storeAscents = this.ascentsPusherStore.sprayWallRoutesAscents
-        if (storeAscents && storeAscents[this.sprayWallRoute.id]) {
-          this.getAscents(true)
-        }
-      },
-      deep: true
+    storeAscents (ascents) {
+      if (ascents) {
+        this.getAscents(true)
+      }
     }
   },
 

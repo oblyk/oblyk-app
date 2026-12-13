@@ -110,7 +110,7 @@
                 :size="10"
                 :width="2"
                 class="mr-2"
-                color="#743ad5"
+                color="indoor"
               />
               vérification association à la FFME ...
             </div>

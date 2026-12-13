@@ -29,7 +29,6 @@
             <v-col cols="12" md="4" lg="3">
               <v-btn
                 variant="outlined"
-                color="primary"
                 block
                 @click="showCreateCompte = true; showConnected = false"
               >
@@ -42,7 +41,6 @@
             <v-col cols="12" md="4" lg="3">
               <v-btn
                 variant="outlined"
-                color="primary"
                 block
                 @click="showConnected = true; showCreateCompte = false"
               >

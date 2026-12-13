@@ -13,7 +13,7 @@
       >
         <v-icon
           start
-          color="deep-purple-accent-4"
+          color="indoor"
         >
           {{ icons[gym.plan] }}
         </v-icon>

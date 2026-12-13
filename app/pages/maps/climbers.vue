@@ -93,7 +93,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get('/localities/geo_json')
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
         })
         .finally(() => {})
     }

@@ -7,7 +7,7 @@
     cover
   >
     <v-row
-      class="fill-height ma-0 align-center justify-center"
+      class="fill-height align-center justify-center"
     >
       <v-col class="text-center">
         <div>
@@ -47,12 +47,6 @@ export default {
     cragSector: {
       type: Object,
       required: true
-    }
-  },
-
-  data () {
-    return {
-      geoJsons: null
     }
   },
 

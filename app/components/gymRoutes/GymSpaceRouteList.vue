@@ -13,7 +13,7 @@
         icon
         variant="text"
         class="mr-1"
-        :color="multipleSelection ? '#743ad5' : null"
+        :color="multipleSelection ? 'indoor' : null"
         @click="switchMultiSelection()"
       >
         <v-icon>
@@ -310,13 +310,9 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('dismountGymRoutesInSector', (gymId, spaceId, sectorId) => {
-      this.dismountRoutes(gymId, spaceId, sectorId)
-    })
+    this.$bus.on('dismountGymRoutesInSector', this.dismountRoutes)
 
-    this.$bus.on('reloadSpaceRoutes', () => {
-      this.reloadRoutes()
-    })
+    this.$bus.on('reloadSpaceRoutes', this.reloadRoutes)
 
     this.sort.column = localStorage.getItem('gym_route_sort_column') || 'sector'
     this.sort.direction = localStorage.getItem('gym_route_sort_direction') || 'asc'
@@ -328,8 +324,8 @@ export default {
   },
 
   beforeUnmount () {
-    this.$bus.off('dismountGymRoutesInSector')
-    this.$bus.off('reloadSpaceRoutes')
+    this.$bus.off('dismountGymRoutesInSector', this.dismountRoutes)
+    this.$bus.off('reloadSpaceRoutes', this.reloadRoutes)
     this.$localforage.gymRoutes.clear()
   },
 

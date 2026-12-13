@@ -5,7 +5,7 @@
       variant="text"
       @click="openModal"
     >
-      <v-icon :color="active ? '#743ad5' : null">
+      <v-icon :color="active ? 'indoor' : null">
         {{ mdiFilter }}
       </v-icon>
     </v-btn>

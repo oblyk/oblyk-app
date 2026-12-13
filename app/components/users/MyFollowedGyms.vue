@@ -9,14 +9,13 @@
       {{ $t('components.user.myFollowedGym', gyms.length) }}
     </h3>
     <v-sheet class="rounded pa-1">
-      <v-row>
+      <v-row :gap="[24, 0]" :gap-lg="24">
         <v-col
           v-for="(gym, index) in gyms"
           :key="`gym-${index}`"
           cols="12"
           md="6"
           lg="4"
-          class="py-0 py-lg-3"
         >
           <gym-small-card
             :gym="gym"

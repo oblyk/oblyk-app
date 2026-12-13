@@ -34,7 +34,7 @@
           <v-btn
             block
             size="large"
-            color="#007b8b"
+            color="community"
             variant="outlined"
             to="/home/messenger/new"
             :prepend-icon="mdiPencil"

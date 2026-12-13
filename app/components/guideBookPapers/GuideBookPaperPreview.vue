@@ -18,7 +18,7 @@
         subscribe-type="GuideBookPaper"
         :subscribe-id="guideBookPaper.id"
         :large="false"
-        followed-color="deep-purple"
+        followed-color="indoor"
         :followed-icon="mdiBookshelf"
         :unfollowed-icon="mdiBookshelf"
         subscribe-label="actions.addToLibrary"

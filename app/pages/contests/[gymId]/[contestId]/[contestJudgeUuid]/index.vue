@@ -10,7 +10,7 @@
           indeterminate
           size="12"
           width="2"
-          color="deep-purple-accent-4"
+          color="indoor"
           class="mr-1 vertical-align-super"
         />
         Préparation de l'interface de juge ...

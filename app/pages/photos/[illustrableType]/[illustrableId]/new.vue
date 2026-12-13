@@ -9,6 +9,7 @@
           <v-alert
             color="blue"
             variant="tonal"
+            class="mb-4"
           >
             <div v-html="$t('components.photo.addWarning')" />
           </v-alert>

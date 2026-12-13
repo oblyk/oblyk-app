@@ -11,7 +11,7 @@
         <v-btn
           v-for="(levelItem, levelItemIndex) in levelItems"
           :key="`level-item-${levelItemIndex}`"
-          color="deep-purple-accent-3"
+          color="indoor"
           :class="levelIndex === levelItem.value ? 'v-btn--active' : ''"
           icon
           variant="text"

@@ -6,47 +6,44 @@
       :to="!callback ? path : null"
       @click="callback ? callback(gym) : null"
     >
-      <v-list-item
-        :lines="!small ? 'three' : undefined"
-      >
+      <v-list-item lines="two">
         <template #prepend>
-          <v-avatar rounded="0" :size="small ? 45 : 70" :class="small ? 'mt-1 mb-1' : ''">
-            <v-avatar
-              :size="small ? 45 : 70"
-              class="rounded-sm"
-              tile
-            >
-              <v-img :src="imageVariant(gym.attachments.logo, { fit: 'crop', width: 100, height: 100 })" cover />
-            </v-avatar>
+          <v-avatar
+            v-if="gym.attachments.logo.attached"
+            :size="small ? 45 : 70"
+            class="rounded-sm"
+          >
+            <v-img :src="imageVariant(gym.attachments.logo, { fit: 'scale-down', width: 100, height: 100 })" cover />
           </v-avatar>
+          <v-icon v-else>
+            {{ oblykIndoor }}
+          </v-icon>
         </template>
-        <div :class="small ? 'pt-3 pb-0' : ''">
-          <v-list-item-title class="font-weight-bold">
+        <v-list-item-title class="font-weight-bold">
             <span class="vertical-align-middle">
               {{ gym.name }}
             </span>
-          </v-list-item-title>
-          <v-list-item-subtitle :class="small ? 'mb-3' : 'mb-4'">
-            <v-chip
-              v-if="gym.public_guide_book"
-              class="px-1 vertical-align-text-top"
+        </v-list-item-title>
+        <v-list-item-subtitle :class="small ? '--single-line' : ''">
+          <v-chip
+            v-if="gym.public_guide_book"
+            class="vertical-align-text-top"
+            size="x-small"
+            pill
+          >
+            <v-icon
               size="x-small"
-              pill
+              class="mr-1"
             >
-              <v-icon
-                size="x-small"
-                class="mr-1"
-              >
-                {{ mdiSourceBranch }}
-              </v-icon>
-              TOPO
-            </v-chip>
-            {{ gym.country }}, {{ gym.city }}
-            <client-only>
-              <cite v-if="IAmGeolocated"> - {{ $t('common.is') }} {{ distance }} km</cite>
-            </client-only>
-          </v-list-item-subtitle>
-        </div>
+              {{ mdiSourceBranch }}
+            </v-icon>
+            TOPO
+          </v-chip>
+          {{ gym.country }}, {{ gym.city }}
+          <client-only>
+            <cite v-if="IAmGeolocated"> - {{ $t('common.is') }} {{ distance }} km</cite>
+          </client-only>
+        </v-list-item-subtitle>
         <template #append>
           <v-list-item-action v-if="subscribable">
             <subscribe-btn
@@ -63,6 +60,7 @@
 
 <script>
 import { mdiSourceBranch } from '@mdi/js'
+import { oblykIndoor } from '~/assets/oblyk-icons/index.js'
 import { LocalizationHelpers } from '@/mixins/LocalizationHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import SubscribeBtn from '@/components/forms/SubscribeBtn'
@@ -106,7 +104,8 @@ export default {
 
   setup () {
     return {
-      mdiSourceBranch
+      mdiSourceBranch,
+      oblykIndoor
     }
   },
 

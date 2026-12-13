@@ -151,7 +151,6 @@
               <v-btn
                 variant="outlined"
                 to="/sign-in"
-                color="primary"
                 class="float-right mt-1"
               >
                 {{ $t('actions.signIn') }}

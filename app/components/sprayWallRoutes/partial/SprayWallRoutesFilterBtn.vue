@@ -3,7 +3,7 @@
     <v-btn
       variant="text"
       size="small"
-      :color="active ? '#743ad5' : null"
+      :color="active ? 'indoor' : null"
       class="rounded-pill"
       :class="active ? 'v-btn--active' : ''"
       @click="openModal"
@@ -12,7 +12,7 @@
       <v-icon
         end
         size="small"
-        :color="active ? '#743ad5' : null"
+        :color="active ? 'indoor' : null"
       >
         {{ mdiFilter }}
       </v-icon>
@@ -91,7 +91,7 @@
             <v-switch
               v-model="hideSprayWallVariante"
               :label="$t('actions.hideVariants')"
-              color="deep-purple-accent-4"
+              color="indoor"
               class="mt-n3"
               @update:model-value="pushHideSprayWallRouteVariantes"
             />

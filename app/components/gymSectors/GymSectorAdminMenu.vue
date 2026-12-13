@@ -53,7 +53,7 @@
             {{ $t('actions.print') }}
             <v-icon
               v-if="gym.plan !== 'full_package'"
-              color="deep-purple-accent-4"
+              color="indoor"
               end
             >
               {{ mdiArrowUpBoldHexagonOutline }}

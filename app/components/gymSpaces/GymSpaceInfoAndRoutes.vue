@@ -155,17 +155,23 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('showEditingExplain', (visible) => {
-      this.editingSectorPolygon = visible
-    })
-    this.$bus.on('showEditingSectorColor', (visible) => {
-      this.editingSectorColor = visible
-    })
+    this.$bus.on('showEditingExplain', this.setEditingSectorPolygon)
+    this.$bus.on('showEditingSectorColor', this.setEditingSectorColor)
   },
 
   beforeUnmount () {
-    this.$bus.off('showEditingExplain')
-    this.$bus.off('showEditingSectorColor')
+    this.$bus.off('showEditingExplain', this.setEditingSectorPolygon)
+    this.$bus.off('showEditingSectorColor', this.setEditingSectorColor)
+  },
+
+  methods: {
+    setEditingSectorPolygon (visible) {
+      this.editingSectorPolygon = visible
+    },
+
+    setEditingSectorColor (visible) {
+      this.editingSectorColor = visible
+    }
   }
 }
 </script>

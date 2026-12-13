@@ -127,20 +127,12 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('startEditSectorPolygon', (gymSectorId) => {
-      this.startEditSectorPolygon(gymSectorId)
-    })
+    this.$bus.on('startEditSectorPolygon', this.startEditSectorPolygon)
     this.$bus.on('activeSector', this.activeSector)
-    this.$bus.on('stopEditingSectorPolygon', () => {
-      this.stopEditingSectorPolygon()
-    })
+    this.$bus.on('stopEditingSectorPolygon', this.stopEditingSectorPolygon)
     this.$bus.on('setMapViewOnSector', this.activeAndSetMapViewOnSector)
-    this.$bus.on('setMapView', () => {
-      this.setMapView()
-    })
-    this.$bus.on('setTestColour', (color) => {
-      this.testColour = color
-    })
+    this.$bus.on('setMapView', this.setMapView)
+    this.$bus.on('setTestColour', this.setTestColour)
 
     this.initMap()
 
@@ -152,16 +144,20 @@ export default {
   },
 
   beforeUnmount () {
-    this.$bus.off('startEditSectorPolygon')
+    this.$bus.off('startEditSectorPolygon', this.startEditSectorPolygon)
     this.$bus.off('activeSector', this.activeSector)
-    this.$bus.off('stopEditingSectorPolygon')
+    this.$bus.off('stopEditingSectorPolygon', this.stopEditingSectorPolygon)
     this.$bus.off('setMapViewOnSector', this.activeAndSetMapViewOnSector)
-    this.$bus.off('setMapView')
-    this.$bus.off('setTestColour')
+    this.$bus.off('setMapView', this.setMapView)
+    this.$bus.off('setTestColour', this.setTestColour)
     this.removeMap()
   },
 
   methods: {
+    setTestColour (color) {
+      this.testColour = color
+    },
+
     initMap () {
       if (this.map || !this.$refs.map) { return }
 

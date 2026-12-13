@@ -82,9 +82,8 @@
       <v-checkbox
         v-model="data.team_contest"
         :label="$t('models.contest.team_contest')"
-        hint="Faite des équipes de 2, 3, 4, etc. et ayez un classement par équipe plutôt que par participant !"
+        description="Faite des équipes de 2, 3, 4, etc. et ayez un classement par équipe plutôt que par participant !"
         class="mt-n1"
-        persistent-hint
       />
       <v-text-field
         v-if="data.team_contest"
@@ -101,9 +100,8 @@
       <v-checkbox
         v-model="data.authorise_public_subscription"
         :label="$t('models.contest.authorise_public_subscription')"
-        hint="Les participants pourrons être inscrit uniquement par vous via l'administration ou l'import d'un fichier de participant."
+        description="Les participants pourrons être inscrit uniquement par vous via l'administration ou l'import d'un fichier de participant."
         class="mt-n1"
-        persistent-hint
       />
     </div>
 
@@ -111,9 +109,8 @@
       <v-checkbox
         v-model="data.private"
         :label="$t('models.contest.private')"
-        hint="Le contest ne sera pas mis en évidence sur Oblyk. Seul les grimpeurs ayant le lien pourront aller sur la page du contest."
+        description="Le contest ne sera pas mis en évidence sur Oblyk. Seul les grimpeurs ayant le lien pourront aller sur la page du contest."
         class="mt-n1"
-        persistent-hint
       />
     </div>
 
@@ -121,9 +118,8 @@
       <v-checkbox
         v-model="data.hide_results"
         :label="$t('models.contest.hide_results')"
-        hint="La page publique de votre contest ne comportera pas de page Résultat"
+        description="La page publique de votre contest ne comportera pas de page Résultat"
         class="mt-n1"
-        persistent-hint
       />
     </div>
 
@@ -131,9 +127,8 @@
       <v-checkbox
         v-model="data.optional_gender"
         :label="$t('models.contest.optional_gender')"
-        hint="Rendre optionnel le genre à l'inscription (contest mixte uniquement)"
+        description="Rendre optionnel le genre à l'inscription (contest mixte uniquement)"
         class="mt-n1"
-        persistent-hint
       />
     </div>
 

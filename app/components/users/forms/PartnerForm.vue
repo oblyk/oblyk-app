@@ -4,6 +4,8 @@
       <v-checkbox
         v-model="data.partner_search"
         class="mt-0"
+        hide-details
+        color="community"
         :label="$t('models.user.partner_search')"
       />
 

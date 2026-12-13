@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useGymConcern () {
-  const { gym, gymPending, gymError, refreshGym } = useApiResource('gym', params => `/gyms/${params.gymId}`)
+  const { gym, gymPending, gymError, refreshGym } = useApiResource('gym', params => `/gyms/${params.gymId}`, { notFoundError: true })
   return { gym, gymPending, gymError, refreshGym }
 }
 

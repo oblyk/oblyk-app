@@ -236,7 +236,6 @@
                 v-if="token"
                 variant="outlined"
                 block
-                color="primary"
                 @click="goToMyContest()"
               >
                 {{ $t('actions.entryResult') }}

@@ -25,7 +25,7 @@
 
       <div class="px-lg-15">
         <p class="text-center introduction-text mb-4">
-          Créez le <strong class="text-deep-purple-accent-4">topo indoor</strong> de votre <strong class="text-deep-purple-accent-4">salle d'escalade</strong>. Gérez facilement la rotation de vos <strong class="text-deep-purple-accent-4">ouvertures</strong>. Connectez-vous à votre <strong class="text-deep-purple-accent-4">communauté de grimpeurs et grimpeuses</strong>. Aidez-les à progresser en leur permettant de <strong class="text-deep-purple-accent-4">noter leurs croix indoor</strong>.<br>
+          Créez le <strong class="text-indoor">topo indoor</strong> de votre <strong class="text-indoor">salle d'escalade</strong>. Gérez facilement la rotation de vos <strong class="text-indoor">ouvertures</strong>. Connectez-vous à votre <strong class="text-indoor">communauté de grimpeurs et grimpeuses</strong>. Aidez-les à progresser en leur permettant de <strong class="text-indoor">noter leurs croix indoor</strong>.<br>
           Et profitez de plein d'autres fonctionnalités !
         </p>
       </div>
@@ -34,7 +34,7 @@
         <v-col cols="12" md="6" class="d-flex">
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              <span class="text-deep-purple-accent-4">Organisez votre topo</span> librement
+              <span class="text-indoor">Organisez votre topo</span> librement
             </h3>
             <p class="mb-4">
               Votre salle est unique, et nous vous donnons les outils pour la représenter telle qu’elle est. Divisez votre salle en espaces et en secteurs logiques qui vous conviennent.
@@ -62,7 +62,7 @@
         <v-col cols="12" md="6" class="d-flex">
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              Peu importe le type d'escalade ou vos niveaux de difficulté, <span class="text-deep-purple-accent-4">on s'adapte à votre salle</span>
+              Peu importe le type d'escalade ou vos niveaux de difficulté, <span class="text-indoor">on s'adapte à votre salle</span>
             </h3>
             <p class="mb-4">
               Que vous soyez une salle de voies, de blocs, de pan, que vous utilisiez des étiquettes pour noter la difficulté ou des cotations (ou les deux), vous pouvez créer le topo de votre salle sur Oblyk.
@@ -147,7 +147,7 @@
         >
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              <span class="text-deep-purple-accent-4">Supervisez vos ouvertures</span> en un clic
+              <span class="text-indoor">Supervisez vos ouvertures</span> en un clic
             </h3>
             <p class="mb-4">
               Faites un état des lieux de vos ouvertures&nbsp;: depuis quand elles sont montées, quelles sont les plus grimpées, comment est réparti le niveau d'escalade dans votre salle, etc.
@@ -179,7 +179,7 @@
         >
           <div class="px-5  align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              <span class="text-deep-purple-accent-4">Un outil numérique</span> pour vos grimpeurs et grimpeuses
+              <span class="text-indoor">Un outil numérique</span> pour vos grimpeurs et grimpeuses
             </h3>
             <p class="mb-4">
               Créer le topo intérieur de votre salle d'escalade vous permet de mieux maîtriser vos ouvertures,
@@ -239,7 +239,7 @@
         >
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              Vous avez un pan&nbsp;? <span class="text-deep-purple-accent-4">Transformez-le en Spray Wall</span>
+              Vous avez un pan&nbsp;? <span class="text-indoor">Transformez-le en Spray Wall</span>
             </h3>
             <p class="mb-4">
               Prenez votre pan en photo, notre <strong>Spray Wall Studio</strong> détecte et détoure automatiquement les prises. Il ne vous reste plus qu'à ajuster ou compléter quelques prises et votre Spray Wall est prêt&nbsp;!
@@ -305,7 +305,7 @@
         >
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              <span class="text-deep-purple-accent-4">Organisez des contests</span> n'a jamais été aussi simple !
+              <span class="text-indoor">Organisez des contests</span> n'a jamais été aussi simple !
             </h3>
             <p class="mb-4">
               Organiser un contest via Oblyk vous permet notamment de vous affranchir de l'inscription des participants et du dépouillement des résultats. Mais vous pouvez faire bien plus&nbsp;!
@@ -400,7 +400,7 @@
         >
           <div class="px-5 align-self-center">
             <h3 class="mb-3 presentation-box-title">
-              Vous <span class="text-deep-purple-accent-4">imprimez des étiquettes</span> pour vos pieds de voie&nbsp;? On vous mâche le travail
+              Vous <span class="text-indoor">imprimez des étiquettes</span> pour vos pieds de voie&nbsp;? On vous mâche le travail
             </h3>
             <p class="mb-4">
               Sélectionnez un secteur, une journée d'ouverture ou des voies en particulier, cliquez sur <strong>"imprimer"</strong>&nbsp;! Vos étiquettes sont prêtes à être posées au pied de leurs voies.
@@ -433,7 +433,7 @@
         >
           <div class="px-5">
             <h3 class="mb-3 presentation-box-title">
-              Nos reportings ne vous suffisent pas&nbsp;? <span class="text-deep-purple-accent-4">Utilisez notre API en toute liberté</span>
+              Nos reportings ne vous suffisent pas&nbsp;? <span class="text-indoor">Utilisez notre API en toute liberté</span>
             </h3>
             <p class="mb-4">
               Oblyk est entièrement conçu sur une API, l'application étant complètement décorrélée du serveur de données.<br>
@@ -443,7 +443,7 @@
               <v-btn
                 size="large"
                 elevation="0"
-                color="deep-purple-accent-4"
+                color="indoor"
                 to="/contact"
               >
                 <v-icon start>
@@ -475,7 +475,7 @@
         class="my-15"
       >
         <h3 class="text-center mb-4 presentation-box-title">
-          <span class="text-deep-purple-accent-4">Ils/elles ont choisi Oblyk</span> pour gérer les ouvertures de voies dans leur salle&nbsp;!
+          <span class="text-indoor">Ils/elles ont choisi Oblyk</span> pour gérer les ouvertures de voies dans leur salle&nbsp;!
         </h3>
         <v-row v-if="loadingGyms">
           <v-col
@@ -525,8 +525,8 @@
             class="text-center mt-4"
           >
             <v-btn
-              elevation="0"
-              color="deep-purple-accent-4"
+              variant="tonal"
+              color="indoor"
               @click="gymLimit = null"
             >
               Voir {{ gyms.length - gymLimit }} autres salles
@@ -537,7 +537,7 @@
 
       <div class="mt-16 mb-7">
         <h3 class="text-center mb-3 presentation-box-title">
-          <span class="text-deep-purple-accent-4">À chaque salle d’escalade</span> ses besoins !
+          <span class="text-indoor">À chaque salle d’escalade</span> ses besoins !
         </h3>
       </div>
 
@@ -659,32 +659,34 @@
       </v-row>
 
       <v-sheet rounded class="mt-4 pa-4">
-        <span class="vertical-align-middle">
-          <strong class="text-deep-purple-accent-4">Vous êtes un club&nbsp;?</strong> Bénéficiez d'un super tarif&nbsp;!
-        </span>
-        <v-chip color="with" class="ml-2" variant="flat">
-          <v-switch
-            v-model="iAmAClub"
-            label="Je suis un club"
-          />
-        </v-chip>
-        <v-chip
-          color="with"
-          class="ml-2"
-          variant="flat"
-        >
-          <v-switch
-            v-model="annualPlan"
-            label="Je paye annuellement ?"
-          />
-        </v-chip>
+        <v-row gap="5" align="center">
+          <v-col cols="12" md="4">
+            <strong class="text-indoor">Vous êtes un club&nbsp;?</strong> Bénéficiez d'un super tarif&nbsp;!
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-switch
+              v-model="iAmAClub"
+              label="Je suis un club"
+              class="mt-0"
+              hide-details
+            />
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-switch
+              v-model="annualPlan"
+              label="Je paye annuellement ?"
+              class="mt-0"
+              hide-details
+            />
+          </v-col>
+        </v-row>
       </v-sheet>
 
       <div class="text-center my-16">
         <v-btn
           size="x-large"
-          elevation="0"
-          color="deep-purple-accent-4"
+          variant="tonal"
+          color="indoor"
           to="/gyms/starter"
         >
           Créer le topo de ma salle <span class="d-none d-lg-inline ml-1">maintenant</span>&nbsp;!

@@ -45,7 +45,7 @@
           <div class="ml-auto">
             <v-btn
               v-if="moderable && !dataComment.moderated"
-              variant="outlined"
+              variant="tonal"
               size="small"
               color="red"
               :loading="loadingModerate"

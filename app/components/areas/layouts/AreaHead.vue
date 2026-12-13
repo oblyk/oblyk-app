@@ -97,13 +97,17 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('updateAreaBannerSrc', (picture) => {
-      this.picture = picture
-    })
+    this.$bus.on('updateAreaBannerSrc', this.setPicture)
   },
 
   beforeUnmount () {
-    this.$bus.off('updateAreaBannerSrc')
+    this.$bus.off('updateAreaBannerSrc', this.setPicture)
+  },
+
+  methods: {
+    setPicture (picture) {
+      this.picture = picture
+    }
   }
 }
 </script>

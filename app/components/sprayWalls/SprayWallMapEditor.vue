@@ -63,10 +63,9 @@
         class="pa-1"
       >
         <v-btn
-          color="deep-purple-accent-3"
-          style="background-color: rgba(104, 35, 255, 0.08)"
-          elevation="0"
-          variant="outlined"
+          color="indoor"
+          variant="tonal"
+          block
           @click="$refs.sprayWallEditorPipelineDialog.togglePipelineDialog()"
         >
           <v-icon start>
@@ -100,7 +99,7 @@
           variant="text"
           elevation="0"
           block
-          :color="addingMode ? 'deep-purple-accent-3' : null"
+          :color="addingMode ? 'indoor' : null"
           @click="addHold"
         >
           <v-icon start>
@@ -128,7 +127,7 @@
         <v-btn
           icon
           variant="text"
-          :color="selectedHold.hidden_hold ? 'deep-purple-accent-3' : null"
+          :color="selectedHold.hidden_hold ? 'indoor' : null"
           :loading="togglingHiddenHold"
           :title="$t(selectedHold.hidden_hold ? 'components.sprayWall.unmarkAsHiddenHold' : 'components.sprayWall.markAsHiddenHold')"
           @click="toggleHiddenHold"
@@ -139,7 +138,7 @@
         </v-btn>
         <v-btn
           :active="editingMode"
-          :color="editingMode ? 'deep-purple-accent-3' : null"
+          :color="editingMode ? 'indoor' : null"
           class="ml-2"
           icon
           variant="text"
@@ -226,7 +225,7 @@
         <v-btn
           :active="enableMouseDrag"
           variant="text"
-          :color="enableMouseDrag ? 'deep-purple-accent-3' : null"
+          :color="enableMouseDrag ? 'indoor' : null"
           style="min-width: 36px"
           class="px-0"
           @click="toggleEnableDrag"
@@ -240,7 +239,7 @@
         <v-btn
           :active="holdMasked"
           variant="text"
-          :color="holdMasked ? 'deep-purple accent-3' : 'green green-accent-3'"
+          :color="holdMasked ? 'indoor' : 'green green-accent-3'"
           style="min-width: 36px"
           class="px-0"
           @click="toggleMask"

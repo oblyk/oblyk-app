@@ -2,7 +2,7 @@ import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useOrganizationConcern () {
-  const { organization, organizationPending, organizationError, refreshOrganization } = useApiResource('organization', params => `/organizations/${params.organizationId}`)
+  const { organization, organizationPending, organizationError, refreshOrganization } = useApiResource('organization', params => `/organizations/${params.organizationId}`, { notFoundError: true })
   return { organization, organizationPending, organizationError, refreshOrganization }
 }
 

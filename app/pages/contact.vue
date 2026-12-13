@@ -19,7 +19,6 @@
               v-if="!emailVisible"
               size="small"
               variant="outlined"
-              color="primary"
               @click="emailVisible = true"
             >
               {{ $t('actions.seeEmail') }}

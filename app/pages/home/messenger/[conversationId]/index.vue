@@ -197,9 +197,7 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('scrollToBottomConversation', () => {
-      this.scrollToBottom()
-    })
+    this.$bus.on('scrollToBottomConversation', this.scrollToBottom)
     this.getMessages()
     this.cableConversationSubscribe()
   },
@@ -209,7 +207,7 @@ export default {
     if (this.conversation) {
       new OblykApi(this.$axios, this.$auth).post(`/conversations/${this.conversation.id}/read`)
     }
-    this.$bus.off('scrollToBottomConversation')
+    this.$bus.off('scrollToBottomConversation', this.scrollToBottom)
   },
 
   methods: {

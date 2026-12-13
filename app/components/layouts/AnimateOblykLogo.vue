@@ -10,7 +10,7 @@
     <path
       d="M 4.4298964,4.2390636 6.4357839,2.2107931 9.2531882,5.0281974 6.4357839,7.8456017 2.6792446,4.0890607 0.80097503,5.9673303 2.6792446,7.8456017 3.7579684,6.7668798"
       style="fill:none;fill-rule:evenodd;stroke-width:1.13275;stroke-linecap:butt;stroke-miterlimit:4;stroke-opacity:1"
-      :style="`stroke:${color};stroke-linejoin:${strokeLinejoin}`"
+      :style="`stroke:${strokeColor};stroke-linejoin:${strokeLinejoin}`"
     />
   </svg>
 </template>
@@ -22,13 +22,20 @@ export default {
       type: Boolean,
       required: true
     },
+    // Nom d'environnement (indoor, outdoor, community : couleur du thème) ou couleur CSS
     color: {
       type: String,
-      default: '#31994e'
+      default: 'outdoor'
     },
     strokeLinejoin: {
       type: String,
       default: 'miter'
+    }
+  },
+
+  computed: {
+    strokeColor () {
+      return ['indoor', 'outdoor', 'community'].includes(this.color) ? `rgb(var(--v-theme-${this.color}))` : this.color
     }
   }
 }

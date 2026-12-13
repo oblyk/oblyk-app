@@ -400,8 +400,7 @@
             :disabled="!$auth.loggedIn || !data.save_user"
             :hide-details="$auth.loggedIn && data.save_user"
             class="mt-0"
-            hint="Vous devez valider la case précédente pour participer aux Vertical Series"
-            persistent-hint
+            description="Vous devez valider la case précédente pour participer aux Vertical Series"
             @click="getMyCompet"
           >
             <template #label>
@@ -428,7 +427,7 @@
                 :size="10"
                 :width="2"
                 class="mr-2"
-                color="#743ad5"
+                color="indoor"
               />
               vérification association à la FFME ...
             </div>

@@ -12,7 +12,7 @@
         </v-card-subtitle>
         <v-card-text>
           <p class="mb-2">
-            <v-icon start color="deep-purple-accent-4">
+            <v-icon start color="indoor">
               {{ mdiCheckAll }}
             </v-icon>
             Tous ce que vous pouvez faire actuellement, plus :
@@ -22,7 +22,7 @@
         <v-card-actions>
           <v-btn
             elevation="0"
-            color="deep-purple-accent-4"
+            color="indoor"
             class="ml-auto"
             @click="paidModal = true"
           >
@@ -62,7 +62,7 @@
       >
         <v-btn
           elevation="0"
-          color="deep-purple-accent-4"
+          color="indoor"
           @click="paidModal = true"
         >
           <v-icon start>

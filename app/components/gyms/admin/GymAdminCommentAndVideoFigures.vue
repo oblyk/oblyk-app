@@ -1,14 +1,14 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ mdiMessageVideo }}
       </v-icon>
       {{ $t('components.gymAdmin.commentAndVideo') }}
     </v-card-title>
-    <v-card-text class="text-center pt-5 pb-7 d-flex justify-space-around">
+    <v-card-text class="text-center d-flex align-center justify-space-around">
       <div>
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.comments_count !== null ? figures.comments_count : '...' }}
         </p>
         <small>
@@ -25,7 +25,7 @@
         </div>
       </div>
       <div>
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.videos_count !== null ? figures.videos_count : '...' }}
         </p>
         <small>
@@ -44,8 +44,8 @@
     </v-card-text>
     <v-card-actions>
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         class="ml-auto"
         :to="`${gym.app_paths.admin}/comments`"
       >
@@ -55,8 +55,8 @@
         {{ $t('components.gymAdmin.comments') }}
       </v-btn>
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         :to="`${gym.app_paths.admin}/videos`"
       >
         <v-icon start>

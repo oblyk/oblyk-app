@@ -17,9 +17,8 @@
             :key="`role-index-${roleIndex}`"
             v-model="roles"
             :label="$t(`models.roles.${role}`)"
-            :hint="$t(`models.rolesExplain.${role}`)"
+            :description="$t(`models.rolesExplain.${role}`)"
             :value="role"
-            persistent-hint
             @update:model-value="onChange()"
           />
         </div>

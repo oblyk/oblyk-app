@@ -1,7 +1,7 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ mdiBolt }}
       </v-icon>
       {{ $t('components.gymAdmin.openers') }}

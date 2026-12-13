@@ -4,7 +4,7 @@ import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
   {
-    ignores: ['poc-nuxt4/**', 'dist/**', '.output/**']
+    ignores: ['dist/**', '.output/**']
   },
   {
     rules: {

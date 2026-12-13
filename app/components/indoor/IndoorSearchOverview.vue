@@ -9,7 +9,7 @@
           <svg style="width: 100%; height: 100%;">
             <defs>
               <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color:#743ad5;" />
+                <stop offset="0%" style="stop-color: rgb(var(--v-theme-indoor));" />
                 <stop offset="100%" style="stop-color:#d53a9d;" />
               </linearGradient>
             </defs>
@@ -28,7 +28,7 @@
         <div class="d-flex pl-3 pr-2 align-center full-height" style="margin-top: -45px">
           <div class="search-icon">
             <v-icon
-              color="#743ad5"
+              color="indoor"
               class="vertical-align-sub"
             >
               {{ oblykIndoor }}
@@ -232,7 +232,7 @@ export default {
     height: 45px;
     .query-search-input {
       all: unset;
-      caret-color: #743ad5;
+      caret-color: rgb(var(--v-theme-indoor));
       border-radius: 0 !important;
       margin-left: 5px;
     }

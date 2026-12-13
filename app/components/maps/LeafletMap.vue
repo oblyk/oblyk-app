@@ -73,11 +73,10 @@
                 </v-chip>
               </template>
             </v-select>
-            <v-row>
+            <v-row density="compact">
               <v-col
                 cols="5"
                 md="4"
-                class="pr-0"
               >
                 <v-select
                   v-model="cragFilter.altitudeSwitch"
@@ -742,8 +741,7 @@ export default {
     return {
       showLayersSelector: false,
       layerIndex: 0,
-      additionalGeoJson: { features: [] },
-      sunnyRocksGeoJson: { features: [] },
+      additionalGeoJson: markRaw({ features: [] }),
       minZoomAdditionalGeoJson: 14,
       fetchCragIds: [],
       zoom: this.zoomForce || parseFloat(localStorage.getItem('map-zoom') || '10'),
@@ -1074,11 +1072,8 @@ export default {
       this.setTileLayer()
     },
 
-    additionalGeoJsonToShow: {
-      handler () {
-        this.renderAdditionalGeoJson()
-      },
-      deep: true
+    additionalGeoJsonToShow () {
+      this.renderAdditionalGeoJson()
     },
 
     circleProperties: {
@@ -1164,9 +1159,7 @@ export default {
         this.filterCallback()
       }
     }
-    this.$bus.on('fitMapOnGeoJsonBounds', () => {
-      this.fitGeoJsonBounds()
-    })
+    this.$bus.on('fitMapOnGeoJsonBounds', this.fitGeoJsonBounds)
   },
 
   updated () {
@@ -1174,7 +1167,7 @@ export default {
   },
 
   beforeUnmount () {
-    this.$bus.off('fitMapOnGeoJsonBounds')
+    this.$bus.off('fitMapOnGeoJsonBounds', this.fitGeoJsonBounds)
     destroyMap(this.map)
     this.map = null
   },
@@ -1536,7 +1529,7 @@ export default {
     },
 
     buildGuideBookCragsGeoJson (data, marker) {
-      this.additionalGeoJson = { features: [] }
+      this.additionalGeoJson = markRaw({ features: [] })
       new OblykApi(this.$axios, this.$auth)
         .get(`/public/guide_book_papers/${data.id}/geo_json`, {
           minimalistic: true
@@ -1559,7 +1552,7 @@ export default {
               }
             })
           }
-          this.additionalGeoJson = { features }
+          this.additionalGeoJson = markRaw({ features })
         })
       this.minZoomAdditionalGeoJson = 1
     },
@@ -1630,7 +1623,7 @@ export default {
           ids: unFetchCragIds
         })
         .then((resp) => {
-          this.additionalGeoJson.features = this.additionalGeoJson.features.concat(resp.data.features)
+          this.additionalGeoJson = markRaw({ features: this.additionalGeoJson.features.concat(resp.data.features) })
           this.createSunnyRockPart()
         })
     },
@@ -1639,8 +1632,7 @@ export default {
       this.sunnyPartOfRocks = []
       for (const feature of this.additionalGeoJson.features) {
         if (feature.properties?.type === 'RockBar') {
-          // Donnée réactive (Proxy en Vue 3) : structuredClone refuse un Proxy, on copie l'objet d'origine
-          const coordinates = structuredClone(toRaw(feature.geometry.coordinates))
+          const coordinates = feature.geometry.coordinates
           for (let i = 0; i < coordinates.length - 1; i++) {
             const latDiff = coordinates[i][1] - coordinates[i + 1][1]
             const lngDiff = coordinates[i + 1][0] - coordinates[i][0]

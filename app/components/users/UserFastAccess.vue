@@ -8,8 +8,8 @@
         {{ $t('components.fastAccess.title') }}
       </small>
     </p>
-    <v-row no-gutters>
-      <v-col cols="6" class="pr-1">
+    <v-row density="compact">
+      <v-col cols="6">
         <v-card
           :loading="loading"
           class="rounded"
@@ -57,7 +57,7 @@
           </v-list-item>
         </v-card>
       </v-col>
-      <v-col cols="6" class="pl-1">
+      <v-col cols="6">
         <v-card
           :loading="loading"
           class="rounded"

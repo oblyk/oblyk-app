@@ -59,11 +59,8 @@
       v-for="(ascent, ascentIndex) in data.ascents"
       :key="`ascent-index-${ascentIndex}`"
     >
-      <v-row>
-        <v-col
-          cols="3"
-          class="pr-0"
-        >
+      <v-row density="compact" align="center">
+        <v-col cols="3">
           <v-select
             v-model="ascent.quantity"
             variant="outlined"
@@ -73,7 +70,7 @@
             :label="$t('models.ascentGymRoute.quantity')"
           />
         </v-col>
-        <v-col class="px-1">
+        <v-col>
           <v-text-field
             v-if="data.ascentsBy === 'grade'"
             v-model="ascent.grade"
@@ -101,7 +98,7 @@
         </v-col>
         <v-col
           cols="2"
-          class="pl-0 pt-5 text-center"
+          class="text-center"
         >
           <ascent-status-icon-input v-model="ascent.ascent_status" />
         </v-col>

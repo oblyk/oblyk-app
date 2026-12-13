@@ -25,7 +25,6 @@
           block
           size="x-large"
           variant="outlined"
-          color="primary"
           @click="aroundMe"
         >
           <v-icon start>

@@ -77,7 +77,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .get('/public/guide_book_papers/geo_index')
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
         })
         .finally(() => {})
     }

@@ -50,14 +50,14 @@
       <v-btn
         variant="outlined"
         :to="`${gym.app_path}/administration-request?back_to=${gym.app_path}`"
-        color="deep-purple-accent-3"
+        color="indoor"
       >
         {{ $t('components.gym.IAmManager') }}
       </v-btn>
       <div>
         <v-btn
           variant="text"
-          color="deep-purple-accent-4"
+          color="indoor"
           :to="`/about/indoor?back_to=${gym.app_path}`"
         >
           {{ $t('components.gym.createYourGuidebook') }}
@@ -69,7 +69,7 @@
       class="text-center"
     >
       <v-btn
-        color="deep-purple-accent-4"
+        color="indoor"
         elevation="0"
         variant="outlined"
         size="large"

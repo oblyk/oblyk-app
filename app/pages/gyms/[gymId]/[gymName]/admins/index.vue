@@ -8,7 +8,7 @@
       <!-- Gym admin -->
       <v-container fluid>
         <v-row>
-          <v-col cols="12" class="pa-2">
+          <v-col cols="12">
             <gym-admin-welcome :gym="gym" />
           </v-col>
         </v-row>
@@ -16,46 +16,46 @@
         <v-breadcrumbs :items="breadcrumbs" />
 
         <!-- Main function -->
-        <h4 class="mb-3 mt-8">
-          <v-icon class="mb-1" start>
+        <h4 class="mt-8 mb-1 pl-2">
+          <v-icon class="mb-1" start size="20">
             {{ mdiMapLegend }}
           </v-icon>
           {{ $t('components.gymAdmin.GuideBook') }}
         </h4>
         <v-row>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-route-figures :gym="gym" />
           </v-col>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-space-figures :gym="gym" />
           </v-col>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-spray-walls-figures :gym="gym" />
           </v-col>
         </v-row>
 
         <!-- Community -->
-        <h4 class="mb-3 mt-8">
-          <v-icon class="mb-1" start>
+        <h4 class="mt-8 mb-1 pl-2">
+          <v-icon class="mb-1" start size="20">
             {{ mdiAccountMultiple }}
           </v-icon>
           {{ $t('components.gymAdmin.myCommunityAndContest') }}
         </h4>
         <v-row>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-comment-and-video-figures :gym="gym" />
           </v-col>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-publications-figures :gym="gym" />
           </v-col>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-contests-figures :gym="gym" />
           </v-col>
         </v-row>
 
         <!-- Guide book settings -->
-        <h4 class="mb-3 mt-8">
-          <v-icon class="mb-1" start>
+        <h4 class="mt-8 mb-1 pl-2">
+          <v-icon class="mb-1" start size="20">
             {{ mdiCog }}
           </v-icon>
           {{ $t('components.gymAdmin.GuideBookSettings') }}
@@ -63,17 +63,17 @@
         <gym-admin-interactive-guide-parameters :gym="gym" />
 
         <!-- Gestion settings -->
-        <h4 class="mb-3 mt-8">
-          <v-icon class="mb-1" start>
+        <h4 class="mt-8 mb-1 pl-2">
+          <v-icon class="mb-1" start size="20">
             {{ mdiTune }}
           </v-icon>
           {{ $t('components.gymAdmin.gestionSettings') }}
         </h4>
         <v-row>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-team-figures :gym="gym" />
           </v-col>
-          <v-col cols="12" md="6" lg="4" class="pa-2">
+          <v-col cols="12" md="6" lg="4">
             <gym-admin-openers-figures :gym="gym" />
           </v-col>
           <v-col
@@ -81,14 +81,13 @@
             cols="12"
             md="6"
             lg="4"
-            class="pa-2"
           >
             <gym-subscriptions-figures :gym="gym" />
           </v-col>
         </v-row>
 
-        <h4 class="mb-1 mt-8">
-          <v-icon class="mb-1" start>
+        <h4 class="mt-8 mb-1 pl-2">
+          <v-icon class="mb-1" start size="20">
             {{ mdiFolder }}
           </v-icon>
           {{ $t('components.gymAdmin.various') }}

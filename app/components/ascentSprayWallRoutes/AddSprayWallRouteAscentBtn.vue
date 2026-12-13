@@ -74,20 +74,16 @@ export default {
     ...mapStores(useAscentsPusherStore),
 
     storeAscents () {
-      return this.ascentsPusherStore.sprayWallRoutesAscents
+      return this.sprayWallRoute ? this.ascentsPusherStore.sprayWallRoutesAscents[this.sprayWallRoute.id] : null
     }
   },
 
   watch: {
-    storeAscents: {
-      handler () {
-        const storeAscents = this.ascentsPusherStore.sprayWallRoutesAscents
-        if (storeAscents && storeAscents[this.sprayWallRoute.id]) {
-          this.myAscents = storeAscents[this.sprayWallRoute.id]
-          this.setInMyLogBook()
-        }
-      },
-      deep: true
+    storeAscents (ascents) {
+      if (ascents) {
+        this.myAscents = ascents
+        this.setInMyLogBook()
+      }
     }
   },
 

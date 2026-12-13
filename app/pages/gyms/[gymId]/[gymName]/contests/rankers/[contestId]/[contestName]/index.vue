@@ -7,7 +7,7 @@
       Préparation du mode présentation ...
       <div class="mt-2">
         <v-progress-linear
-          color="deep-purple-accent-4"
+          color="indoor"
           indeterminate
           rounded
           class="ml-auto mr-auto"
@@ -43,7 +43,6 @@
         >
           <v-col
             :cols="colsDivision * categoriesCount"
-            class="pb-0"
           >
             <div class="d-flex">
               <div class="flex-grow-1">
@@ -101,7 +100,7 @@
               >
                 <v-progress-circular
                   indeterminate
-                  color="deep-purple-accent-4"
+                  color="indoor"
                 />
               </div>
             </div>
@@ -131,14 +130,12 @@
       <!-- Participants list -->
       <v-row
         id="rankers-list"
-        class="mx-0 justify-center"
+        class="justify-center"
       >
         <v-col
           v-for="(categoryGenre, categoryGenreIndex) in results"
           :key="`category-genre-index-${categoryGenreIndex}`"
           :cols="colsDivision"
-          class="pt-0"
-          :class="categoryGenreIndex === 0 ? 'pl-0' : categoryGenreIndex === results.length - 1 ? 'pr-0' : ''"
         >
           <contest-ranker-participant
             :participants="categoryGenre.participants"
@@ -240,20 +237,19 @@
         class="autoscroll-indicator-container"
       >
         <v-row
-          no-gutters
+          density="compact"
           class="autoscroll-progresses"
         >
           <v-col
             v-for="n in maxScrollParts"
             :key="`progress-${n}`"
-            class="px-1"
             @click="scrollToPart(n - 1)"
           >
             <v-progress-linear
               :model-value="n < scrollPart ? 100 : scrollPart === n ? progressStep : 0"
               rounded
               height="5"
-              color="deep-purple-accent-4"
+              color="indoor"
             />
           </v-col>
         </v-row>
@@ -430,7 +426,7 @@ export default {
   channels: {
     ContestRankersChannel: {
       connected () {
-        this.pushNotification({ message: 'Connecté au contest', icon: mdiLinkVariant, color: 'deep-purple-accent-4' })
+        this.pushNotification({ message: 'Connecté au contest', icon: mdiLinkVariant, color: 'indoor' })
         this.liveOn = true
       },
       received (data) {
@@ -465,7 +461,9 @@ export default {
     clearTimeout(this.scrollTimeout)
     clearTimeout(this.clearNotificationTimeout)
     clearInterval(this.stepTimeInterval)
-    clearInterval(this.reRankTimeout)
+    clearTimeout(this.reRankTimeout)
+    clearInterval(this.tombolaTimeInterval)
+    clearTimeout(this.tombolaTimeout)
     this.cableContestUnsubscribe()
   },
 

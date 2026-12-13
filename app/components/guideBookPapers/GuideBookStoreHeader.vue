@@ -104,8 +104,7 @@
     <v-card-actions>
       <v-spacer />
       <v-btn
-        variant="text"
-        color="primary"
+        variant="outlined"
         to="/guide-book-papers/find"
       >
         <v-icon start>
@@ -114,8 +113,7 @@
         {{ $t('components.guideBookPaper.findGuideBook') }}
       </v-btn>
       <v-btn
-        variant="text"
-        color="primary"
+        variant="outlined"
         to="/home/guide-books/add"
       >
         <v-icon start>

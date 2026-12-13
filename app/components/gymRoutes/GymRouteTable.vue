@@ -4,42 +4,45 @@
     <v-row class="mb-10">
       <v-col>
         <client-only>
-          <v-tabs
-            v-if="gym.gym_spaces.length > 1"
-            v-model="spaceTab"
-            class="rounded mb-2"
-          >
-            <v-tab disabled>
-              {{ $t('components.gymAdmin.spaces') }} :
-            </v-tab>
-            <v-tab
-              v-for="(space, spaceIndex) in gym.gym_spaces"
-              :key="`space-index-${spaceIndex}`"
-              @click="getRoutes(space.id)"
+          <div class="d-flex align-center mb-2">
+            <v-btn variant="text" :to="gym.app_paths.admin" icon>
+              <v-icon>
+                {{ mdiArrowLeft }}
+              </v-icon>
+            </v-btn>
+            <v-tabs
+              v-if="gym.gym_spaces.length > 1"
+              v-model="spaceTab"
+              inset
             >
-              <v-img
-                v-if="space.attachments.picture.attached"
-                height="40"
-                width="40"
-                class="mr-3"
-                :src="imageVariant(space.attachments.picture, { fit: 'scale-down', height: 50, width: 50 })"
-              />
-              {{ space.name }}
-            </v-tab>
-            <v-tab @click="getRoutes()">
-              {{ $t('common.all') }}
-            </v-tab>
-          </v-tabs>
-          <v-sheet class="pt-2 pb-1 pr-3 pl-2 rounded mb-2">
-            <v-text-field
-              v-model="search"
-              :label="$t('components.gymAdmin.searchInXRoutes', { count: routes.length })"
-              hide-details
-              density="compact"
-              variant="outlined"
-              :prepend-inner-icon="mdiMagnify"
-            />
-          </v-sheet>
+              <v-tab
+                v-for="(space, spaceIndex) in gym.gym_spaces"
+                :key="`space-index-${spaceIndex}`"
+                @click="getRoutes(space.id)"
+              >
+                <v-img
+                  v-if="space.attachments.picture.attached"
+                  height="40"
+                  width="40"
+                  class="mr-3"
+                  :src="imageVariant(space.attachments.picture, { fit: 'scale-down', height: 50, width: 50 })"
+                />
+                {{ space.name }}
+              </v-tab>
+              <v-tab @click="getRoutes()">
+                {{ $t('common.all') }}
+              </v-tab>
+            </v-tabs>
+            <v-spacer />
+            <gym-admin-routes-tabs :gym="gym" />
+          </div>
+          <v-text-field
+            v-model="search"
+            :label="$t('components.gymAdmin.searchInXRoutes', { count: routes.length })"
+            hide-details
+            variant="filled"
+            :prepend-inner-icon="mdiMagnify"
+          />
           <v-data-table
             v-model="routeSelected"
             :headers="tableHeaders"
@@ -279,7 +282,7 @@
                 <v-icon
                   v-if="gym.plan !== 'full_package'"
                   start
-                  color="deep-purple-accent-4"
+                  color="indoor"
                 >
                   {{ mdiArrowUpBoldHexagonOutline }}
                 </v-icon>
@@ -315,7 +318,7 @@
                 <v-icon
                   v-if="gym.plan !== 'full_package'"
                   start
-                  color="deep-purple-accent-4"
+                  color="indoor"
                 >
                   {{ mdiArrowUpBoldHexagonOutline }}
                 </v-icon>
@@ -442,7 +445,8 @@ import {
   mdiMagnify,
   mdiEyeOutline,
   mdiFileRefreshOutline,
-  mdiArrowUpBoldHexagonOutline
+  mdiArrowUpBoldHexagonOutline,
+  mdiArrowLeft
 } from '@mdi/js'
 import { oblykArdoise } from '~/assets/oblyk-icons'
 import { DateHelpers } from '@/mixins/DateHelpers'
@@ -460,10 +464,12 @@ import OpeningSheetDialog from '~/components/gymOpeningSheets/OpeningSheetDialog
 import AscentGymRouteIcon from '~/components/ascentGymRoutes/AscentGymRouteIcon'
 import GymRouteSubLevelScale from '~/components/gymRoutes/GymRouteSubLevelScale'
 import AddGymRoutesToPublicationModal from '~/components/gymRoutes/AddGymRoutesToPublicationModal'
+import GymAdminRoutesTabs from '~/components/gyms/layouts/GymAdminRoutesTabs'
 
 export default {
   name: 'GymRoutesTable',
   components: {
+    GymAdminRoutesTabs,
     GymRouteSubLevelScale,
     AddGymRoutesToPublicationModal,
     AscentGymRouteIcon,
@@ -499,7 +505,8 @@ export default {
       mdiEyeOutline,
       mdiFileRefreshOutline,
       mdiArrowUpBoldHexagonOutline,
-      oblykArdoise
+      oblykArdoise,
+      mdiArrowLeft
     }
   },
 
@@ -513,7 +520,7 @@ export default {
       routeAscents: [],
       tableRoutes: [],
       search: null,
-      spaceTab: 1,
+      spaceTab: 0,
       gymRouteDialog: false,
       loadingGymRoute: false,
       gymRoute: null,

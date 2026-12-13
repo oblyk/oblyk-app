@@ -4,7 +4,7 @@
     class="mt-lg-4"
   >
     <v-row>
-      <v-col class="pa-2">
+      <v-col>
         <organization-description :organization="organization" />
       </v-col>
     </v-row>

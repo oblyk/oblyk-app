@@ -59,18 +59,17 @@
 
       <v-checkbox
         v-model="data.anchor"
-        class="mb-5"
+        class="mt-5"
+        hide-details
         :label="$t('models.gymSpace.anchor')"
-        :hint="$t('components.gymSpace.anchorExplain')"
-        persistent-hint
+        :description="$t('components.gymSpace.anchorExplain')"
       />
 
       <v-checkbox
         v-model="data.draft"
         class="mb-5"
         :label="$t('models.gymSpace.draft')"
-        :hint="$t('components.gymSpace.draftExplain')"
-        persistent-hint
+        :description="$t('components.gymSpace.draftExplain')"
       />
 
       <close-form />

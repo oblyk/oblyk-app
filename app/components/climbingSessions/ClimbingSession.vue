@@ -63,14 +63,12 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('reloadClimbingSession', () => {
-      this.reload()
-    })
+    this.$bus.on('reloadClimbingSession', this.reload)
     this.getClimbingSessions()
   },
 
   beforeUnmount () {
-    this.$bus.off('reloadClimbingSession')
+    this.$bus.off('reloadClimbingSession', this.reload)
   },
 
   methods: {

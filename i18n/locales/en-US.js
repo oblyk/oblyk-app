@@ -197,7 +197,8 @@ export default {
     addToMyPublication: 'Add to my publication',
     drawnHolds: 'Drawn holds',
     hideVariants: 'Hide variants',
-    dragAndDropFile: 'Drag and drop file'
+    dragAndDropFile: 'Drag and drop file',
+    dragAndDropPicture: 'Drag and drop picture'
   },
   colors: {
     noColor: 'All',

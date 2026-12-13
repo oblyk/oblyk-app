@@ -10,7 +10,7 @@
       <v-card>
         <v-card-title class="py-1">
           <v-list class="py-0" lines="two">
-            <v-list-item class="pl-0">
+            <v-list-item prepend-gap="5" class="pl-0">
               <template #prepend>
                 <v-avatar rounded="0" size="48">
                   <v-avatar tile>
@@ -23,7 +23,7 @@
                   </v-avatar>
                 </v-avatar>
               </template>
-                <v-list-item-title>
+                <v-list-item-title class="font-weight-bold">
                   {{ gym.name }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
@@ -51,7 +51,6 @@
             :to="gym.app_path"
             variant="outlined"
             exact
-            color="primary"
           >
             <v-icon start>
               {{ mdiEarth }}

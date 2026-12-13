@@ -49,11 +49,10 @@
         content-class="picture-dialogue"
       >
         <v-row
-          class="ma-0"
           @click="pictureDialog = false"
         >
           <v-col
-            class="pa-0 text-center align-self-center"
+            class="text-center align-self-center"
           >
             <v-img
               height="calc(100vh - 150px)"

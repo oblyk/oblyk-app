@@ -2,7 +2,6 @@
   <v-btn
     v-if="!inMyTickList"
     variant="outlined"
-    color="primary"
     :loading="loadingAdd"
     @click="addInTickList()"
   >

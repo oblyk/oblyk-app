@@ -94,7 +94,7 @@
         <start-conversation-btn
           :user="user"
           variant="tonal"
-          color="#007b8b"
+          color="community"
         />
       </div>
     </v-sheet>
@@ -142,7 +142,7 @@
       <div class="text-right mt-3">
         <v-btn
           variant="tonal"
-          color="#007b8b"
+          color="community"
           to="/maps/climbers"
         >
           <v-icon start>

@@ -22,7 +22,7 @@
             min-width="35"
             value="outdoor"
           >
-            <v-icon :color="forceEnvironment === 'outdoor' ? '#31994e' : 'primary'">
+            <v-icon :color="forceEnvironment === 'outdoor' ? 'outdoor' : 'primary'">
               {{ mdiTerrain }}
             </v-icon>
           </v-btn>
@@ -31,7 +31,7 @@
             min-width="35"
             value="indoor"
           >
-            <v-icon :color="forceEnvironment === 'indoor' ? '#743ad5' : 'primary'">
+            <v-icon :color="forceEnvironment === 'indoor' ? 'indoor' : 'primary'">
               {{ oblykIndoor }}
             </v-icon>
           </v-btn>
@@ -40,7 +40,7 @@
             min-width="35"
             value="community"
           >
-            <v-icon :color="forceEnvironment === 'community' ? '#007b8b' : 'primary'">
+            <v-icon :color="forceEnvironment === 'community' ? 'community' : 'primary'">
               {{ oblykPartner }}
             </v-icon>
           </v-btn>

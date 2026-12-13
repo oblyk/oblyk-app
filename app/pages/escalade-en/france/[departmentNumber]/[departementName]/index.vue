@@ -409,7 +409,7 @@ export default {
           minimalistic: true
         })
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
           if (fit) {
             setTimeout(() => {
               this.$bus.emit('fitMapOnGeoJsonBounds')

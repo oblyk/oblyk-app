@@ -119,11 +119,8 @@ export default {
       this.setTileLayer()
     },
 
-    geoJsons: {
-      handler () {
-        this.setGeoJsons()
-      },
-      deep: true
+    geoJsons () {
+      this.setGeoJsons()
     }
   },
 
@@ -132,7 +129,6 @@ export default {
   },
 
   mounted () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
     this.lastSetCenter = L.latLng(this.center)
     this.map = L.map(this.$refs.map, {
       center: this.lastSetCenter,

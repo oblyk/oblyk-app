@@ -63,14 +63,12 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('reloadAscentCragRoute', () => {
-      this.getAscents()
-    })
+    this.$bus.on('reloadAscentCragRoute', this.getAscents)
     this.getAscents()
   },
 
   beforeUnmount () {
-    this.$bus.off('reloadAscentCragRoute')
+    this.$bus.off('reloadAscentCragRoute', this.getAscents)
   },
 
   methods: {

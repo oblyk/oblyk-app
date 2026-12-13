@@ -55,7 +55,7 @@
         <v-progress-linear
           v-if="loadingLevels"
           indeterminate
-          color="deep-purple-accent-3"
+          color="indoor"
         />
         <div v-else class="mt-2">
           <gym-route-level-dot-input
@@ -109,7 +109,7 @@
       </v-btn>
       <v-btn
         :loading="submitOverlay"
-        color="deep-purple-accent-3"
+        color="indoor"
         class="ml-auto"
         elevation="0"
         @click="submit()"

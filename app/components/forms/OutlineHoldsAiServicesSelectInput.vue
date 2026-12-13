@@ -7,7 +7,7 @@
           ({{ $t('common.optional') }})
         </span>
       </legend>
-      <v-expansion-panels v-if="!loadingAiServices" variant="accordion">
+      <v-expansion-panels v-if="!loadingAiServices"  elevation="0" variant="accordion">
         <v-expansion-panel>
           <v-expansion-panel-title>
             <div>
@@ -38,20 +38,20 @@
               <div
                 v-for="(aiService, aiServiceIndex) in aiServices"
                 :key="`ai-service-${aiServiceIndex}`"
-                class="d-flex align-center"
+                class="d-flex"
                 :class="outlineHoldsAiServiceId === aiService.id ? 'border my-2 rounded py-1 pl-3 pr-2' : ''"
               >
                 <v-radio
                   :value="aiService.id"
-                  color="deep-purple-accent-3"
+                  color="indoor"
                   class="mr-auto mb-0"
                   @click="onChange"
                 >
                   <template #label>
-                    <div>
+                    <div class="pl-2 text-left">
                       <div class="mb-0 font-weight-medium">
                         {{ aiService.name }}
-                        <v-chip size="x-small" variant="outlined" class="px-2">
+                        <v-chip size="x-small" variant="tonal" class="px-2">
                           <v-icon
                             v-if="aiService.experimental"
                             size="x-small"
@@ -80,7 +80,7 @@
       >
         <v-progress-linear
           indeterminate
-          color="deep-purple-accent-3"
+          color="indoor"
         />
       </div>
     </fieldset>

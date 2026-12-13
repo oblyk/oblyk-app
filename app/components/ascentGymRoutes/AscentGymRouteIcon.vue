@@ -83,24 +83,16 @@ export default {
     ...mapStores(useAscentsPusherStore),
 
     storeAscents () {
-      if (this.gymRoute) {
-        return this.ascentsPusherStore.gymRoutesAscents
-      } else {
-        return null
-      }
+      return this.gymRoute ? this.ascentsPusherStore.gymRoutesAscents[this.gymRoute.id] : null
     }
   },
 
   watch: {
-    storeAscents: {
-      handler () {
-        const storeAscents = this.ascentsPusherStore.gymRoutesAscents
-        if (storeAscents && storeAscents[this.gymRoute.id]) {
-          this.myAscents = storeAscents[this.gymRoute.id]
-          this.findAscentInLogBook()
-        }
-      },
-      deep: true
+    storeAscents (ascents) {
+      if (ascents) {
+        this.myAscents = ascents
+        this.findAscentInLogBook()
+      }
     }
   },
 

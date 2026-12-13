@@ -5,7 +5,7 @@
       <v-col cols="12" md="6" lg="7">
         <area-description :area="area" />
       </v-col>
-      <v-col cols="12" md="6" lg="5" class="pt-0">
+      <v-col cols="12" md="6" lg="5">
         <link-list :linkable-id="area.id" linkable-type="Area" />
       </v-col>
     </v-row>

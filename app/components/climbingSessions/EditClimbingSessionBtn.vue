@@ -5,7 +5,6 @@
   >
     <template #activator="{ props }">
       <v-btn
-        color="primary"
         :size="climbingSession.description !== null ? 'small' : undefined"
         :variant="climbingSession.description === null ? 'outlined' : 'text'"
         v-bind="props"

@@ -58,7 +58,7 @@
           </p>
           <div class="text-center mt-4">
             <v-btn
-              color="deep-purple-accent-3"
+              color="indoor"
               elevation="0"
               :disabled="gym.plan === 'free'"
               :to="`${gym.app_paths.admin}/spray-walls/new`"

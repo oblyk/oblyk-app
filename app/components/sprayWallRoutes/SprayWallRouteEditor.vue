@@ -140,7 +140,7 @@
       <v-btn
         elevation="0"
         :disabled="!registrable"
-        color="deep-purple-accent-3"
+        color="indoor"
         @click="$refs.sprayWallRouteEditorDialog.openDialog()"
       >
         <v-icon start>

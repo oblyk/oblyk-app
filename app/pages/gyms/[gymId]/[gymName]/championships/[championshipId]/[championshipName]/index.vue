@@ -23,7 +23,7 @@
         >
           <template #placeholder>
             <v-row
-              class="fill-height ma-0 align-center justify-center"
+              class="fill-height align-center justify-center"
             >
               <v-progress-circular
                 indeterminate
@@ -33,7 +33,7 @@
           </template>
           <v-theme-provider theme="dark">
             <v-row
-              class="fill-height ma-0 py-4 align-end justify-center"
+              class="fill-height py-4 align-end justify-center"
             >
               <div class="text-center">
                 <h1 class="mb-n1">

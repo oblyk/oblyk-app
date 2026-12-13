@@ -3,7 +3,6 @@
     <v-btn
       variant="outlined"
       :block="blockBtn"
-      color="primary"
       @click="clickOnBtn"
     >
       {{ $t('actions.addMyAscents') }}

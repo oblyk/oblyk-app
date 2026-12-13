@@ -5,39 +5,39 @@
     class="route-note"
   >
     <span v-if="note === 0">
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
     </span>
     <span v-if="note === 1">
-      <v-icon :color="color" size="small">{{ mdiStarHalfFull }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarHalfFull }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
     </span>
     <span v-if="note === 2">
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
     </span>
     <span v-if="note === 3">
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarHalfFull }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarHalfFull }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
     </span>
     <span v-if="note === 4">
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarOutline }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarOutline }}</v-icon>
     </span>
     <span v-if="note === 5">
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStarHalfFull }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStarHalfFull }}</v-icon>
     </span>
     <span v-if="note === 6">
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
-      <v-icon :color="color" size="small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
+      <v-icon :color="color" size="x-small">{{ mdiStar }}</v-icon>
     </span>
   </span>
 </template>

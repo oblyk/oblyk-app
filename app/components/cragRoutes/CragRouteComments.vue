@@ -68,7 +68,6 @@
         <v-btn
           :to="`/comments/CragRoute/${cragRoute.id}/new?redirect_to=${redirectTo}`"
           variant="outlined"
-          color="primary"
         >
           <v-icon start size="small">
             {{ mdiCommentPlus }}

@@ -52,7 +52,7 @@
           </v-avatar>
           <p
             class="text-truncate text-center"
-            :class="allGym ? 'font-weight-bold text-deep-purple-accent-3' : ''"
+            :class="allGym ? 'font-weight-bold text-indoor' : ''"
           >
             <small>
               Salle
@@ -98,7 +98,7 @@
             </v-avatar>
             <p
               class="text-truncate text-center"
-              :class="parseInt(selectedGymSpaceId) === space.id ? 'font-weight-bold text-deep-purple-accent-3' : ''"
+              :class="parseInt(selectedGymSpaceId) === space.id ? 'font-weight-bold text-indoor' : ''"
             >
               <small>
                 {{ space.name }}
@@ -135,7 +135,7 @@
           </v-avatar>
           <div
             class="text-truncate text-center mb-0"
-            :class="parseInt(selectedGymSpaceId) === space.id ? 'font-weight-bold text-deep-purple-accent-3' : ''"
+            :class="parseInt(selectedGymSpaceId) === space.id ? 'font-weight-bold text-indoor' : ''"
           >
             <v-chip
               v-if="space.draft"
@@ -181,11 +181,11 @@
           </v-avatar>
           <p
             class="text-truncate text-center"
-            :class="parseInt(selectedSprayWallId) === wall.id ? 'font-weight-bold text-deep-purple-accent-3' : ''"
+            :class="parseInt(selectedSprayWallId) === wall.id ? 'font-weight-bold text-indoor' : ''"
           >
             <v-icon
               size="x-small"
-              :color="parseInt(selectedSprayWallId) === wall.id ? 'deep-purple-accent-3' : 'primary'"
+              :color="parseInt(selectedSprayWallId) === wall.id ? 'indoor' : 'primary'"
             >
               {{ oblykSprayWall }}
             </v-icon>

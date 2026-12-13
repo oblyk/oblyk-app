@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useCragSectorConcern () {
-  const { cragSector, cragSectorPending, cragSectorError, refreshCragSector } = useApiResource('cragSector', params => params.cragSectorId ? `/public/crag_sectors/${params.cragSectorId}` : null)
+  const { cragSector, cragSectorPending, cragSectorError, refreshCragSector } = useApiResource('cragSector', params => params.cragSectorId ? `/public/crag_sectors/${params.cragSectorId}` : null, { notFoundError: true })
   return { cragSector, cragSectorPending, cragSectorError, refreshCragSector }
 }
 

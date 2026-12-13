@@ -3,9 +3,8 @@
     <v-sheet rounded>
       <v-tabs
         v-model="tab"
-        style="border-radius: 10px 10px 0 0"
-        selected-class="text-deep-purple-accent-4"
-        slider-color="#743ad5"
+        selected-class="text-indoor"
+        slider-color="indoor"
       >
         <v-tab>{{ $t('actions.write') }}</v-tab>
         <v-tab>
@@ -19,10 +18,7 @@
           </v-icon>
         </v-tab>
       </v-tabs>
-      <v-tabs-window
-        v-model="tab"
-        style="border-radius: 0 0 10px 10px"
-      >
+      <v-tabs-window v-model="tab">
         <v-tabs-window-item class="pa-4">
           <div class="mb-1 d-flex px-1">
             <v-chip

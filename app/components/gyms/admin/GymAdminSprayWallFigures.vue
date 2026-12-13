@@ -1,7 +1,7 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ oblykSprayWall }}
       </v-icon>
       Spray Walls
@@ -11,18 +11,16 @@
         :gym="gym"
       />
     </v-card-title>
-    <v-card-text class="text-center pt-5 pb-7 d-flex justify-space-around">
-      <div>
-        <p class="big-font-size font-weight-bold mb-4">
-          {{ figures.unarchvied_spray_walls_count }}
-        </p>
-      </div>
+    <v-card-text class="d-flex justify-center align-center flex-grow-1 pb-0">
+      <span class="big-font-size font-weight-bold">
+        {{ figures.unarchvied_spray_walls_count }}
+      </span>
     </v-card-text>
     <v-card-actions>
       <v-spacer />
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         :to="`${gym.app_paths.admin}/spray-walls`"
       >
         {{ $t('components.gymAdmin.sprayWalls') }}

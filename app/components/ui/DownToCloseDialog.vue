@@ -29,7 +29,7 @@
         >
           <animate-oblyk-logo
             animate
-            :color="environmentColor()"
+            :color="environment"
           />
         </div>
         <!-- Le contenu est monté pendant le chargement (il peut charger lui-même ses données), mais masqué.
@@ -59,12 +59,6 @@ const SLIDE = 150
 const NUDGE = 20
 // Événements qui montrent que l'utilisateur prend la main : la feuille arrête de suivre son contenu
 const USER_EVENTS = ['touchstart', 'wheel', 'pointerdown', 'keydown']
-// Couleur du logo de chargement selon l'environnement
-const ENVIRONMENT_COLORS = {
-  community: '#007b8b',
-  outdoor: '#31994e',
-  indoor: '#743ad5'
-}
 
 export default {
   name: 'DownToCloseDialog',
@@ -133,10 +127,6 @@ export default {
   },
 
   methods: {
-    environmentColor () {
-      return ENVIRONMENT_COLORS[this.environment]
-    },
-
     getScroller () {
       // Vuetify 3+ : le contenu est téléporté, $el n'est qu'un nœud de commentaire ; contentEl expose l'élément `.v-overlay__content`
       const overlay = this.$refs['down-to-close-overlay']
@@ -243,14 +233,17 @@ export default {
       this.hide(true)
     },
 
-    async hide (emit) {
+    // instant: close without the slide-down animation. Used when the page changes: while the overlay is open,
+    // Vuetify blocks the page scroll and restores the saved position when it closes, which would cancel
+    // the scroll to top done by the router on the new page.
+    async hide (emit, instant = false) {
       if (!this.dialog) { return }
       const id = ++this.runId
       this.readyToClose = false
       this.stopFollowing()
 
       const scroller = this.getScroller()
-      if (scroller && scroller.scrollTop > 1) {
+      if (!instant && scroller && scroller.scrollTop > 1) {
         await this.smoothScrollTo(scroller, Math.max(0, scroller.scrollTop - NUDGE), 180)
         if (id !== this.runId) { return }
       }

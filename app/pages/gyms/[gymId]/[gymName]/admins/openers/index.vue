@@ -103,7 +103,6 @@
         <v-btn
           v-if="gymAuthCan(gym, 'manage_opener')"
           class="float-right"
-          color="primary"
           variant="outlined"
           :to="`${gym.app_paths.admin}/openers/new`"
         >

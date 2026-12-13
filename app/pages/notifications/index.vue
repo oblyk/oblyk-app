@@ -18,7 +18,6 @@
       <!-- Notification list -->
       <div v-else>
         <v-btn
-          color="primary"
           size="small"
           variant="outlined"
           @click="markedAllAsRead()"

@@ -18,12 +18,13 @@
           </h2>
           <p class="mb-4" v-html="$t('common.pages.guideBookFeature.features.information.body')" />
           <p class="text-right mb-4">
-            <nuxt-link
+            <v-btn
               to="/library"
-              class="v-btn"
+              variant="tonal"
+              color="outdoor"
             >
               {{ $t('common.pages.guideBookFeature.features.information.action') }}
-            </nuxt-link>
+            </v-btn>
           </p>
         </v-col>
         <v-col class="align-self-center order-md-last" cols="12" md="6">
@@ -44,12 +45,13 @@
           </h2>
           <p class="mb-4" v-html="$t('common.pages.guideBookFeature.features.find.body')" />
           <p class="text-right mb-4">
-            <nuxt-link
+            <v-btn
               to="/guide-book-papers/find"
-              class="v-btn"
+              color="outdoor"
+              variant="tonal"
             >
               {{ $t('common.pages.guideBookFeature.features.find.action') }}
-            </nuxt-link>
+            </v-btn>
           </p>
         </v-col>
         <v-col class="align-self-center" cols="12" md="6">
@@ -79,6 +81,7 @@
               variant="tonal"
               :icon="mdiHandCoin"
               color="green"
+              class="mb-2"
             >
               {{ $t('components.guideBookPaper.fundingStatusExplain.contributes_to_financing') }}
             </v-alert>
@@ -86,6 +89,7 @@
               variant="tonal"
               :icon="mdiCurrencyUsdOff"
               color="red"
+              class="mb-2"
             >
               {{ $t('components.guideBookPaper.fundingStatusExplain.not_contributes_to_financing') }}
             </v-alert>

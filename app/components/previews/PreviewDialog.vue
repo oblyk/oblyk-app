@@ -1,5 +1,6 @@
 <template>
   <down-to-close-dialog
+    ref="downToCloseDialog"
     v-model="dialog"
     class="preview-dialog-overlay"
     :width="700"
@@ -94,6 +95,11 @@ export default {
     }
   },
 
+  created () {
+    // Path of the page the preview was opened on
+    this.openedPath = null
+  },
+
   mounted () {
     // Lien direct ou rechargement de page avec ?preview_dialog=…
     this.syncWithQuery()
@@ -103,6 +109,11 @@ export default {
     syncWithQuery () {
       const [type, id] = (this.previewDialogQuery || '').split(':')
       if (!PREVIEWS[type] || !id) {
+        // Navigation to another page (e.g. "Open" button of the preview): close at once so that Vuetify
+        // restores the scroll position of the previous page before the router scrolls the new one to the top
+        if (this.dialog && this.$route.path !== this.openedPath) {
+          this.$refs.downToCloseDialog?.hide(false, true)
+        }
         this.dialog = false
         return
       }
@@ -113,6 +124,7 @@ export default {
       }
       this.type = type
       this.resourceId = id
+      this.openedPath = this.$route.path
       this.dialog = true
     },
 

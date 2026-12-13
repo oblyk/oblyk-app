@@ -4,7 +4,7 @@
       <small @click="data.name = ''" v-html="$t('components.cragRoute.tips')" />
     </div>
     <v-row>
-      <v-col class="pb-0">
+      <v-col>
         <v-select
           ref="cragSectorInput"
           v-model="data.crag_sector_id"
@@ -19,7 +19,7 @@
           item-title="name"
         />
       </v-col>
-      <v-col class="pb-0">
+      <v-col>
         <v-select
           ref="climbingTypeInput"
           v-model="data.climbing_type"
@@ -107,7 +107,7 @@
         </v-card-title>
         <v-card-text>
           <v-row>
-            <v-col class="pb-0">
+            <v-col>
               <!-- Grade -->
               <v-text-field
                 v-model="data.sections[index].grade"
@@ -118,7 +118,7 @@
                 :label="$t('models.cragRoute.grade')"
               />
             </v-col>
-            <v-col class="pb-0">
+            <v-col>
               <v-text-field
                 v-model="data.sections[index].height"
                 variant="outlined"
@@ -224,15 +224,15 @@
         :tabindex="6"
       />
 
-      <v-row v-if="startable() || receptionable()">
-        <v-col class="pb-0 pt-0">
+      <v-row v-if="startable() || receptionable()" :gap="[24, 0]">
+        <v-col>
           <start-input
             v-if="startable()"
             v-model="data.sections[0].start_type"
             :tabindex="7"
           />
         </v-col>
-        <v-col class="pb-0 pt-0">
+        <v-col>
           <reception-input
             v-if="receptionable()"
             v-model="data.sections[0].reception_type"
@@ -241,21 +241,21 @@
         </v-col>
       </v-row>
 
-      <v-row v-if="anchorable() || boltable()">
-        <v-col class="pb-0 pt-0">
+      <v-row v-if="anchorable() || boltable()" :gap="[24, 0]">
+        <v-col>
           <anchor-input
             v-if="anchorable()"
             v-model="data.sections[0].anchor_type"
             :tabindex="9"
           />
         </v-col>
-        <v-col class="pb-0 pt-0">
+        <v-col>
           <bolt-input
             v-model="data.sections[0].bolt_type"
             :tabindex="10"
           />
         </v-col>
-        <v-col class="pb-0 pt-0">
+        <v-col>
           <v-text-field
             v-model="data.sections[0].bolt_count"
             tabindex="11"
@@ -275,7 +275,7 @@
 
     <!-- Common of all routes -->
     <v-row>
-      <v-col class="pt-0">
+      <v-col>
         <v-text-field
           v-model="data.opener"
           variant="outlined"
@@ -284,7 +284,7 @@
           :label="$t('models.cragRoute.opener')"
         />
       </v-col>
-      <v-col class="pt-0">
+      <v-col>
         <v-text-field
           v-model="data.open_year"
           variant="outlined"
@@ -437,13 +437,11 @@ export default {
     if (grade) {
       this.data.sections[0].grade = grade
     }
-    this.$bus.on('showSimilarRoute', (results) => {
-      this.showSimilarRoute(results)
-    })
+    this.$bus.on('showSimilarRoute', this.showSimilarRoute)
   },
 
   beforeUnmount () {
-    this.$bus.off('showSimilarRoute')
+    this.$bus.off('showSimilarRoute', this.showSimilarRoute)
   },
 
   methods: {

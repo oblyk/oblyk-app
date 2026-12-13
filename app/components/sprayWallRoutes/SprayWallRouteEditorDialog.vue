@@ -46,7 +46,7 @@
         </v-btn>
         <v-btn
           :loading="saving"
-          color="deep-purple-accent-3"
+          color="indoor"
           class="ml-auto"
           elevation="0"
           @click="submit()"

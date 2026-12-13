@@ -22,7 +22,7 @@
         v-if="query === null"
         cols="12"
         md="3"
-        class="pt-5 align-self-center"
+        class="align-self-center"
       >
         <v-btn
           :loading="loadingLocalization"

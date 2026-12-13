@@ -52,13 +52,17 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('updateCragRouteBannerSrc', (picture) => {
-      this.picture = picture
-    })
+    this.$bus.on('updateCragRouteBannerSrc', this.setPicture)
   },
 
   beforeUnmount () {
-    this.$bus.off('updateCragRouteBannerSrc')
+    this.$bus.off('updateCragRouteBannerSrc', this.setPicture)
+  },
+
+  methods: {
+    setPicture (picture) {
+      this.picture = picture
+    }
   }
 }
 </script>

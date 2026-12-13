@@ -26,7 +26,6 @@
         v-if="user.partner_search"
         cols="12"
         md="6"
-        class="pt-0 pb-0"
       >
         <climber-localities :user="user" />
       </v-col>

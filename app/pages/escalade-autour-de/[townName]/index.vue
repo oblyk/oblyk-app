@@ -376,7 +376,7 @@ export default {
       )
         .get(`/public/towns/${this.$route.params.townName}/geo_json`)
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
           if (resp.data.features.length > 0) {
             setTimeout(() => {
               this.$bus.emit('fitMapOnGeoJsonBounds')

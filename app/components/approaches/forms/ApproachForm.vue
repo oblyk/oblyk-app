@@ -150,11 +150,8 @@ export default {
       this.setTileLayer()
     },
 
-    geoJsons: {
-      handler () {
-        this.setGeoJsons()
-      },
-      deep: true
+    geoJsons () {
+      this.setGeoJsons()
     }
   },
 
@@ -276,7 +273,7 @@ export default {
           { exclude_id: approachId }
         )
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
         })
         .finally(() => {
           this.loadingGeoJson = false

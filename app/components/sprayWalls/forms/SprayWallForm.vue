@@ -13,6 +13,7 @@
         v-if="!isEditingForm()"
         v-model="file"
         inset-file-list
+        filter-by-type="image/*"
         :title="$t('components.sprayWall.dragOrBrowser')"
         class="required-field"
       />

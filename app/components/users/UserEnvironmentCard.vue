@@ -21,11 +21,13 @@
           {{ $t('common.figures.cragRoutes', { count: figures?.crag_routes_count?.toLocaleString() ?? '...' }, figures?.crag_routes_count) }}
         </v-card-subtitle>
       </div>
+      <v-spacer />
       <v-img
-        class="ml-auto"
         src="/svg/outdoor-drawing-icon.svg"
         max-height="70"
         max-width="70"
+        min-height="70"
+        min-width="70"
       />
       <v-btn
         icon
@@ -51,11 +53,13 @@
           {{ $t('common.figures.gymGuideBooks', { count: figures?.gym_active_guides_count?.toLocaleString() ?? '...' }, figures?.gym_active_guides_count) }}
         </v-card-subtitle>
       </div>
+      <v-spacer />
       <v-img
-        class="ml-auto"
         src="/svg/indoor-drawing-icon.svg"
         max-height="70"
         max-width="70"
+        min-height="70"
+        min-width="70"
       />
       <v-btn
         icon
@@ -80,11 +84,13 @@
           {{ $t('common.figures.climbers', { count: figures?.climbers_count?.toLocaleString() ?? '...' }, figures?.climbers_count) }}
         </v-card-subtitle>
       </div>
+      <v-spacer />
       <v-img
-        class="ml-auto"
         src="/svg/community-drawing-icon.svg"
         max-height="70"
         max-width="70"
+        min-height="70"
+        min-width="70"
       />
       <v-btn
         icon

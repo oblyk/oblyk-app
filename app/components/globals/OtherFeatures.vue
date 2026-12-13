@@ -8,6 +8,8 @@
         <v-sheet class="rounded-sm" border>
           <v-list-item
             link
+            prepend-gap="15"
+            lines="two"
             to="/guide-books/features"
           >
             <template #prepend>
@@ -28,10 +30,12 @@
         <v-sheet class="rounded-sm" border>
           <v-list-item
             link
+            prepend-gap="15"
+            lines="two"
             to="/about/partner-search"
           >
             <template #prepend>
-              <v-icon size="large" color="primary">
+              <v-icon size="large">
                 {{ mdiAccountGroupOutline }}
               </v-icon>
             </template>

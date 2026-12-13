@@ -25,10 +25,10 @@
               variant="outlined"
             />
           </v-col>
-          <v-col cols="12" md="6">
+          <v-col cols="12" md="6" class="align-center">
             <v-checkbox
               v-model="showMissingInformation"
-              class="mt-3"
+              hide-details
               :label="$t('components.guideBookPaper.showMissingInformation')"
             />
           </v-col>

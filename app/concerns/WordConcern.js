@@ -2,7 +2,7 @@ import { useApiResource } from '~/composables/useApiResource'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useWordConcern () {
-  const { word, wordPending, wordError, refreshWord } = useApiResource('word', params => `/public/words/${params.wordId}`)
+  const { word, wordPending, wordError, refreshWord } = useApiResource('word', params => `/public/words/${params.wordId}`, { notFoundError: true })
   return { word, wordPending, wordError, refreshWord }
 }
 

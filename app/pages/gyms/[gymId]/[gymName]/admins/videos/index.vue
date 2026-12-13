@@ -34,11 +34,10 @@
           <video-card
             :video="video"
             :last-read="lastReadAt()"
-            moderable
           />
           <div class="d-flex">
             <v-btn
-              variant="outlined"
+              variant="tonal"
               size="small"
               color="red"
               class="ml-auto"
@@ -57,7 +56,7 @@
           </p>
           <v-icon
             size="large"
-            color="deep-purple-accent-4"
+            color="indoor"
           >
             {{ mdiMovieOpen }}
           </v-icon>

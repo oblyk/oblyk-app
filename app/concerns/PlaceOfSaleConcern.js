@@ -21,7 +21,13 @@ export const PlaceOfSaleConcern = {
           this.placeOfSale = resp.data
         })
         .catch((err) => {
-          this.$bus.emit('alertFromApiError', err, 'placeOfSale')
+          if (err?.response?.status === 404) {
+            showError({ statusCode: 404 })
+            // Stay loading: the error page is loaded asynchronously and this page would render meanwhile
+            return new Promise(() => {})
+          } else {
+            this.$bus.emit('alertFromApiError', err, 'placeOfSale')
+          }
         }).finally(() => {
           this.loadingPlaceOfSale = false
         })

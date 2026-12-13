@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useGuideBookPaperConcern () {
-  const { guideBookPaper, guideBookPaperPending, guideBookPaperError, refreshGuideBookPaper } = useApiResource('guideBookPaper', params => `/public/guide_book_papers/${params.guideBookPaperId}`)
+  const { guideBookPaper, guideBookPaperPending, guideBookPaperError, refreshGuideBookPaper } = useApiResource('guideBookPaper', params => `/public/guide_book_papers/${params.guideBookPaperId}`, { notFoundError: true })
   return { guideBookPaper, guideBookPaperPending, guideBookPaperError, refreshGuideBookPaper }
 }
 

@@ -44,7 +44,7 @@
           :mandatory="false"
           height="28"
           hide-slider
-          :color="iconColors[oblykEnvironment] || 'primary'"
+          :color="environmentColor"
           @update:model-value="ignoreTabsSelection"
         >
           <v-tab
@@ -52,7 +52,7 @@
             :key="`link-index-${linkIndex}`"
             :value="linkIndex"
             :class="link.badge ? '--with-badge' : null"
-            :base-color="linkIndex === activeLinkIndex ? (iconColors[oblykEnvironment] || 'primary') : undefined"
+            :base-color="linkIndex === activeLinkIndex ? environmentColor : undefined"
             :to="link.to"
             :exact="link.exactPath === null || link.exactPath === undefined ? true : link.exactPath"
           >
@@ -67,7 +67,7 @@
             <v-chip
               v-if="link.badge"
               size="small"
-              :color="iconColors[oblykEnvironment] || 'primary'"
+              :color="environmentColor"
               class="ml-1 px-2 font-weight-bold"
               variant="flat"
             >
@@ -117,12 +117,7 @@ export default {
 
   data () {
     return {
-      URLBackTo: null,
-      iconColors: {
-        community: '#007b8b',
-        outdoor: '#31994e',
-        indoor: '#743ad5'
-      }
+      URLBackTo: null
     }
   },
 
@@ -157,6 +152,11 @@ export default {
 
     oblykEnvironment () {
       return this.oblykEnvironmentStore.getOblykEnvironment || 'no-environment'
+    },
+
+    // Couleur du thème du même nom que l'environnement, `primary` hors environnement
+    environmentColor () {
+      return ['indoor', 'outdoor', 'community'].includes(this.oblykEnvironment) ? this.oblykEnvironment : 'primary'
     }
   },
 

@@ -35,7 +35,6 @@
             v-if="$auth.loggedIn"
             :to="`/videos/CragRoute/${cragRoute.id}/new?redirect_to=${$route.fullPath}`"
             variant="outlined"
-            color="primary"
           >
             <v-icon size="small" start>
               {{ mdiVideoPlus }}

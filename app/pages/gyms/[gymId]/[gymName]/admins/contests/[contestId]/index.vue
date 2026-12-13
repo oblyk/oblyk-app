@@ -189,7 +189,7 @@
         <v-tabs
           v-if="stages.length > 0"
           v-model="stageTab"
-          class="rounded-sm mt-n2 mb-2"
+          class="mt-n2 mb-2"
         >
           <v-tab
             v-for="(contestStage, stageIndex) in stages"

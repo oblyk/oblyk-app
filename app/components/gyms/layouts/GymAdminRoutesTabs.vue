@@ -1,41 +1,31 @@
 <template>
-  <v-tabs show-arrows class="rounded">
-    <v-tab :to="gym.app_paths.admin">
-      <v-icon>{{ mdiArrowLeft }}</v-icon>
-    </v-tab>
-    <v-tab to="tables">
-      {{ $t('components.gym.tabs.tables') }}
-    </v-tab>
-
-    <v-tab to="statistics">
-      {{ $t('components.gym.tabs.statistics') }}
-      <v-icon
-        v-if="gym.plan !== 'full_package'"
-        end
-        color="deep-purple-accent-4"
-      >
-        {{ mdiArrowUpBoldHexagonOutline }}
+  <div class="d-flex">
+    <v-btn color="indoor" variant="outlined" to="tables">
+      <v-icon>
+        {{ mdiTable }}
       </v-icon>
-    </v-tab>
-
-    <v-tab to="cross-statistics">
-      {{ $t('components.gym.tabs.crossStatistics') }}
-      <v-chip size="small" color="blue-darken-2" class="px-2 ml-1 font-weight-bold" variant="flat">
-        new
-      </v-chip>
-      <v-icon
-        v-if="gym.plan !== 'full_package'"
-        end
-        color="deep-purple-accent-4"
-      >
-        {{ mdiArrowUpBoldHexagonOutline }}
+    </v-btn>
+    <v-btn color="indoor" variant="outlined" to="statistics" class="mx-1">
+      <v-icon>
+        {{ mdiChartBar }}
       </v-icon>
-    </v-tab>
-  </v-tabs>
+    </v-btn>
+    <v-btn color="indoor" variant="outlined" to="cross-statistics">
+      <v-icon>
+        {{ mdiTablePivot }}
+      </v-icon>
+    </v-btn>
+  </div>
 </template>
 
 <script>
-import { mdiArrowLeft, mdiArrowUpBoldHexagonOutline } from '@mdi/js'
+import {
+  mdiArrowLeft,
+  mdiArrowUpBoldHexagonOutline,
+  mdiTable,
+  mdiTablePivot,
+  mdiChartBar
+} from '@mdi/js'
 
 export default {
   name: 'GymAdminRoutesTabs',
@@ -49,7 +39,10 @@ export default {
   setup () {
     return {
       mdiArrowLeft,
-      mdiArrowUpBoldHexagonOutline
+      mdiArrowUpBoldHexagonOutline,
+      mdiTable,
+      mdiTablePivot,
+      mdiChartBar
     }
   }
 }

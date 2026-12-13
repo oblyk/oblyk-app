@@ -1,14 +1,14 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ oblykArdoise }}
       </v-icon>
       {{ $t('components.gymAdmin.publications') }}
     </v-card-title>
-    <v-card-text class="text-center pt-5 pb-7 d-flex justify-space-around">
+    <v-card-text class="text-center align-center d-flex justify-space-around">
       <div>
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.publications_count !== null ? figures.publications_count : '...' }}
         </p>
         <small>
@@ -16,7 +16,7 @@
         </small>
       </div>
       <div :class="figures.publication_drafts_count > 0 ? 'text-amber' : null">
-        <p class="big-font-size font-weight-bold mb-4">
+        <p class="big-font-size font-weight-bold mb-n3">
           {{ figures.publication_drafts_count !== null ? figures.publication_drafts_count : '...' }}
         </p>
         <small>
@@ -26,8 +26,8 @@
     </v-card-text>
     <v-card-actions>
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         class="ml-auto"
         :to="`${gym.app_path}/publications`"
       >
@@ -37,8 +37,8 @@
         Mon ardoise
       </v-btn>
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         :to="`${gym.app_path}/publications/new`"
       >
         <v-icon start>

@@ -11,7 +11,7 @@
       class="d-flex align-center justify-center full-height"
     >
       <div class="text-center">
-        <animate-oblyk-logo animate color="#743ad5" />
+        <animate-oblyk-logo animate color="indoor" />
         <div>
           {{ $t('models.sprayWallRoutes.load') }}
         </div>

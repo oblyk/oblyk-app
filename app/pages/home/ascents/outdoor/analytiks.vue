@@ -5,7 +5,7 @@
         <ascent-filters-form v-model="filters" />
       </v-card-text>
     </v-card>
-    <v-row class="mt-3">
+    <v-row class="mt-5">
       <v-col cols="12" md="6" lg="4">
         <v-card>
           <v-card-text>

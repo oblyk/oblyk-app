@@ -52,12 +52,12 @@
       <!-- Charts -->
       <div
         v-if="chartsPart"
-        class="mt-2"
+        class="mt-5"
       >
         <!-- Climbing type & grade chart-->
         <v-row>
           <v-col cols="12" lg="3">
-            <v-card class="pa-4">
+            <v-card class="pa-4 full-height">
               <spinner v-if="loadingClimbingTypeChart" :full-height="false" />
               <log-book-climbing-type-chart
                 v-if="!loadingClimbingTypeChart"
@@ -69,7 +69,7 @@
             </v-card>
           </v-col>
           <v-col>
-            <v-card class="pa-4">
+            <v-card class="pa-4 full-height">
               <spinner v-if="loadingGradeChart" :full-height="false" />
               <log-book-grade-chart
                 v-if="!loadingGradeChart"
@@ -79,7 +79,7 @@
             </v-card>
           </v-col>
           <v-col>
-            <v-card class="pa-4">
+            <v-card class="pa-4 full-height">
               <spinner v-if="loadingLevelChart" :full-height="false" />
               <div v-if="!loadingLevelChart">
                 <div
@@ -125,7 +125,7 @@
         <!-- Time graph (month & year) -->
         <v-row>
           <v-col cols="12" md="6" lg="8">
-            <v-card>
+            <v-card class="full-height">
               <v-card-text>
                 <spinner v-if="loadingMonthChart" :full-height="false" />
                 <log-book-month-chart

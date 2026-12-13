@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useUserConcern () {
-  const { user, userPending, userError, refreshUser } = useApiResource('user', params => `/users/${params.userName}`)
+  const { user, userPending, userError, refreshUser } = useApiResource('user', params => `/users/${params.userName}`, { notFoundError: true })
   return { user, userPending, userError, refreshUser }
 }
 

@@ -151,14 +151,18 @@ export default {
   mounted () {
     this.isMounted = true
     this.activatedLocalization = this.geolocationStore.status === 'activate'
-    this.$bus.on('ShowLocalizationPopup', (show) => { this.showModal = show })
+    this.$bus.on('ShowLocalizationPopup', this.setShowModal)
   },
 
   beforeUnmount () {
-    this.$bus.off('ShowLocalizationPopup')
+    this.$bus.off('ShowLocalizationPopup', this.setShowModal)
   },
 
   methods: {
+    setShowModal (show) {
+      this.showModal = show
+    },
+
     changeLocalizationStatus () {
       if (this.activatedLocalization) {
         this.geolocationStore.activateLocation()

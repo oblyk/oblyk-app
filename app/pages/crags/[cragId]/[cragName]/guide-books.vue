@@ -45,14 +45,6 @@ export default {
     }
   },
 
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.crag.app_path, page: this.$route.path })
-  },
-
   head () {
     return {
       titleTemplate: this.cragGuidesMetaTitle,
@@ -75,6 +67,14 @@ export default {
         }
       ]
     }
+  },
+
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
+  created () {
+    this.oblykEnvironmentStore.pushHubs({ hub: this.crag.app_path, page: this.$route.path })
   }
 }
 </script>

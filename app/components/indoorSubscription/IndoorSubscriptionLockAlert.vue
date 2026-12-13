@@ -2,7 +2,7 @@
   <v-alert
     v-if="gym.plan === 'free'"
     class="rounded pa-4 mb-4"
-    color="deep-purple-accent-4"
+    color="indoor"
     variant="tonal"
     prominent
     :icon="mdiArrowUpBoldHexagonOutline"
@@ -14,7 +14,7 @@
       <v-col class="shrink">
         <v-btn
           variant="text"
-          color="deep-purple-accent-4"
+          color="indoor"
           :to="`${gym.app_paths.admin}/indoor-subscriptions`"
         >
           {{ $t('actions.subscribeNow') }} !

@@ -8,7 +8,7 @@
       <svg style="width: 100%; height: 100%;">
         <defs>
           <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color:#31994e;" />
+            <stop offset="0%" style="stop-color: rgb(var(--v-theme-outdoor));" />
             <stop offset="100%" style="stop-color:#51fd8b;" />
           </linearGradient>
         </defs>
@@ -28,14 +28,14 @@
       <div class="search-icon">
         <v-icon
           v-if="!searching"
-          color="#31994e"
+          color="outdoor"
         >
           {{ searchIcon[searchType] }}
         </v-icon>
         <v-progress-circular
           v-else
           indeterminate
-          color="#31994e"
+          color="outdoor"
           size="19"
           width="3"
           class="mr-1"
@@ -132,7 +132,7 @@ export default {
   height: 45px;
   .query-search-input {
     all: unset;
-    caret-color: #31994e;
+    caret-color: rgb(var(--v-theme-outdoor));
     border-radius: 0 !important;
     margin-left: 5px;
   }

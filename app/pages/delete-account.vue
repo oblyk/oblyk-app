@@ -47,7 +47,6 @@
               <div class="text-center">
                 <v-btn
                   :to="`/sign-in?redirect_to=${$route.fullPath}`"
-                  color="primary"
                   variant="outlined"
                 >
                   {{ $t('actions.signIn') }}

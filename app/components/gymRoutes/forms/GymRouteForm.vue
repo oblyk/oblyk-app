@@ -189,7 +189,6 @@
             icon
             :title="$t('components.gymRoute.addPitch')"
             variant="outlined"
-            color="primary"
             @click="addPitch()"
           >
             <v-icon>
@@ -364,7 +363,6 @@
                 variant="outlined"
                 size="large"
                 block
-                color="primary"
                 class="mb-3"
                 @click="openPictureDialog()"
               >
@@ -382,7 +380,6 @@
                 variant="outlined"
                 size="large"
                 block
-                color="primary"
                 class="mb-3"
                 @click="resetForNewAdd()"
               >

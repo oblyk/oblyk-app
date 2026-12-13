@@ -2,18 +2,25 @@
   <v-container fluid>
     <div v-if="gym">
       <v-breadcrumbs :items="breadcrumbs" />
-      <gym-admin-routes-tabs :gym="gym" />
+      <div class="d-flex align-center">
+        <v-btn variant="text" :to="gym.app_paths.admin" icon>
+          <v-icon>
+            {{ mdiArrowLeft }}
+          </v-icon>
+        </v-btn>
+        <v-spacer />
+        <gym-admin-routes-tabs :gym="gym" />
+      </div>
       <indoor-subscription-lock-alert
         feature="statistics"
         :gym="gym"
-        class="mt-4"
+        class="my-4"
       />
       <div v-if="gym.plan !== 'free'">
         <!-- Filters -->
         <gym-statistic-filters
           :emit-filters="emitFilters"
           :gym="gym"
-          class="mt-4"
         />
 
         <!-- Statistic -->
@@ -84,6 +91,7 @@
 </template>
 
 <script>
+import { mdiArrowLeft } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymAdminRoutesTabs from '~/components/gyms/layouts/GymAdminRoutesTabs.vue'
 import GymStatisticFilters from '~/components/gymStatistics/GymStatisticFilters.vue'
@@ -111,7 +119,10 @@ export default {
   mixins: [GymFetchConcern, DateHelpers],
 
   setup () {
-    return useGymFetchConcern()
+    return {
+      ...useGymFetchConcern(),
+      mdiArrowLeft
+    }
   },
 
   data () {

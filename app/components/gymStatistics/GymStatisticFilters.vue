@@ -50,7 +50,6 @@
           variant="outlined"
           :block="$vuetify.display.lg"
           size="large"
-          color="primary"
           @click="submit"
         >
           {{ $t('actions.filter') }}

@@ -16,8 +16,8 @@
           </v-avatar>
         </template>
           <v-list-item-title class="font-weight-bold">
-            <v-row>
-              <v-col cols="10" class="text-truncate pr-0">
+            <v-row density="compact" align="center">
+              <v-col cols="10" class="text-truncate">
                 <span class="vertical-align-middle">
                   <v-chip
                     v-if="fundingAttributes.displayed"
@@ -36,12 +36,12 @@
                   {{ guideBookPaper.name }} - {{ guideBookPaper.publication_year }}
                 </span>
               </v-col>
-              <v-col cols="2" class="text-right pt-1">
+              <v-col cols="2" class="text-right">
                 <subscribe-btn
                   subscribe-type="GuideBookPaper"
                   :subscribe-id="guideBookPaper.id"
                   :large="false"
-                  followed-color="deep-purple"
+                  followed-color="indoor"
                   :followed-icon="mdiBookshelf"
                   :unfollowed-icon="mdiBookshelf"
                   subscribe-label="actions.addToLibrary"
@@ -126,7 +126,6 @@
           <div class="text-right mt-3 pb-3">
             <v-btn
               variant="outlined"
-              color="primary"
               :to="guideBookPaper.app_path"
             >
               {{ $t('common.moreInformation') }}

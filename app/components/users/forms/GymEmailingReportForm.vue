@@ -20,7 +20,7 @@
           v-model="gymAdministrator.email_report"
           :label="gymAdministrator.gym.name"
           hide-details
-          color="#31994e"
+          color="outdoor"
           :disabled="updateAdministrator.includes(gymAdministrator.id)"
           @update:model-value="switchGymAdministrator(gymAdministrator.id)"
         />

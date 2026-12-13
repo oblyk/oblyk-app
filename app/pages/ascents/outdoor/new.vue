@@ -69,7 +69,6 @@
               <u>{{ $t('components.crag.type') }} :</u><br>
               <v-btn
                 variant="outlined"
-                color="primary"
                 size="small"
                 :to="crag.app_path"
               >
@@ -134,7 +133,6 @@
                 <u>{{ $t('models.ascentCragRoute.crag_route_id') }} :</u><br>
                 <v-btn
                   variant="outlined"
-                  color="primary"
                   size="small"
                   @click="openPreviewDialog('crag_route', cragRoute.id)"
                 >
@@ -197,7 +195,6 @@
                 <v-btn
                   variant="outlined"
                   block
-                  color="primary"
                   class="mb-2"
                   @click="resetCragRoute"
                 >
@@ -209,7 +206,6 @@
                 <v-btn
                   variant="outlined"
                   block
-                  color="primary"
                   to="/home/ascents/outdoor"
                   class="mb-2"
                 >
@@ -221,7 +217,6 @@
                 <v-btn
                   variant="outlined"
                   block
-                  color="primary"
                   :to="crag.app_path"
                 >
                   <v-icon start>

@@ -24,8 +24,8 @@
         </p>
         <p class="text-center mb-4">
           <v-btn
-            variant="outlined"
-            color="primary"
+            variant="tonal"
+            color="community"
             :to="`/sign-up?back_to=${$route.fullPath}`"
           >
             {{ $t('actions.signUp') }}
@@ -43,8 +43,15 @@
           </p>
           <div v-html="$t('common.pages.partner.steps.configuration.body')" />
           <client-only>
-            <div v-if="$auth.loggedIn" class="text-right">
-              <v-btn variant="outlined" color="primary" to="/home/settings/partner">
+            <div
+              v-if="$auth.loggedIn"
+              class="text-right mt-4"
+            >
+              <v-btn
+                variant="tonal"
+                color="community"
+                to="/home/settings/partner"
+              >
                 <v-icon start>
                   {{ mdiHuman }}
                 </v-icon>
@@ -66,8 +73,15 @@
           </p>
           <div v-html="$t('common.pages.partner.steps.location.body')" />
           <client-only>
-            <div v-if="$auth.loggedIn" class="text-right">
-              <v-btn variant="outlined" color="primary" to="/home/settings/partner">
+            <div
+              v-if="$auth.loggedIn"
+              class="text-right mt-4"
+            >
+              <v-btn
+                variant="tonal"
+                color="community"
+                to="/home/settings/partner"
+              >
                 <v-icon start>
                   {{ mdiMapMarkerRadius }}
                 </v-icon>
@@ -89,7 +103,11 @@
           </p>
           <p class="mb-4" v-html="$t('common.pages.partner.steps.climberMap.body')" />
           <p class="text-right mb-4">
-            <v-btn variant="outlined" color="primary" to="/maps/climbers">
+            <v-btn
+              variant="tonal"
+              color="community"
+              to="/maps/climbers"
+            >
               <v-icon start>
                 {{ mdiMap }}
               </v-icon>
@@ -110,8 +128,15 @@
           </p>
           <p class="mb-4" v-html="$t('common.pages.partner.steps.contact.body')" />
           <client-only>
-            <div v-if="$auth.loggedIn" class="text-right">
-              <v-btn variant="outlined" color="primary" to="/home/messenger">
+            <div
+              v-if="$auth.loggedIn"
+              class="text-right mt-4"
+            >
+              <v-btn
+                variant="tonal"
+                color="community"
+                to="/home/messenger"
+              >
                 <v-icon start>
                   {{ mdiForum }}
                 </v-icon>

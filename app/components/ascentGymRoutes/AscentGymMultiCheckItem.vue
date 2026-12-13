@@ -80,7 +80,7 @@
           <v-btn
             icon
             :variant="ascent.hardness_status === 'easy_for_the_grade' ? 'outlined' : undefined"
-            color="#743ad5"
+            color="indoor"
             @click="setHardnessStatus('easy_for_the_grade')"
           >
             😎
@@ -88,7 +88,7 @@
           <v-btn
             icon
             :variant="ascent.hardness_status === 'this_grade_is_accurate' ? 'outlined' : undefined"
-            color="#743ad5"
+            color="indoor"
             @click="setHardnessStatus('this_grade_is_accurate')"
           >
             👌
@@ -96,7 +96,7 @@
           <v-btn
             icon
             :variant="ascent.hardness_status === 'sandbagged' ? 'outlined' : undefined"
-            color="#743ad5"
+            color="indoor"
             @click="setHardnessStatus('sandbagged')"
           >
             🥵

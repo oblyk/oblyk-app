@@ -59,12 +59,6 @@ import { oblykIndoor, oblykPartner } from '~/assets/oblyk-icons'
 import { mapStores } from 'pinia'
 import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
-const ENVIRONMENT_COLORS = {
-  outdoor: '#31994e',
-  indoor: '#743ad5',
-  community: '#007b8b'
-}
-
 export default {
   name: 'AppEnvironmentSwitch',
 
@@ -85,9 +79,9 @@ export default {
   },
 
   methods: {
-    // Couleur de l'environnement sur la pastille active, neutre sur les autres
+    // Couleur de l'environnement (couleur du thème du même nom) sur la pastille active, neutre sur les autres
     chipColor (environment) {
-      return environment === this.oblykEnvironment ? ENVIRONMENT_COLORS[environment] : undefined
+      return environment === this.oblykEnvironment ? environment : undefined
     }
   }
 }
@@ -98,21 +92,21 @@ export default {
   &.app-drawer-environment-outdoor {
     .app-drawer-environment-outdoor-chip {
       path {
-        fill: #31994e;
+        fill: rgb(var(--v-theme-outdoor));
       }
     }
   }
   &.app-drawer-environment-indoor {
     .app-drawer-environment-indoor-chip {
       path {
-        fill: #743ad5;
+        fill: rgb(var(--v-theme-indoor));
       }
     }
   }
   &.app-drawer-environment-community {
     .app-drawer-environment-community-chip {
       path {
-        fill: #007b8b;
+        fill: rgb(var(--v-theme-community));
       }
     }
   }

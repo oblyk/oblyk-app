@@ -7,6 +7,8 @@
   $button-border-radius: 10px,
   $card-elevation: 0,
   $sheet-elevation: 0,
+  /* Padding des v-container (16px par défaut en Vuetify 4, 12px en Vuetify 2), appliqué aux 4 côtés */
+  $container-padding-x: 10px,
   // Vuetify 4 ajoute le point de rupture xxl : même largeur maximale que xl, comme en Vuetify 2
   $container-max-widths: (
     'xl': 1185px,

@@ -34,7 +34,7 @@
         </template>
         <v-list-item-title>
           {{ $t('components.layout.appDrawer.indoor') }}
-          <v-chip color="deep-purple-accent-4" class="ml-1 font-weight px-2" size="small" variant="flat">
+          <v-chip color="indoor" class="ml-1 font-weight px-2" size="small" variant="flat">
             Pro
           </v-chip>
         </v-list-item-title>

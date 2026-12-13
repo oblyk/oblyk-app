@@ -32,14 +32,12 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('receivedConversationMessage', (data) => {
-      this.receivedConversationMessage(data)
-    })
+    this.$bus.on('receivedConversationMessage', this.receivedConversationMessage)
     this.$bus.emit('scrollToBottomConversation')
   },
 
   beforeUnmount () {
-    this.$bus.off('receivedConversationMessage')
+    this.$bus.off('receivedConversationMessage', this.receivedConversationMessage)
   },
 
   methods: {

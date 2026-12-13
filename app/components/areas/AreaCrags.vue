@@ -12,7 +12,6 @@
         <v-btn
           variant="outlined"
           :to="`${area.app_path}/add-crag`"
-          color="primary"
         >
           <v-icon
             start

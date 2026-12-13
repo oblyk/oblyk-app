@@ -197,7 +197,8 @@ export default {
     addToMyPublication: 'Ajouter à ma publication',
     drawnHolds: 'Tracer les prises',
     hideVariants: 'Masquer les variantes',
-    dragAndDropFile: 'Glisser et déposer un fichier'
+    dragAndDropFile: 'Glisser déposer un fichier',
+    dragAndDropPicture: 'Glisser déposer une photo'
   },
   colors: {
     noColor: 'Toutes',

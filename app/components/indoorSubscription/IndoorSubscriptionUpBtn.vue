@@ -5,7 +5,7 @@
   >
     <template #activator="{ props }">
       <v-btn
-        color="deep-purple-accent-4"
+        color="indoor"
         icon
         variant="text"
         :size="small ? 'small' : undefined"
@@ -20,7 +20,7 @@
     <v-card>
       <v-card-title>
         <v-icon
-          color="deep-purple-accent-4"
+          color="indoor"
           start
         >
           {{ mdiArrowUpBoldHexagonOutline }}
@@ -40,7 +40,7 @@
         <v-btn
           variant="text"
           class="ml-auto"
-          color="deep-purple-accent-4"
+          color="indoor"
           :to="`${gym.app_paths.admin}/indoor-subscriptions`"
         >
           M'Abonner !

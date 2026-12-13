@@ -68,29 +68,31 @@
     <!-- TABS -->
     <v-tabs
       v-model="tab"
-      color="#743ad5"
+      color="indoor"
       class="border-bottom"
     >
       <v-tab>
         Info
       </v-tab>
       <v-tab>
-        <v-badge
-          :model-value="sprayWallRoute.all_comments_count > 0"
-          :content="sprayWallRoute.all_comments_count"
-          color="deep-purple-accent-4"
-        >
-          {{ $t('common.comments') }}
-        </v-badge>
+        {{ $t('common.comments') }}
+        <template v-if="sprayWallRoute.all_comments_count > 0" #append>
+          <v-badge
+            :content="sprayWallRoute.all_comments_count"
+            color="indoor"
+            inline
+          />
+        </template>
       </v-tab>
       <v-tab>
-        <v-badge
-          :model-value="sprayWallRoute.videos_count > 0"
-          :content="sprayWallRoute.videos_count"
-          color="deep-purple-accent-4"
-        >
-          {{ $t('common.videos') }}
-        </v-badge>
+        {{ $t('common.videos') }}
+        <template v-if="sprayWallRoute.videos_count > 0" #append>
+          <v-badge
+            :content="sprayWallRoute.videos_count"
+            color="indoor"
+            inline
+          />
+        </template>
       </v-tab>
     </v-tabs>
 
@@ -232,7 +234,7 @@
               <template #content>
                 <v-chip @click="openSprayWallRouteVariantes">
                   <v-avatar
-                    color="deep-purple-accent-4"
+                    color="indoor"
                     class="font-weight-medium"
                     start
                   >
@@ -313,7 +315,7 @@
               :to="`${sprayWallRoute.spray_wall.app_path}/spray-wall-routes/new?spray_wall_route_parent_id=${sprayWallRoute.id}`"
               elevation="0"
               variant="outlined"
-              color="deep-purple-accent-4"
+              color="indoor"
             >
               <v-icon start>
                 {{ mdiArrowRightTopBold }}
@@ -340,7 +342,7 @@
               :to="`${sprayWallRoute.spray_wall.app_path}/spray-wall-routes/${sprayWallRoute.id}/edit`"
               elevation="0"
               variant="outlined"
-              color="deep-purple-accent-4"
+              color="indoor"
             >
               {{ $t('actions.edit') }}
             </v-btn>

@@ -22,7 +22,7 @@
       <v-stepper-header style="box-shadow: none">
         <v-stepper-item
           :complete="step > 1"
-          color="deep-purple-accent-4"
+          color="indoor"
           :value="1"
         >
           <template #title>
@@ -32,7 +32,7 @@
         <v-divider />
         <v-stepper-item
           :complete="step > 2"
-          color="deep-purple-accent-4"
+          color="indoor"
           :value="2"
         >
           <template #title>
@@ -42,7 +42,7 @@
         <v-divider />
         <v-stepper-item
           :complete="step > 3"
-          color="deep-purple-accent-4"
+          color="indoor"
           :value="3"
         >
           <template #title>
@@ -66,7 +66,7 @@
               <v-icon
                 size="small"
                 class="mr-1 vertical-align-text-top"
-                color="deep-purple-accent-4"
+                color="indoor"
               >
                 {{ mdiRefresh }}
               </v-icon>
@@ -79,7 +79,7 @@
               <v-icon
                 size="small"
                 class="mr-1 vertical-align-text-top"
-                color="deep-purple-accent-4"
+                color="indoor"
               >
                 {{ mdiScaleBalance }}
               </v-icon>
@@ -92,7 +92,7 @@
               <v-icon
                 size="small"
                 class="mr-1 vertical-align-text-top"
-                color="deep-purple-accent-4"
+                color="indoor"
               >
                 {{ mdiCashRefund }}
               </v-icon>
@@ -109,7 +109,7 @@
               <v-icon
                 size="small"
                 class="mr-1 vertical-align-text-top"
-                color="deep-purple-accent-4"
+                color="indoor"
               >
                 {{ mdiArrowUpBoldHexagonOutline }}
               </v-icon>
@@ -120,7 +120,7 @@
           <div class="text-right">
             <v-btn
               elevation="0"
-              color="deep-purple-accent-4"
+              color="indoor"
               @click="nextStep"
             >
               {{ $t('actions.next') }}
@@ -147,7 +147,7 @@
             v-else
             rounded
             class="px-0"
-            active-color="deep-purple-accent-4"
+            active-color="indoor"
             :selected="[data.indoor_subscription_product_id]"
             lines="two"
             @update:selected="data.indoor_subscription_product_id = $event[0]"
@@ -182,7 +182,7 @@
                     variant="outlined"
                     size="small"
                     class="font-weight-bold ml-1"
-                    color="deep-purple-accent-4"
+                    color="indoor"
                   >
                     recommandé
                   </v-chip>
@@ -217,7 +217,7 @@
             <v-btn
               elevation="0"
               :disabled="data.indoor_subscription_product_id === null"
-              color="deep-purple-accent-4"
+              color="indoor"
               @click="nextStep"
             >
               {{ $t('actions.next') }}
@@ -245,7 +245,7 @@
             <v-text-field
               v-model="data.billing_account_email"
               variant="outlined"
-              color="deep-purple-accent-4"
+              color="indoor"
               label="Email de facturation"
             />
             <div class="d-flex">
@@ -261,7 +261,7 @@
               <v-btn
                 elevation="0"
                 :loading="loadingCreateIndoorSubscription"
-                color="deep-purple-accent-4"
+                color="indoor"
                 :disabled="(data.billing_account_email === null || data.billing_account_email === '')"
                 @click="createIndoorSubscription"
               >

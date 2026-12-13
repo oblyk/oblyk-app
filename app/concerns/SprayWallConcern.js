@@ -3,7 +3,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useSprayWallConcern () {
-  const { sprayWall, sprayWallPending, sprayWallError, refreshSprayWall } = useApiResource('sprayWall', params => `/gyms/${params.gymId}/spray_walls/${params.sprayWallId}`)
+  const { sprayWall, sprayWallPending, sprayWallError, refreshSprayWall } = useApiResource('sprayWall', params => `/gyms/${params.gymId}/spray_walls/${params.sprayWallId}`, { notFoundError: true })
   return { sprayWall, sprayWallPending, sprayWallError, refreshSprayWall }
 }
 

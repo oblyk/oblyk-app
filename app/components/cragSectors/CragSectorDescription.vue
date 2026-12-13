@@ -119,7 +119,7 @@ import {
   mdiSourceBranch
 } from '@mdi/js'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
-import ContributionsLabel from '@/components/globals/ContributionsLable'
+import ContributionsLabel from '@/components/globals/ContributionsLabel'
 import CommentList from '@/components/comments/CommentList'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 

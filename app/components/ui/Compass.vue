@@ -108,7 +108,7 @@ export default {
       top: 0;
       left: 0;
       .active-orientation {
-        fill: #31994e
+        fill: rgb(var(--v-theme-outdoor))
       }
     }
     &:hover {

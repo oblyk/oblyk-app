@@ -31,7 +31,8 @@
             v-for="(item, itemIndex) in climbByEnvironment()"
             :key="`item-index-${itemIndex}`"
             :value="item.value"
-            variant="outlined"
+            variant="tonal"
+            color="outdoor"
           >
             <climbing-style-icon
               :climbing-style="item.value"
@@ -48,6 +49,7 @@
       icon
       variant="text"
       size="large"
+      class="mt-2"
       @click="switchSelection()"
     >
       <v-icon>

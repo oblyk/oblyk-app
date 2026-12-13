@@ -3,7 +3,6 @@
     <v-row>
       <v-col
         v-if="isEditingForm()"
-        class="pt-0"
         cols="4"
         lg="3"
       >
@@ -14,7 +13,7 @@
           :label="$t('models.contestStageStep.step_order')"
         />
       </v-col>
-      <v-col class="pt-0">
+      <v-col>
         <v-text-field
           v-model="data.name"
           variant="outlined"

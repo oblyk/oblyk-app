@@ -58,7 +58,7 @@
             <v-icon
               v-if="gym.plan === 'free_trial'"
               end
-              color="deep-purple-accent-4"
+              color="indoor"
             >
               {{ mdiArrowUpBoldHexagonOutline }}
             </v-icon>

@@ -8,7 +8,7 @@
       v-if="inProgress"
       size="15"
       width="3"
-      color="#743ad5"
+      color="indoor"
       class="mr-2"
       indeterminate
     />

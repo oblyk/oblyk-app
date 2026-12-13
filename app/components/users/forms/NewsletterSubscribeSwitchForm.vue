@@ -6,7 +6,7 @@
     <v-switch
       v-if="!loadingNewsletterSubscribe"
       v-model="subscribeToNewsletter"
-      color="#31994e"
+      color="outdoor"
       :label="$t('components.user.receiveNewsletter')"
     />
   </div>

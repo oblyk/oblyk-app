@@ -50,7 +50,7 @@
         </p>
         <v-icon
           size="large"
-          color="deep-purple-accent-4"
+          color="indoor"
         >
           {{ mdiCommentMultipleOutline }}
         </v-icon>

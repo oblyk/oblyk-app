@@ -14,11 +14,10 @@
           <v-skeleton-loader type="list-item-two-line" />
         </div>
         <div v-else>
-          <v-row v-if="ascents.length">
+          <v-row v-if="ascents.length" no-gutters>
             <v-col
               v-for="(ascent, routeIndex) in ascents"
               :key="`route-index-${routeIndex}`"
-              class="pa-0"
               cols="12"
               md="6"
               lg="4"

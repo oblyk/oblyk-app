@@ -8,7 +8,7 @@
       :key="`notification-index-${notificationIndex}`"
       v-model="emailNotifications"
       :label="notification.text"
-      color="#31994e"
+      color="outdoor"
       :value="notification.value"
       hide-details
       @update:model-value="onChange()"

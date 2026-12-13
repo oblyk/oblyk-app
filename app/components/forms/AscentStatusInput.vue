@@ -20,7 +20,8 @@
               v-for="(item, itemIndex) in ascentStatuses"
               :key="`item-index-${itemIndex}`"
               :value="item.value"
-              variant="outlined"
+              variant="tonal"
+              color="outdoor"
             >
               <v-icon
                 :color="ascentStatus === item.value ? 'green' : null"
@@ -39,6 +40,7 @@
         icon
         variant="text"
         size="large"
+        class="mt-2"
         @click="switchSelection()"
       >
         <v-icon>
@@ -47,8 +49,8 @@
       </v-btn>
     </v-input>
 
-    <div class="mb-3">
-      <div class="text-right pr-1">
+    <div class="mb-4">
+      <div class="pl-1 mt-1">
         <span
           class="hoverable"
           @click="showLegend = !showLegend"
@@ -59,25 +61,25 @@
       <v-scroll-y-transition>
         <div
           v-if="showLegend"
-          class="pb-4"
+          class="py-4 pl-1"
         >
-          <p class="mb-4">
+          <p class="mb-2">
             <strong>{{ $t('models.ascentStatus.red_point') }} :</strong>
             {{ $t('models.ascentStatusExplain.red_point') }}
           </p>
-          <p class="mb-4">
+          <p class="mb-2">
             <strong>{{ $t('models.ascentStatus.flash') }} :</strong>
             {{ $t('models.ascentStatusExplain.flash') }}
           </p>
-          <p class="mb-4">
+          <p class="mb-2">
             <strong>{{ $t('models.ascentStatus.onsight') }} :</strong>
             {{ $t('models.ascentStatusExplain.onsight') }}
           </p>
-          <p class="mb-4">
+          <p class="mb-2">
             <strong>{{ $t('models.ascentStatus.project') }} :</strong>
             {{ $t('models.ascentStatusExplain.project') }}
           </p>
-          <p class="mb-4">
+          <p class="mb-2">
             <strong>{{ $t('models.ascentStatus.repetition') }} :</strong>
             {{ $t('models.ascentStatusExplain.repetition') }}
           </p>

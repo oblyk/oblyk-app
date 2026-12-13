@@ -21,7 +21,6 @@
         />
         <div class="text-right">
           <v-btn
-            color="primary"
             variant="outlined"
             to="/articles"
           >

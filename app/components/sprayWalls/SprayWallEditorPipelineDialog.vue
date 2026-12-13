@@ -30,7 +30,7 @@
           <v-btn
             v-if="sprayWallHolds.length === 0"
             :loading="runningPipeline"
-            color="deep-purple-accent-3"
+            color="indoor"
             elevation="0"
             @click="runPipeline"
           >

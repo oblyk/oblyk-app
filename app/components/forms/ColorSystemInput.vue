@@ -60,7 +60,6 @@
       <v-btn
         block
         variant="outlined"
-        color="primary"
         size="large"
         class="rounded-sm mt-7"
         @click="addingMode = true"

@@ -6,7 +6,8 @@
     <v-file-upload
       v-model="file"
       inset-file-list
-      :title="$t('actions.dragAndDropFile')"
+      filter-by-type="image/*"
+      :title="$t('actions.dragAndDropPicture')"
       :placeholder="$t('actions.browse')"
     />
 

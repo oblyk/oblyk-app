@@ -40,7 +40,9 @@ export const ThreeJsMixin = {
       this.TDArea.removeEventListener('mousedown', this.onMouseDown)
       this.cleanupThreeJS()
     }
+    document.removeEventListener('scroll', this.addPointerInsensitiveClass)
     document.removeEventListener('wheel', this.addPointerInsensitiveClass)
+    clearTimeout(this.labelDisableTimeout)
   },
 
   methods: {

@@ -624,7 +624,7 @@ export default {
         transition: fill 0.5s;
         stroke-opacity: 0.5;
         &:hover {
-          fill: #31994e;
+          fill: rgb(var(--v-theme-outdoor));
         }
       }
     }
@@ -637,7 +637,7 @@ export default {
         path {
           fill: #e0e0e0;
           &:hover {
-            fill: #31994e;
+            fill: rgb(var(--v-theme-outdoor));
           }
         }
       }

@@ -6,7 +6,6 @@
   >
     <v-btn
       variant="outlined"
-      color="primary"
       :to="`${gym.app_path}/ranking`"
     >
       <v-icon start>

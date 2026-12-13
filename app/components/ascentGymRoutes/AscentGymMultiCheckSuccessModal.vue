@@ -9,7 +9,7 @@
       </h2>
       <p
         class="mb-1"
-        v-html="$t('components.ascentGymRoute.youHaveAddedXAscents', { count: `<strong style='color: #743ad5; font-size: 1.2em'>${ascentsAddedCount}</strong>` })"
+        v-html="$t('components.ascentGymRoute.youHaveAddedXAscents', { count: `<strong style='color: rgb(var(--v-theme-indoor)); font-size: 1.2em'>${ascentsAddedCount}</strong>` })"
       />
       <p class="text-disabled pl-1">
         <small>

@@ -91,7 +91,7 @@ export default {
           ...params
         })
         .then((resp) => {
-          this.geoJsons = { features: resp.data.features }
+          this.geoJsons = markRaw({ features: resp.data.features })
           setTimeout(() => { this.loadAddFeatures = true }, 1000)
         })
         .finally(() => {})

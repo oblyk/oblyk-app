@@ -2,12 +2,8 @@
   <v-container fluid>
     <div v-if="gym">
       <v-breadcrumbs :items="breadcrumbs" />
-      <gym-admin-routes-tabs :gym="gym" />
       <client-only>
-        <gym-routes-table
-          :gym="gym"
-          class="mt-2"
-        />
+        <gym-routes-table :gym="gym" />
       </client-only>
     </div>
   </v-container>
@@ -16,12 +12,11 @@
 <script>
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 import GymRoutesTable from '@/components/gymRoutes/GymRouteTable'
-import GymAdminRoutesTabs from '~/components/gyms/layouts/GymAdminRoutesTabs.vue'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymAdminRoutesTabs, GymRoutesTable },
+  components: { GymRoutesTable },
   mixins: [GymFetchConcern],
 
   setup () {

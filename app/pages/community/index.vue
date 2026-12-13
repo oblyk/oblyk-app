@@ -11,7 +11,7 @@
     <v-container class="common-page-container">
       <div class="d-none d-sm-flex mb-5">
         <h1 class="font-weight-black community-big-title">
-          <v-icon size="35" color="#007b8b" start class="vertical-align-sub">
+          <v-icon size="35" color="community" start class="vertical-align-sub">
             {{ oblykPartner }}
           </v-icon>
           <span>
@@ -99,7 +99,7 @@
           </v-icon>
           {{ $t('components.user.partnerSearch') }}
         </p>
-        <v-row class="v-row-gutters-12">
+        <v-row density="compact">
           <v-col cols="6" md="4" lg="3">
             <v-card to="/maps/climbers?back_to=/community">
               <v-img
@@ -215,20 +215,20 @@ export default {
 }
 .community-big-title {
   span {
-    background: linear-gradient(to right, #007b8b, #23e6ff);
+    background: linear-gradient(to right, rgb(var(--v-theme-community)), #23e6ff);
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 }
 .community-join-us {
   h1 {
-    background: linear-gradient(to right, #23e6ff, #007b8b);
+    background: linear-gradient(to right, #23e6ff, rgb(var(--v-theme-community)));
     -webkit-text-fill-color: transparent;
     background-clip: text;
     font-size: 32px;
   }
   strong {
-    color: #007b8b;
+    color: rgb(var(--v-theme-community));
   }
 }
 </style>

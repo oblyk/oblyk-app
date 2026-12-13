@@ -126,13 +126,11 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('clearRouteSearchGiveFocus', () => {
-      this.giveFocus()
-    })
+    this.$bus.on('clearRouteSearchGiveFocus', this.giveFocus)
   },
 
   beforeUnmount () {
-    this.$bus.off('clearRouteSearchGiveFocus')
+    this.$bus.off('clearRouteSearchGiveFocus', this.giveFocus)
   },
 
   methods: {

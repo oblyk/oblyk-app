@@ -23,7 +23,13 @@ export const GymLabelTemplateConcern = {
           this.gymLabelTemplate = resp.data
         })
         .catch((err) => {
-          this.$bus.emit('alertFromApiError', err, 'gymLabelTemplate')
+          if (err?.response?.status === 404) {
+            showError({ statusCode: 404 })
+            // Stay loading: the error page is loaded asynchronously and this page would render meanwhile
+            return new Promise(() => {})
+          } else {
+            this.$bus.emit('alertFromApiError', err, 'gymLabelTemplate')
+          }
         }).finally(() => {
           this.loadingGymLabelTemplate = false
         })

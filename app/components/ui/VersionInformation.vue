@@ -20,7 +20,7 @@
 
 <script>
 import { DateHelpers } from '~/mixins/DateHelpers'
-import ContributionsLabel from '~/components/globals/ContributionsLable'
+import ContributionsLabel from '~/components/globals/ContributionsLabel'
 
 export default {
   name: 'VersionInformation',

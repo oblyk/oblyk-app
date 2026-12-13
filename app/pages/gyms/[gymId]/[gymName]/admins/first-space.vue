@@ -28,7 +28,6 @@
         <v-btn
           variant="outlined"
           elevation="0"
-          color="primary"
           :to="`${gym.app_path}/spaces/new`"
         >
           {{ $t('actions.okIChose') }}

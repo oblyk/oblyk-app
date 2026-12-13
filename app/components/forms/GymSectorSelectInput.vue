@@ -15,11 +15,11 @@
           <v-expansion-panel-title class="back-app-color">
             <div
               class="font-weight-medium"
-              :class="space.children.some((child) => child.id === gymSectorId) ? 'text-deep-purple-accent-3' : ''"
+              :class="space.children.some((child) => child.id === gymSectorId) ? 'text-indoor' : ''"
             >
               <v-badge
                 :model-value="space.children.some((child) => child.id === gymSectorId)"
-                color="deep-purple-accent-3"
+                color="indoor"
                 dot
               >
                 {{ space.name }}
@@ -41,7 +41,7 @@
                 <v-radio
                   :label="sector.name"
                   :value="sector.id"
-                  color="deep-purple-accent-3"
+                  color="indoor"
                   class="mr-auto mb-0"
                 />
                 <v-btn
@@ -65,7 +65,7 @@
       >
         <v-progress-linear
           indeterminate
-          color="deep-purple-accent-3"
+          color="indoor"
         />
       </div>
     </fieldset>

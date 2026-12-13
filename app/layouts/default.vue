@@ -6,7 +6,6 @@
       :inverse-drawer="inverseDrawer"
     />
 
-    <!-- Left slide app menu : order -1 = placé avant la barre du haut, le menu va jusqu'en haut de la page (Vuetify 2 : barre du haut sur le menu) -->
     <v-navigation-drawer
       v-model="drawer"
       class="oblyk-navigation-drawer"
@@ -14,7 +13,6 @@
       :touchless="!drawer"
       width="300"
     >
-      <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate never :trigger-hydration="drawer">) -->
       <app-drawer :hydrate-when="drawer" />
     </v-navigation-drawer>
 
@@ -34,7 +32,7 @@
       <!-- Control my geolocation -->
       <localization-popup />
 
-      <!-- Aperçu d'une ressource (?preview_dialog=<type>:<id>) -->
+      <!-- Resource preview (?preview_dialog=<type>:<id>) -->
       <preview-dialog />
     </client-only>
 
@@ -126,10 +124,6 @@ export default {
     Cable,
     ThemeColorMixin
   ],
-  // actioncable-vue 3.1.2 détecte les canaux dans les options fusionnées ($options.channels) mais les
-  // lit sur la définition du composant seule ($.type.channels) : déclarés par un mixin, ils valent
-  // undefined et le layout plante (« Cannot convert undefined or null to object »). Ils sont donc
-  // déclarés ici, sur le composant.
   channels: Channels.channels,
 
   setup () {
@@ -184,22 +178,17 @@ export default {
       this.showAppSnackbar = true
     },
 
-    // $router.currentRoute (et non $route) : dans un layout, $route garde l'ancienne page pendant la transition,
-    // l'environnement (couleurs) avait donc une navigation de retard
     '$router.currentRoute.value.path' () {
       this.setEnvironnement()
     },
 
-    // Remplace $vuetify.theme.current.dark = … (Vuetify 2, beforeCreate et setTimeout dans mounted) :
-    // le thème enregistré est appliqué après l'hydratation par plugins/05.persisted-state.client.js
     'themeStore.theme' (theme) {
       this.$vuetify.theme.change(theme === 'dark' ? 'dark' : 'light')
     }
   },
 
   created () {
-    // L'environnement (indoor, outdoor, communauté) ne dépend que de l'URL : calculé aussi côté serveur,
-    // sinon les couleurs et classes qui en dépendent diffèrent à l'hydratation (Vue 3 le signale)
+    this.drawer = !this.$vuetify.display.mobile
     this.setEnvironnement()
     if (import.meta.client) {
       this.oblykEnvironmentStore.clearHubs()
@@ -230,7 +219,6 @@ export default {
       this.drawer = !this.drawer
     },
 
-    // Nouvelle version du service worker prête (module PWA : $pwa.needRefresh, mode « sur demande »)
     updateWorkbox () {
       this.$watch(() => this.$pwa?.needRefresh, (needRefresh) => {
         if (needRefresh) { this.readyToUpdatePwa = true }
@@ -269,7 +257,6 @@ export default {
 
     reloadApp () {
       if (this.$pwa?.needRefresh) {
-        // Active le nouveau service worker puis recharge la page
         this.$pwa.updateServiceWorker(true)
       } else {
         window.location.reload()
@@ -278,7 +265,6 @@ export default {
 
     activateWatchGeolocation () {
       if (navigator.geolocation) {
-        // Déjà en cours (état restauré après le montage + montage) : un seul suivi à la fois
         if (this.watchLocationId !== null) { return }
         this.watchLocationId = navigator.geolocation.watchPosition(
           (position) => {
@@ -289,7 +275,6 @@ export default {
           },
           (err) => {
             if (err.code !== 3) {
-              // Disable localization if the error is not a timeout
               this.geolocationStore.deactivateLocation()
             }
           },

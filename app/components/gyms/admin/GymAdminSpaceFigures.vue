@@ -1,7 +1,7 @@
 <template>
   <v-card class="full-height d-flex flex-column justify-space-between">
-    <v-card-title class="pb-1">
-      <v-icon start>
+    <v-card-title class="d-flex align-center">
+      <v-icon start size="md">
         {{ mdiMap }}
       </v-icon>
       {{ $t('components.gymAdmin.spaces') }}
@@ -25,8 +25,8 @@
       <v-btn
         v-if="gymAuthCan(gym, 'manage_space')"
         :to="newSpacePath"
-        :icon="gym.gym_spaces.length > 0"
-        variant="outlined"
+        :color="gym.gym_spaces.length > 0 ? null : 'indoor'"
+        :variant=" gym.gym_spaces.length > 0 ? 'outlined' : 'tonal'"
       >
         <v-icon :start="gym.gym_spaces.length === 0">
           {{ mdiPlus }}
@@ -38,8 +38,8 @@
       <v-btn
         v-if="gym.gym_spaces.length > 0"
         :to="gym.app_paths.public_space"
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
       >
         <v-icon start>
           {{ mdiSourceBranch }}

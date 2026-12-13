@@ -31,23 +31,17 @@ export default {
   },
 
   mounted () {
-    this.$bus.on('alertFromApiError', (err, object) => {
-      this.fromApiError(err, object)
-    })
+    this.$bus.on('alertFromApiError', this.fromApiError)
 
-    this.$bus.on('alertSimpleError', (message) => {
-      this.simpleError(message)
-    })
+    this.$bus.on('alertSimpleError', this.simpleError)
 
-    this.$bus.on('alertSimpleSuccess', (message) => {
-      this.successAlert(message)
-    })
+    this.$bus.on('alertSimpleSuccess', this.successAlert)
   },
 
   beforeUnmount () {
-    this.$bus.off('alertFromApiError')
-    this.$bus.off('alertSimpleError')
-    this.$bus.off('alertSimpleSuccess')
+    this.$bus.off('alertFromApiError', this.fromApiError)
+    this.$bus.off('alertSimpleError', this.simpleError)
+    this.$bus.off('alertSimpleSuccess', this.successAlert)
   },
 
   methods: {

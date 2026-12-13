@@ -64,7 +64,7 @@
         </p>
         <div class="text-right">
           <v-btn
-            color="deep-purple-accent-4"
+            color="indoor"
             elevation="0"
             :href="subscription.payment_link"
           >
@@ -81,7 +81,7 @@
           class="mb-2"
         >
           <v-chip variant="outlined">
-            <v-icon start color="deep-purple-accent-4">
+            <v-icon start color="indoor">
               {{ mdiArrowUpBoldHexagonOutline }}
             </v-icon>
             Période d'essais jusqu'au {{ humanizeDate(subscription.trial_end_date) }}
@@ -139,7 +139,7 @@
     <v-card-actions v-if="subscription.have_stripe_subscription && subscription.active_subscription">
       <v-btn
         v-if="subscription.end_date"
-        color="deep-purple-accent-4"
+        color="indoor"
         elevation="0"
         class="ml-auto"
         @click="goToStipeSession"

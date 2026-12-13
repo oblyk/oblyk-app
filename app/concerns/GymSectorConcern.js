@@ -31,7 +31,13 @@ export const GymSectorConcern = {
           this.gymSector = resp.data
         })
         .catch((err) => {
-          this.$bus.emit('alertFromApiError', err, 'gymSector')
+          if (err?.response?.status === 404) {
+            showError({ statusCode: 404 })
+            // Stay loading: the error page is loaded asynchronously and this page would render meanwhile
+            return new Promise(() => {})
+          } else {
+            this.$bus.emit('alertFromApiError', err, 'gymSector')
+          }
         }).finally(() => {
           this.loadingGymSector = false
         })

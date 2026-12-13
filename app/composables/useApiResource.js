@@ -37,10 +37,13 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
  * @param {object} [options.query] paramètres de requête (passés à OblykApi.get)
  * @param {() => any} [options.initial] valeur avant chargement (null par défaut), comme la valeur initiale
  *   que la page donnait dans data() en Nuxt 2 (ex. `() => []`)
+ * @param {boolean} [options.notFoundError] when the API answers 404, show the 404 error page (HTTP status 404
+ *   on server-side rendering) instead of rendering the page without its resource
  */
-export function useApiResource (name, path, { query = undefined, initial = () => null } = {}) {
+export function useApiResource (name, path, { query = undefined, initial = () => null, notFoundError = false } = {}) {
   const route = useRoute()
-  const { $axios, $auth } = useNuxtApp()
+  const nuxtApp = useNuxtApp()
+  const { $axios, $auth } = nuxtApp
   const url = () => path(route.params)
   const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1)
 
@@ -52,6 +55,19 @@ export function useApiResource (name, path, { query = undefined, initial = () =>
       return new OblykApi($axios, $auth)
         .get(resourceUrl, query)
         .then(resp => resp.data)
+        .catch(async (err) => {
+          if (notFoundError && err?.response?.status === 404) {
+            // The Nuxt context is lost after an await: showError needs it to reach the payload
+            nuxtApp.runWithContext(() => showError({ statusCode: 404 }))
+            // Client side, the error page is loaded asynchronously and the current page stays rendered
+            // meanwhile: keep the resource pending until the error is cleared, otherwise the page template
+            // renders with a null resource and crashes
+            if (import.meta.client) {
+              await new Promise(resolve => nuxtApp.hooks.hookOnce('app:error:cleared', resolve))
+            }
+          }
+          throw err
+        })
     },
     { lazy: true, default: initial }
   )

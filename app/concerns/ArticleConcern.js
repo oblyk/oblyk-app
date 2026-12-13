@@ -4,7 +4,7 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export function useArticleConcern () {
-  const { article, articlePending, articleError, refreshArticle } = useApiResource('article', params => `/articles/${params.articleId}`)
+  const { article, articlePending, articleError, refreshArticle } = useApiResource('article', params => `/articles/${params.articleId}`, { notFoundError: true })
   return { article, articlePending, articleError, refreshArticle }
 }
 

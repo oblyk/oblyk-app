@@ -27,7 +27,7 @@
           </v-icon>
           {{ $t('common.findAnotherWay') }}
         </p>
-        <v-row class="v-row-gutters-12 mb-4">
+        <v-row density="compact" class="mb-4">
           <v-col cols="6" md="4">
             <v-card to="/maps/crags?back_to=/outdoor/search/crags">
               <v-img

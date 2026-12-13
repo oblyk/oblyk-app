@@ -71,7 +71,8 @@ Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to
 - Components in PascalCase in file names, kebab-case in templates (`<crag-page-header>`).
 - **No component auto-import** (`components: false`): every component must be explicitly imported and declared in `components: {}`.
 - Imports use the `~/` alias (some older files use `@/`), without the `.vue` extension.
-- Comments and commit messages in French.
+- Code comments in English; commit messages in French.
+- A comment explains what the code does when it is not obvious (a constraint, a trap, a non-standard behavior); no comment that paraphrases the code. It must stay true over time: no reference to past versions (Nuxt 2, Vuetify 2), to an ongoing migration or to one-off measurements. History and measurements belong in tracking documents, not in the code.
 - In CSS/SCSS (`<style>` blocks and `.scss` files), write comments as `/* … */`, never `// …`: an apostrophe in a `//` comment (`l'en-tête`) can break compilation (`CssSyntaxError: Unclosed string`).
 
 ### Icons and static values
@@ -85,6 +86,7 @@ Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to
 - If the page already has a concern `setup ()`, spread it: `return { ...useCragConcern(), mdiPencil }` (the composables return refs, so spreading keeps reactivity).
 - Mixins cannot declare `setup ()` (Vue 3): their icons stay in `data ()` (e.g. `MyAscentStatusMixin`).
 - An icon used only in the script (computed, methods) needs no declaration: use the import directly.
+- Icon imports from `@mdi/js` and `~/assets/oblyk-icons` are inlined at build time by the `oblyk:inline-icons` Vite plugin (`modules/inline-icons.js`), so each chunk only carries its own icons. Keep the named-import form `import { mdiX } from '@mdi/js'` (no `import *`, no re-export); an unknown icon name fails the build. After editing `oblyk-icons/index.js`, restart `nuxt dev`.
 
 ### Spacing and CSS layers
 

@@ -60,19 +60,15 @@ export default {
     ...mapStores(useAscentsPusherStore),
 
     storeAscents () {
-      return this.ascentsPusherStore.gymRoutesAscents
+      return this.gymRoute ? this.ascentsPusherStore.gymRoutesAscents[this.gymRoute.id] : null
     }
   },
 
   watch: {
-    storeAscents: {
-      handler () {
-        const storeAscents = this.ascentsPusherStore.gymRoutesAscents
-        if (storeAscents && storeAscents[this.gymRoute.id]) {
-          this.getAscents(true)
-        }
-      },
-      deep: true
+    storeAscents (ascents) {
+      if (ascents) {
+        this.getAscents(true)
+      }
     }
   },
 

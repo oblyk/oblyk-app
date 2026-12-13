@@ -108,7 +108,6 @@
                 variant="outlined"
                 size="small"
                 :title="$t('actions.reportProblem')"
-                color="primary"
                 :to="`/reports/GuideBookPaper/${guideBookPaper.id}/new?redirect_to=${$route.fullPath}`"
               >
                 <v-icon
@@ -120,7 +119,6 @@
               <v-btn
                 size="small"
                 variant="outlined"
-                color="primary"
                 :to="`${guideBookPaper.app_path}/edit`"
               >
                 <v-icon
@@ -135,7 +133,6 @@
                 :to="`${guideBookPaper.app_path}/cover`"
                 variant="outlined"
                 size="small"
-                color="primary"
               >
                 <v-icon
                   start
