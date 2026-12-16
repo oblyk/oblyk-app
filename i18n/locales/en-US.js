@@ -392,8 +392,6 @@ export default {
     },
     pages: {
       cookies: 'Oblyk uses cookies for operational purposes only.',
-      newVersion: 'A new Oblyk version is here!',
-      clicToUpdate: 'Click <strong>UPDATE</strong> to take advantage of the latest changes.',
       about: {
         title: 'About Oblyk'
       },

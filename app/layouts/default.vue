@@ -36,34 +36,6 @@
       <preview-dialog />
     </client-only>
 
-    <!-- Update Pwa-->
-    <v-snackbar
-      v-model="readyToUpdatePwa"
-      timeout="-1"
-      vertical
-    >
-      <p class="font-weight-bold mb-2">
-        <v-icon
-          start
-          class="mt-n1"
-          color="primary"
-        >
-          {{ mdiGift }}
-        </v-icon>
-        {{ $t('common.pages.newVersion') }}
-      </p>
-      <p class="mb-n1" v-html="$t('common.pages.clicToUpdate')" />
-      <template #actions>
-        <v-btn
-          color="white"
-          variant="outlined"
-          @click="reloadApp()"
-        >
-          {{ $t('actions.update') }}
-        </v-btn>
-      </template>
-    </v-snackbar>
-
     <!-- Global app SnackBar -->
     <v-snackbar
       v-model="showAppSnackbar"
@@ -92,7 +64,6 @@
 </template>
 
 <script>
-import { mdiGift } from '@mdi/js'
 import { mapStores } from 'pinia'
 import { Cable } from '~/channels/Cable'
 import { Channels } from '~/channels/Channels'
@@ -126,16 +97,9 @@ export default {
   ],
   channels: Channels.channels,
 
-  setup () {
-    return {
-      mdiGift
-    }
-  },
-
   data () {
     return {
       drawer: false,
-      readyToUpdatePwa: false,
       showAppSnackbar: false,
 
       watchLocationId: null,
@@ -197,7 +161,6 @@ export default {
   },
 
   mounted () {
-    this.updateWorkbox()
     if (this.geolocationStore.status === 'activate') {
       this.activateWatchGeolocation()
     }
@@ -217,12 +180,6 @@ export default {
   methods: {
     inverseDrawer () {
       this.drawer = !this.drawer
-    },
-
-    updateWorkbox () {
-      this.$watch(() => this.$pwa?.needRefresh, (needRefresh) => {
-        if (needRefresh) { this.readyToUpdatePwa = true }
-      }, { immediate: true })
     },
 
     connectChannel () {
@@ -253,14 +210,6 @@ export default {
     disconnectChannel () {
       this.$cable.unsubscribe('NotificationChannel')
       this.$cable.unsubscribe('FetchUserChannel')
-    },
-
-    reloadApp () {
-      if (this.$pwa?.needRefresh) {
-        this.$pwa.updateServiceWorker(true)
-      } else {
-        window.location.reload()
-      }
     },
 
     activateWatchGeolocation () {
