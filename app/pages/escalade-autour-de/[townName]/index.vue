@@ -53,7 +53,7 @@
             class="mt-16"
           >
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiTerrain }}
               </v-icon>
               {{ $t('components.town.cragsAround', { count: town.crag_count_around, name: town.name }, town.crags.crag_count_around) }}
@@ -70,7 +70,7 @@
             class="mt-16"
           >
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiTerrain }}
               </v-icon>
               {{ $t('components.town.nearestCrag', { name: town.name }) }}
@@ -120,7 +120,7 @@
             class="mt-16"
           >
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiOfficeBuildingMarker }}
               </v-icon>
               {{ $t('components.town.gymsAround', { count: town.gyms.around.length, name: town.name }, town.gyms.around.length) }}
@@ -161,7 +161,7 @@
             class="mt-16"
           >
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiOfficeBuildingMarker }}
               </v-icon>
               {{ $t('components.town.nearestGym', { name: town.name }) }}
@@ -207,7 +207,7 @@
             class="mt-16"
           >
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiBookshelf }}
               </v-icon>
               {{ $t('components.town.guideBooks', { name: town.name }) }}
@@ -250,7 +250,7 @@
         <div v-intersect="loadGeoJson">
           <div v-if="geoJsons && geoJsons.features.length > 0">
             <h2 class="mt-9">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiMap }}
               </v-icon>
               {{ $t('components.town.map', { name: town.name }) }}
@@ -295,7 +295,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
 const TownSearchForm = defineAsyncComponent(() => import('~/components/towns/forms/TownSearchForm'))
 const LeafletMap = defineAsyncComponent(() => import('~/components/maps/LeafletMap'))
-// Hydratation différée des blocs bas de page (remplace <lazy-hydrate when-visible>, vue-lazy-hydration)
+// Lazy hydration of the bottom blocks of the page
 const HydrateWhenVisible = defineLazyHydrationComponent('visible', () => import('~/components/ui/HydrateWhenVisible'))
 
 export default {

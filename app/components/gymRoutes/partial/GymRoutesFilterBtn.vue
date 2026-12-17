@@ -1,11 +1,19 @@
 <template>
   <div>
     <v-btn
-      icon
       variant="text"
+      size="small"
+      :color="active ? 'indoor' : null"
+      class="rounded-pill"
+      :class="active ? 'v-btn--active' : ''"
       @click="openModal"
     >
-      <v-icon :color="active ? 'indoor' : null">
+      {{ $t('common.filters') }}
+      <v-icon
+        end
+        size="small"
+        :color="active ? 'indoor' : null"
+      >
         {{ mdiFilter }}
       </v-icon>
     </v-btn>

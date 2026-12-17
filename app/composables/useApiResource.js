@@ -1,7 +1,7 @@
-// Remplace le hook fetch() de Nuxt 2 des concerns et des pages (lot 2.4 de la migration Nuxt 4).
+// Loads the resource of a concern or a page.
 //
-// Une option `setup` n'est pas fusionnée depuis un mixin (Vue 3) : le chargement passe donc par ce composable,
-// appelé dans le setup() de la page. Le reste du concern (computed, head(), messages i18n) reste un mixin.
+// A `setup` option is not merged from a mixin: loading goes through this composable, called in the page's
+// setup(). The rest of the concern (computed, head()) stays a mixin.
 //
 //   export function useCragConcern () {
 //     const { crag, cragPending, cragError, refreshCrag } = useApiResource('crag', params => `/public/crags/${params.cragId}`)
@@ -13,30 +13,26 @@
 //     setup () { return useCragConcern() }
 //   }
 //
-// Les clés renvoyées sont calculées à partir de `name` : l'IDE ne peut pas les deviner. Toujours les lire par
-// décomposition puis les renvoyer sous leur nom (comme ci-dessus), jamais `return useApiResource(…)` ni
-// `...useApiResource(…)` dans un setup(), sinon `crag`, `cragPending`… sont signalés « unresolved » dans la page.
+// The returned keys are computed from `name`: the IDE cannot guess them. Always destructure them and return
+// them under their own name (as above), never `return useApiResource(…)` or `...useApiResource(…)` in a
+// setup(), otherwise `crag`, `cragPending`… are reported as "unresolved" in the page.
 //
-// Correspondances avec Nuxt 2 :
-//   - this.crag              → `crag` (ref renvoyée par setup, lue et modifiable via this.crag comme avant) ;
-//   - $fetchState.pending    → `cragPending` (un nom commençant par $ n'est pas exposé par setup) ;
-//   - $fetchState.error      → `cragError` ;
-//   - this.$fetch()          → `refreshCrag()`.
+// Returned values: `crag` (ref, readable and writable through this.crag), `cragPending`, `cragError`,
+// `refreshCrag()`.
 //
-// `lazy: true` garde le comportement de Nuxt 2 : la navigation côté client n'attend pas l'API (squelette
-// affiché), le rendu serveur l'attend (page complète pour le SEO).
-// La clé contient l'URL : deux composants qui chargent la même ressource partagent la donnée et la requête
-// (ex. la page falaise et sa page d'édition), et un changement de paramètre relance la requête.
+// `lazy: true`: client-side navigation does not wait for the API (skeleton displayed), server rendering
+// does (full page for SEO).
+// The key contains the URL: two components loading the same resource share the data and the request
+// (e.g. the crag page and its edit page), and a parameter change runs the request again.
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 /**
- * @param {string} name nom de la propriété exposée (ex. 'crag')
- * @param {(params: object) => string|null} path URL de l'API (relative à /api/v1) à partir des paramètres de
- *   la route ; `null` : pas de requête, la donnée vaut null
+ * @param {string} name name of the exposed property (e.g. 'crag')
+ * @param {(params: object) => string|null} path API URL (relative to /api/v1) built from the route
+ *   parameters; `null`: no request, the data is null
  * @param {object} [options]
- * @param {object} [options.query] paramètres de requête (passés à OblykApi.get)
- * @param {() => any} [options.initial] valeur avant chargement (null par défaut), comme la valeur initiale
- *   que la page donnait dans data() en Nuxt 2 (ex. `() => []`)
+ * @param {object} [options.query] query parameters (passed to OblykApi.get)
+ * @param {() => any} [options.initial] value before loading (null by default, e.g. `() => []`)
  * @param {boolean} [options.notFoundError] when the API answers 404, show the 404 error page (HTTP status 404
  *   on server-side rendering) instead of rendering the page without its resource
  */

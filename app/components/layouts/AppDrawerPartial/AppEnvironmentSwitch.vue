@@ -79,7 +79,7 @@ export default {
   },
 
   methods: {
-    // Couleur de l'environnement (couleur du thème du même nom) sur la pastille active, neutre sur les autres
+    // Environment color (theme color of the same name) on the active chip, neutral on the others
     chipColor (environment) {
       return environment === this.oblykEnvironment ? environment : undefined
     }

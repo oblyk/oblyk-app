@@ -66,6 +66,12 @@ export default defineNuxtConfig({
   // No component auto-import: components are imported explicitly
   components: { dirs: [] },
 
+  // Keep whitespace between tags written on separate lines (rendered as a space):
+  // templates rely on it to separate inline elements (spans, chips, buttons, icons)
+  vue: {
+    compilerOptions: { whitespace: 'preserve' }
+  },
+
   // Page loading bar: <NuxtLoadingIndicator> in app.vue
 
   modules: [

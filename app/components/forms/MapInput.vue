@@ -11,7 +11,7 @@
         ref="map"
         class="map-input-leaflet"
       />
-      <!-- Contrôle déplacé dans la carte au mounted (voir addVueControl) -->
+      <!-- Control moved into the map once it is created (see addVueControl) -->
       <div class="d-none">
         <leaflet-layer-selector
           ref="leafletLayerSelector"
@@ -99,7 +99,7 @@ export default {
   },
 
   watch: {
-    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    // Only recenter when the requested center changes
     center (newCenter) {
       if (!this.map) { return }
       const center = L.latLng(newCenter)

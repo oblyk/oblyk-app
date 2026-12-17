@@ -20,7 +20,7 @@
         @blur="date = parseDate(dateFormatted)"
       />
     </template>
-    <!-- Vuetify 4 : le sélecteur manipule un objet Date, le composant garde une chaîne AAAA-MM-JJ -->
+    <!-- The picker works with a Date object, the component keeps a YYYY-MM-DD string -->
     <v-date-picker
       :model-value="toDate(date)"
       :first-day-of-week="$i18n.locale === 'en' ? 0 : 1"
@@ -125,8 +125,7 @@ export default {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
     },
 
-    // Vuetify 2 envoyait la date au parent dès le clic sur un jour (avant « OK ») et « Annuler » ne l'annulait pas
-    // côté parent : la date n'est maintenant envoyée qu'à la validation, « Annuler » restaure la valeur précédente
+    // The date is only sent to the parent on validation; "Cancel" restores the previous value
     save () {
       this.$emit('update:modelValue', this.date)
       this.modal = false

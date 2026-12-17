@@ -32,9 +32,9 @@
             :color="environment"
           />
         </div>
-        <!-- Le contenu est monté pendant le chargement (il peut charger lui-même ses données), mais masqué.
-             Pas de v-show : son display n'est appliqué qu'après le mounted des enfants, qui mesureraient alors 0 px
-             (ex. panzoom du spray wall). La classe est posée pendant le rendu et garde de vraies dimensions. -->
+        <!-- The content is mounted while loading (it may load its own data), but hidden.
+             No v-show: its display is only applied after the children are mounted, which would then measure 0 px
+             (e.g. spray wall panzoom). The class is set during rendering and keeps real dimensions. -->
         <div :class="{ 'down-to-close-content--loading': loading }">
           <slot />
         </div>
@@ -44,20 +44,20 @@
 </template>
 
 <script>
-// Feuille qui monte depuis le bas de l'écran et se ferme en la faisant glisser vers le bas.
-// Le contenu défile dans .v-overlay__content : la feuille commence sous l'écran (margin-top: 100vh)
-// et on la fait apparaître en faisant défiler ce conteneur ; revenir tout en haut la ferme.
-// Tant que l'utilisateur n'a pas pris la main, la feuille suit la hauteur de son contenu
-// (chargement terminé, composant asynchrone, images…) : aucun signal à envoyer depuis le parent.
+// Sheet that slides up from the bottom of the screen and closes when swiped down.
+// The content scrolls inside .v-overlay__content: the sheet starts below the screen (margin-top: 100vh)
+// and is revealed by scrolling that container; scrolling back to the top closes it.
+// Until the user interacts, the sheet follows the height of its content
+// (loading done, async component, images…): the parent has no signal to send.
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo.vue'
 
-// Espace (en px) laissé en haut quand la feuille est ouverte
+// Space (px) left at the top when the sheet is open
 const TOP_GAP = 50
-// Distance (en px) parcourue par la feuille à l'ouverture
+// Distance (px) the sheet slides when opening
 const SLIDE = 150
-// Distance (en px) dont la feuille redescend avant de disparaître
+// Distance (px) the sheet moves down before disappearing
 const NUDGE = 20
-// Événements qui montrent que l'utilisateur prend la main : la feuille arrête de suivre son contenu
+// Events showing that the user takes over: the sheet stops following its content
 const USER_EVENTS = ['touchstart', 'wheel', 'pointerdown', 'keydown']
 
 export default {
@@ -117,7 +117,7 @@ export default {
   },
 
   mounted () {
-    // Ouverte dès le montage (v-model déjà à true)
+    // Open on mount (v-model already true)
     if (this.modelValue) { this.open() }
   },
 
@@ -128,7 +128,7 @@ export default {
 
   methods: {
     getScroller () {
-      // Vuetify 3+ : le contenu est téléporté, $el n'est qu'un nœud de commentaire ; contentEl expose l'élément `.v-overlay__content`
+      // The content is teleported, $el is only a comment node; contentEl exposes the `.v-overlay__content` element
       const overlay = this.$refs['down-to-close-overlay']
       return overlay?.contentEl ?? null
     },
@@ -162,7 +162,7 @@ export default {
       return this.waitScrollEnd(scroller, max)
     },
 
-    // Position de défilement où la feuille est entièrement visible, sans dépasser TOP_GAP du haut de l'écran
+    // Scroll position where the sheet is fully visible, no closer than TOP_GAP to the top of the screen
     targetScrollTop (scroller) {
       const max = scroller.scrollHeight - scroller.clientHeight
       return Math.max(0, Math.min(scroller.clientHeight - TOP_GAP, max))
@@ -180,7 +180,7 @@ export default {
       const scroller = this.getScroller()
       if (!scroller) { return }
 
-      // Entrée : la feuille part un peu plus bas et remonte en douceur
+      // Entrance: the sheet starts a bit lower and slides up smoothly
       const target = this.targetScrollTop(scroller)
       scroller.scrollTo({ top: Math.max(0, target - SLIDE), behavior: 'auto' })
       this.startFollowing(scroller)
@@ -190,7 +190,7 @@ export default {
       this.readyToClose = true
     },
 
-    // Suit la hauteur de la feuille jusqu'à ce que l'utilisateur prenne la main
+    // Follows the sheet height until the user takes over
     startFollowing (scroller) {
       this.stopFollowing()
       const sheet = this.getSheet()
@@ -217,9 +217,9 @@ export default {
       const scroller = this.observedScroller
       if (!scroller || !this.dialog) { return }
 
-      // La feuille a grandi : on la remonte (jamais plus haut que TOP_GAP). Si elle a rétréci, le navigateur la recale seul.
-      // Comme à l'ouverture : saut instantané jusqu'à SLIDE px de l'arrivée, puis glissement doux sur ces derniers px,
-      // pour ne pas faire attendre un long défilement.
+      // The sheet grew: move it up (never above TOP_GAP). If it shrank, the browser adjusts it by itself.
+      // As when opening: instant jump to SLIDE px from the target, then a smooth slide over these last px,
+      // so a long scroll does not keep the user waiting.
       const target = this.targetScrollTop(scroller)
       if (target <= scroller.scrollTop + 1) { return }
 
@@ -286,7 +286,7 @@ export default {
       width: 100vw;
     }
   }
-  /* Contenu masqué pendant le chargement : hors du flux (la feuille garde la hauteur du logo) mais avec sa vraie largeur */
+  /* Content hidden while loading: out of the flow (the sheet keeps the logo height) but with its real width */
   .down-to-close-content--loading {
     position: absolute;
     top: 0;

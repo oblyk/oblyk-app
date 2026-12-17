@@ -93,7 +93,7 @@
           <my-favorite-gyms-carousel />
         </div>
 
-        <!-- CONTEST À VENIR -->
+        <!-- UPCOMING CONTESTS -->
         <my-upcoming-contests
           v-if="$auth.loggedIn"
           class="mb-6"

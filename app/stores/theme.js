@@ -1,4 +1,3 @@
-// Port Pinia du module Vuex store/theme.js
 import { defineStore } from 'pinia'
 
 export const useThemeStore = defineStore('theme', {

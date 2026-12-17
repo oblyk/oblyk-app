@@ -27,10 +27,7 @@
           />
         </client-only>
         {{ route.name }}
-        <crag-route-note
-          :route="route"
-          class="mb-1"
-        />
+        <crag-route-note :route="route" />
         <v-icon
           v-if="route.photos_count > 0"
           :title="$t('components.photo.countInfos', { count: route.photos_count }, route.photos_count)"
@@ -42,7 +39,7 @@
         <v-icon
           v-if="route.videos_count > 0"
           :title="$t('components.video.countInfos', { count: route.videos_count }, route.videos_count)"
-          size="small"
+          size="x-small"
           class="ml-3"
         >
           {{ mdiFilmstrip }}
@@ -50,7 +47,7 @@
         <v-icon
           v-if="route.comments_count > 0"
           :title="$t('components.comment.countInfos', { count: route.comments_count }, route.comments_count)"
-          size="small"
+          size="x-small"
           class="ml-3"
         >
           {{ mdiComment }}

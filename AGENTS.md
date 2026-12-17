@@ -73,6 +73,7 @@ Nuxt 4 layout: application sources in `app/` (the `~/` and `@/` aliases point to
 - Imports use the `~/` alias (some older files use `@/`), without the `.vue` extension.
 - Code comments in English; commit messages in French.
 - A comment explains what the code does when it is not obvious (a constraint, a trap, a non-standard behavior); no comment that paraphrases the code. It must stay true over time: no reference to past versions (Nuxt 2, Vuetify 2), to an ongoing migration or to one-off measurements. History and measurements belong in tracking documents, not in the code.
+- Exception: short section labels in templates (`<!-- CRAG MAP FILTER -->`, `<!-- Comments -->`…) are kept, they help find one's way in long templates. Do not remove them when cleaning up comments.
 - In CSS/SCSS (`<style>` blocks and `.scss` files), write comments as `/* … */`, never `// …`: an apostrophe in a `//` comment (`l'en-tête`) can break compilation (`CssSyntaxError: Unclosed string`).
 
 ### Icons and static values

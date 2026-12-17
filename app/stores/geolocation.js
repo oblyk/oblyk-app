@@ -1,4 +1,3 @@
-// Port Pinia du module Vuex store/geolocation.js (mêmes noms)
 import { defineStore } from 'pinia'
 
 export const useGeolocationStore = defineStore('geolocation', {
@@ -24,7 +23,6 @@ export const useGeolocationStore = defineStore('geolocation', {
     },
 
     deactivateLocation () {
-      // Nuxt 2 remettait `latitude` à null deux fois et jamais `longitude` (faute de frappe) : corrigé
       this.latitude = null
       this.longitude = null
       this.status = 'deactivate'

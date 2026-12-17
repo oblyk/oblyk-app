@@ -47,7 +47,8 @@
           :gym="gym"
           :linkable="linkableResult"
           :callback="callback"
-          class="mt-3"
+          bordered
+          class="mt-1"
           :small="true"
         />
       </div>

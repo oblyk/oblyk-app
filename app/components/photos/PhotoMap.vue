@@ -30,7 +30,7 @@ export default {
   },
 
   mounted () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    // Leaflet objects deliberately kept out of data(): they must stay non-reactive
     this.map = L.map(this.$refs.map, {
       center: this.photoLatLng(),
       zoom: 14,

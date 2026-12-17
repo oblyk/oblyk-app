@@ -23,12 +23,12 @@
 <script>
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 
-// Types d'aperçu : ?preview_dialog=<type>:<id>
-// - component : contenu affiché, chargé seulement au premier aperçu de ce type. Il charge lui-même
-//   sa ressource, puis émet `loaded` (ou `error` en cas d'échec)
-// - prop : nom de la prop qui reçoit l'id
-// - model : nom du modèle pour les messages d'erreur de l'API (models.<model>.* dans les traductions)
-// - environment : couleur du logo de chargement (outdoor, indoor, community)
+// Preview types: ?preview_dialog=<type>:<id>
+// - component: displayed content, loaded only on the first preview of this type. It loads its own
+//   resource, then emits `loaded` (or `error` on failure)
+// - prop: name of the prop that receives the id
+// - model: model name for API error messages (models.<model>.* in translations)
+// - environment: color of the loading logo (outdoor, indoor, community)
 const PREVIEWS = {
   crag_route: {
     component: defineAsyncComponent(() => import('~/components/cragRoutes/CragRoutePreview')),
@@ -101,7 +101,7 @@ export default {
   },
 
   mounted () {
-    // Lien direct ou rechargement de page avec ?preview_dialog=…
+    // Direct link or page reload with ?preview_dialog=…
     this.syncWithQuery()
   },
 
@@ -118,7 +118,7 @@ export default {
         return
       }
 
-      // Nouvelle ressource, ou réouverture (le contenu a été démonté à la fermeture et se recharge)
+      // New resource, or reopening (the content was unmounted when closed and reloads)
       if (!this.dialog || type !== this.type || id !== this.resourceId) {
         this.loading = true
       }
@@ -133,7 +133,7 @@ export default {
       this.closePreview()
     },
 
-    // Fermeture par l'utilisateur (glissement vers le bas, clic à côté) : on retire ?preview_dialog de l'URL
+    // Closed by the user (swipe down, click outside): remove ?preview_dialog from the URL
     closePreview () {
       this.dialog = false
       if (!this.previewDialogQuery) { return }
@@ -142,14 +142,14 @@ export default {
       delete query.preview_dialog
       const target = this.$router.resolve({ path: this.$route.path, query, hash: this.$route.hash }).fullPath
 
-      // Autre fenêtre ouverte sous l'aperçu (lightbox, liste des croix…) : Vuetify ferme la fenêtre du dessus sur un retour
-      // arrière et annule la navigation. L'aperçu étant déjà masqué, c'est cette fenêtre qui se fermerait et ?preview_dialog
-      // reviendrait dans l'URL : on remplace donc l'URL (le retour arrière suivant fermera cette fenêtre, comme attendu).
+      // Another overlay open under the preview (lightbox, ascent list…): on a back navigation, Vuetify closes the top
+      // overlay and cancels the navigation. The preview being already hidden, that other overlay would close and
+      // ?preview_dialog would come back in the URL: so the URL is replaced (the next back navigation closes that overlay).
       const otherOverlayOpen = [...document.querySelectorAll('.v-overlay--active')]
         .some(el => !el.classList.contains('preview-dialog-overlay'))
 
-      // L'aperçu a été ouvert par un push depuis la même page : on revient en arrière pour garder un historique propre.
-      // Sinon (lien partagé, rechargement), on remplace l'URL : un retour arrière quitterait la page.
+      // The preview was opened by a push from the same page: go back to keep a clean history.
+      // Otherwise (shared link, reload), replace the URL: going back would leave the page.
       if (!otherOverlayOpen && window.history.state?.back === target) {
         this.$router.back()
       } else {

@@ -16,8 +16,8 @@
         @blur="date = parseDate(dateFormatted)"
       />
     </template>
-    <!-- Vuetify 4 : le sélecteur manipule un objet Date, le composant garde une chaîne AAAA-MM-JJ ; ouverture sur le
-    choix de l'année, le clic sur un jour enregistre et ferme (comme en Vuetify 2) -->
+    <!-- The picker works with a Date object, the component keeps a YYYY-MM-DD string; opens on the year
+    selection, a click on a day saves and closes -->
     <v-date-picker
       v-model:view-mode="viewMode"
       :model-value="toDate(date)"
@@ -105,8 +105,6 @@ export default {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
     },
 
-    // Vuetify 2 : le clic sur un jour envoyait la date et fermait la fenêtre (le bouton « OK » appelait
-    // $refs.dialog, inexistant : il est retiré)
     selectDate (date) {
       this.date = this.toIsoDate(date)
       this.$emit('update:modelValue', this.date)

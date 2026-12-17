@@ -3,7 +3,7 @@
     v-if="crag"
     class="crag-preview px-3"
   >
-    <!-- Photo principale (ou carte statique si le site n'a pas de photo) : un clic l'affiche en entier -->
+    <!-- Main picture (or static map if the crag has no picture): a click shows it in full -->
     <v-img
       class="rounded crag-preview-picture"
       :class="{ '--expanded': pictureExpanded }"
@@ -13,7 +13,12 @@
       :cover="!pictureExpanded"
       @click="pictureExpanded = !pictureExpanded"
     >
+      <div
+        v-if="!pictureExpanded"
+        class="crag-preview-picture-gradient"
+      />
       <v-btn
+        v-if="!pictureExpanded"
         class="crag-preview-open-btn"
         :to="crag.app_path"
         color="primary"
@@ -27,7 +32,7 @@
       </v-btn>
     </v-img>
 
-    <!-- Nom et localisation -->
+    <!-- Name and location -->
     <h2 class="text-headline-medium font-weight-bold mt-3">
       {{ crag.name }}
     </h2>
@@ -35,7 +40,7 @@
       {{ [crag.city, crag.region, crag.country].filter(Boolean).join(', ') }}
     </p>
 
-    <!-- Informations -->
+    <!-- Information -->
     <v-sheet
       class="border rounded pa-3 mt-4"
     >
@@ -159,7 +164,7 @@
       </v-row>
     </v-sheet>
 
-    <!-- Graphique des cotations -->
+    <!-- Grade chart -->
     <div
       v-if="figures"
       class="mt-4"
@@ -200,9 +205,9 @@ import Seasons from '~/components/ui/Seasons'
 import ClimbingStyleCragChips from '~/components/crags/ClimbingStyleCragChips'
 import LocalityGradeChart from '~/components/localities/charts/LocalityGradeChart'
 
-// Contenu de l'aperçu d'un site (?preview_dialog=crag:<id>), affiché par PreviewDialog.
-// Charge le site puis émet `loaded` (ou `error`) pour que PreviewDialog retire son logo de chargement.
-// Le graphique des cotations est chargé ensuite : la feuille suit l'agrandissement de son contenu.
+// Crag preview content (?preview_dialog=crag:<id>), displayed by PreviewDialog.
+// Loads the crag then emits `loaded` (or `error`) so that PreviewDialog removes its loading logo.
+// The grade chart is loaded afterwards: the sheet follows the growth of its content.
 export default {
   name: 'CragPreview',
   components: {
@@ -295,6 +300,15 @@ export default {
     &.--expanded {
       cursor: zoom-out;
     }
+  }
+  .crag-preview-picture-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(var(--v-theme-surface), 0.9), rgba(var(--v-theme-surface), 0));
   }
   .crag-preview-open-btn {
     position: absolute;

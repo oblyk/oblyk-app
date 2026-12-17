@@ -38,7 +38,7 @@
       {{ photo.copy }}
     </v-card-title>
 
-    <!-- Model et exif -->
+    <!-- Model and exif -->
     <v-card-title
       v-if="photo.exif_model || photo.exif_make"
       class="text-body-small pb-0 pt-2"
@@ -49,7 +49,7 @@
       {{ photo.exif_model }} {{ photo.exif_make }}
     </v-card-title>
 
-    <!-- Model et exif -->
+    <!-- Model and exif -->
     <v-card-title
       v-if="photo.creator.uuid"
       class="text-body-small pb-0 pt-2"

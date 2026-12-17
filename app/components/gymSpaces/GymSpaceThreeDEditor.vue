@@ -582,7 +582,7 @@ export default {
     sectorBuilder (sector) {
       const points = sector.three_d_path
 
-      // Création d'un shape 2D pour extrusion
+      // 2D shape to extrude
       const shapePoints = []
       points.forEach((point) => {
         shapePoints.push(new THREE.Vector2(point.x, point.z))
@@ -615,7 +615,7 @@ export default {
       this.sectorBoundingBoxes.push(markRaw(boundingBox))
       this.scene.add(boundingBox)
 
-      // Création des pointillés autour de la zone extrudée
+      // Dotted lines around the extruded area
       const edges = new THREE.EdgesGeometry(extrudeGeometry)
       const lineMaterial = new THREE.LineBasicMaterial({ color: this.gymSpace.sectors_color || '#000000' })
       const lineSegments = new THREE.LineSegments(edges, lineMaterial)
@@ -722,7 +722,7 @@ export default {
         bevelThickness: 0
       })
 
-      // Création des pointillés autour de la zone extrudée
+      // Dotted lines around the extruded area
       const edges = new THREE.EdgesGeometry(extrudeGeometry)
       const lineMaterial = new THREE.LineBasicMaterial({
         color: 'rgb(255,0,0)',

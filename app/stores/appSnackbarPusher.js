@@ -1,4 +1,3 @@
-// Port Pinia du module Vuex store/appSnackbarPusher.js
 import { defineStore } from 'pinia'
 
 export const useAppSnackbarPusherStore = defineStore('appSnackbarPusher', {

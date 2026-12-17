@@ -5,12 +5,12 @@
   >
     <template #activator="{ props }">
       <v-btn
-        size="small"
+        size="x-small"
         icon
         variant="text"
         v-bind="props"
       >
-        <v-icon size="small">
+        <v-icon>
           {{ mdiPencil }}
         </v-icon>
       </v-btn>

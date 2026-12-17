@@ -21,10 +21,10 @@
               :key="`item-index-${itemIndex}`"
               :value="item.value"
               variant="tonal"
-              color="outdoor"
+              :color="environment"
             >
               <v-icon
-                :color="ascentStatus === item.value ? 'green' : null"
+                :color="ascentStatus === item.value ? environment : null"
                 size="small"
                 start
               >
@@ -149,6 +149,10 @@ export default {
     labelKey: {
       type: String,
       default: 'components.input.ascentStatus'
+    },
+    environment: {
+      type: String,
+      default: 'outdoor'
     }
   },
 

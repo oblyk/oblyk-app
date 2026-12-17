@@ -1,38 +1,27 @@
 <template>
-  <div
-    ref="crag-route-area"
-    :v-resize="areaResize()"
-  >
+  <div ref="crag-route-area">
     <v-card :elevation="cardElevation">
-      <v-card-title>
-        <v-row>
-          <v-col cols="12" md="6">
-            <v-icon start>
-              {{ mdiSourceBranch }}
-            </v-icon>
-            {{ $t(titleTranslateKey) }}
-          </v-col>
-          <client-only>
-            <v-col
-              v-if="$auth.loggedIn"
-              cols="12"
-              md="6"
-              class="add-sector-or-route"
-            >
-              <slot
-                v-if="hasCustomAddedBtn"
-                name="add-btn"
-              />
-              <add-sector-or-route-btn
-                v-else
-                :crag="crag"
-                :crag-sector="cragSector"
-              />
-            </v-col>
-          </client-only>
-        </v-row>
+      <v-card-title class="d-flex">
+        <div>
+          <v-icon start size="md">
+            {{ mdiSourceBranch }}
+          </v-icon>
+          {{ $t(titleTranslateKey) }}
+        </div>
+        <v-spacer />
+        <client-only>
+          <slot
+            v-if="hasCustomAddedBtn"
+            name="add-btn"
+          />
+          <add-sector-or-route-btn
+            v-else
+            :crag="crag"
+            :crag-sector="cragSector"
+          />
+        </client-only>
       </v-card-title>
-      <v-card-subtitle>
+      <v-card-text class="pb-0">
         <v-row class="align-center">
           <v-col
             cols="12"
@@ -87,7 +76,7 @@
             />
           </v-col>
         </v-row>
-      </v-card-subtitle>
+      </v-card-text>
 
       <client-only>
         <v-card-text v-if="!currentCrag.current_user.grade_protection.need_level_up">
@@ -216,7 +205,6 @@ export default {
       routeSort: 'difficulty_desc',
       loadingRoutes: true,
       routes: [],
-      areaHeight: 0,
       cragSectorId: null,
       disableLoadingMore: false,
       currentCrag: this.cragSector?.crag || this.crag
@@ -252,19 +240,9 @@ export default {
   },
 
   methods: {
-    // Handler du bus : reloadRoutes attend un filtre facultatif, l'événement n'en passe pas
+    // Bus handler: reloadRoutes takes an optional filter, the event passes none
     onReloadCragRouteList () {
       this.reloadRoutes()
-    },
-
-    areaResize () {
-      const area = this.$refs['crag-route-area']
-      if (area) {
-        if (this.areaHeight < area.offsetHeight) {
-          area.style.minHeight = `${area.offsetHeight}px`
-          this.areaHeight = area.offsetHeight
-        }
-      }
     },
 
     haveSearchResults (results) {

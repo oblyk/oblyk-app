@@ -1,5 +1,5 @@
-<!-- Page d'erreur Nuxt 4 (ancien layouts/error.vue) : rendue hors des pages, donc enveloppée dans le layout
-     par défaut comme en Nuxt 2. L'erreur est effacée par Nuxt à la navigation suivante. -->
+<!-- Error page: rendered outside pages, so it is wrapped in the default layout.
+     Nuxt clears the error on the next navigation. -->
 <template>
   <nuxt-layout>
     <v-container class="common-page-container">

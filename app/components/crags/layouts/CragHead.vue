@@ -59,7 +59,7 @@
             <v-chip
               v-if="crag.ascent_users_count > 0"
               size="small"
-              variant="outlined"
+              variant="tonal"
             >
               <v-icon size="small" start>
                 {{ oblykPartner }}
@@ -69,7 +69,7 @@
             <v-chip
               v-if="crag.ascents_count > 0"
               size="small"
-              variant="outlined"
+              variant="tonal"
             >
               <v-icon size="small" start>
                 {{ mdiCheckAll }}
@@ -91,8 +91,8 @@
               >
                 <template #activator="{ props }">
                   <v-btn
-                    icon
                     variant="outlined"
+                    min-width="30"
                     v-bind="props"
                   >
                     <v-icon>

@@ -35,7 +35,7 @@ namespace :app do
     on release_roles('app') do
       assets = shared_path.join('_nuxt')
       execute :mkdir, '-p', assets
-      # Nuxt 4 : fichiers client dans .output/public/_nuxt (Nuxt 2 : .nuxt/dist/client)
+      # Client files are built in .output/public/_nuxt
       execute :cp, '-R', "#{release_path}/.output/public/_nuxt/.", assets
     end
   end
@@ -56,7 +56,7 @@ namespace :app do
         info "Restarting #{unit}"
         execute :sudo, :systemctl, 'restart', unit
 
-        # Attend que Nuxt réponde avant de passer à l'instance suivante
+        # Wait for Nuxt to answer before moving on to the next instance
         ready = false
         60.times do
           if test(:curl, '-s', '-o', '/dev/null', "http://127.0.0.1:#{port}/")

@@ -302,8 +302,8 @@ export default {
   padding-top: 0;
   max-width: 600px;
 }
-// Dans une page : sous l'en-tête de page collant (64px), lui-même sous la barre du haut
-// (--v-layout-top : 64px sur ordinateur, 0 sur mobile)
+/* In a page: below the sticky page header (64px), itself below the app bar
+   (--v-layout-top: 64px on desktop, 0 on mobile) */
 .v-main .community-search-overview-container-header {
   top: calc(var(--v-layout-top) + 64px);
 }

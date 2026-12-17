@@ -5,8 +5,8 @@
   >
     <template #activator="{ props }">
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         v-bind="props"
       >
         <v-icon

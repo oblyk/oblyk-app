@@ -33,7 +33,7 @@
             >
               {{ publication.publishable.name }}
             </nuxt-link>
-            <div class="mt-n2 space-separated">
+            <div class="mt-n2">
               <small
                 class="text-disabled"
                 :title="humanizeDate(publication.published_at || publication.last_updated_at, 'DATETIME_MED')"

@@ -22,7 +22,7 @@ export default {
       type: Boolean,
       required: true
     },
-    // Nom d'environnement (indoor, outdoor, community : couleur du thème) ou couleur CSS
+    // Environment name (indoor, outdoor, community: theme color) or CSS color
     color: {
       type: String,
       default: 'outdoor'

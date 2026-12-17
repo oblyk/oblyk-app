@@ -9,7 +9,7 @@
       class="leaflet-spray-wall-container"
       :class="sprayWallContainerClasses"
     >
-      <!-- Carte Leaflet créée dans initMap (image du mur et polygones des prises) -->
+      <!-- Leaflet map created in initMap (wall picture and hold polygons) -->
       <div
         ref="pictureMapContainer"
         style="height: 100%; width: 100%"
@@ -420,7 +420,7 @@ export default {
       this.imageOverlay?.setBounds(L.latLngBounds(bounds))
     },
 
-    // Polygones des prises : remplace le rendu de <editable-polygon> (voir syncHoldLayers)
+    // Hold polygons, drawn on the map by syncHoldLayers
     sprayWallHolds: [
       {
         handler () {
@@ -441,7 +441,7 @@ export default {
   },
 
   created () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    // Leaflet objects deliberately kept out of data(): they must stay non-reactive
     this.pictureMap = null
     this.imageOverlay = null
     this.drawingHoldPolygon = null
@@ -479,13 +479,13 @@ export default {
     },
 
     onKey (e) {
-      // ne pas intercepter pendant une saisie de texte
+      // do not intercept while typing text
       const t = e.target
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) {
         return
       }
 
-      // Ctrl/Cmd + "+" = zoom du navigateur : on laisse faire
+      // Ctrl/Cmd + "+" = browser zoom: let it through
       if (e.ctrlKey || e.metaKey || e.altKey) {
         return
       }
@@ -584,8 +584,8 @@ export default {
       }
     },
 
-    // Ajoute, met à jour et retire les polygones des prises selon sprayWallHolds.
-    // La prise en cours d'édition garde les points de son éditeur (leaflet-editable).
+    // Adds, updates and removes hold polygons according to sprayWallHolds.
+    // The hold being edited keeps the points of its editor (leaflet-editable).
     syncHoldLayers () {
       if (!this.pictureMap) { return }
 
@@ -952,7 +952,7 @@ export default {
     to   { box-shadow: 0 0 44px 10px rgba(116, 58, 213, .60); }
   }
 
-  /* Retour doux quand l'animation s'arrête */
+  /* Smooth return when the animation stops */
   .leaflet-spray-wall-container.pipeline-running .leaflet-image-layer { transition: box-shadow .6s ease; }
 
   @media (prefers-reduced-motion: reduce) {

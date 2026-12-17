@@ -28,7 +28,7 @@
           </v-list-item-subtitle>
         <template #append>
           <v-list-item-action>
-            <!-- Vrai lien vers le profil ; un clic simple ouvre l'aperçu (Ctrl/Cmd + clic : nouvel onglet) -->
+            <!-- Real link to the profile; a plain click opens the preview (Ctrl/Cmd + click: new tab) -->
             <v-btn
               variant="tonal"
               color="community"

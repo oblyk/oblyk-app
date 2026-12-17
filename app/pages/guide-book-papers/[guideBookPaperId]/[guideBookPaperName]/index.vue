@@ -1,16 +1,16 @@
 <template>
   <div v-if="guideBookPaper">
     <guide-book-paper-head :guide-book-paper="guideBookPaper" />
-    <v-sheet
+    <v-card
       rounded
-      color="my-4"
+      class="my-4"
     >
-      <h2 class="text-headline-small pa-3">
-        <v-icon start>
+      <v-card-title class="text-title-large font-weight-regular">
+        <v-icon start size="small">
           {{ mdiTerrain }}
         </v-icon>
         {{ $t('components.guideBookPaper.cragsTitle', { name: guideBookPaper.name }) }}
-      </h2>
+      </v-card-title>
       <v-skeleton-loader
         v-if="crags === null"
         type="text, text, text"
@@ -20,7 +20,7 @@
         :crags-data="crags"
         :guide-book-paper="guideBookPaper"
       />
-    </v-sheet>
+    </v-card>
 
     <!-- Articles -->
     <guide-book-paper-articles
@@ -30,7 +30,7 @@
     />
 
     <v-card>
-      <v-card-title class="pb-0 text-headline-small font-weight-regular">
+      <v-card-title class="text-title-large font-weight-regular">
         <v-icon start size="small">
           {{ mdiComment }}
         </v-icon>

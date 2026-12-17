@@ -290,7 +290,7 @@ export default {
     sectorBuilder (sector) {
       const points = sector.three_d_path
 
-      // Création d'un shape 2D pour extrusion
+      // 2D shape to extrude
       const shapePoints = []
       points.forEach((point) => {
         shapePoints.push(new THREE.Vector2(point.x, point.z))

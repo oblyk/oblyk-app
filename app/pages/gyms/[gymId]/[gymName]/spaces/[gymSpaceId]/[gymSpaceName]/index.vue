@@ -58,12 +58,11 @@
     >
       <!-- Space information and routes -->
       <div class="gym-space-info-and-routes">
-        <v-sheet
+        <gym-space-info-and-routes-skeleton
           v-if="!gymSpace"
-          class="rounded pa-4 ma-4"
-        >
-          <v-skeleton-loader type="sentences, avatar" />
-        </v-sheet>
+          :gym="gym"
+          :gym-space-id="$route.params.gymSpaceId"
+        />
         <gym-space-info-and-routes
           v-if="gymSpace"
           :gym-space="gymSpace"
@@ -93,6 +92,7 @@
 <script>
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import GymSpaceInfoAndRoutes from '~/components/gymSpaces/GymSpaceInfoAndRoutes'
+import GymSpaceInfoAndRoutesSkeleton from '~/components/gymSpaces/GymSpaceInfoAndRoutesSkeleton'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
@@ -112,6 +112,7 @@ export default {
     GymSpaceThreeD,
     DownToCloseDialog,
     GymSpaceInfoAndRoutes,
+    GymSpaceInfoAndRoutesSkeleton,
     GymRouteInfo,
     GymSpacePlanMissing,
     GymSpacePlan

@@ -2,8 +2,8 @@
   <v-sheet class="pa-2" rounded>
     <v-btn
       :to="`${gymRoute.route_app_path}/edit`"
-      elevation="0"
-      color="primary"
+      variant="tonal"
+      color="indoor"
       size="small"
     >
       <v-icon start>

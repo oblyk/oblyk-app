@@ -86,8 +86,6 @@ export default {
       chartOptions: {
         responsive: true,
         maintainAspectRatio: false,
-        // `animations: false` en Chart.js 2 : clé inconnue, ignorée (les animations restaient actives) ;
-        // gardé tel quel en `animation: false` pour respecter l'intention (voir migration_nuxt4.md)
         animation: false,
         plugins: {
           legend: {

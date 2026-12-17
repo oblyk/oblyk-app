@@ -7,8 +7,7 @@
       <template #activator="{ props }">
         <v-btn
           :to="`${crag.app_path}/sectors/new`"
-          color="primary"
-          variant="text"
+          variant="outlined"
           size="small"
           v-bind="props"
         >
@@ -26,10 +25,8 @@
       <template #activator="{ props }">
         <v-btn
           :to="newRoutePath()"
-          color="primary"
           size="small"
-          variant="text"
-          class="ml-3"
+          variant="outlined"
           v-bind="props"
         >
           <v-icon size="small" class="mr-1">

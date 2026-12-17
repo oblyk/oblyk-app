@@ -1,4 +1,3 @@
-// Port Pinia du module Vuex store/local.js
 import { defineStore } from 'pinia'
 
 export const useLocalStore = defineStore('local', {

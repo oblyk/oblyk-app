@@ -55,7 +55,7 @@ class OblykApi {
         request.onUploadProgress = requestOptions.onUploadProgress
       }
 
-      // Requête annulable : on lui associe un AbortController (cancelApiRequest() l'annule)
+      // Cancelable request: an AbortController is attached to it (cancelApiRequest() aborts it)
       if (requestOptions.cancelable) {
         this.abortController = new AbortController()
         request.signal = this.abortController.signal

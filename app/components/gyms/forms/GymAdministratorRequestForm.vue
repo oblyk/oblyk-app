@@ -7,11 +7,14 @@
       >
         <div v-html="$t('components.gymAdministrationRequest.requestIsSent')" />
       </v-alert>
-      <p class="text-center mb-4">
+      <p class="text-center my-4">
         <v-btn
           variant="outlined"
           :to="gym.app_path"
         >
+          <v-icon start>
+            {{ mdiArrowLeft }}
+          </v-icon>
           {{ $t('actions.backToName', { name: gym.name }) }}
         </v-btn>
       </p>
@@ -50,20 +53,26 @@
         :label="$t('models.gymAdministratorRequest.justification')"
       />
 
-      <close-form />
-      <submit-form :overlay="submitOverlay" />
+      <div class="text-right">
+        <v-btn
+          variant="tonal"
+          color="indoor"
+          :loading="loading"
+          @click="submit"
+        >
+          {{ $t('actions.submit') }}
+        </v-btn>
+      </div>
     </v-form>
   </div>
 </template>
 <script>
+import { mdiArrowLeft } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'GymAdministratorRequestForm',
-  components: { CloseForm, SubmitForm },
   mixins: [FormHelpers],
   props: {
     gym: {
@@ -76,9 +85,16 @@ export default {
     }
   },
 
+  setup () {
+    return {
+      mdiArrowLeft
+    }
+  },
+
   data () {
     return {
       submitted: false,
+      loading: false,
       data: {
         last_name: this.$auth.loggedIn ? this.$auth.user.last_name : null,
         first_name: this.$auth.loggedIn ? this.$auth.user.first_name : null,
@@ -91,7 +107,7 @@ export default {
 
   methods: {
     submit () {
-      this.submitOverlay = true
+      this.loading = true
 
       new OblykApi(this.$axios, this.$auth)
         .post(`/gyms/${this.data.gym_id}/gym_administration_requests`, {
@@ -106,7 +122,7 @@ export default {
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'gymAdministratorRequest')
         }).then(() => {
-          this.submitOverlay = false
+          this.loading = false
         })
     }
   }

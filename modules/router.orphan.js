@@ -1,7 +1,7 @@
-// Sort de leur route parente les pages marquées `orphanRoute: true` (ex. pages/crags/[cragId]/[cragName]/edit.vue) :
-// elles deviennent des routes de premier niveau et ne s'affichent pas dans le <NuxtPage> de leur parent.
-// Port Nuxt 4 du module Nuxt 2 (this.extendRoutes) : la clé est déclarée dans definePageMeta({ orphanRoute: true }),
-// extraite au build grâce à experimental.extraPageMetaExtractionKeys (remplace nuxt-route-meta).
+// Moves pages marked `orphanRoute: true` (e.g. pages/crags/[cragId]/[cragName]/edit.vue) out of their parent route:
+// they become root routes and are not rendered in their parent's <NuxtPage>.
+// The key is declared in definePageMeta({ orphanRoute: true }) and extracted at build time through
+// experimental.extraPageMetaExtractionKeys.
 import { defineNuxtModule } from '@nuxt/kit'
 
 export default defineNuxtModule({

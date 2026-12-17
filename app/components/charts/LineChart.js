@@ -1,6 +1,3 @@
-// Graphique Chart.js 4 via vue-chartjs 5 (vue-chartjs 3 étendait un composant et appelait renderChart).
-// Mêmes props qu'avant : `data` et `options` au format Chart.js 4 ; le graphique se met à jour quand
-// `data` ou `options` changent (géré par vue-chartjs).
 import { h } from 'vue'
 import { Line } from 'vue-chartjs'
 import '~/components/charts/chartSetup'
@@ -19,9 +16,7 @@ export default {
   },
 
   computed: {
-    // Valeurs par défaut de Chart.js 2 pour les courbes : remplies sous la ligne et arrondies.
-    // Chart.js 4 ne remplit plus et trace des segments droits ; un jeu de données qui précise fill ou
-    // tension garde sa valeur
+    // Lines are filled below and smoothed by default; a dataset that sets fill or tension keeps its own value
     chartOptions () {
       return {
         ...this.options,

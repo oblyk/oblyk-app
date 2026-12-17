@@ -101,8 +101,8 @@ export default {
   },
 
   methods: {
-    // Vrai lien vers le profil ; un clic simple ouvre l'aperçu (intercepté en capture, avant la navigation).
-    // Un clic sur le bouton « Suivre » de la carte est laissé à ce bouton
+    // Real link to the profile; a plain click opens the preview (caught in the capture phase, before navigation).
+    // A click on the card's "Follow" button is left to that button
     openUserPreview (event, user) {
       if (event.target.closest('.v-btn')) { return }
       this.previewLinkClick(event, 'user', user.uuid)

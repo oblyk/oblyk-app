@@ -14,16 +14,18 @@
         <!-- Crags map -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/maps/crags"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/crag-map.jpg"
                   alt="extait d'une carte"
                   max-height="300"
+                  aspect-ratio="1"
                   cover
                 >
                   <v-row
@@ -61,15 +63,17 @@
         <!-- Around city -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/escalade-en/france"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/around-city.jpg"
                   max-height="300"
+                  aspect-ratio="1"
                   alt="ville d'Albarracín"
                   cover
                 >
@@ -108,15 +112,17 @@
         <!-- Advanced search -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/crags/search"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/advanced-search.jpg"
                   max-height="300"
+                  aspect-ratio="1"
                   alt="Haut d'une page de topo avec des informations sur l'orientation"
                   cover
                 >

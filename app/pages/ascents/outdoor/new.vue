@@ -360,7 +360,7 @@ export default {
         .then((resp) => {
           this.crag = resp.data
           setTimeout(() => {
-            // Ref posé sur une <div> (élément du DOM, pas de $el) et absent si la voie est déjà chargée
+            // Ref on a <div> (DOM element, no $el), missing when the route is already loaded
             this.$refs.cragRouteList?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }, 500)
         })

@@ -137,7 +137,7 @@ export default {
           url: this.copyUrl
         })
       } catch (err) {
-        // Partage annulé par l'utilisateur·ice : rien à faire
+        // Share cancelled by the user: nothing to do
       }
     }
   }

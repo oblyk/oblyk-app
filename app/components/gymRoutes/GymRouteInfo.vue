@@ -353,7 +353,7 @@
         </div>
       </v-tabs-window-item>
 
-      <!-- Vidéos -->
+      <!-- Videos -->
       <v-tabs-window-item class="pb-3" style="min-height: calc(100vh - 65px)">
         <div v-intersect="loadVideosList">
           <gym-routes-video-list

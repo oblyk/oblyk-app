@@ -110,6 +110,7 @@
       <v-btn
         :loading="submitOverlay"
         color="indoor"
+        variant="tonal"
         class="ml-auto"
         elevation="0"
         @click="submit()"

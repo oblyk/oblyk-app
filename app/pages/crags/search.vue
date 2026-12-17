@@ -36,8 +36,8 @@
         v-if="climbingTypeFilter"
         class="mb-3"
       >
-        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium">
-          <v-icon size="small" start>
+        <v-card-title class="text-body-large font-weight-medium d-flex">
+          <v-icon start>
             {{ mdiTerrain }}
           </v-icon>
           {{ $t('common.pages.cragSearch.whichType') }}
@@ -62,7 +62,8 @@
               v-for="(climbingType, climbingTypeIndex) in availableClimbingTypes"
               :key="`climbing-type-${climbingTypeIndex}`"
               filter
-              variant="outlined"
+              variant="tonal"
+              color="outdoor"
               :value="climbingType.value"
             >
               <climbing-style-icon
@@ -81,7 +82,7 @@
         v-if="gradeFilter"
         class="mb-3"
       >
-        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium">
+        <v-card-title class="text-body-large font-weight-medium d-flex">
           <v-icon size="small" start>
             {{ mdiNumeric7BoxMultipleOutline }}
           </v-icon>
@@ -99,10 +100,7 @@
         </v-card-title>
         <v-card-text>
           <v-row align="center">
-            <v-col cols="8" md="3" class="text-right">
-              <div v-html="$t('common.pages.cragSearch.cragMustContain')" />
-            </v-col>
-            <v-col cols="4" md="2">
+            <v-col cols="12" md="6">
               <v-select
                 v-model="minGrade"
                 :items="gradeWithoutWeightings"
@@ -110,25 +108,20 @@
                 density="compact"
                 variant="outlined"
                 hide-details
-              />
+              >
+                <template #label>
+                  <span v-html="$t('common.pages.cragSearch.cragMustContain')" />
+                </template>
+              </v-select>
             </v-col>
-            <v-col
-              cols="8"
-              md="1"
-              class="text-right font-weight-bold"
-            >
-              {{ $t('common.and') }} :
-            </v-col>
-            <v-col
-              cols="4"
-              md="2"
-            >
+            <v-col cols="12" md="6">
               <v-select
                 v-model="maxGrade"
                 :items="gradeWithoutWeightings"
                 item-title="text"
                 density="compact"
                 variant="outlined"
+                :label="$t('common.and')"
                 hide-details
               />
             </v-col>
@@ -141,7 +134,7 @@
         v-if="orientationFilter"
         class="mb-3"
       >
-        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium">
+        <v-card-title class="text-body-large font-weight-medium d-flex">
           <v-icon size="small" start>
             {{ mdiCompass }}
           </v-icon>
@@ -167,7 +160,8 @@
               v-for="(orientation, orientationIndex) in availableOrientations"
               :key="`orientation-${orientationIndex}`"
               filter
-              variant="outlined"
+              variant="tonal"
+              color="outdoor"
               :value="orientation.value"
               :filter-icon="orientation.icon"
             >
@@ -182,9 +176,9 @@
         v-if="approachTimeFilter"
         class="mb-3"
       >
-        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium">
+        <v-card-title class="text-body-large font-weight-medium d-flex">
           <v-icon size="small" start>
-            {{ mdiFlower }}
+            {{ mdiWalk }}
           </v-icon>
           {{ $t('common.pages.cragSearch.approachMaxTime') }}
           <v-spacer />
@@ -199,19 +193,17 @@
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-row density="compact" align="center">
-            <v-col cols="3" md="1">
-              <v-text-field
-                v-model="maxApproachTime"
-                density="compact"
-                variant="outlined"
-                hide-details
-              />
-            </v-col>
-            <v-col cols="9" md="10">
-              <div v-html="$t('common.pages.cragSearch.minutesToReach')" />
-            </v-col>
-          </v-row>
+          <v-text-field
+            v-model="maxApproachTime"
+            density="compact"
+            variant="outlined"
+            suffix="minutes"
+            hide-details
+          >
+            <template #label>
+              <span v-html="$t('common.pages.cragSearch.minutesToReach')" />
+            </template>
+          </v-text-field>
         </v-card-text>
       </v-card>
 
@@ -220,7 +212,7 @@
         v-if="seasonFilter"
         class="mb-3"
       >
-        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium">
+        <v-card-title class="pb-1 pt-2 text-body-large font-weight-medium d-flex">
           <v-icon size="small" start>
             {{ mdiFlower }}
           </v-icon>
@@ -246,7 +238,8 @@
               v-for="(season, seasonIndex) in availableSeasons"
               :key="`season-${seasonIndex}`"
               filter
-              variant="outlined"
+              variant="tonal"
+              color="outdoor"
               :value="season.value"
               :filter-icon="season.icon"
             >
@@ -263,8 +256,8 @@
         >
           <template #activator="{ props }">
             <v-btn
-              variant="text"
-              color="primary"
+              variant="outlined"
+              class="mr-2"
               v-bind="props"
             >
               <v-icon start>
@@ -279,92 +272,104 @@
             </v-card-title>
             <v-list
               v-model:selected="filters"
-              lines="three"
+              lines="two"
+              prepend-gap="15"
+              color="outdoor"
               select-strategy="leaf"
             >
               <v-list-item :value="0">
-                <template #prepend="{ isSelected }">
-                  <v-list-item-action start>
-                    <v-checkbox-btn :model-value="isSelected" />
-                  </v-list-item-action>
-                </template>
-                <v-list-item-title>
-                  <v-icon start>
+                <template #prepend>
+                  <v-icon>
                     {{ mdiTerrain }}
                   </v-icon>
+                </template>
+                <v-list-item-title>
                   {{ $t('common.pages.cragSearch.filters.climbingType.title') }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
                   {{ $t('common.pages.cragSearch.filters.climbingType.subtitle') }}
                 </v-list-item-subtitle>
+                <template #append="{ isSelected }">
+                  <v-list-item-action start>
+                    <v-checkbox-btn color="outdoor" :model-value="isSelected" />
+                  </v-list-item-action>
+                </template>
               </v-list-item>
 
               <v-list-item :value="1">
-                <template #prepend="{ isSelected }">
-                  <v-list-item-action start>
-                    <v-checkbox-btn :model-value="isSelected" />
-                  </v-list-item-action>
-                </template>
-                <v-list-item-title>
-                  <v-icon start>
+                <template #prepend>
+                  <v-icon>
                     {{ mdiNumeric7BoxMultipleOutline }}
                   </v-icon>
+                </template>
+                <v-list-item-title>
                   {{ $t('common.pages.cragSearch.filters.grade.title') }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
                   {{ $t('common.pages.cragSearch.filters.grade.subtitle') }}
                 </v-list-item-subtitle>
+                <template #append="{ isSelected }">
+                  <v-list-item-action start>
+                    <v-checkbox-btn color="outdoor" :model-value="isSelected" />
+                  </v-list-item-action>
+                </template>
               </v-list-item>
 
               <v-list-item :value="2">
-                <template #prepend="{ isSelected }">
-                  <v-list-item-action start>
-                    <v-checkbox-btn :model-value="isSelected" />
-                  </v-list-item-action>
-                </template>
-                <v-list-item-title>
-                  <v-icon start size="small">
+                <template #prepend>
+                  <v-icon>
                     {{ mdiCompass }}
                   </v-icon>
+                </template>
+                <v-list-item-title>
                   {{ $t('common.pages.cragSearch.filters.orientation.title') }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
                   {{ $t('common.pages.cragSearch.filters.orientation.subtitle') }}
                 </v-list-item-subtitle>
+                <template #append="{ isSelected }">
+                  <v-list-item-action start>
+                    <v-checkbox-btn color="outdoor" :model-value="isSelected" />
+                  </v-list-item-action>
+                </template>
               </v-list-item>
 
               <v-list-item :value="3">
-                <template #prepend="{ isSelected }">
-                  <v-list-item-action start>
-                    <v-checkbox-btn :model-value="isSelected" />
-                  </v-list-item-action>
-                </template>
-                <v-list-item-title>
-                  <v-icon start>
+                <template #prepend>
+                  <v-icon>
                     {{ mdiWalk }}
                   </v-icon>
+                </template>
+                <v-list-item-title>
                   {{ $t('common.pages.cragSearch.filters.approach.title') }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
                   {{ $t('common.pages.cragSearch.filters.approach.subtitle') }}
                 </v-list-item-subtitle>
+                <template #append="{ isSelected }">
+                  <v-list-item-action start>
+                    <v-checkbox-btn color="outdoor" :model-value="isSelected" />
+                  </v-list-item-action>
+                </template>
               </v-list-item>
 
               <v-list-item :value="4">
-                <template #prepend="{ isSelected }">
-                  <v-list-item-action start>
-                    <v-checkbox-btn :model-value="isSelected" />
-                  </v-list-item-action>
-                </template>
-                <v-list-item-title>
-                  <v-icon start>
+                <template #prepend>
+                  <v-icon>
                     {{ mdiFlower }}
                   </v-icon>
+                </template>
+                <v-list-item-title>
                   {{ $t('common.pages.cragSearch.filters.season.title') }}
                 </v-list-item-title>
                 <v-list-item-subtitle>
                   {{ $t('common.pages.cragSearch.filters.season.subtitle') }}
                 </v-list-item-subtitle>
+                <template #append="{ isSelected }">
+                  <v-list-item-action start>
+                    <v-checkbox-btn color="outdoor" :model-value="isSelected" />
+                  </v-list-item-action>
+                </template>
               </v-list-item>
             </v-list>
             <v-card-actions>
@@ -381,8 +386,8 @@
         </v-dialog>
         <v-btn
           :loading="loading"
-          color="primary"
-          elevation="0"
+          variant="tonal"
+          color="outdoor"
           @click="search"
         >
           {{ $t('actions.search') }}

@@ -41,8 +41,8 @@
         >
           <template #activator="{ props }">
             <v-btn
-              elevation="0"
-              color="primary"
+              variant="tonal"
+              :color="environment"
               v-bind="props"
             >
               <v-icon start size="small">
@@ -125,6 +125,18 @@ export default {
       loadingComments: true,
       redirectTo: this.$route.fullPath,
       commentFormDialog: false
+    }
+  },
+
+  computed: {
+    environment () {
+      if (['GymRoute', 'SprayWallRoute'].includes(this.commentableType)) {
+        return 'indoor'
+      } else if (['Crag', 'CragSector', 'CragRoute', 'GuideBookPaper', 'Area', 'Gym', 'GymRoute'].includes(this.commentableType)) {
+        return 'outdoor'
+      } else {
+        return 'primary'
+      }
     }
   },
 

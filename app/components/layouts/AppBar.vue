@@ -70,7 +70,6 @@
             aria-label="Add cross"
             class="add-cross-btn ml-3"
             rounded
-            color="rgba(0,0,0,0)"
             elevation="0"
             :title="$t('components.layout.appBar.addCross')"
             v-bind="props"

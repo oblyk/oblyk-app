@@ -97,8 +97,8 @@ export default {
       type: Boolean,
       default: false
     },
-    // Taille du bouton (prioritaire sur `small`) : nom Vuetify ('x-small'…'x-large') ou nombre de pixels
-    // (bouton icône carré de cette taille, par exemple 36 pour s'aligner sur un bouton texte)
+    // Button size (takes precedence over `small`): Vuetify name ('x-small'…'x-large') or number of pixels
+    // (square icon button of that size, e.g. 36 to line up with a text button)
     size: {
       type: [String, Number],
       default: null

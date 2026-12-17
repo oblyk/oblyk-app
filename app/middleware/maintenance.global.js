@@ -1,4 +1,3 @@
-// Port de middleware/maintenance.js (middleware global de Nuxt 2 : router.middleware)
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default defineNuxtRouteMiddleware((to) => {

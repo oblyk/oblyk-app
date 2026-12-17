@@ -46,8 +46,8 @@ import CragRouteAscent from '~/components/cragRoutes/CragRouteAscent'
 import VersionInformation from '~/components/ui/VersionInformation'
 import CragGradeProtectionActionRequired from '~/components/crags/CragGradeProtectionActionRequired'
 
-// Contenu de l'aperçu d'une voie (?preview_dialog=crag_route:<id>), affiché par PreviewDialog.
-// Charge la voie puis émet `loaded` (ou `error`) pour que PreviewDialog retire son logo de chargement.
+// Route preview content (?preview_dialog=crag_route:<id>), displayed by PreviewDialog.
+// Loads the route then emits `loaded` (or `error`) so that PreviewDialog removes its loading logo.
 export default {
   name: 'CragRoutePreview',
   components: {

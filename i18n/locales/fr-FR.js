@@ -620,6 +620,10 @@ export default {
           aroundCity: {
             title: "Autour d'une ville",
             explain: "Donnez-nous le nom d'une ville, on vous dit ce qui se grimpe autour. (ville française uniquement)"
+          },
+          createGuideBook: {
+            title: 'Créer le topo de ma salle',
+            explain: 'Vous gérez une salle ? Offrez à vos grimpeur·euses un topo numérique et un carnet de croix indoor.'
           }
         },
         climbers: {

@@ -26,7 +26,7 @@
     <!-- Gym is loaded -->
     <div
       v-if="gym"
-      class="gym-spaces-left-side border-right"
+      class="gym-spaces-left-side"
       :class="gymSpacesLeftSideClass"
     >
       <!-- Spaces informations and routes -->
@@ -145,9 +145,9 @@ export default {
     gymSpacesLeftSideClass () {
       const classes = []
       if (this.$vuetify.display.mobile) {
-        classes.push('--mobile-interface sheet-background-color')
+        classes.push('--mobile-interface sheet-background-color rounded border-top')
       } else {
-        classes.push('--desktop-interface')
+        classes.push('--desktop-interface border-right')
       }
       classes.push(`--${this.gym?.representation_type}`)
       return classes.join(' ')

@@ -1,43 +1,31 @@
 <template>
   <div>
-    <v-row>
-      <v-col
-        cols="12"
-        :md="query === null ? '9' : '12'"
-      >
-        <v-text-field
-          ref="TownSearchForm"
-          v-model="query"
-          class="mt-2"
-          :label="$t('components.country.france.searchPlaceHolder')"
-          variant="outlined"
-          clearable
-          hide-details
-          @keyup="search()"
-          @click:clear="clearSearch()"
-          @focus="scrollToElement"
-        />
-      </v-col>
-      <v-col
+    <div class="d-flex align-center">
+      <v-text-field
+        ref="TownSearchForm"
+        v-model="query"
+        :label="$t('components.country.france.searchPlaceHolder')"
+        variant="outlined"
+        clearable
+        hide-details
+        @keyup="search()"
+        @click:clear="clearSearch()"
+        @focus="scrollToElement"
+      />
+      <v-btn
         v-if="query === null"
-        cols="12"
-        md="3"
-        class="align-self-center"
+        :loading="loadingLocalization"
+        size="large"
+        color="primary"
+        class="ml-2"
+        @click="aroundMe"
       >
-        <v-btn
-          :loading="loadingLocalization"
-          block
-          size="large"
-          color="primary"
-          @click="aroundMe"
-        >
-          <v-icon start>
-            {{ mdiTarget }}
-          </v-icon>
-          {{ $t('actions.aroundMe') }}
-        </v-btn>
-      </v-col>
-    </v-row>
+        <v-icon start>
+          {{ mdiTarget }}
+        </v-icon>
+        {{ $t('actions.aroundMe') }}
+      </v-btn>
+    </div>
     <div
       v-if="query !== null && searchResults.length === 0 && !searching"
       class="text-center text-disabled mt-3"

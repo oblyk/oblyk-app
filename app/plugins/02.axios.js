@@ -1,11 +1,10 @@
-// $axios : remplace @nuxtjs/axios. Instance axios + port du plugin Nuxt 2 plugins/axios.js
-// (rafraîchissement du jeton sur 401, redirections sur 403), même logique.
+// $axios: axios instance with token refresh on 401 and redirects on 403.
 import axios from 'axios'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const instance = axios.create()
 
-  // Redirection « dure » comme window.location.href en Nuxt 2 ; côté serveur : redirection HTTP
+  // Hard redirect (window.location.href); server side: HTTP redirect
   const hardRedirect = (path) => {
     if (import.meta.client) {
       window.location.href = path

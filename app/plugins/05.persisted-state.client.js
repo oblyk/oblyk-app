@@ -1,13 +1,11 @@
-// Remplace plugins/persisted-state.client.js (vuex-persistedstate) sans nouvelle dépendance.
-// Même stockage : localStorage, clé « vuex », un objet par module (= id du store Pinia). Les préférences
-// enregistrées par Nuxt 2 (thème, hubs…) sont donc reprises, et inversement.
+// Persists Pinia stores in localStorage, under the "vuex" key (one object per store id): the key is kept so
+// that preferences saved by earlier versions of the app (theme, hubs…) are restored.
 //
-// L'état sauvegardé n'est appliqué qu'après l'hydratation : l'appliquer avant donnerait au client un rendu
-// différent de celui du serveur (erreurs d'hydratation). En Nuxt 2, le layout réappliquait déjà le thème
-// après le montage.
+// The saved state is only applied after hydration: applying it before would give the client a rendering
+// different from the server one (hydration errors).
 const STORAGE_KEY = 'vuex'
-// Stores d'événements : leur état (message, pushKey) déclenche un toast à chaque changement. Les restaurer
-// au démarrage rejouait le dernier toast (« … ajouté à votre publication »). Ils ne sont pas persistés.
+// Event stores: their state (message, pushKey) triggers a toast on every change. Restoring them on startup
+// would replay the last toast ("… added to your publication"). They are not persisted.
 const NOT_PERSISTED = ['appSnackbarPusher']
 
 function readStorage () {
@@ -23,7 +21,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (NOT_PERSISTED.includes(store.$id)) { return }
     const saved = readStorage()[store.$id]
     if (saved && typeof saved === 'object') {
-      // Seulement les clés connues du store (le stockage peut contenir d'anciennes clés)
+      // Only the keys known by the store (the storage may hold old keys)
       const patch = {}
       for (const key of Object.keys(store.$state)) {
         if (key in saved) { patch[key] = saved[key] }

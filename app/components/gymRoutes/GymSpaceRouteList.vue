@@ -3,7 +3,7 @@
     <!-- MULTI SELECT, SORT, FILTERS OR ADD ROUTES -->
     <v-sheet
       id="sort-and-filter-gym-routes"
-      class="d-flex mb-2 py-1 px-2 border-bottom"
+      class="d-flex mb-2 py-1 px-2 border-bottom align-center"
       style="position: sticky; z-index: 1;"
       :style="$vuetify.display.mobile ? 'top: 64px; scroll-margin-top: 64px' : 'top: 0px'"
     >
@@ -12,6 +12,7 @@
         v-if="$auth.loggedIn"
         icon
         variant="text"
+        size="small"
         class="mr-1"
         :color="multipleSelection ? 'indoor' : null"
         @click="switchMultiSelection()"
@@ -44,9 +45,7 @@
         class="pr-2"
       >
         <v-btn
-          variant="text"
-          icon
-          color="primary"
+          variant="outlined"
           :to="gymSpace ? `${gymSpace.app_path}/select-sector` : `${gym.app_path}/select-space`"
           :title="$t('actions.addLine')"
         >
@@ -86,9 +85,7 @@
       </div>
 
       <!-- Load routes -->
-      <div v-if="loadingRoutes">
-        <v-skeleton-loader type="list-item-avatar" />
-      </div>
+      <gym-route-list-skeleton v-if="loadingRoutes" />
 
       <!-- Routes list -->
       <div
@@ -213,6 +210,7 @@ import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GymSpaceRouteSort from '@/components/gymRoutes/partial/GymSpaceRouteSort'
 import GymRouteListItem from '~/components/gymRoutes/GymRouteListItem'
+import GymRouteListSkeleton from '~/components/gymRoutes/GymRouteListSkeleton'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import GymSectorSeparator from '~/components/gymRoutes/listByGroup/GymSectorSeparator'
 import OpenedAtSeparator from '~/components/gymRoutes/listByGroup/OpenedAtSeparator'
@@ -231,6 +229,7 @@ export default {
     GymSectorSeparator,
     LoadingMore,
     GymRouteListItem,
+    GymRouteListSkeleton,
     GymSpaceRouteSort
   },
   mixins: [GymRolesHelpers, LoadingMoreHelpers, DateHelpers],

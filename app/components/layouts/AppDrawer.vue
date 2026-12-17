@@ -150,8 +150,8 @@ export default {
     background-color: transparent !important;
   }
   .oblyk-app-drawer-header {
-    padding-top: 5px;
-    padding-bottom: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
     .oblyk-app-drawer-title {
       font-size: 1.5em;
       p {
@@ -167,12 +167,12 @@ export default {
       max-width: 80px;
     }
   }
-  // Titres de section hors d'un v-list (le premier est dans un v-list nav : 8 px + 8 px) : meme retrait de 16 px
+  /* Section titles outside a v-list (the first one is in a nav v-list: 8 px + 8 px): same 16 px indent */
   > .v-list-subheader,
   > div:not(.v-list) > .v-list-subheader {
     padding-left: 16px;
   }
-  // Bouton (+) a droite du titre « Enrichir Oblyk » : le texte du sous-titre est dans un span
+  /* (+) button to the right of the "Enrich Oblyk" title: the subheader text is in a span */
   .v-list-subheader.enrich-subheader {
     height: 56px;
     margin-top: 0.5em;
@@ -190,7 +190,7 @@ export default {
     font-weight: bold;
     font-size: 0.8rem;
   }
-  // Vuetify 4 grise les icones de debut d'element (opacity 0.6 / 0.7) : noir en clair, blanc en sombre, sans transparence
+  /* Prepend icons without Vuetify's transparency (opacity 0.6 / 0.7): black in light theme, white in dark */
   .v-list-item__prepend > .v-icon {
     opacity: 1;
   }

@@ -1,7 +1,6 @@
-// Chart.js 4 n'enregistre rien par défaut : seuls les éléments utilisés par BarChart, LineChart et
-// DoughnutChart sont déclarés (le reste n'entre pas dans le bundle).
-// Le plugin Colors n'est volontairement pas enregistré : sans couleur fournie, les graphiques gardent le gris
-// par défaut, comme avec Chart.js 2.
+// Chart.js registers nothing by default: only the elements used by BarChart, LineChart and DoughnutChart
+// are registered (the rest stays out of the bundle).
+// The Colors plugin is deliberately not registered: without a given color, charts keep the default grey.
 import {
   Chart,
   ArcElement,

@@ -1,5 +1,5 @@
-// Titres et descriptions des pages (head) : arborescence calquée sur app/pages/, concerns sous `concerns`.
-// Même structure et même nombre de lignes que meta/en-US.js.
+// Page titles and descriptions (head): tree mirrors app/pages/, concerns under `concerns`.
+// Same structure and line count as meta/en-US.js.
 export default {
   meta: {
     about: {

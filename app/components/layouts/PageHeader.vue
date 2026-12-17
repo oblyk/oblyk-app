@@ -128,11 +128,11 @@ export default {
       return !!this.$slots.title
     },
 
-    // Onglet actif calculé sur le chemin : avec vue-router 4, un lien non exact n'est actif
-    // que pour ses routes enfants, et non pour tout chemin qui commence par le sien
-    // (ex. : `spaces/[gymSpaceId]/…` n'est pas une route enfant de `spaces/index.vue`).
-    // Vuetify ne colore un onglet-lien que si le lien du routeur est actif : la couleur
-    // de l'onglet actif passe donc par `base-color`
+    // Active tab computed from the path: with vue-router, a non-exact link is only active
+    // for its child routes, not for every path that starts with its own
+    // (e.g. `spaces/[gymSpaceId]/…` is not a child route of `spaces/index.vue`).
+    // Vuetify only colors a link tab when the router link is active: the active tab
+    // color therefore goes through `base-color`
     activeLinkIndex () {
       if (!this.links) { return null }
       const currentPath = this.normalizePath(this.$route.path)
@@ -154,7 +154,7 @@ export default {
       return this.oblykEnvironmentStore.getOblykEnvironment || 'no-environment'
     },
 
-    // Couleur du thème du même nom que l'environnement, `primary` hors environnement
+    // Theme color named after the environment, `primary` outside any environment
     environmentColor () {
       return ['indoor', 'outdoor', 'community'].includes(this.oblykEnvironment) ? this.oblykEnvironment : 'primary'
     }
@@ -171,8 +171,8 @@ export default {
   },
 
   methods: {
-    // L'écouteur rend `model-value` contrôlé (Vuetify l'exige) : la sélection faite par les liens
-    // des onglets est ignorée, seul `activeLinkIndex` (calculé sur la route) compte
+    // The listener makes `model-value` controlled (required by Vuetify): the selection made by the tab
+    // links is ignored, only `activeLinkIndex` (computed from the route) counts
     ignoreTabsSelection () {},
 
     normalizePath (path) {

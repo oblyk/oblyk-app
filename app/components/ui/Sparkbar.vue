@@ -78,7 +78,7 @@ export default {
     },
 
     rectHeight (item) {
-      // Toutes les valeurs à 0 : maxValue vaut 0 et la division donnait NaN (attribut SVG invalide)
+      // All values at 0: maxValue is 0 and the division would give NaN (invalid SVG attribute)
       return this.maxValue > 0 ? this.height / this.maxValue * item : 0
     }
   }

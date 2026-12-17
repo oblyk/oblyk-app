@@ -48,7 +48,7 @@
       </v-icon>
     </div>
 
-    <!-- ACTIONS et avatar de la voie (à gauche, comme en Vuetify 2) -->
+    <!-- ACTIONS and route avatar (on the left) -->
     <template #prepend>
       <v-list-item-action
         v-if="multipleSelection"

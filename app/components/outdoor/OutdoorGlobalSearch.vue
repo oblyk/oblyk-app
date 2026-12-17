@@ -80,7 +80,6 @@
               size="small"
               :color="searchType === 'GuideBook' ? 'outdoor' : null"
               variant="tonal"
-              class="mx-1"
               @click.stop="openDialog('GuideBook')"
             >
               {{ $t('components.search.type.aGuideBook') }}

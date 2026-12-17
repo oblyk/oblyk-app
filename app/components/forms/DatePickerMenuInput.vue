@@ -21,7 +21,7 @@
         @blur="formatAndEmit()"
       />
     </template>
-    <!-- Vuetify 4 : le sélecteur manipule un objet Date, le composant garde une chaîne AAAA-MM-JJ -->
+    <!-- The picker works with a Date object, the component keeps a YYYY-MM-DD string -->
     <v-date-picker
       :model-value="toDate(date)"
       hide-header

@@ -496,7 +496,7 @@ export default {
 </script>
 
 <style lang="scss">
-/* Sur le document et non sur body : un style global sur body touchait toutes les pages (texte a 14pt = 18,67px) */
+/* On the document, not on body: a global style on body would affect every page */
 .labels-document {
   font-size: 14pt;
   font-family: sans-serif;

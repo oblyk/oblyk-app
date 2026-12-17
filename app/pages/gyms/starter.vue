@@ -89,7 +89,7 @@
               Si c'est le cas vous n'aurez qu'à en prendre la gestion. Sinon créez-la.
             </p>
           </v-card-text>
-          <div class="px-4">
+          <v-card-text>
             <gym-search-form
               :linkable-result="false"
               :callback="selectedGym"
@@ -111,17 +111,14 @@
                 </v-btn>
               </div>
             </div>
-          </div>
+          </v-card-text>
         </v-card>
 
         <!-- Gym Selected -->
         <div v-if="gym">
           <v-card>
             <v-card-title class="pb-2">
-              <v-icon
-                start
-                color="primary"
-              >
+              <v-icon start size="md" color="indoor">
                 {{ mdiCheckBold }}
               </v-icon>
               <span class="text-primary mr-1">Étape 1 :</span>
@@ -130,6 +127,7 @@
             <div class="px-4 pb-4">
               <gym-small-card
                 :gym="gym"
+                bordered
                 small
               />
             </div>
@@ -148,7 +146,7 @@
               Faite votre demande d'administration
             </v-card-title>
             <div class="pa-4">
-              <p>
+              <p class="mb-3">
                 Afin de vérifier que vous êtes légitime pour prendre la gestion de <strong>{{ gym.name }}</strong>.
                 Merci de nous fournir des éléments nous permettant de valider votre demande.
               </p>

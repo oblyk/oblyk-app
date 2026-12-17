@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2 class="mb-4 mt-7">
+    <h2 class="text-title-large font-weight-medium mb-4 mt-7">
       {{ $t('components.guideBookPaper.alternative.title') }} : {{ guideBookPaper.name }}
     </h2>
 
@@ -21,37 +21,43 @@
     </div>
 
     <!-- Guides list -->
-    <div
+    <v-card
       v-for="(alternative, cragIndex) in crags"
       :key="`alternative-crag-${cragIndex}`"
+      class="mb-4"
     >
-      <crag-small-card
-        :crag="alternative.crag"
-        small
-      />
-      <v-row class="mt-1 mb-10">
-        <v-col
-          v-if="alternative.guides.length === 0"
-          cols="12"
-        >
-          <p class="text-disabled mb-4">
-            {{ $t('components.guideBookPaper.alternative.notFound') }} <strong>{{ alternative.crag.name }}</strong>
-          </p>
-        </v-col>
-        <v-col
-          v-for="(guide, guideIndex) in alternative.guides"
-          :key="`alternative-guide-${guideIndex}`"
-          cols="12"
-          md="4"
-          lg="2"
-        >
-          <guide-book-paper-cover-card
-            :guide-book-paper="guide"
-            cover-height="100px"
-          />
-        </v-col>
-      </v-row>
-    </div>
+      <v-card-title class="pt-3">
+        <crag-small-card
+          :crag="alternative.crag"
+          small
+          bordered
+        />
+      </v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col
+            v-if="alternative.guides.length === 0"
+            cols="12"
+          >
+            <p class="text-disabled mb-4">
+              {{ $t('components.guideBookPaper.alternative.notFound') }} <strong>{{ alternative.crag.name }}</strong>
+            </p>
+          </v-col>
+          <v-col
+            v-for="(guide, guideIndex) in alternative.guides"
+            :key="`alternative-guide-${guideIndex}`"
+            cols="12"
+            md="4"
+            lg="2"
+          >
+            <guide-book-paper-cover-card
+              :guide-book-paper="guide"
+              cover-height="100px"
+            />
+          </v-col>
+        </v-row>
+      </v-card-text>
+    </v-card>
   </div>
 </template>
 

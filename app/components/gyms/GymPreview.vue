@@ -3,7 +3,7 @@
     v-if="gym"
     class="gym-preview px-3"
   >
-    <!-- Image de la salle : un clic l'affiche en entier -->
+    <!-- Gym picture: a click shows it in full -->
     <v-img
       class="rounded gym-preview-picture"
       :class="{ '--expanded': pictureExpanded }"
@@ -13,7 +13,12 @@
       :cover="!pictureExpanded"
       @click="pictureExpanded = !pictureExpanded"
     >
+      <div
+        v-if="!pictureExpanded"
+        class="gym-preview-picture-gradient"
+      />
       <v-btn
+        v-if="!pictureExpanded"
         class="gym-preview-open-btn"
         :to="gym.app_path"
         color="primary"
@@ -27,7 +32,7 @@
       </v-btn>
     </v-img>
 
-    <!-- Logo, nom, adresse et bouton pour suivre la salle -->
+    <!-- Logo, name, address and follow button -->
     <div class="d-flex align-center mt-3">
       <v-avatar
         tile
@@ -58,7 +63,7 @@
       />
     </div>
 
-    <!-- Informations -->
+    <!-- Information -->
     <v-sheet class="border rounded pa-3 mt-4">
       <!-- Description -->
       <description-line
@@ -105,7 +110,7 @@
         </template>
       </description-line>
 
-      <!-- Topo de la salle, ou prise de gestion si la salle n'est pas administrée -->
+      <!-- Gym guide book, or take over the gym if nobody administers it -->
       <div
         v-if="gym.public_guide_book"
         class="text-center mt-4"
@@ -149,8 +154,8 @@ import SubscribeBtn from '~/components/forms/SubscribeBtn'
 
 const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
-// Contenu de l'aperçu d'une salle (?preview_dialog=gym:<id>), affiché par PreviewDialog.
-// Charge la salle puis émet `loaded` (ou `error`) pour que PreviewDialog retire son logo de chargement.
+// Gym preview content (?preview_dialog=gym:<id>), displayed by PreviewDialog.
+// Loads the gym then emits `loaded` (or `error`) so that PreviewDialog removes its loading logo.
 export default {
   name: 'GymPreview',
   components: {
@@ -212,6 +217,15 @@ export default {
     &.--expanded {
       cursor: zoom-out;
     }
+  }
+  .gym-preview-picture-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(var(--v-theme-surface), 0.9), rgba(var(--v-theme-surface), 0));
   }
   .gym-preview-open-btn {
     position: absolute;

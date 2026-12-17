@@ -32,8 +32,8 @@
           <template #activator="{ props }">
             <v-btn
               v-if="$auth.loggedIn"
-              elevation="0"
-              color="primary"
+              variant="tonal"
+              color="indoor"
               v-bind="props"
             >
               <v-icon start>

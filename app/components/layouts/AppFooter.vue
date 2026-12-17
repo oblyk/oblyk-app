@@ -1,6 +1,5 @@
 <template>
   <v-footer class="mt-15">
-    <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate when-visible>) -->
     <footer-lazy hydrate-on-visible />
   </v-footer>
 </template>

@@ -1,31 +1,9 @@
 <template>
   <div class="gym-spaces-selector">
-    <div
+    <gym-space-selector-skeleton
       v-if="loadingGymSpaces"
-      class="text-no-wrap overflow-hidden"
-    >
-      <div
-        v-for="skeletonIndex in 3"
-        :key="`gym-space-skeleton-${skeletonIndex}`"
-        class="gym-space-block text-center inactive"
-      >
-        <v-avatar
-          size="70"
-          class="gym-space-avatar gym-space-skeleton-avatar"
-        >
-          <v-skeleton-loader type="avatar" />
-        </v-avatar>
-        <!-- div et non p : le squelette Vuetify est un div, interdit dans un p (le navigateur fermerait le p, écart d'hydratation) -->
-        <div class="text-center mb-0">
-          <small>&nbsp;</small>
-          <v-skeleton-loader
-            type="text"
-            width="50"
-            class="d-inline-block gym-space-skeleton-label"
-          />
-        </div>
-      </div>
-    </div>
+      :gym="gym"
+    />
     <div v-if="!loadingGymSpaces && (groups.length > 0 || ungroupedSpaces.length > 0)">
       <div
         id="gym-spaces-selector-overflow"
@@ -204,9 +182,11 @@ import { mdiMapOutline } from '@mdi/js'
 import { oblykSprayWall } from '~/assets/oblyk-icons'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import GymSpaceSelectorSkeleton from '~/components/gymSpaces/GymSpaceSelectorSkeleton'
 
 export default {
   name: 'GymSpaceSelector',
+  components: { GymSpaceSelectorSkeleton },
   mixins: [ImageVariantHelpers],
   props: {
     selectedGymSpaceId: {
@@ -349,16 +329,6 @@ export default {
     border-style: solid;
     border-width: 4px;
     transition: background-color 0.3s, border-color 0.3s;
-  }
-  .gym-space-skeleton-avatar :deep(.v-skeleton-loader__avatar) {
-    height: 62px;
-    width: 62px;
-  }
-  .gym-space-skeleton-label {
-    vertical-align: middle;
-    :deep(.v-skeleton-loader__text) {
-      margin-bottom: 0;
-    }
   }
 }
 .v-theme--light {

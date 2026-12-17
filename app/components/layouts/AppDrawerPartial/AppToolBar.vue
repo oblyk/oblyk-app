@@ -20,7 +20,6 @@
           </template>
 
           <v-list>
-            <!-- Hydratation différée native de Nuxt (remplace <lazy-hydrate on-interaction>) -->
             <app-bar-profil hydrate-on-interaction />
             <login-logout-btn />
           </v-list>
@@ -35,7 +34,7 @@
           icon
           variant="text"
           :title="$t('components.layout.appDrawer.toolBar.theme')"
-          @click="dark = !dark"
+          @click="toggleTheme"
         >
           <v-icon v-if="dark">
             {{ mdiWeatherSunny }}
@@ -116,7 +115,6 @@ export default {
 
   data () {
     return {
-      dark: false,
       lang: null,
       languages: [
         {
@@ -132,22 +130,22 @@ export default {
   },
 
   computed: {
-    ...mapStores(useThemeStore)
-  },
+    ...mapStores(useThemeStore),
 
-  watch: {
     dark () {
-      this.$vuetify.theme.change(this.dark ? 'dark' : 'light')
-      this.themeStore.changeTheme(this.dark ? 'dark' : 'light')
+      return this.themeStore.getTheme === 'dark'
     }
   },
 
   mounted () {
-    this.dark = this.themeStore.getTheme === 'dark'
     this.lang = this.$i18n.locale
   },
 
   methods: {
+    toggleTheme () {
+      this.themeStore.changeTheme(this.dark ? 'light' : 'dark')
+    },
+
     changeLocale (lang) {
       this.lang = lang
       this.$vuetify.locale.current = this.lang

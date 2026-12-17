@@ -285,7 +285,7 @@ export default {
         if (!list || !leftSide) { return }
 
         if (this.$vuetify.display.mobile) {
-          // $vuetify.application.top (Vuetify 2) n'existe plus : hauteur de la barre du haut lue dans le DOM
+          // App bar height read from the DOM
           const appBarHeight = document.querySelector('.v-app-bar')?.offsetHeight || 0
           const top = list.getBoundingClientRect().top + window.scrollY - appBarHeight
           window.scrollTo({ top, behavior: 'smooth' })

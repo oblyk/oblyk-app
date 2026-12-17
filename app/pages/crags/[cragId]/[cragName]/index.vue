@@ -104,7 +104,7 @@ const CragComment = defineAsyncComponent(() => import('@/components/crags/CragCo
 const CragFigures = defineAsyncComponent(() => import('~/components/crags/CragFigures'))
 
 definePageMeta({ scrollToTop: true })
-// Hydratation différée des blocs bas de page (remplace <lazy-hydrate when-visible>, vue-lazy-hydration)
+// Lazy hydration of the bottom blocks of the page
 const HydrateWhenVisible = defineLazyHydrationComponent('visible', () => import('~/components/ui/HydrateWhenVisible'))
 
 export default {

@@ -1,7 +1,5 @@
-// localforage : cache IndexedDB des voies de salle (remplace @nuxtjs/localforage).
-// Même interface qu'en Nuxt 2 : this.$localforage.gymRoutes.getItem / setItem / removeItem / clear.
-// Plugin client uniquement : IndexedDB n'existe pas côté serveur, et tous les usages sont dans des méthodes
-// appelées après le montage.
+// localforage: IndexedDB cache of gym routes (this.$localforage.gymRoutes.getItem / setItem / removeItem / clear).
+// Client-only plugin: IndexedDB does not exist server side, and every use is in methods called after mounting.
 import localforage from 'localforage'
 
 export default defineNuxtPlugin(() => {

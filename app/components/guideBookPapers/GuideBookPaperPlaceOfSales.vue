@@ -1,7 +1,7 @@
 <template>
   <div>
-    <v-card-title>
-      <v-icon start>
+    <v-card-title class="text-title-large font-weight-regular">
+      <v-icon start size="small">
         {{ mdiStore }}
       </v-icon>
       {{ $t('components.guideBookPaper.pointOfSale') }}

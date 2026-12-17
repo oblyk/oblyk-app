@@ -1,6 +1,6 @@
-<!-- Pas de <client-only> racine (comme dans le PoC, étape 0.d) : en Vue 3, quand <client-only> affiche son
-     contenu après le montage, le hook `updated` de ce composant n'est pas appelé et la carte n'était jamais
-     créée. Les composants et pages qui utilisent la carte l'entourent déjà de <client-only>. -->
+<!-- No root <client-only>: when <client-only> renders its content after mounting, the `updated` hook of this
+     component is not called and the map would never be created. Components and pages using the map
+     already wrap it in <client-only>. -->
 <template>
   <div
     class="leaflet-map"
@@ -482,7 +482,7 @@
                 width="290"
               >
                 <v-card>
-                  <!-- Vuetify 4 : le modèle de v-date-picker est un objet Date (chaîne AAAA-MM-JJ en Vuetify 2) -->
+                  <!-- The v-date-picker model is a Date object -->
                   <v-date-picker
                     v-if="dateTimeModalType === 'date'"
                     v-model="dateTimeModalDate"
@@ -561,13 +561,13 @@
       </div>
     </v-sheet>
 
-    <!-- MAP : carte Leaflet créée dans initMap -->
+    <!-- MAP: Leaflet map created in initMap -->
     <div
       ref="leafletMap"
       class="leaflet-map-container"
     />
 
-    <!-- Contrôles déplacés dans la carte à sa création (voir addVueControl) -->
+    <!-- Controls moved into the map once it is created (see addVueControl) -->
     <div class="d-none">
       <leaflet-layer-selector
         ref="leafletLayerSelector"
@@ -618,7 +618,7 @@ import { mapStores } from 'pinia'
 import { useGeolocationStore } from '~/stores/geolocation'
 const leafletMapCragFilterKey = 'leafletMapCragFilter'
 const leafletMapGymFilterKey = 'leafletMapGymFilter'
-// Types de marqueurs dont le clic ouvre un aperçu (PreviewDialog) au lieu d'une popup, avec leur type d'aperçu
+// Marker types whose click opens a preview (PreviewDialog) instead of a popup, with their preview type
 const PREVIEW_TYPES = {
   Crag: 'crag',
   Gym: 'gym',
@@ -1005,7 +1005,7 @@ export default {
       return false
     },
 
-    // État des couches Leaflet suivi par les watchers (remplace le rendu conditionnel de vue2-leaflet)
+    // Leaflet layer state, followed by the watchers
     additionalGeoJsonToShow () {
       return this.zoom >= this.minZoomAdditionalGeoJson ? this.additionalGeoJson : null
     },
@@ -1122,7 +1122,7 @@ export default {
   },
 
   created () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    // Leaflet objects deliberately kept out of data(): they must stay non-reactive
     this.map = null
     const markerIcon = (name, size) => L.icon({
       iconUrl: `/markers/${name}.png`, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2]
@@ -1214,7 +1214,6 @@ export default {
       this.sunRayLayer = null
       this.sunnyPartsLayer = L.layerGroup()
 
-      // Même ordre d'ajout que l'ancien template
       this.setTileLayer()
       this.renderGeoJsons()
       this.renderAdditionalGeoJson()
@@ -1233,7 +1232,7 @@ export default {
       this.tileLayer = switchTileLayer(this.map, this.tileLayer, this.layer, { maxZoom: 20 })
     },
 
-    // GeoJSON principal, regroupé (markercluster) ou non : recréé à chaque nouveau geoJsons
+    // Main GeoJSON, clustered (markercluster) or not: recreated on every new geoJsons
     renderGeoJsons () {
       if (!this.map) { return }
 
@@ -1421,10 +1420,10 @@ export default {
             this.$router.push({ path: this.$route.path, query: { locality: feature.properties.id } })
           })
         } else if (PREVIEW_TYPES[feature.properties.type] && !this.options?.openOnNewTab) {
-          // Falaise, salle ou topo : ouverture de l'aperçu (sauf cartes embarquées, sans PreviewDialog dans leur layout)
+          // Crag, gym or guide book: open the preview (except on embedded maps, whose layout has no PreviewDialog)
           layer.on('click', () => {
             this.openPreviewDialog(PREVIEW_TYPES[feature.properties.type], feature.properties.id)
-            // Topo : tracé des lignes vers ses sites, comme avec la popup
+            // Guide book: draw the lines to its crags, as with the popup
             if (feature.properties.type === 'GuideBookPaper') {
               this.buildGuideBookCragsGeoJson({ id: feature.properties.id }, layer)
             }

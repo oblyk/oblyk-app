@@ -1,4 +1,3 @@
-// Port Pinia du module Vuex store/contestToken.js
 import { defineStore } from 'pinia'
 
 export const useContestTokenStore = defineStore('contestToken', {

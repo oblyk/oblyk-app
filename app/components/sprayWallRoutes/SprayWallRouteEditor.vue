@@ -50,7 +50,7 @@
           pointer-events="none"
         />
 
-        <!-- prises cachées hors du bloc : toujours visibles -->
+        <!-- hidden holds outside the problem: always visible -->
         <path
           v-for="hold in hiddenHolds"
           :key="`hidden-hold-${hold.id}`"

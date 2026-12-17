@@ -1,15 +1,15 @@
-// Défilement entre les pages : reprend la règle de l'ancien app/router.scrollBehavior.js (Nuxt 2).
-// - page simple : retour en haut, sauf definePageMeta({ scrollToTop: false }) ;
-// - page enfant (<nuxt-page> dans un parent, ex. onglets d'une falaise) : on garde la position
-//   tant qu'on reste dans le même parent, sauf si une des pages a definePageMeta({ scrollToTop: true }).
-// Le défilement par défaut de Nuxt 4 remonterait en haut à chaque changement d'onglet.
+// Scrolling between pages:
+// - simple page: back to the top, unless definePageMeta({ scrollToTop: false });
+// - child page (<nuxt-page> in a parent, e.g. crag tabs): the position is kept while staying in the same
+//   parent, unless one of the pages has definePageMeta({ scrollToTop: true }).
+// Nuxt's default scroll behavior would go back to the top on every tab change.
 import { START_LOCATION } from 'vue-router'
 
 function shouldScrollToTop (to, from) {
   if (to.matched.length === 1) {
     return to.matched[0].meta.scrollToTop !== false
   }
-  // Parent différent de la page d'origine : on remonte en haut
+  // Different parent from the previous page: back to the top
   if (!from.matched.length || to.matched[0].path !== from.matched[0].path) {
     return true
   }
@@ -22,19 +22,19 @@ function hashPosition (hash) {
       return { el: hash }
     }
   } catch {
-    // Sélecteur invalide : on ignore l'ancre
+    // Invalid selector: the anchor is ignored
   }
   return null
 }
 
 export default {
   scrollBehavior (to, from, savedPosition) {
-    // Premier chargement : le navigateur gère la position
+    // First load: the browser handles the position
     if (from === START_LOCATION && !savedPosition && !to.hash) {
       return false
     }
 
-    // Même page, changement d'ancre seulement
+    // Same page, anchor change only
     if (to.path === from.path) {
       return to.hash && to.hash !== from.hash ? hashPosition(to.hash) || false : false
     }
@@ -43,7 +43,7 @@ export default {
       return false
     }
 
-    // On attend la fin du chargement de la nouvelle page (comme le défilement par défaut de Nuxt)
+    // Wait until the new page has finished loading (as Nuxt's default scroll behavior does)
     const nuxtApp = useNuxtApp()
     return new Promise((resolve) => {
       nuxtApp.hooks.hookOnce('page:loading:end', () => {

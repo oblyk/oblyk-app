@@ -8,8 +8,8 @@ export const GymLabelTemplateConcern = {
     }
   },
 
-  // mounted et non created : l'appel API ne doit partir que côté client, sinon le rendu serveur (qui attend
-  // d'autres données) peut recevoir la réponse avant la fin du rendu et ne plus correspondre au client
+  // mounted, not created: the API call must only run client side, otherwise server rendering (which waits
+  // for other data) may receive the response before rendering ends and no longer match the client
   mounted () {
     if (this.$route.params.gymLabelTemplateId) { this.getGymLabelTemplate() }
   },

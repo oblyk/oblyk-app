@@ -4,8 +4,8 @@
     :class="rounded ? 'rounded-sm' : null"
     :style="{ aspectRatio }"
   >
-    <!-- Miniature floutée derrière la vidéo : remplit les côtés (vidéos verticales) et garde les contrôles blancs lisibles -->
-    <!-- (affichée une fois la miniature chargée ; avant, fond gris semi-transparent) -->
+    <!-- Blurred thumbnail behind the video: fills the sides (vertical videos) and keeps the white controls readable -->
+    <!-- (displayed once the thumbnail is loaded; before that, semi-transparent grey background) -->
     <div
       v-if="video.thumbnail_url"
       class="oblyk-video-backdrop"
@@ -179,8 +179,8 @@ export default {
   },
 
   computed: {
-    /* Calculés depuis la vidéo (et non en mounted) pour que le rendu serveur ait déjà les bonnes dimensions ; */
-    /* sans dimensions ou durée dans les métadonnées, on prend celles mesurées dans le navigateur */
+    // Computed from the video (not in mounted) so that server rendering already has the right dimensions;
+    // without dimensions or duration in the metadata, the values measured by the browser are used
     workInProgress () {
       return [undefined, null].includes(this.video.video_metadata)
     },
@@ -238,7 +238,7 @@ export default {
       this.play = true
       this.$refs.videoPlayer.play()
         .catch(() => {
-          /* Lecture refusée ou interrompue (fichier inaccessible, pause pendant le chargement…) */
+          // Playback refused or interrupted (file unreachable, paused while loading…)
           this.play = false
           this.loading = false
         })
@@ -265,7 +265,7 @@ export default {
           .then(() => { this.fullScreen = true })
           .catch(() => { this.fullScreen = false })
       } else if (player.webkitEnterFullscreen) {
-        /* Safari sur iPhone : plein écran natif, la sortie est captée par webkitendfullscreen */
+        // Safari on iPhone: native fullscreen, exit is caught by webkitendfullscreen
         player.webkitEnterFullscreen()
         this.fullScreen = true
       }
@@ -296,9 +296,9 @@ export default {
   overflow: hidden;
   isolation: isolate;
   width: 100%;
-  /* Vidéos verticales : hauteur limitée, le fond flouté remplit les côtés */
+  /* Vertical videos: limited height, the blurred background fills the sides */
   max-height: min(70vh, 560px);
-  /* Avant la miniature floutée : assombrit un peu le blanc (thème clair), éclaircit un peu le noir (thème sombre) */
+  /* Before the blurred thumbnail: slightly darkens white (light theme), slightly lightens black (dark theme) */
   background-color: rgba(128, 128, 128, 0.2);
   color: white;
   .oblyk-video-backdrop {
@@ -347,13 +347,13 @@ export default {
     bottom: 0;
     width: 100%;
     padding: 24px 5px 5px;
-    /* Garde les icônes blanches lisibles sur les images claires */
+    /* Keeps white icons readable on light pictures */
     background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
     pointer-events: none;
     > * {
       pointer-events: auto;
     }
-    /* Le logo a un margin-top de 5px (AnimateOblykLogo) qui le décale sous les icônes */
+    /* The logo has a 5px margin-top (AnimateOblykLogo) that shifts it below the icons */
     .oblyk-svg-logo {
       margin-top: 0;
     }

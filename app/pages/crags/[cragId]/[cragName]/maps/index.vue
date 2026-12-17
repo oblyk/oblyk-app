@@ -48,7 +48,7 @@
 
     <!-- Map -->
     <v-card>
-      <v-card-title>
+      <v-card-title class="d-flex">
         <h2 class="h2-title-in-card-title">
           <v-icon start class="mr-1">
             {{ mdiMap }}

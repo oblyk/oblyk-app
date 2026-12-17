@@ -7,111 +7,92 @@
       {{ $t('components.gym.contactAndLocalization') }}
     </v-card-title>
     <v-card-text>
-      <v-list density="compact">
+      <div class="pl-1">
         <!-- Web site -->
-        <v-list-item>
-          <template #prepend>
-            <v-icon>{{ mdiWeb }}</v-icon>
-          </template>
-            <v-list-item-title
-              v-if="gym.web_site"
-            >
-              <a :href="gym.web_site">
-                {{ gym.web_site }}
-              </a>
-            </v-list-item-title>
-            <v-list-item-title
-              v-else
-              class="text-disabled font-italic"
-            >
+        <div class="text-truncate d-flex align-center">
+          <v-icon>{{ mdiWeb }}</v-icon>
+          <div class="ml-3">
+            <a v-if="gym.web_site" :href="gym.web_site">
+              {{ gym.web_site }}
+            </a>
+            <small v-else class="text-disabled">
               {{ $t('common.noInformation') }}
-            </v-list-item-title>
-        </v-list-item>
+            </small>
+          </div>
+        </div>
 
         <!-- Address -->
-        <v-list-item>
-          <template #prepend>
-            <v-icon>{{ mdiMap }}</v-icon>
-          </template>
-            <v-list-item-title class="text-wrap">
-              <div class="pb-2">
-                {{ gym.city }} <cite>({{ gym.country }})</cite><br>
-                <small>
-                  {{ gym.postal_code }}, {{ gym.address }}
-                </small>
-              </div>
-              <v-btn
-                size="small"
-                color="primary"
-                elevation="0"
-                :to="`/maps/gyms?lat=${gym.latitude}&lng=${gym.longitude}&gym_id=${gym.id}`"
-              >
-                {{ $t('actions.seeOnTheMap') }}
-              </v-btn>
-            </v-list-item-title>
-        </v-list-item>
+        <div class="text-truncate d-flex align-center mt-2">
+          <v-icon>{{ mdiMap }}</v-icon>
+          <div class="ml-3">
+            <p>
+              {{ gym.city }} <cite>({{ gym.country }})</cite><br>
+              <small>
+                {{ gym.postal_code }}, {{ gym.address }}
+              </small>
+            </p>
+            <v-btn
+              size="small"
+              color="indoor"
+              variant="tonal"
+              elevation="0"
+              :to="`/maps/gyms?lat=${gym.latitude}&lng=${gym.longitude}&gym_id=${gym.id}`"
+            >
+              {{ $t('actions.seeOnTheMap') }}
+            </v-btn>
+          </div>
+        </div>
 
         <!-- Phone number -->
-        <v-list-item>
-          <template #prepend>
-            <v-icon>{{ mdiPhone }}</v-icon>
-          </template>
-          <div @click="showPhoneNumber = true">
-            <v-list-item-title v-if="gym.phone_number">
+        <div class="text-truncate d-flex align-center mt-2">
+          <v-icon>{{ mdiPhone }}</v-icon>
+          <div class="ml-3">
+            <div v-if="gym.phone_number">
               <span v-if="showPhoneNumber">
                 {{ gym.phone_number }}
               </span>
               <v-btn
                 v-else
                 size="small"
-                color="primary"
-                elevation="0"
+                color="indoor"
+                variant="tonal"
               >
                 {{ $t('components.gym.seePhoneNumber') }}
               </v-btn>
-            </v-list-item-title>
-            <v-list-item-title
-              v-else
-              class="text-disabled font-italic"
-            >
+            </div>
+            <small v-else class="text-disabled">
               {{ $t('common.noInformation') }}
-            </v-list-item-title>
+            </small>
           </div>
-        </v-list-item>
+        </div>
 
         <!-- Email -->
-        <v-list-item>
-          <template #prepend>
-            <v-icon>{{ mdiEmail }}</v-icon>
-          </template>
-          <div @click="showEmail = true">
-            <v-list-item-title v-if="gym.email">
+        <div class="text-truncate d-flex align-center mt-2">
+          <v-icon>{{ mdiEmail }}</v-icon>
+          <div class="ml-3">
+            <div v-if="gym.email">
               <span v-if="showEmail">
                 {{ gym.email }}
               </span>
               <v-btn
                 v-else
                 size="small"
-                color="primary"
-                elevation="0"
+                color="indoor"
+                variant="tonal"
               >
                 {{ $t('components.gym.seeEmail') }}
               </v-btn>
-            </v-list-item-title>
-            <v-list-item-title
-              v-else
-              class="text-disabled font-italic"
-            >
+            </div>
+            <small v-else class="text-disabled">
               {{ $t('common.noInformation') }}
-            </v-list-item-title>
+            </small>
           </div>
-        </v-list-item>
-      </v-list>
+        </div>
+      </div>
     </v-card-text>
+
     <!-- Chain -->
-    <div
-      v-if="gymChains.length > 0"
-    >
+    <div v-if="gymChains.length > 0" class="mt-4">
       <v-card-title class="pt-0 pb-2">
         <v-icon start>
           {{ mdiLinkBoxVariantOutline }}

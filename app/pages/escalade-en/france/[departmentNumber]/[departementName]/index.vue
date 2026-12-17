@@ -34,7 +34,7 @@
           <!-- Grade chart -->
           <v-col cols="12" md="6">
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiPoll }}
               </v-icon>
               {{ $t(`components.department.namePrefixType.${department.name_prefix_type}`) }} {{ department.name }} {{ $t('components.department.gradeOf') }}
@@ -56,7 +56,7 @@
           <!-- Map -->
           <v-col cols="12" md="6">
             <h2 class="mb-3">
-              <v-icon start class="vertical-align-baseline mb-1">
+              <v-icon class="mr-1 vertical-align-bottom">
                 {{ mdiTable }}
               </v-icon>
               {{ $t(`components.department.namePrefixType.${department.name_prefix_type}`) }} {{ department.name }} {{ $t('components.department.inFigures') }}
@@ -150,7 +150,7 @@
 
         <div v-if="department.guide_book_papers.length > 0">
           <h2 class="mt-10 mb-4">
-            <v-icon start class="vertical-align-baseline mb-1">
+            <v-icon class="mr-1 vertical-align-bottom">
               {{ mdiBookshelf }}
             </v-icon>
             {{ $t('components.department.bookCovering', { count: department.guide_book_papers.length }, department.guide_book_papers.length) }}
@@ -190,8 +190,8 @@
           </v-sheet>
         </div>
 
-        <h2 class="mt-10 mb-2">
-          <v-icon start class="vertical-align-baseline mb-1">
+        <h2 class="mt-10 mb-3">
+          <v-icon class="mr-1 vertical-align-bottom">
             {{ mdiCityVariantOutline }}
           </v-icon>
           {{ $t('components.department.towns') }}

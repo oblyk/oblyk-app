@@ -1,4 +1,4 @@
-// robots.txt : remplace @nuxtjs/robots (Nuxt 2), même contenu. En staging, tout est interdit.
+// robots.txt: everything is disallowed on staging
 export default defineEventHandler((event) => {
   const { robotsDisallowAll } = useRuntimeConfig(event)
   setResponseHeader(event, 'content-type', 'text/plain; charset=utf-8')

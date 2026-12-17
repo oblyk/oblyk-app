@@ -8,29 +8,45 @@
     >
       <v-row>
         <v-col>
-          <div v-if="loadingFigures">
-            <v-row
-              v-for="index in 3"
-              :key="`skeleton-${index}`"
-              no-gutters
-              class="mb-10"
-            >
-              <v-col cols="4">
-                <v-skeleton-loader class="mx-auto" type="chip" width="100" />
-                <v-skeleton-loader class="mx-auto mt-3" type="text" width="100" />
-              </v-col>
-              <v-col cols="4">
-                <v-skeleton-loader class="mx-auto" type="chip" width="100" />
-                <v-skeleton-loader class="mx-auto mt-3" type="text" width="100" />
-              </v-col>
-              <v-col cols="4">
-                <v-skeleton-loader class="mx-auto" type="chip" width="100" />
-                <v-skeleton-loader class="mx-auto mt-3" type="text" width="100" />
+          <div
+            v-if="loadingFigures"
+            class="oblyk-figures"
+          >
+            <v-row>
+              <v-col
+                v-for="index in 9"
+                :key="`skeleton-${index}`"
+                cols="4"
+                class="text-center"
+              >
+                <div class="figures mb-4">
+                  <v-skeleton-loader
+                    type="text"
+                    class="inline-skeleton"
+                    width="70"
+                  />
+                </div>
+                <div class="mb-4">
+                  <v-skeleton-loader
+                    type="text"
+                    class="inline-skeleton"
+                    width="100"
+                  />
+                </div>
               </v-col>
             </v-row>
+            <div class="text-center figures mb-4">
+              <small>
+                <v-skeleton-loader
+                  type="text"
+                  class="inline-skeleton"
+                  width="220"
+                />
+              </small>
+            </div>
           </div>
           <div
-            v-if="!loadingFigures"
+            v-else
             class="oblyk-figures"
           >
             <v-row>
@@ -220,6 +236,17 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/* text bone sized to the line it stands for, so the loader keeps the height of the loaded text */
+.inline-skeleton {
+  display: inline-flex;
+  vertical-align: middle;
+  background: transparent;
+  :deep(.v-skeleton-loader__text) {
+    margin: 0;
+    width: 100%;
+    height: 0.9em;
+  }
+}
 .oblyk-figures {
   .figures {
     font-size: 1.2em;

@@ -2,6 +2,7 @@
   <contest-result-table
     v-if="contest"
     :contest="contest"
+    class="contest-print-results"
     printer
   />
 </template>
@@ -27,7 +28,9 @@ export default {
 }
 </script>
 <style>
-.v-theme--light .v-main {
+/* Global because .v-main belongs to the layout; :has() limits the rule to this page,
+   since a loaded stylesheet stays in the document after navigating away. */
+.v-theme--light .v-main:has(.contest-print-results) {
   background-color: white;
 }
 </style>

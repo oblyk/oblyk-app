@@ -30,7 +30,7 @@
       class="text-right"
     >
       <v-btn
-        variant="text"
+        variant="outlined"
         size="small"
         :to="`${(sector || {}).sector_app_path}/routes/new`"
         :disabled="!sector"

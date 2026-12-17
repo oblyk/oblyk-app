@@ -1,5 +1,5 @@
-/* Roboto en WOFF2, limitée aux alphabets latins (sous-ensemble fait avec fonttools/pyftsubset, voir migration_nuxt4.md).
-   Hors de ces plages (grec, cyrillique…), le navigateur utilise la police sans-serif du système. */
+/* Roboto subset to Latin scripts (fonttools/pyftsubset).
+   Outside these ranges (Greek, Cyrillic…), the browser falls back to the system sans-serif font. */
 @font-face {
   font-family: 'Roboto';
   font-style: normal;
@@ -36,28 +36,26 @@
   unicode-range: U+0000-024F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2260, U+2264-2265, U+FEFF, U+FFFD;
 }
 
-// Police du texte : Vuetify 2 la posait sur .v-application, Vuetify 4 ne la pose plus (seuls les titres et les classes text-* l'utilisent)
+/* Vuetify only applies the body font to headings and text-* classes */
 body {
   font-family: var(--v-font-body, 'Roboto', sans-serif);
 }
 
-// Reset des blocs de texte : Vuetify 4 laisse les marges et espacements par defaut du navigateur.
-// Aucune marge par defaut : l'espacement se pose avec les classes utilitaires (mb-4, pl-6…).
-// Dans la couche vuetify-core (la plus basse) pour que les classes utilitaires et les composants passent devant.
+/* Text block reset: no default margin, spacing is set with utility classes (mb-4, pl-6…).
+   In the vuetify-core layer (the lowest one) so that utility classes and components win over it. */
 @layer vuetify-core {
   h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, figure {
     margin: 0;
     padding: 0;
   }
 
-  /* Liens : Vuetify 2 les colorait avec la couleur de theme anchor, Vuetify 4 laisse le bleu du navigateur.
-     Couleur reglable par theme (anchor dans nuxt.config.ts). Dans cette couche, les composants (v-btn, v-list-item…)
-     et les classes text-* passent devant. */
+  /* Links use the `anchor` theme color (nuxt.config.ts). In this layer, components (v-btn, v-list-item…)
+     and text-* classes win over it. */
   a {
     color: rgb(var(--v-theme-anchor));
   }
 
-  // Contenu HTML injecte (v-html : Markdown rendu par l'API, corps d'article…) : pas de classes possibles sur ses balises
+  /* Injected HTML (v-html: Markdown rendered by the API, article body…): its tags cannot carry classes */
   .html-content {
     p {
       margin-bottom: 16px;
@@ -67,17 +65,37 @@ body {
     }
   }
 }
+
+/* Blurred backdrop behind dialogs and bottom sheets. The scrim opacity is moved into the background
+   color: an opacity on the scrim itself would also fade the blur out. */
+@layer vuetify-overrides {
+  .v-dialog > .v-overlay__scrim,
+  .down-to-close-overlay > .v-overlay__scrim {
+    background: rgb(0 0 0 / var(--v-overlay-opacity));
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .v-dialog > .v-overlay__scrim,
+    .down-to-close-overlay > .v-overlay__scrim {
+      backdrop-filter: none;
+    }
+  }
+}
+
 small {
   font-size: 80%;
 }
 
 
-// Boutons outlined sans couleur : bordure fine et discrete (Vuetify 2 : .v-btn--outlined.v-btn--text, rgba(0, 0, 0, 0.12) clair, rgba(255, 255, 255, 0.12) sombre).
-// Vuetify 4 la trace avec la couleur du texte. Les boutons avec une couleur (classe text-*) gardent leur bordure coloree.
-.v-theme--light .v-btn--variant-outlined:not([class*="text-"]) {
+/* Outlined buttons and chips without a color: thin, discreet border instead of the text color.
+   Those with a color keep their colored border: a theme color is a text-* class,
+   any other color (hex, computed) is set in the style attribute. */
+.v-theme--light:is(.v-btn--variant-outlined, .v-chip--variant-outlined):not([class*="text-"]):not([style*="color"]) {
   border-color: rgba(0, 0, 0, 0.12);
 }
-.v-theme--dark .v-btn--variant-outlined:not([class*="text-"]) {
+.v-theme--dark:is(.v-btn--variant-outlined, .v-chip--variant-outlined):not([class*="text-"]):not([style*="color"]) {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -113,9 +131,16 @@ strong {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* Fixed size: the default v-icon size is relative to the font size (1.5em = 30px here) */
   .v-icon {
+    font-size: 24px;
     vertical-align: sub;
   }
+}
+
+.v-card-title .h2-title-in-card-title {
+  line-height: 2rem;
+  letter-spacing: 0.0125em;
 }
 
 .color-grade-span {
@@ -149,11 +174,6 @@ strong {
 
 .vertical-align-sub {
   vertical-align: sub !important;
-}
-
-/* Enfants en ligne séparés par un espace : le compilateur Vue retire les espaces entre deux balises écrites sur des lignes différentes */
-.space-separated > * + *::before {
-  content: ' ';
 }
 
 .vertical-align-top {
@@ -195,7 +215,7 @@ strong {
     white-space: initial;
   }
 
-  /* Comportement Vuetify 2 : une seule ligne, tronquée avec « … » */
+  /* Single line, truncated with an ellipsis */
   &.--single-line {
     display: block;
     white-space: nowrap;
@@ -209,13 +229,11 @@ strong {
   white-space: nowrap;
   flex-wrap: nowrap !important;
   padding-left: 5px !important;
-  // Vuetify 2 : padding 18px 12px (Vuetify 4 n'en met plus)
   padding-top: 18px;
   padding-bottom: 18px;
 }
 
-// Vuetify 2 : les <img> posees directement dans un v-avatar prenaient la taille de l'avatar
-// (Vuetify 4 les laisse a leur taille naturelle : logos coupes)
+/* <img> placed directly in a v-avatar takes the avatar size (otherwise it keeps its natural size and logos are cropped) */
 .v-avatar > img {
   display: inline-flex;
   width: inherit;
@@ -425,8 +443,6 @@ strong {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-right: 8px;
-    padding-left: 8px;
   }
   .page-header-sheet-content {
     display: flex;
@@ -464,7 +480,7 @@ strong {
     }
     .page-header-sheet-tabs {
       max-height: 30px;
-      /* Décolle l'onglet sélectionné de la bordure basse (28 px + 2 px : hauteur inchangée) */
+      /* Lifts the selected tab off the bottom border (28 px + 2 px: same height) */
       margin-bottom: 2px;
       .v-slide-group__prev, .v-slide-group__next {
         display: none !important;
@@ -473,7 +489,7 @@ strong {
         padding: 8px;
         min-width: 20px;
         border-radius: 8px;
-        /* Badge rapproché du bord droit de l'onglet */
+        /* Badge closer to the right edge of the tab */
         &.--with-badge {
           padding-right: 2px;
         }
@@ -481,13 +497,13 @@ strong {
           --v-chip-height: 24px;
         }
       }
-      /* Onglet sélectionné en bouton tonal de la couleur de l'environnement */
+      /* Selected tab as a tonal button in the environment color */
       .v-tab--selected .v-btn__underlay {
         background-color: currentColor;
         border-radius: inherit;
         opacity: .12;
       }
-      /* Contenu au-dessus du fond tonal (en position absolue, il voilait le texte) */
+      /* Content above the tonal background (absolutely positioned, it veiled the text) */
       .v-tab--selected .v-btn__content {
         position: relative;
       }
@@ -519,11 +535,11 @@ strong {
 .v-theme--dark {
   .page-header-sheet {
     background-color: #121212;
-    /* Onglet sélectionné : fond tonal plus marqué, 12 % ne se voit pas assez sur fond sombre */
+    /* Selected tab: stronger tonal background, 12% is barely visible on a dark background */
     .page-header-sheet-tabs .v-tab--selected .v-btn__underlay {
       opacity: .3;
     }
-    /* Texte de l'onglet sélectionné en teinte claire de l'environnement, plus lisible sur fond sombre */
+    /* Selected tab text in a light shade of the environment color, more readable on a dark background */
     &.page-header-sheet-outdoor .page-header-sheet-tabs .v-tab--selected .v-btn__content {
       color: #8ee6a6;
     }

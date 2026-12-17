@@ -1,12 +1,8 @@
-// $bus : bus d'événements global (lot 1.1), version Nuxt 4.
+// Global event bus, available as this.$bus in components:
+//   - emit(event, ...args) passes every argument to the listeners;
+//   - off(event) without a handler removes ALL the listeners of the event;
+//   - an error in a listener does not prevent the others from running.
 
-// Bus d'événements global, accessible par this.$bus dans les composants.
-// Remplace this.$root.$emit / $on / $off, qui n'existent plus en Vue 3.
-// Même sémantique que l'ancien bus :
-//   - emit(event, ...args) transmet tous les arguments aux écouteurs ;
-//   - off(event) sans handler retire TOUS les écouteurs de l'événement ;
-//   - l'erreur d'un écouteur n'empêche pas les autres de s'exécuter.
- 
 export function createEventBus (onError = console.error) {
   const listeners = new Map()
 
@@ -32,7 +28,7 @@ export function createEventBus (onError = console.error) {
     },
 
     emit (event, ...args) {
-      // Copie de la liste : un écouteur peut faire on/off pendant l'émission
+      // Copy of the list: a listener may call on/off while emitting
       const handlers = [...(listeners.get(event) || [])]
       handlers.forEach((handler) => {
         try {
@@ -47,7 +43,7 @@ export function createEventBus (onError = console.error) {
 
 export default defineNuxtPlugin((nuxtApp) => {
   const bus = createEventBus((error, info) => {
-    // Comme en Nuxt 2 : l'erreur d'un écouteur est passée au gestionnaire d'erreurs de Vue
+    // A listener error is passed to the Vue error handler
     if (typeof nuxtApp.vueApp.config.errorHandler === 'function') {
       nuxtApp.vueApp.config.errorHandler(error, null, info)
     } else {

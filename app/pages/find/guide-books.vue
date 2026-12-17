@@ -14,16 +14,18 @@
         <!-- Guide book maps -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/maps/guide-book-papers"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/guide-book-map.jpg"
                   alt="Carte avec des couvertures de topos"
                   max-height="300"
+                  aspect-ratio="1"
                   cover
                 >
                   <v-row
@@ -61,16 +63,18 @@
         <!-- Around city -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/guide-book-papers/find"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/around-city.jpg"
                   alt="ville d'Albarracín"
                   max-height="300"
+                  aspect-ratio="1"
                   cover
                 >
                   <v-row
@@ -108,15 +112,17 @@
         <!-- New guide books -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/library"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/new-guide-book.jpg"
                   max-height="300"
+                  aspect-ratio="1"
                   alt="ville d'Albarracín"
                   cover
                 >
@@ -155,15 +161,17 @@
         <!-- Guide books features -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/guide-books/features"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/advanced-search.jpg"
                   max-height="300"
+                  aspect-ratio="1"
                   alt="Haut d'une page de topo avec des informations sur l'orientation"
                   cover
                 >

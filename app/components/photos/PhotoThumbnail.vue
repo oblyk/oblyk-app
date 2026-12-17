@@ -39,6 +39,7 @@
               icon
               variant="text"
               theme="dark"
+              class="text-white"
               :loading="updatingBanner"
               v-bind="props"
             >

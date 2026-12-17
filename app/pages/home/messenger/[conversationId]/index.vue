@@ -3,7 +3,7 @@
     ref="conversationMessageList"
     class="conversation-page full-height d-flex flex-column px-2 px-md-4"
   >
-    <!-- En-tête : participants -->
+    <!-- Header: participants -->
     <div class="conversation-header back-app-color pt-2 pt-md-3 pb-2">
       <v-card class="rounded-pill d-flex align-center pa-1 pr-4" elevation="0">
         <v-btn
@@ -48,7 +48,7 @@
       </v-card>
     </div>
 
-    <!-- Chargement de la conversation -->
+    <!-- Conversation loading -->
     <div v-if="loadingConversation" class="flex-grow-1">
       <v-sheet class="mr-10 mt-4 pa-3 rounded">
         <v-skeleton-loader type="paragraph" />
@@ -61,7 +61,7 @@
       </v-sheet>
     </div>
 
-    <!-- Conversation introuvable ou inaccessible -->
+    <!-- Conversation not found or not accessible -->
     <p
       v-else-if="!conversation"
       class="text-center text-disabled mt-4 mb-4"
@@ -70,9 +70,9 @@
     </p>
 
     <template v-else>
-      <!-- Liste des messages -->
+      <!-- Message list -->
       <div class="flex-grow-1 pt-2">
-        <!-- Chargement des anciens messages -->
+        <!-- Older messages loading -->
         <div
           v-if="!noMoreOlderMessage && !initialLoad"
           class="text-center"
@@ -99,7 +99,7 @@
         </p>
       </div>
 
-      <!-- Rédaction d'un message -->
+      <!-- Message form -->
       <div class="conversation-post-form back-app-color pt-2 pb-2 pb-md-3">
         <v-card class="pa-3" elevation="0">
           <conversation-message-form :conversation="conversation" />
@@ -282,7 +282,7 @@ export default {
 </script>
 
 <style lang="scss">
-/* La page entière défile : l'en-tête et le formulaire restent collés en haut et en bas */
+/* The whole page scrolls: the header and the form stick to the top and the bottom */
 .conversation-page {
   overflow-y: auto;
   overflow-x: hidden;

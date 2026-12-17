@@ -25,10 +25,9 @@ export default {
     Cable,
     ThemeColorMixin
   ],
-  // actioncable-vue 3.1.2 détecte les canaux dans les options fusionnées ($options.channels) mais les
-  // lit sur la définition du composant seule ($.type.channels) : déclarés par un mixin, ils valent
-  // undefined et le layout plante (« Cannot convert undefined or null to object »). Ils sont donc
-  // déclarés ici, sur le composant.
+  // actioncable-vue detects channels in the merged options ($options.channels) but reads them from the
+  // component definition only ($.type.channels): declared by a mixin, they are undefined and the layout
+  // crashes ("Cannot convert undefined or null to object"). So they are declared here, on the component.
   channels: Channels.channels,
 
   computed: {
@@ -36,8 +35,7 @@ export default {
   },
 
   watch: {
-    // Remplace $vuetify.theme.current.dark = … (Vuetify 2) ; le thème enregistré est appliqué
-    // après l'hydratation par plugins/05.persisted-state.client.js
+    // The saved theme is applied after hydration by plugins/05.persisted-state.client.js
     'themeStore.theme' (theme) {
       this.$vuetify.theme.change(theme === 'dark' ? 'dark' : 'light')
     }

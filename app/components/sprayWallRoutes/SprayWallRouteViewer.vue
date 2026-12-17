@@ -52,7 +52,7 @@
           pointer-events="none"
         />
 
-        <!-- contour des prises sélectionnées -->
+        <!-- outline of the selected holds -->
         <path
           v-for="(hold, routeHoldIndex) in routeHolds"
           ref="routeHoldPaths"
@@ -97,7 +97,7 @@
           />
         </g>
 
-        <!-- zones cliquables : TOUTES les prises, invisibles -->
+        <!-- clickable areas: ALL the holds, invisible -->
         <path
           v-for="(hold, holdIndex) in sprayWallHolds"
           :key="`all-hold-index-${holdIndex}`"

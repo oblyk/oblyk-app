@@ -1,4 +1,4 @@
-<!-- Un layout Nuxt 4 doit avoir un seul élément racine (pas un <slot> seul) -->
+<!-- A Nuxt layout must have a single root element (not a bare <slot>) -->
 <template>
   <div>
     <slot />

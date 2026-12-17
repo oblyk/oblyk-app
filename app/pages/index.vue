@@ -31,7 +31,7 @@ export default {
 
   beforeCreate () {
     if (this.$auth.loggedIn) {
-      // Les computed (dont mapStores) n'existent pas encore dans beforeCreate : store lu directement
+      // Computed properties (including mapStores) do not exist yet in beforeCreate: store read directly
       const environment = useOblykEnvironmentStore().getOblykEnvironment
       if (environment === 'outdoor') {
         this.$router.replace('/outdoor')

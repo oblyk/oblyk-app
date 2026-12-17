@@ -3,6 +3,7 @@
     :disabled="!$auth.loggedIn"
     :size="small ? 'small' : undefined"
     :theme="dark ? 'dark' : undefined"
+    :class="dark ? 'text-white' : null"
     variant="text"
     :icon="icon"
     :title="iLikeIt ? $t('components.like.IAlreadyIt') : $t('actions.like')"

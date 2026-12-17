@@ -10,7 +10,7 @@
       </v-icon>
       {{ itemTitle }}
     </p>
-    <div class="pl-7">
+    <div class="pl-8">
       <slot
         v-if="hasCustomContent"
         name="content"

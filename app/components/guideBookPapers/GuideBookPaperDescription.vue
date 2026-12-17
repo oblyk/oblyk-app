@@ -5,6 +5,7 @@
         <div class="flex-grow-1">
           <v-alert
             variant="tonal"
+            class="mb-2"
             :icon="fundingIcon()"
             :color="fundingAttributes.color"
           >

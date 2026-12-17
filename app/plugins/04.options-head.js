@@ -1,6 +1,6 @@
-// head() de l'Options API, comme en Nuxt 2 (vue-meta) : appelé avec `this`, réactif,
-// déclaré dans le composant ou dans un mixin (concerns). defineNuxtComponent ne convient pas :
-// il ne lit que le head du composant lui-même et l'appelle avec nuxtApp au lieu de `this`.
+// Options API head(): called with `this`, reactive, declared in the component or in a mixin (concerns).
+// defineNuxtComponent does not fit: it only reads the component's own head and calls it with nuxtApp
+// instead of `this`.
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.mixin({
     created () {

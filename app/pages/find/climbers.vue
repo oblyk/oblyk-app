@@ -14,16 +14,18 @@
         <!-- Crags map -->
         <v-col cols="12" md="6" lg="4" offset-lg="2">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/maps/climbers"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/climbers-map.jpg"
                   alt="extait d'une carte"
                   max-height="300"
+                  aspect-ratio="1"
                   cover
                 >
                   <v-row
@@ -61,15 +63,17 @@
         <!-- Around city -->
         <v-col cols="12" md="6" lg="4">
           <v-hover>
-            <template #default="{ hover }">
+            <template #default="{ isHovering, props }">
               <v-card
-                class="rounded-lg smooth-elevation"
+                class="rounded-lg smooth-elevation h-100"
                 to="/about/partner-search"
-                :elevation="hover ? 20 : 0"
+                v-bind="props"
+                :elevation="isHovering ? 20 : 0"
               >
                 <v-img
                   src="/images/climbers-how-it-works.jpg"
                   max-height="300"
+                  aspect-ratio="1"
                   alt="des grimpeurs qui font une parade"
                   cover
                 >

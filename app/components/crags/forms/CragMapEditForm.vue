@@ -38,6 +38,7 @@
             closable
             color="blue"
             variant="tonal"
+            class="mb-2"
           >
             <div v-html="$t('components.crag.explainMapEditor')" />
           </v-alert>
@@ -87,15 +88,14 @@
         <!-- CRAG -->
         <v-card
           v-if="startEdit && editType === 'Crag'"
-          class="border pa-2"
+          class="border px-2 pb-2"
         >
-          <v-card-title
-            class="py-2"
-          >
+          <v-card-title class="d-flex align-center">
             {{ $t('components.crag.globalLocation') }}
             <v-spacer />
             <v-btn
               icon
+              size="small"
               variant="text"
               @click="reloadData(false)"
             >
@@ -133,13 +133,12 @@
           class="border"
           :loading="parkLoading"
         >
-          <v-card-title
-            class="py-2"
-          >
+          <v-card-title class="d-flex align-center">
             {{ $t('models.park.title') }}
             <v-spacer />
             <v-btn
               icon
+              size="small"
               variant="text"
               @click="reloadData(false)"
             >
@@ -179,11 +178,12 @@
           class="border"
           :loading="approachLoading"
         >
-          <v-card-title class="py-2">
+          <v-card-title class="d-flex align-center">
             {{ $t('models.approach.title') }}
             <v-spacer />
             <v-btn
               icon
+              size="small"
               variant="text"
               @click="reloadData(false)"
             >
@@ -223,11 +223,12 @@
           class="border"
           :loading="rockBarLoading"
         >
-          <v-card-title class="py-2">
+          <v-card-title class="d-flex align-center">
             {{ $t('models.rockBar.title') }}
             <v-spacer />
             <v-btn
               icon
+              size="small"
               variant="text"
               @click="reloadData(false)"
             >
@@ -296,7 +297,7 @@
       ref="mapContainer"
       style="height: 100%; width: 100%"
     />
-    <!-- Contrôle déplacé dans la carte au mounted (voir addVueControl) -->
+    <!-- Control moved into the map once it is created (see addVueControl) -->
     <div class="d-none">
       <leaflet-layer-selector
         ref="leafletLayerSelector"
@@ -435,7 +436,7 @@ export default {
   },
 
   watch: {
-    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    // Only recenter when the requested center changes
     center (newCenter) {
       if (!this.map) { return }
       const center = L.latLng(newCenter)

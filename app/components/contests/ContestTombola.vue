@@ -16,7 +16,7 @@
       </v-btn>
     </template>
     <v-card>
-      <v-card-title>
+      <v-card-title class="d-flex">
         <v-icon start>
           {{ mdiDiceMultiple }}
         </v-icon>

@@ -252,8 +252,8 @@ export default {
   top: 0;
   z-index: 1;
 }
-// Dans une page : sous l'en-tête de page collant (64px), lui-même sous la barre du haut
-// (--v-layout-top : 64px sur ordinateur, 0 sur mobile)
+/* In a page: below the sticky page header (64px), itself below the app bar
+   (--v-layout-top: 64px on desktop, 0 on mobile) */
 .v-main .search-overview-guide-book-container-header {
   top: calc(var(--v-layout-top) + 64px);
 }

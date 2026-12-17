@@ -1,6 +1,5 @@
-// Matomo : mesure d'audience (remplace nuxt-matomo).
-// Charge le suivi au démarrage et compte chaque changement de page. Le refus de l'utilisateur·ice
-// (cookie matomo_ignore, voir MatomoConsent.vue) est respecté par Matomo lui-même.
+// Matomo audience measurement: loads tracking on startup and counts every page change. The user's opt-out
+// (matomo_ignore cookie, see MatomoConsent.vue) is handled by Matomo itself.
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default defineNuxtPlugin(({ hook }) => {
@@ -17,7 +16,7 @@ export default defineNuxtPlugin(({ hook }) => {
   script.src = `${baseUrl}matomo.js`
   document.head.appendChild(script)
 
-  // Une page vue par page affichée (chargement initial compris) ; le titre est à jour à ce moment-là
+  // One page view per displayed page (initial load included); the title is up to date at that point
   hook('page:finish', () => {
     paq.push(['setCustomUrl', window.location.href])
     paq.push(['setDocumentTitle', document.title])

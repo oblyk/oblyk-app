@@ -1,6 +1,6 @@
 <template>
   <v-card>
-    <v-card-title class="link-card-title">
+    <v-card-title class="text-title-medium font-weight-medium">
       {{ link.name }}
     </v-card-title>
 
@@ -76,10 +76,3 @@ export default {
   }
 }
 </script>
-
-<style lang="scss" scoped>
-.link-card-title {
-  font-size: 1em;
-  padding-bottom: 0;
-}
-</style>

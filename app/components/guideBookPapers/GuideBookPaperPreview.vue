@@ -3,7 +3,7 @@
     v-if="guideBookPaper"
     class="guide-book-paper-preview px-3"
   >
-    <!-- Nom, année, auteur et bouton d'ajout à la bibliothèque -->
+    <!-- Name, year, author and add-to-library button -->
     <div class="d-flex align-center">
       <div class="flex-grow-1 overflow-hidden">
         <h2 class="text-headline-medium font-weight-bold">
@@ -18,7 +18,7 @@
         subscribe-type="GuideBookPaper"
         :subscribe-id="guideBookPaper.id"
         :large="false"
-        followed-color="indoor"
+        followed-color="outdoor"
         :followed-icon="mdiBookshelf"
         :unfollowed-icon="mdiBookshelf"
         subscribe-label="actions.addToLibrary"
@@ -26,7 +26,7 @@
       />
     </div>
 
-    <!-- Couverture et informations -->
+    <!-- Cover and information -->
     <v-row class="mt-1">
       <v-col cols="5">
         <v-img
@@ -35,7 +35,7 @@
           class="rounded-sm"
         />
       </v-col>
-      <!-- Le cadre s'étire à la hauteur de la couverture, le bouton reste collé en bas -->
+      <!-- The frame stretches to the cover height, the button sticks to the bottom -->
       <v-col cols="7" class="d-flex">
         <v-sheet class="border rounded pa-3 flex-grow-1 d-flex flex-column">
           <description-line
@@ -62,12 +62,12 @@
             :item-value="guideBookPaper.ean"
           />
 
-          <!-- Ouverture du topo -->
+          <!-- Open the guide book -->
           <div class="text-right mt-auto pt-4">
             <v-btn
               :to="guideBookPaper.app_path"
-              color="primary"
-              elevation="0"
+              color="outdoor"
+              variant="tonal"
             >
               {{ $t('actions.open') }}
               <v-icon end>
@@ -88,8 +88,8 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
 
-// Contenu de l'aperçu d'un topo papier (?preview_dialog=guide_book_paper:<id>), affiché par PreviewDialog.
-// Charge le topo puis émet `loaded` (ou `error`) pour que PreviewDialog retire son logo de chargement.
+// Paper guide book preview content (?preview_dialog=guide_book_paper:<id>), displayed by PreviewDialog.
+// Loads the guide book then emits `loaded` (or `error`) so that PreviewDialog removes its loading logo.
 export default {
   name: 'GuideBookPaperPreview',
   components: {

@@ -19,10 +19,10 @@
             :key="`item-index-${itemIndex}`"
             :value="item.value"
             variant="tonal"
-            color="outdoor"
+            :color="environment"
           >
             <v-icon
-              :color="ropingStatus === item.value ? 'green' : null"
+              :color="ropingStatus === item.value ? environment : null"
               size="small"
               start
             >
@@ -82,6 +82,10 @@ export default {
     required: { // required input of the form and display the red * on top of the component
       type: Boolean,
       default: true
+    },
+    environment: {
+      type: String,
+      default: 'outdoor'
     }
   },
 

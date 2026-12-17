@@ -1,6 +1,6 @@
 <template>
   <v-card class="full-height">
-    <v-card-title>
+    <v-card-title class="d-flex">
       {{ contestWave.name }}
       <v-spacer />
       <v-menu>

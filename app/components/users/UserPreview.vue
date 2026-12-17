@@ -3,7 +3,7 @@
     v-if="user"
     class="user-preview px-3"
   >
-    <!-- Bandeau du grimpeur·euse : un clic l'affiche en entier -->
+    <!-- Climber banner: a click shows it in full -->
     <v-img
       class="rounded user-preview-picture"
       :class="{ '--expanded': pictureExpanded }"
@@ -13,7 +13,12 @@
       :cover="!pictureExpanded"
       @click="pictureExpanded = !pictureExpanded"
     >
+      <div
+        v-if="!pictureExpanded"
+        class="user-preview-picture-gradient"
+      />
       <v-btn
+        v-if="!pictureExpanded"
         class="user-preview-open-btn"
         :to="user.app_path"
         color="primary"
@@ -27,7 +32,7 @@
       </v-btn>
     </v-img>
 
-    <!-- Avatar, nom et slug -->
+    <!-- Avatar, name and slug -->
     <div class="d-flex align-center mt-3">
       <v-avatar
         size="56"
@@ -49,7 +54,7 @@
       </div>
     </div>
 
-    <!-- Bio et dernière activité -->
+    <!-- Bio and last activity -->
     <v-sheet class="border rounded pa-3 mt-4">
       <description-line
         :icon="mdiTextAccount"
@@ -75,7 +80,7 @@
         {{ $t('date.lastActivity', { date: dateFromNow(user.last_activity_at) }) }}
       </p>
 
-      <!-- S'abonner et écrire un message (pas sur son propre profil) -->
+      <!-- Follow and send a message (not on one's own profile) -->
       <div
         v-if="canInteract"
         class="d-flex flex-wrap justify-end align-center ga-2 mt-4"
@@ -99,7 +104,7 @@
       </div>
     </v-sheet>
 
-    <!-- Résumé de la fiche sur la carte des grimpeur·euse·s -->
+    <!-- Summary of the climbers map card -->
     <v-sheet
       v-if="user.partner_search"
       class="border rounded pa-3 mt-4"
@@ -168,9 +173,9 @@ import StartConversationBtn from '~/components/messengers/forms/StartConversatio
 
 const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
-// Contenu de l'aperçu d'un·e grimpeur·euse (?preview_dialog=user:<uuid ou slug_name>), affiché par PreviewDialog.
-// Charge l'utilisateur·rice (et ses localités s'il·elle est sur la carte des grimpeur·euse·s),
-// puis émet `loaded` (ou `error`, par exemple profil privé sans être connecté·e) pour que PreviewDialog retire son logo de chargement.
+// Climber preview content (?preview_dialog=user:<uuid or slug_name>), displayed by PreviewDialog.
+// Loads the user (and their localities if they are on the climbers map), then emits `loaded`
+// (or `error`, e.g. private profile while logged out) so that PreviewDialog removes its loading logo.
 export default {
   name: 'UserPreview',
   components: {
@@ -242,7 +247,7 @@ export default {
         })
     },
 
-    // Les localités ne bloquent pas l'affichage : en cas d'échec, le résumé reste sans elles
+    // Localities do not block the display: on failure, the summary stays without them
     getLocalities () {
       new OblykApi(this.$axios, this.$auth)
         .get(`/users/${this.user.uuid}/localities`)
@@ -262,6 +267,15 @@ export default {
     &.--expanded {
       cursor: zoom-out;
     }
+  }
+  .user-preview-picture-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(var(--v-theme-surface), 0.9), rgba(var(--v-theme-surface), 0));
   }
   .user-preview-open-btn {
     position: absolute;

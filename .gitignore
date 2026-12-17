@@ -70,7 +70,7 @@ ecosystem.config.cjs
 
 # nuxt.js build output
 .nuxt
-# Nuxt 4 : sortie du build et données locales de Nitro
+# Nuxt build output and Nitro local data
 .output
 .data
 

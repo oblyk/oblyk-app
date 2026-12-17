@@ -53,7 +53,7 @@ export default {
 
   data () {
     return {
-      // Salle en offre gratuite : pas d'appel, rien à charger (même état au rendu serveur et côté client)
+      // Free plan gym: no API call, nothing to load (same state on server and client rendering)
       loadingSprayWalls: this.gym.plan !== 'free',
       figures: []
     }

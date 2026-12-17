@@ -4,8 +4,8 @@
       <v-btn
         v-if="$auth.loggedIn"
         :to="`/photos/Crag/${crag.id}/new?redirect_to=${$route.fullPath}`"
-        variant="text"
-        color="primary"
+        variant="outlined"
+        class="mb-1"
       >
         <v-icon start>
           {{ mdiImagePlus }}
@@ -29,8 +29,8 @@
         <v-btn
           v-if="$auth.loggedIn"
           :to="`/videos/Crag/${crag.id}/new?redirect_to=${$route.fullPath}`"
-          variant="text"
-          color="primary"
+          variant="outlined"
+          class="my-1"
         >
           <v-icon start>
             {{ mdiVideoPlus }}

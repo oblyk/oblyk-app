@@ -620,6 +620,10 @@ export default {
           aroundCity: {
             title: 'Around a city',
             explain: "Give us the name of a city, we'll tell you where to climb in the area (French city only)"
+          },
+          createGuideBook: {
+            title: 'Create my gym guide book',
+            explain: 'Do you run a gym? Give your climbers a digital guide book and an indoor logbook.'
           }
         },
         climbers: {

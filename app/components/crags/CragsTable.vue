@@ -56,6 +56,8 @@
             <nuxt-link
               :to="cragData.crag.app_path"
               class="mr-2"
+              aria-haspopup="dialog"
+              @click.capture="previewLinkClick($event, 'crag', cragData.crag.id)"
             >
               {{ cragData.crag.name }}
             </nuxt-link>
@@ -122,6 +124,7 @@ import { GradeMixin } from '~/mixins/GradeMixin'
 import Compass from '~/components/ui/Compass'
 import SeasonIcon from '~/components/ui/SeasonIcon'
 import { LocalizationHelpers } from '~/mixins/LocalizationHelpers'
+import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import ClimbingStyleIcon from '~/components/crags/ClimbingStyleIcon.vue'
 
 export default {
@@ -131,7 +134,7 @@ export default {
     SeasonIcon,
     Compass
   },
-  mixins: [GradeMixin, LocalizationHelpers],
+  mixins: [GradeMixin, LocalizationHelpers, PreviewDialogHelpers],
   props: {
     cragsData: {
       type: Object,

@@ -36,8 +36,7 @@
       >
         <v-btn
           :to="`/links/${linkableType}/${linkableId}/new?redirect_to=${redirectTo}`"
-          variant="text"
-          color="primary"
+          variant="outlined"
         >
           <v-icon start>
             {{ mdiLinkVariantPlus }}

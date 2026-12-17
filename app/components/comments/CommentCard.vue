@@ -7,7 +7,7 @@
       :reports="{ type: 'Comment', id: dataComment.id }"
       :delete-function="deleteComment"
     />
-    <div class="pl-10">
+    <div class="pl-11">
       <markdown-text
         v-if="dataComment.body && !dataComment.moderated"
         :text="dataComment.body"
@@ -30,7 +30,7 @@
         <div class="d-flex align-center">
           <div v-if="dataComment.comments_count && dataComment.comments_count - comments.length > 0 && !noMoreReplyComments && !loadingComments">
             <v-chip
-              variant="outlined"
+              variant="tonal"
               size="small"
               @click="getReplyComments"
             >

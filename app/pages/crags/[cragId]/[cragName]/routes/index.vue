@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <crag-routes :crag="crag" />
-  </div>
+  <crag-routes :crag="crag" />
 </template>
 
 <script>

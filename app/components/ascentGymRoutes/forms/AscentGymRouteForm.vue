@@ -5,6 +5,7 @@
       v-model="data.ascent_status"
       :with-sent="isEditingForm()"
       :with-repetition="repetition"
+      environment="indoor"
     />
 
     <!-- Roping status -->
@@ -12,6 +13,7 @@
       v-if="gymRoute.climbing_type === 'sport_climbing'"
       v-model="data.roping_status"
       :multi-pith-roping-statuses="false"
+      environment="indoor"
     />
 
     <!-- Released at -->
@@ -90,13 +92,18 @@
       </div>
     </div>
 
-    <required-explained class="mt-2" />
+    <required-explained />
 
-    <submit-form
-      :overlay="submitOverlay"
-      :go-back-btn="false"
-      :submit-local-key="isEditingForm() ? 'actions.edit' : 'actions.add'"
-    />
+    <div class="text-right">
+      <v-btn
+        color="indoor"
+        variant="tonal"
+        :loading="submitOverlay"
+        @click="submit"
+      >
+        {{ isEditingForm() ? $t('actions.edit') : $t('actions.add') }}
+      </v-btn>
+    </div>
   </v-form>
 </template>
 
@@ -104,7 +111,6 @@
 import { mdiCalendar } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import { DateHelpers } from '@/mixins/DateHelpers'
-import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AscentStatusInput from '@/components/forms/AscentStatusInput'
 import DatePickerInput from '@/components/forms/DatePickerInput'
@@ -124,8 +130,7 @@ export default {
     HardnessStatusInput,
     LikeBtn,
     DatePickerInput,
-    AscentStatusInput,
-    SubmitForm
+    AscentStatusInput
   },
   mixins: [
     FormHelpers,

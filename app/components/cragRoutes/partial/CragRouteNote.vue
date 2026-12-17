@@ -1,12 +1,12 @@
 <template>
   <span v-if="route.note" class="route-note">
     <note :note="route.note" />
-    <span
+    <small
       :title="`${route.note_count} ${$t('components.note.votes')}`"
-      class="text-disabled number-of-note"
+      class="text-disabled ml-n1"
     >
       ({{ route.note_count }})
-    </span>
+    </small>
   </span>
 </template>
 
@@ -24,12 +24,3 @@ export default {
   }
 }
 </script>
-
-<style lang="scss" scoped>
-.route-note {
-  .number-of-note {
-    vertical-align: text-top;
-    font-size: 0.7em;
-  }
-}
-</style>

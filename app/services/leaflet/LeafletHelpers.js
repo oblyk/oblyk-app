@@ -1,17 +1,15 @@
 import L from 'leaflet'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-// Utilitaires communs aux cartes Leaflet (utilisées sans vue2-leaflet).
-// Règle : les objets Leaflet (carte, couches) ne doivent jamais être déclarés dans data().
-// On les range sur l'instance (this.map = …) pour qu'ils restent non réactifs :
-// en Vue 3, un objet Leaflet transformé en proxy réactif ne fonctionne plus.
+// Helpers shared by Leaflet maps.
+// Rule: Leaflet objects (map, layers) must never be declared in data(). They are stored on the instance
+// (this.map = …) to stay non-reactive: a Leaflet object turned into a reactive proxy no longer works.
 
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/about/">Open Street Map</a> contributors'
 
-// Fonds de carte disponibles, par clé.
-// Les listes proposées dans LeafletLayerSelector associent un « title » (libellé i18n
-// components.map.layers.<title> et clé mémorisée dans localStorage) à un de ces fonds :
-// ex. { title: 'satellite', ...BASE_LAYERS.esriSatellite }
+// Available base layers, by key.
+// The lists offered in LeafletLayerSelector map a "title" (i18n label components.map.layers.<title>
+// and key saved in localStorage) to one of these layers: e.g. { title: 'satellite', ...BASE_LAYERS.esriSatellite }
 export const BASE_LAYERS = Object.freeze({
   relief: {
     name: 'Eseri Topo',
@@ -40,14 +38,14 @@ export const BASE_LAYERS = Object.freeze({
   }
 })
 
-// Crée la couche Leaflet d'un fond de carte (clé du catalogue ou définition { url, attribution })
+// Creates the Leaflet layer of a base layer (catalog key or { url, attribution } definition)
 export function baseTileLayer (keyOrLayer, options = {}) {
   const layer = typeof keyOrLayer === 'string' ? BASE_LAYERS[keyOrLayer] : keyOrLayer
   return L.tileLayer(layer.url, { attribution: layer.attribution, ...options })
 }
 
-// Affiche le fond de carte `layer` ({ url, attribution }) à la place de `currentTileLayer`.
-// Renvoie la couche affichée (la même si le fond ne change pas). L'attribution suit la couche.
+// Displays the base layer `layer` ({ url, attribution }) instead of `currentTileLayer`.
+// Returns the displayed layer (the same one if the base layer does not change). The attribution follows the layer.
 export function switchTileLayer (map, currentTileLayer, layer, options = {}) {
   if (currentTileLayer && currentTileLayer.options.sourceUrl === layer.url) {
     return currentTileLayer
@@ -58,9 +56,8 @@ export function switchTileLayer (map, currentTileLayer, layer, options = {}) {
   return baseTileLayer(layer, { sourceUrl: layer.url, ...options }).addTo(map)
 }
 
-// Place un élément rendu par Vue (ex. this.$refs.selector.$el) dans un contrôle Leaflet,
-// comme le faisait <l-control> de vue2-leaflet : l'élément est déplacé dans le coin de la carte
-// et les clics ne sont pas transmis à la carte. Vue continue de mettre à jour l'élément.
+// Places an element rendered by Vue (e.g. this.$refs.selector.$el) in a Leaflet control: the element is
+// moved to the map corner and clicks are not passed to the map. Vue keeps updating the element.
 export function addVueControl (map, element, position = 'topright') {
   const VueControl = L.Control.extend({
     onAdd () {
@@ -71,7 +68,7 @@ export function addVueControl (map, element, position = 'topright') {
   return new VueControl({ position }).addTo(map)
 }
 
-// Détruit proprement une carte (à appeler dans beforeDestroy / beforeUnmount)
+// Cleanly destroys a map (call it in beforeUnmount)
 export function destroyMap (map) {
   if (map) {
     map.off()

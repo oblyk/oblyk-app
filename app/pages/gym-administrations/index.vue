@@ -139,7 +139,7 @@
         </div>
         <div class="mb-0">
           Par:
-          <!-- Compte du demandeur·euse supprimé : nom saisi dans la demande, sans lien -->
+          <!-- Requester account deleted: name entered in the request, without a link -->
           <nuxt-link
             v-if="requestedGym.user"
             :to="requestedGym.user.app_path"

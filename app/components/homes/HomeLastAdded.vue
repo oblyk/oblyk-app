@@ -8,13 +8,23 @@
       {{ $t('home.lastObjects.crags') }}
     </h2>
 
-    <div v-if="loadingLastAdded">
-      <v-skeleton-loader
-        type="image"
-        class="d-inline-block mr-4"
-        height="170"
-        width="250"
-      />
+    <div
+      v-if="loadingLastAdded"
+      class="last-objects"
+    >
+      <div class="last-objects-list">
+        <div
+          v-for="n in 10"
+          :key="`crag-skeleton-${n}`"
+          class="last-objects-item"
+        >
+          <v-skeleton-loader
+            type="image"
+            class="last-objects-skeleton rounded overflow-hidden"
+            height="170"
+          />
+        </div>
+      </div>
     </div>
     <div
       v-else
@@ -30,7 +40,7 @@
           class="last-objects-item"
           @click.capture="previewLinkClick($event, 'crag', crag.id)"
         >
-          <!-- Vrai lien pour l'indexation ; le clic (intercepté en capture, avant la navigation du lien) ouvre l'aperçu -->
+          <!-- Real link for indexing; the click (caught in the capture phase, before the link navigates) opens the preview -->
           <nuxt-link
             :to="crag.app_path"
             aria-haspopup="dialog"
@@ -78,13 +88,23 @@
       {{ $t('home.lastObjects.gyms') }}
     </h3>
 
-    <div v-if="loadingLastAdded">
-      <v-skeleton-loader
-        type="image"
-        class="d-inline-block mr-4"
-        height="170"
-        width="250"
-      />
+    <div
+      v-if="loadingLastAdded"
+      class="last-objects"
+    >
+      <div class="last-objects-list">
+        <div
+          v-for="n in 10"
+          :key="`gym-skeleton-${n}`"
+          class="last-objects-item"
+        >
+          <v-skeleton-loader
+            type="image"
+            class="last-objects-skeleton rounded overflow-hidden"
+            height="170"
+          />
+        </div>
+      </div>
     </div>
     <div
       v-else
@@ -100,7 +120,7 @@
           class="last-objects-item"
           @click.capture="previewLinkClick($event, 'gym', gym.id)"
         >
-          <!-- Vrai lien pour l'indexation ; le clic (intercepté en capture, avant la navigation du lien) ouvre l'aperçu -->
+          <!-- Real link for indexing; the click (caught in the capture phase, before the link navigates) opens the preview -->
           <nuxt-link
             :to="gym.app_path"
             aria-haspopup="dialog"
@@ -148,7 +168,24 @@
       {{ $t('home.lastObjects.cragRoutes') }}
     </h3>
 
-    <v-row :gap="[16, 0]">
+    <v-row
+      v-if="loadingLastAdded"
+      :gap="[16, 5]"
+    >
+      <v-col
+        v-for="n in 10"
+        :key="`crag-route-skeleton-${n}`"
+        cols="12"
+        md="6"
+        lg="4"
+      >
+        <v-skeleton-loader type="list-item-avatar-two-line" />
+      </v-col>
+    </v-row>
+    <v-row
+      v-else
+      :gap="[16, 5]"
+    >
       <v-col
         v-for="(cragRoute, index) in lastObjects.cragRoutes"
         :key="`crag-route-ascent-${index}`"
@@ -245,6 +282,10 @@ export default {
       color: white;
       text-decoration: none;
     }
+  }
+  .last-objects-skeleton :deep(.v-skeleton-loader__image) {
+    /* the image bone has a fixed height by default, which leaves bands of the loader background */
+    height: 100%;
   }
   .last-objects-scroll-to-right {
     position: absolute;

@@ -32,7 +32,7 @@
           class="mt-5 approach-editable-map"
           style="height: 500px; width: 100%"
         />
-        <!-- Contrôle déplacé dans la carte à sa création (voir addVueControl) -->
+        <!-- Control moved into the map once it is created (see addVueControl) -->
         <div class="d-none">
           <leaflet-layer-selector
             ref="leafletLayerSelector"
@@ -136,7 +136,7 @@ export default {
       deep: true
     },
 
-    // Mêmes règles que vue2-leaflet : on ne recentre que si le centre demandé change
+    // Only recenter when the requested center changes
     center (newCenter) {
       if (!this.approachMap) { return }
       const center = L.latLng(newCenter)
@@ -173,8 +173,8 @@ export default {
   },
 
   methods: {
-    // Crée la carte quand son conteneur est affiché (après le chargement du GeoJSON voisin).
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs.
+    // Creates the map once its container is displayed (after the neighbouring GeoJSON is loaded).
+    // Leaflet objects are deliberately kept out of data(): they must stay non-reactive.
     initMap () {
       if (this.approachMap || !this.$refs.approachMap) { return }
       this.lastSetCenter = L.latLng(this.center)

@@ -9,7 +9,7 @@
     />
 
     <div class="messenger-layout d-flex flex-grow-1">
-      <!-- Colonne de gauche : liste des conversations (masquée sur mobile quand une conversation est ouverte) -->
+      <!-- Left column: conversation list (hidden on mobile when a conversation is open) -->
       <div
         class="messenger-conversations-col bg-surface border-right flex-column"
         :class="rightPanelOpened ? 'd-none d-md-flex' : 'd-flex'"
@@ -29,7 +29,7 @@
           :conversations="conversations"
         />
 
-        <!-- Nouvelle conversation -->
+        <!-- New conversation -->
         <div class="messenger-new-conversation bg-surface pa-2">
           <v-btn
             block
@@ -44,7 +44,7 @@
         </div>
       </div>
 
-      <!-- Colonne de droite : messages (masquée sur mobile tant qu'aucune conversation n'est ouverte) -->
+      <!-- Right column: messages (hidden on mobile until a conversation is open) -->
       <div
         class="messenger-messages-col flex-grow-1"
         :class="rightPanelOpened ? 'd-flex' : 'd-none d-md-flex'"
@@ -88,7 +88,7 @@ export default {
   },
 
   computed: {
-    // Une sous-page (conversation ou nouvelle conversation) est affichée dans la colonne de droite
+    // A sub-page (conversation or new conversation) is displayed in the right column
     rightPanelOpened () {
       return this.$route.path.replace(/\/$/, '') !== '/home/messenger'
     }
@@ -115,18 +115,18 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/* Hauteur de l'écran moins les barres de Vuetify (haut et bas) : seules les colonnes défilent */
+/* Screen height minus the Vuetify bars (top and bottom): only the columns scroll */
 .messenger-page {
   height: calc(100dvh - var(--v-layout-top) - var(--v-layout-bottom));
   overflow: hidden;
 
-  /* L'en-tête de page est collant (top = barre du haut) : la page ne défilant pas, il resterait décalé sur les colonnes */
+  /* The page header is sticky (top = app bar): since the page does not scroll, it would stay shifted over the columns */
   :deep(.page-header-sheet) {
     position: static;
   }
 }
 
-/* Les colonnes prennent la hauteur restante sous l'en-tête de page */
+/* The columns take the remaining height below the page header */
 .messenger-layout {
   min-height: 0;
   overflow: hidden;
@@ -137,7 +137,7 @@ export default {
   flex: 0 0 300px;
   overflow-y: auto;
   overflow-x: hidden;
-  /* Sur mobile : la liste prend toute la largeur, sans bordure */
+  /* On mobile: the list takes the full width, without border */
   @media (max-width: 959.98px) {
     width: 100%;
     flex: 1 1 auto;

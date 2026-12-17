@@ -131,8 +131,8 @@ export default {
   },
 
   watch: {
-    // L'état peut changer sans l'interrupteur (permission refusée par le navigateur, état restauré
-    // après le montage) : l'interrupteur suit le store
+    // The state can change without the switch (permission denied by the browser, state restored
+    // after mounting): the switch follows the store
     'geolocationStore.status' () {
       this.activatedLocalization = this.geolocationStore.status === 'activate'
     },

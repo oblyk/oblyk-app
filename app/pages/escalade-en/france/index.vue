@@ -10,7 +10,7 @@
       </h1>
 
       <h2>
-        <v-icon class="vertical-align-baseline mb-1" start>
+        <v-icon class="mr-1 vertical-align-bottom">
           {{ mdiHomeSearchOutline }}
         </v-icon>
         {{ $t('components.country.search') }}
@@ -21,7 +21,7 @@
 
       <div class="mt-15">
         <h2>
-          <v-icon class="vertical-align-baseline mb-1" start>
+          <v-icon class="mr-1 vertical-align-bottom">
             {{ mdiMap }}
           </v-icon>
           {{ $t('components.country.france.departmentMap') }}
@@ -64,7 +64,7 @@
             placeholder="Drôme, Arièges, Haute-Garonne"
             :prepend-inner-icon="mdiMagnify"
           />
-          <v-row class="mt-1">
+          <v-row class="mt-4">
             <v-col
               v-for="(department, index) in filteredDepartments"
               :key="`department-${index}`"

@@ -1,17 +1,15 @@
-// $auth : remplace @nuxtjs/auth-next (stratégie « local », schéma « refresh ») avec la même interface
-// pour le code existant : loggedIn, user, $state, fetchUser, loginWith, refreshTokens, logout,
-// $storage.getUniversal('_token.local').
+// $auth: JWT authentication with refresh token, keeping the @nuxtjs/auth-next interface: loggedIn, user,
+// $state, fetchUser, loginWith, refreshTokens, logout, $storage.getUniversal('_token.local').
 //
-// Stockage compatible avec auth-next : mêmes cookies (auth._token.local = « Bearer <jwt> »,
+// Storage compatible with auth-next: same cookies (auth._token.local = "Bearer <jwt>",
 // auth._refresh_token.local, auth._token_expiration.local, auth._refresh_token_expiration.local,
-// auth.strategy) et même copie dans localStorage. Les sessions ouvertes avec Nuxt 2 restent valides
-// après la bascule, et inversement en cas de retour arrière.
+// auth.strategy) and same copy in localStorage, so existing sessions stay valid.
 import { reactive } from 'vue'
 import axios from 'axios'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-const TOKEN_MAX_AGE = 24 * 3600 // un jour (comme nuxt.config.js de Nuxt 2)
-const REFRESH_TOKEN_MAX_AGE = 24 * 3600 * 90 // trois mois
+const TOKEN_MAX_AGE = 24 * 3600 // one day
+const REFRESH_TOKEN_MAX_AGE = 24 * 3600 * 90 // three months
 const KEYS = {
   token: '_token.local',
   tokenExpiration: '_token_expiration.local',
@@ -20,7 +18,7 @@ const KEYS = {
   strategy: 'strategy'
 }
 
-// Expiration en ms : `exp` du JWT, bornée par la durée maximale (comme auth-next)
+// Expiration in ms: the JWT `exp`, capped by the max age
 function expiresAt (jwt, maxAge) {
   const max = Date.now() + maxAge * 1000
   try {
@@ -35,12 +33,12 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const apiUrl = `${AppEnv.apiUrl}/api/v1`
   const accessHeader = { HttpApiAccessToken: AppEnv.apiAccessToken }
 
-  // Cookies créés une seule fois (useCookie a besoin du contexte Nuxt, absent dans les intercepteurs)
+  // Cookies created once (useCookie needs the Nuxt context, missing in interceptors)
   const cookies = {}
   for (const key of Object.values(KEYS)) {
     cookies[key] = useCookie(`auth.${key}`, { path: '/', maxAge: REFRESH_TOKEN_MAX_AGE, sameSite: 'lax' })
   }
-  // Utilisateur·ice transmis·e du rendu serveur au client (payload Nuxt)
+  // User passed from server rendering to the client (Nuxt payload)
   const userState = useState('oblyk-auth-user', () => null)
 
   const storage = {
@@ -58,14 +56,13 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }
       }
     },
-    // auth-next posait aussi les cookies en cookies de session : si le navigateur les a perdus,
-    // on les reprend depuis localStorage
+    // Cookies may have been set as session cookies: if the browser lost them, restore them from localStorage
     syncFromLocalStorage () {
       for (const key of Object.values(KEYS)) {
         const stored = localStorage.getItem(`auth.${key}`)
         if ((cookies[key].value === null || cookies[key].value === undefined) && stored !== null) {
           let value = stored
-          try { value = JSON.parse(stored) } catch { /* valeur non JSON : gardée telle quelle */ }
+          try { value = JSON.parse(stored) } catch { /* non-JSON value: kept as is */ }
           cookies[key].value = value
         }
       }
@@ -86,8 +83,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   let refreshRequest = null
 
-  // Pendant l'initialisation, requêtes sans les intercepteurs de $axios : en Nuxt 2, plugins/axios.js
-  // était un plugin d'auth-next, actif seulement après l'initialisation de la session.
+  // During initialization, requests run without the $axios interceptors (they rely on an initialized session)
   const rawAxios = axios.create()
   let initializing = true
   const http = () => (initializing ? rawAxios : nuxtApp.$axios)
@@ -95,7 +91,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const auth = reactive({
     get user () { return userState.value },
     get loggedIn () { return !!userState.value },
-    // Utilisé par middleware/admin.js (`$auth.$state.user.super_admin`)
+    // Used by middleware/admin.js (`$auth.$state.user.super_admin`)
     get $state () { return { user: userState.value, loggedIn: !!userState.value, strategy: 'local' } },
     $storage: storage,
 
@@ -125,7 +121,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         auth.reset()
         return Promise.reject(new Error('Both token and refresh token have expired. Your request was aborted.'))
       }
-      // Une seule requête de rafraîchissement à la fois (comme auth-next)
+      // Only one refresh request at a time
       refreshRequest = refreshRequest || http().request({
         url: `${apiUrl}/sessions/tokens`, method: 'post', data: { refresh_token: refreshToken }, headers: accessHeader
       })
@@ -145,7 +141,6 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }).catch(() => {})
       }
       auth.reset()
-      // redirect.logout: '/' en Nuxt 2
       await nuxtApp.runWithContext(() => navigateTo('/'))
     },
 
@@ -157,8 +152,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
   })
 
-  // Initialisation (serveur, puis client si la page n'a pas été rendue par le serveur) :
-  // rafraîchit le jeton expiré puis charge l'utilisateur·ice
+  // Initialization (server, then client if the page was not server-rendered):
+  // refreshes the expired token then loads the user
   if (import.meta.client) {
     storage.syncFromLocalStorage()
   }

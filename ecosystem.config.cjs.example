@@ -1,5 +1,5 @@
-// PM2 : fichier en .cjs car package.json déclare "type": "module" (Nuxt 4).
-// Nuxt 4 se lance avec le serveur Nitro construit par `npm run build` (plus de nuxt start).
+// PM2: .cjs file because package.json declares "type": "module".
+// The app runs the Nitro server built by `npm run build`.
 module.exports = {
   apps: [
     {

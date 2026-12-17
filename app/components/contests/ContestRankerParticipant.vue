@@ -92,7 +92,7 @@ export default {
 
   data () {
     return {
-      // Prop réactive (Proxy en Vue 3) : structuredClone refuse un Proxy, on copie l'objet d'origine
+      // Reactive prop (Proxy): structuredClone rejects a Proxy, so the raw object is copied
       participantsList: structuredClone(toRaw(this.participants))
     }
   },

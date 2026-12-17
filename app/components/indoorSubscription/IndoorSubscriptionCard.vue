@@ -3,7 +3,7 @@
     <v-card-title class="pb-3">
       {{ subscription.name }}
     </v-card-title>
-    <v-card-subtitle class="pb-2">
+    <v-card-text class="pb-2">
       <v-chip
         v-if="subscription.active_subscription && subscription.payment_status === 'paid'"
         size="x-small"
@@ -26,13 +26,13 @@
       >
         Expiré
       </v-chip>
-      <small class="font-weight-bold ml-1">
+      <small class="font-weight-bold ml-1 text-medium-emphasis">
         Salles :
       </small>
-      <small>
+      <small class="text-medium-emphasis">
         {{ gyms }}
       </small>
-    </v-card-subtitle>
+    </v-card-text>
     <v-card-text>
       <div v-if="subscription.payment_status === 'waiting_first_payment'">
         <v-alert

@@ -1,5 +1,3 @@
-// Port Pinia du module Vuex store/oblykEnvironment.js : mêmes noms d'état, getters et actions
-// (les mutations deviennent le corps des actions)
 import { defineStore } from 'pinia'
 
 export const useOblykEnvironmentStore = defineStore('oblykEnvironment', {

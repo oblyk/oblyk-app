@@ -3,12 +3,12 @@
     <div>
       {{ $t('components.ascentGymRoute.ascentMadeOn', { date: humanizeDate(ascentGymRoute.released_at) }) }}
       <v-btn
-        size="small"
+        size="x-small"
         icon
         variant="text"
         @click="deleteAscent"
       >
-        <v-icon size="small">
+        <v-icon>
           {{ mdiDelete }}
         </v-icon>
       </v-btn>

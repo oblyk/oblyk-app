@@ -2,14 +2,14 @@
   <div ref="map-area" class="gym-space-map">
     <spinner v-if="reloadingData" />
 
-    <!-- Carte Leaflet créée dans initMap (détruite et recréée au rechargement des données) -->
+    <!-- Leaflet map created in initMap (destroyed and recreated when data is reloaded) -->
     <div
       v-if="!reloadingData"
       ref="map"
       style="height: 100%; width: 100%"
     />
 
-    <!-- Contrôle déplacé dans la carte à sa création (voir addVueControl) -->
+    <!-- Control moved into the map once it is created (see addVueControl) -->
     <div class="d-none">
       <div ref="mapViewControl" class="leaflet-bar">
         <a @click="setMapView">
@@ -102,8 +102,7 @@ export default {
       }
     },
 
-    // Le conteneur de la carte disparaît pendant le rechargement : on détruit la carte avant
-    // et on la recrée ensuite (comme le v-if sur <editable-map> le faisait)
+    // The map container disappears while reloading: the map is destroyed before and recreated afterwards
     reloadingData (reloading) {
       if (reloading) {
         this.removeMap()
@@ -120,7 +119,7 @@ export default {
   },
 
   created () {
-    // Objets Leaflet volontairement hors de data() : ils doivent rester non réactifs
+    // Leaflet objects deliberately kept out of data(): they must stay non-reactive
     this.map = null
     this.drawingSectorPolygon = null
     this.sectorLayers = {}

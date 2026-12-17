@@ -1,8 +1,6 @@
-// Variables d'environnement utilisées par l'application (.env, voir .env.example).
-// Point d'accès unique : ne pas lire process.env.VUE_APP_* ailleurs dans le code de l'application
-// (nuxt.config.js, exécuté par Node, n'est pas concerné).
-// Nuxt 2 remplace ces valeurs au moment du build ; en Nuxt 4 (Vite), process.env n'existe plus
-// côté client : seul ce fichier sera à adapter.
+// Environment variables used by the application (.env, see .env.example).
+// Single access point: never read process.env.VUE_APP_* elsewhere in the application code
+// (nuxt.config.ts and server/, run by Node, are not concerned).
 export const AppEnv = Object.freeze({
   appUrl: process.env.VUE_APP_OBLYK_APP_URL,
   apiUrl: process.env.VUE_APP_OBLYK_API_URL,
