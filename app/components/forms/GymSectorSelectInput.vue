@@ -21,6 +21,7 @@
                 :model-value="space.children.some((child) => child.id === gymSectorId)"
                 color="indoor"
                 dot
+                offset-x="-10"
               >
                 {{ space.name }}
               </v-badge>

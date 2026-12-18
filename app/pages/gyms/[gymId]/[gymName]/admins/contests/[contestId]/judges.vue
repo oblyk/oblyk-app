@@ -16,8 +16,20 @@
       width="600"
     >
       <v-card>
-        <v-card-title>
-          Ajouter un juge
+        <v-card-title class="d-flex align-center">
+          <div>
+            Ajouter un juge
+          </div>
+          <v-spacer />
+          <v-btn
+            icon
+            variant="text"
+            @click="addJudgeModal = false"
+          >
+            <v-icon>
+              {{ mdiClose }}
+            </v-icon>
+          </v-btn>
         </v-card-title>
         <div class="px-4 pb-4">
           <contest-judge-form
@@ -69,7 +81,7 @@
 </template>
 
 <script>
-import { mdiMagnify } from '@mdi/js'
+import { mdiMagnify, mdiClose } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestJudgeForm from '~/components/contests/forms/ContestJudgeForm'
 import ContestJudgeCard from '~/components/contests/ContestJudgeCard'
@@ -88,7 +100,8 @@ export default {
 
   setup () {
     return {
-      mdiMagnify
+      mdiMagnify,
+      mdiClose
     }
   },
 

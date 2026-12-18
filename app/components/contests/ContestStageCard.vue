@@ -44,7 +44,7 @@
     </v-card>
 
     <!-- Steps -->
-    <div class="mt-4 mb-1 d-flex">
+    <div class="mt-4 mb-1 d-flex align-center">
       <h2 class="pl-1">
         {{ contestStage.name ? contestStage.name : $t(`models.climbs.${contestStage.climbing_type}`) }} : Les étapes
       </h2>

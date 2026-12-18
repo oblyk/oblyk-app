@@ -100,12 +100,14 @@
 
     <v-checkbox
       v-model="data.unisex"
+      hide-details
       :label="$t('models.contestCategory.unisex')"
       :description="$t('models.contestCategory.unisex_explain')"
     />
 
     <v-checkbox
       v-model="data.parity"
+      hide-details
       :label="$t('models.contestCategory.parity')"
       :description="$t('models.contestCategory.parity_explain')"
     />

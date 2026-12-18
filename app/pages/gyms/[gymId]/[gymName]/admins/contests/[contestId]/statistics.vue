@@ -45,7 +45,7 @@
             />
           </v-col>
         </v-row>
-        <v-row class="mt-0">
+        <v-row class="mt-1">
           <v-col cols="12" md="6">
             <v-checkbox
               v-model="filters.exclude_without_ascents"

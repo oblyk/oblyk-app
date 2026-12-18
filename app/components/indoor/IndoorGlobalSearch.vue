@@ -110,7 +110,7 @@ export default {
       } else {
         this.dialog = true
         setTimeout(() => {
-          this.$refs.indoorSearchOverview.giveFocus()
+          this.$refs.indoorSearchOverview?.giveFocus()
         }, 500)
       }
     }

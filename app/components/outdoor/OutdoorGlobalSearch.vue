@@ -172,7 +172,7 @@ export default {
         this.searchType = searchType
         this.dialog = true
         setTimeout(() => {
-          this.$refs[`outdoorSearch${this.searchType}Overview`].giveFocus()
+          this.$refs[`outdoorSearch${this.searchType}Overview`]?.giveFocus()
         }, 500)
       }
     }

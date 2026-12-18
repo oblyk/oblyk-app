@@ -16,8 +16,20 @@
       </v-btn>
     </template>
     <v-card>
-      <v-card-title>
-        Ajouter une épreuve
+      <v-card-title class="d-flex align-center">
+        <div>
+          Ajouter une épreuve
+        </div>
+        <v-spacer />
+        <v-btn
+          icon
+          variant="text"
+          @click="addModal = false"
+        >
+          <v-icon>
+            {{ mdiClose }}
+          </v-icon>
+        </v-btn>
       </v-card-title>
       <div class="pa-4">
         <contest-stage-form
@@ -32,7 +44,7 @@
 </template>
 
 <script>
-import { mdiPlus } from '@mdi/js'
+import { mdiPlus, mdiClose } from '@mdi/js'
 import ContestStageForm from '~/components/contests/forms/ContestStageForm.vue'
 
 export default {
@@ -55,7 +67,8 @@ export default {
 
   setup () {
     return {
-      mdiPlus
+      mdiPlus,
+      mdiClose
     }
   },
 

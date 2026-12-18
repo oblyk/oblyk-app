@@ -1,7 +1,7 @@
 <template>
   <div class="mt-2">
     <!-- Categories -->
-    <div class="d-flex mt-6 mb-4 border-bottom">
+    <div class="d-flex align-center mt-6 mb-4 border-bottom">
       <h2>
         Les catégories
       </h2>
@@ -14,7 +14,7 @@
       />
       <v-btn
         :loading="loadingCategories"
-        icon
+        min-width="30"
         variant="text"
         @click="getCategories()"
       >
@@ -56,7 +56,7 @@
 
     <!-- Waves -->
     <div v-if="showWaves">
-      <div class="d-flex mt-6 mb-4 border-bottom">
+      <div class="d-flex align-center mt-6 mb-4 border-bottom">
         <h2>
           Les vagues
         </h2>
@@ -67,7 +67,7 @@
         />
         <v-btn
           :loading="loadingWaves"
-          icon
+          min-width="30"
           variant="text"
           @click="getWaves()"
         >
@@ -130,52 +130,52 @@
             </template>
             <v-list lines="two">
               <v-list-item @click="updateCombinedRankingType('addition')">
-                  <v-list-item-title>
-                    <v-icon
-                      class="vertical-align-text-bottom ml-1"
-                      :color="contest.combined_ranking_type === 'addition' ? 'primary' : null"
-                    >
-                      {{ contest.combined_ranking_type === 'addition' ? mdiRadioboxMarked : mdiRadioboxBlank }}
-                    </v-icon>
-                    {{ $t('models.contestCombinedRanking.type.addition') }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle
-                    class="--full-subtitle"
+                <v-list-item-title>
+                  <v-icon
+                    class="vertical-align-text-bottom ml-1"
+                    :color="contest.combined_ranking_type === 'addition' ? 'primary' : null"
                   >
-                    <span v-html="$t('models.contestCombinedRanking.explain.addition')" />
-                  </v-list-item-subtitle>
+                    {{ contest.combined_ranking_type === 'addition' ? mdiRadioboxMarked : mdiRadioboxBlank }}
+                  </v-icon>
+                  {{ $t('models.contestCombinedRanking.type.addition') }}
+                </v-list-item-title>
+                <v-list-item-subtitle
+                  class="--full-subtitle"
+                >
+                  <span v-html="$t('models.contestCombinedRanking.explain.addition')" />
+                </v-list-item-subtitle>
               </v-list-item>
               <v-list-item @click="updateCombinedRankingType('multiplication')">
-                  <v-list-item-title>
-                    <v-icon
-                      class="vertical-align-text-bottom ml-1"
-                      :color="contest.combined_ranking_type === 'multiplication' ? 'primary' : null"
-                    >
-                      {{ contest.combined_ranking_type === 'multiplication' ? mdiRadioboxMarked : mdiRadioboxBlank }}
-                    </v-icon>
-                    {{ $t('models.contestCombinedRanking.type.multiplication') }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle
-                    class="--full-subtitle"
+                <v-list-item-title>
+                  <v-icon
+                    class="vertical-align-text-bottom ml-1"
+                    :color="contest.combined_ranking_type === 'multiplication' ? 'primary' : null"
                   >
-                    <span v-html="$t('models.contestCombinedRanking.explain.multiplication')" />
-                  </v-list-item-subtitle>
+                    {{ contest.combined_ranking_type === 'multiplication' ? mdiRadioboxMarked : mdiRadioboxBlank }}
+                  </v-icon>
+                  {{ $t('models.contestCombinedRanking.type.multiplication') }}
+                </v-list-item-title>
+                <v-list-item-subtitle
+                  class="--full-subtitle"
+                >
+                  <span v-html="$t('models.contestCombinedRanking.explain.multiplication')" />
+                </v-list-item-subtitle>
               </v-list-item>
               <v-list-item @click="updateCombinedRankingType('decrement_points')">
-                  <v-list-item-title>
-                    <v-icon
-                      class="vertical-align-text-bottom ml-1"
-                      :color="contest.combined_ranking_type === 'decrement_points' ? 'primary' : null"
-                    >
-                      {{ contest.combined_ranking_type === 'decrement_points' ? mdiRadioboxMarked : mdiRadioboxBlank }}
-                    </v-icon>
-                    {{ $t('models.contestCombinedRanking.type.decrement_points') }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle
-                    class="--full-subtitle"
+                <v-list-item-title>
+                  <v-icon
+                    class="vertical-align-text-bottom ml-1"
+                    :color="contest.combined_ranking_type === 'decrement_points' ? 'primary' : null"
                   >
-                    <span v-html="$t('models.contestCombinedRanking.explain.decrement_points')" />
-                  </v-list-item-subtitle>
+                    {{ contest.combined_ranking_type === 'decrement_points' ? mdiRadioboxMarked : mdiRadioboxBlank }}
+                  </v-icon>
+                  {{ $t('models.contestCombinedRanking.type.decrement_points') }}
+                </v-list-item-title>
+                <v-list-item-subtitle
+                  class="--full-subtitle"
+                >
+                  <span v-html="$t('models.contestCombinedRanking.explain.decrement_points')" />
+                </v-list-item-subtitle>
               </v-list-item>
             </v-list>
           </v-menu>
@@ -189,6 +189,7 @@
         <v-tabs
           v-if="stages.length > 0"
           v-model="stageTab"
+          inset
           class="mt-n2 mb-2"
         >
           <v-tab

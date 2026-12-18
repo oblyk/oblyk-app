@@ -36,6 +36,7 @@
         <v-alert
           color="blue"
           variant="tonal"
+          class="mb-4"
         >
           Si vous utilisez la <strong>page de présentation</strong>, avant de lancer le tirage au sort utilisez le bouton <strong>"Ouvrir la tombola"</strong>
           pour afficher le tirage en temps réel à vos participant(e)s.<br>

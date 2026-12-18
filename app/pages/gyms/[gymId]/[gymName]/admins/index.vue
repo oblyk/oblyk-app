@@ -24,13 +24,13 @@
         </h4>
         <v-row>
           <v-col cols="12" md="6" lg="4">
-            <gym-admin-route-figures :gym="gym" />
-          </v-col>
-          <v-col cols="12" md="6" lg="4">
             <gym-admin-space-figures :gym="gym" />
           </v-col>
           <v-col cols="12" md="6" lg="4">
             <gym-admin-spray-walls-figures :gym="gym" />
+          </v-col>
+          <v-col cols="12" md="6" lg="4">
+            <gym-admin-route-figures :gym="gym" />
           </v-col>
         </v-row>
 
