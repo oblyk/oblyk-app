@@ -105,8 +105,8 @@
                     <template #activator="{ props }">
                       <v-btn
                         :loading="loadingAction"
-                        icon
                         variant="outlined"
+                        min-width="30"
                         v-bind="props"
                       >
                         <v-icon>
@@ -170,7 +170,7 @@
         </v-col>
         <v-col :class="$vuetify.display.mobile ? 'label-form-screen-height' : 'full-height'">
           <v-card class="full-height d-flex flex-column back-app-color">
-            <v-card-title class="d-flex py-2 border-bottom rounded sheet-background-color">
+            <v-card-title class="d-flex py-2 border-bottom rounded sheet-background-color align-center">
               <div>
                 <v-icon start>
                   {{ mdiEyeOutline }}
@@ -181,6 +181,7 @@
                 <v-btn
                   title="Afficher les lignes de constructions"
                   icon
+                  size="small"
                   variant="text"
                   :color="construction_line ? 'primary' : null"
                   @click="switchConstructionLine()"
@@ -190,30 +191,20 @@
                   </v-icon>
                 </v-btn>
                 <v-btn
-                  target="_blank"
-                  title="Voir en plein page"
-                  :to="`${gymLabelTemplate.app_admin_path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&preview=true&construction_line=${construction_line ? 'true' : 'false'}`"
+                  title="Ouvrir le PDF dans un nouvel onglet"
                   icon
+                  size="small"
                   variant="text"
+                  @click="openPdfPreview"
                 >
                   <v-icon>
                     {{ mdiFullscreen }}
                   </v-icon>
                 </v-btn>
                 <v-btn
-                  target="_blank"
-                  title="Faire un test d'impression"
-                  :to="`${gymLabelTemplate.app_admin_path}/print?preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
-                  icon
-                  variant="text"
-                >
-                  <v-icon>
-                    {{ mdiPrinter }}
-                  </v-icon>
-                </v-btn>
-                <v-btn
                   :loading="loadingPreview"
                   icon
+                  size="small"
                   variant="text"
                   title="Rafraichir la prévisualisation"
                   @click="preview"
@@ -232,14 +223,22 @@
                   variant="outlined"
                   density="compact"
                   hide-details
-                  @update:model-value="iframeRefreshKey += 1"
+                  @update:model-value="preview"
                 />
               </div>
             </v-card-title>
+            <p
+              v-if="pdfPreviewError"
+              class="text-center text-error pa-4"
+            >
+              {{ pdfPreviewError }}
+            </p>
             <iframe
-              :ref="`preview-refresh-${iframeRefreshKey}`"
-              :src="`${gymLabelTemplate.app_admin_path}/print?preview=true&preview_index=${iframeRefreshKey}&preview_routes_set=${previewRouteSet}&reference=[Réf]&construction_line=${construction_line ? 'true' : 'false'}`"
-              class="label-template-viewer"
+              v-else-if="pdfPreview"
+              :key="pdfPreview"
+              :src="pdfPreview"
+              title="Aperçu du PDF"
+              class="label-template-viewer mt-3"
             />
           </v-card>
         </v-col>
@@ -259,7 +258,6 @@ import {
   mdiRefresh,
   mdiTune,
   mdiEyeOutline,
-  mdiPrinter,
   mdiPencil,
   mdiDotsVertical,
   mdiDelete,
@@ -274,12 +272,13 @@ import Spinner from '~/components/layouts/Spiner'
 import DescriptionLine from '~/components/ui/DescriptionLine'
 import GymLabelTemplateForm from '~/components/gymLabelTemplates/forms/GymLabelTemplateForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { GymLabelPdfHelpers } from '~/mixins/GymLabelPdfHelpers'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
   components: { GymLabelTemplateForm, DescriptionLine, Spinner },
-  mixins: [GymLabelTemplateConcern, GymFetchConcern],
+  mixins: [GymLabelTemplateConcern, GymFetchConcern, GymLabelPdfHelpers],
 
   setup () {
     return {
@@ -293,7 +292,6 @@ export default {
       mdiRefresh,
       mdiTune,
       mdiEyeOutline,
-      mdiPrinter,
       mdiPencil,
       mdiDotsVertical,
       mdiDelete,
@@ -310,6 +308,7 @@ export default {
       loadingAction: false,
       loadingCopy: false,
       pdfPreview: null,
+      pdfPreviewError: null,
       construction_line: false,
       displayList: [
         'display_points',
@@ -327,8 +326,7 @@ export default {
         { value: 'multi_pitch', text: 'Voies avec plusieurs longueurs' }
       ],
       previewRouteSet: 'simple',
-      editing: false,
-      iframeRefreshKey: 0
+      editing: false
     }
   },
 
@@ -364,9 +362,19 @@ export default {
     }
   },
 
+  watch: {
+    'gymLabelTemplate.id' (id) {
+      if (id) { this.preview() }
+    }
+  },
+
   mounted () {
     const urlParams = new URLSearchParams(window.location.search)
     this.editing = urlParams.get('start_editing') === 'true'
+  },
+
+  beforeUnmount () {
+    if (this.pdfPreview) { window.URL.revokeObjectURL(this.pdfPreview) }
   },
 
   methods: {
@@ -380,7 +388,41 @@ export default {
     },
 
     preview () {
-      this.iframeRefreshKey += 1
+      this.loadPdfPreview()
+    },
+
+    pdfPreviewParams () {
+      return {
+        preview_routes_set: this.previewRouteSet,
+        reference: '[Réf]',
+        construction_line: this.construction_line ? 'true' : 'false',
+        // Only used by the API when the template page format or direction is "free"
+        page_format: 'A4',
+        page_direction: 'portrait'
+      }
+    },
+
+    loadPdfPreview () {
+      this.loadingPreview = true
+      this.GLP_getPdf(this.gymLabelTemplate.gym.id, this.gymLabelTemplate.id, this.pdfPreviewParams())
+        .then(({ url }) => {
+          if (this.pdfPreview) { window.URL.revokeObjectURL(this.pdfPreview) }
+          this.pdfPreview = url
+          this.pdfPreviewError = null
+        })
+        .catch(() => {
+          this.pdfPreviewError = "La prévisualisation du PDF n'a pas fonctionné"
+        })
+        .finally(() => {
+          this.loadingPreview = false
+        })
+    },
+
+    openPdfPreview () {
+      this.GLP_openPdf(this.GLP_getPdf(this.gymLabelTemplate.gym.id, this.gymLabelTemplate.id, this.pdfPreviewParams()))
+        .catch(() => {
+          this.pdfPreviewError = "La prévisualisation du PDF n'a pas fonctionné"
+        })
     },
 
     switchConstructionLine () {
@@ -446,7 +488,8 @@ export default {
 
 <style lang="scss">
 .gym-label-container {
-  height: calc(100vh - 125px);
+  /* app bar (64px) + container padding (2 x 10px) + breadcrumbs (60px) */
+  height: calc(100vh - 144px);
   .label-template-viewer {
     height: 100%;
     width: 100%;

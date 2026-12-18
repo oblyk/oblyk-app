@@ -15,12 +15,9 @@
     <template #item="{ item, props }">
       <v-list-item v-bind="props">
         <template #title>
-          <div v-if="typeof item !== 'object'" v-text="item" />
           <div
-            v-else
-            style="height: 16px;"
             :style="$vuetify.theme.current.dark ? 'fill: white' : 'fill: black'"
-            class="svg-container --full-height"
+            class="gym-label-font-preview"
             v-html="item.svg"
           />
         </template>
@@ -99,3 +96,15 @@ export default {
   }
 }
 </script>
+
+<style lang="scss">
+/* The menu is teleported out of the component and the SVG comes from v-html: a scoped style would not reach it */
+.gym-label-font-preview {
+  height: 16px;
+  svg {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+}
+</style>

@@ -255,6 +255,26 @@
             <div class="border rounded pa-2 mb-6">
               Dans la section <strong>"Disposition"</strong> on paramètre comment les étiquettes sont disposées sur la fiche.
             </div>
+            <v-select
+              v-model="data.page_format"
+              :prepend-icon="mdiFileExportOutline"
+              :label="$t('models.gymLabelTemplate.page_format')"
+              :items="page_format_items"
+              item-title="text"
+              item-value="value"
+              variant="outlined"
+              density="compact"
+            />
+            <v-select
+              v-model="data.page_direction"
+              :prepend-icon="mdiPhoneRotateLandscape"
+              :label="$t('models.gymLabelTemplate.page_direction')"
+              :items="page_direction_items"
+              item-title="text"
+              item-value="value"
+              variant="outlined"
+              density="compact"
+            />
             <label-by-row-input
               v-model="data.label_direction"
               :prepend-icon="mdiViewList"
@@ -311,34 +331,6 @@
               <layout-page-margin-input
                 v-model="data.layout_options.page_margin"
               />
-              <v-row>
-                <v-col>
-                  <v-select
-                    v-model="data.page_format"
-                    :prepend-icon="mdiFileExportOutline"
-                    :label="$t('models.gymLabelTemplate.page_format')"
-                    :items="page_format_items"
-                    item-title="text"
-                    item-value="value"
-                    hide-details
-                    variant="outlined"
-                    density="compact"
-                  />
-                </v-col>
-                <v-col>
-                  <v-select
-                    v-model="data.page_direction"
-                    :prepend-icon="mdiPhoneRotateLandscape"
-                    :label="$t('models.gymLabelTemplate.page_direction')"
-                    :items="page_direction_items"
-                    item-title="text"
-                    item-value="value"
-                    hide-details
-                    variant="outlined"
-                    density="compact"
-                  />
-                </v-col>
-              </v-row>
             </div>
 
             <!-- Header setting -->

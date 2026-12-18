@@ -1,7 +1,7 @@
 <template>
   <v-input :prepend-icon="prependIcon">
     <fieldset class="full-width custom-fieldset border rounded mt-n1 pb-1 px-1">
-      <legend class="v-label custom-fieldset-label">
+      <legend class="v-label custom-fieldset-label text-wrap">
         Représentation de la cotation ou des prises sur la fiche
       </legend>
       <div class="d-flex">

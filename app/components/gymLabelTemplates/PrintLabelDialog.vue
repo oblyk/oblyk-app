@@ -100,12 +100,55 @@
                 elevation="0"
                 class="ml-auto rounded-pill"
                 color="primary"
+                :loading="loadingPdfId === label.id"
               >
                 {{ $t('actions.use') }}
               </v-btn>
             </v-list-item-title>
           </v-list-item>
         </v-list>
+
+        <!-- PDF page setup, asked when the template page format or direction is free -->
+        <div
+          v-if="pageSetupLabel"
+          class="border rounded pa-2 mb-2"
+        >
+          <p class="mb-2">
+            Format de page pour <strong>{{ pageSetupLabel.name }}</strong> :
+          </p>
+          <div class="d-flex">
+            <v-select
+              v-model="pdfPageFormat"
+              :items="GLP_PageFormats"
+              label="Format"
+              variant="outlined"
+              density="compact"
+              hide-details
+              class="mr-1"
+            />
+            <v-select
+              v-model="pdfPageDirection"
+              :items="pageDirectionItems"
+              item-title="text"
+              item-value="value"
+              label="Orientation"
+              variant="outlined"
+              density="compact"
+              hide-details
+            />
+          </div>
+          <div class="text-right mt-2">
+            <v-btn
+              elevation="0"
+              class="rounded-pill"
+              color="primary"
+              :loading="loadingPdfId === pageSetupLabel.id"
+              @click="print(pageSetupLabel, { page_format: pdfPageFormat, page_direction: pdfPageDirection })"
+            >
+              Générer le PDF
+            </v-btn>
+          </div>
+        </div>
         <div
           v-if="gymLabelTemplates.length === 0"
           class="text-center"
@@ -173,10 +216,14 @@
 
 <script>
 import { mdiPrinter, mdiClose, mdiFlask, mdiDotsCircle, mdiDownload } from '@mdi/js'
+import { mapStores } from 'pinia'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { GymLabelPdfHelpers } from '~/mixins/GymLabelPdfHelpers'
+import { useAppSnackbarPusherStore } from '~/stores/appSnackbarPusher'
 
 export default {
   name: 'PrintLabelDialog',
+  mixins: [GymLabelPdfHelpers],
   props: {
     gym: {
       type: Object,
@@ -208,6 +255,10 @@ export default {
       groupBy: 'sector',
       sortBy: 'grade.asc',
       loadingDisk: false,
+      loadingPdfId: null,
+      pageSetupLabel: null,
+      pdfPageFormat: 'A4',
+      pdfPageDirection: 'portrait',
       routesByPage: 7,
 
       sortItems: [
@@ -222,8 +273,16 @@ export default {
   },
 
   computed: {
+    ...mapStores(useAppSnackbarPusherStore),
+
     gymLabelTemplates () {
       return this.gym.gym_label_templates
+    },
+
+    pageDirectionItems () {
+      return this.GLP_PageDirections.map((direction) => {
+        return { value: direction, text: this.$t(`models.gymLabelTemplate.page_direction_list.${direction}`) }
+      })
     }
   },
 
@@ -255,6 +314,7 @@ export default {
       if (labelOptions.reference) {
         this.reference = labelOptions.reference
       }
+      this.pageSetupLabel = null
       if (this.fastPrinting && this.gym.gym_label_templates.length === 1) {
         this.print(this.gym.gym_label_templates[0])
       } else {
@@ -262,22 +322,47 @@ export default {
       }
     },
 
-    print (label) {
-      const query = {}
-      if (this.routeIds.length > 0) { query['route_ids[]'] = this.routeIds }
-      if (this.sectorId) { query.sector_id = this.sectorId }
-      query.reference = this.reference
-      query.group_by = this.groupBy
-      query.routes_by_page = this.routesByPage
-      query.sort_by = this.sortBy.split('.')[0]
-      query.sort_direction = this.sortBy.split('.')[1]
+    printParams () {
+      const params = {}
+      if (this.sectorId) { params.sector_id = this.sectorId }
+      params.reference = this.reference
+      params.group_by = this.groupBy
+      params.routes_by_page = this.routesByPage
+      params.sort_by = this.sortBy.split('.')[0]
+      params.sort_direction = this.sortBy.split('.')[1]
       localStorage.setItem('printGymLabelBy', this.groupBy)
       localStorage.setItem('printGymLabelRoutesByPage', this.routesByPage)
       localStorage.setItem('printGymLabelSortBy', this.sortBy)
+      return params
+    },
 
-      const route = this.$router.resolve({ path: `${this.gym.app_paths.admin}/label-templates/${label.id}/print`, query })
-      window.open(route.href, '_blank')
-      this.dialog = false
+    print (label, pageSetup = {}) {
+      if (this.loadingPdfId) { return }
+
+      const params = { ...this.printParams(), ...pageSetup }
+      if (this.routeIds.length > 0) { params.route_ids = this.routeIds }
+
+      this.loadingPdfId = label.id
+      this.GLP_openPdf(this.GLP_getPdf(this.gym.id, label.id, params))
+        .then(() => {
+          this.pageSetupLabel = null
+          this.dialog = false
+        })
+        .catch((error) => {
+          if (this.GLP_pageSetupRequired(error)) {
+            // Template with a free page format or direction: asked in the dialog (opened if it was a fast printing)
+            this.pageSetupLabel = label
+            this.dialog = true
+          } else {
+            this.appSnackbarPusherStore.pushAppSnackbar({
+              message: "La génération du PDF n'a pas fonctionné",
+              color: 'error'
+            })
+          }
+        })
+        .finally(() => {
+          this.loadingPdfId = null
+        })
     },
 
     getCommunityDisk () {
