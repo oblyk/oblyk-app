@@ -199,6 +199,11 @@ export default {
     this.getThreeD()
   },
 
+  beforeUnmount () {
+    this.dragControls?.dispose()
+    this.dragControls = null
+  },
+
   methods: {
     getThreeD () {
       new OblykApi(this.$axios, this.$auth)
@@ -516,8 +521,8 @@ export default {
       spaceInData.three_d_position = { ...this.editingSpace.position }
       this.editingSpace = null
       this.dragControls.setObjects([])
-      this.dragControls.removeEventListener('drag')
-      this.dragControls.removeEventListener('dragend')
+      this.dragControls.removeEventListener('drag', this.spaceDrag)
+      this.dragControls.removeEventListener('dragend', this.spaceEndDrag)
       this.unGlossyInteractiveElements()
     },
 
@@ -603,8 +608,8 @@ export default {
       assetInData.three_d_position = { ...this.editingAsset.position }
       this.editingAsset = null
       this.dragControls.setObjects([])
-      this.dragControls.removeEventListener('drag')
-      this.dragControls.removeEventListener('dragend')
+      this.dragControls.removeEventListener('drag', this.assetDrag)
+      this.dragControls.removeEventListener('dragend', this.assetEndDrag)
       this.unGlossyInteractiveElements()
       this.renderScene()
     },

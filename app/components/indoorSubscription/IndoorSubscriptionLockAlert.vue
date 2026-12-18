@@ -7,20 +7,19 @@
     prominent
     :icon="mdiArrowUpBoldHexagonOutline"
   >
-    <v-row class="align-center">
-      <v-col class="grow">
+    <div class=" d-flex align-center">
+      <div>
         {{ textes[feature] }}
-      </v-col>
-      <v-col class="shrink">
-        <v-btn
-          variant="text"
-          color="indoor"
-          :to="`${gym.app_paths.admin}/indoor-subscriptions`"
-        >
-          {{ $t('actions.subscribeNow') }} !
-        </v-btn>
-      </v-col>
-    </v-row>
+      </div>
+      <v-spacer />
+      <v-btn
+        variant="outlined"
+        color="indoor"
+        :to="`${gym.app_paths.admin}/indoor-subscriptions`"
+      >
+        {{ $t('actions.subscribeNow') }} !
+      </v-btn>
+    </div>
   </v-alert>
 </template>
 <script>

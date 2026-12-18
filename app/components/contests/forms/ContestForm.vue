@@ -132,7 +132,6 @@
       />
     </div>
 
-    <close-form />
     <submit-form
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
@@ -148,7 +147,6 @@ import {
   mdiPenOff
 } from '@mdi/js'
 import { FormHelpers } from '~/mixins/FormHelpers'
-import CloseForm from '~/components/forms/CloseForm'
 import MarkdownInput from '~/components/forms/MarkdownInput'
 import SubmitForm from '~/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -161,8 +159,7 @@ export default {
     ContestCategoriesInput,
     DatePickerInput,
     SubmitForm,
-    MarkdownInput,
-    CloseForm
+    MarkdownInput
   },
   mixins: [FormHelpers],
   props: {

@@ -3,14 +3,14 @@
     enctype="multipart/form-data"
     @submit.prevent="submit()"
   >
-    <v-file-input
+    <v-file-upload
       v-model="file"
-      variant="outlined"
-      truncate-length="15"
+      inset-file-list
+      filter-by-type="image/*"
+      :title="$t('actions.dragAndDropPicture')"
       :placeholder="$t('actions.browse')"
     />
 
-    <close-form />
     <submit-form
       :overlay="overlay"
       :progressable="true"
@@ -22,12 +22,11 @@
 
 <script>
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ContestRoutePictureForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   props: {
     contest: {
       type: Object,

@@ -52,6 +52,7 @@
       <v-btn
         v-show="query"
         icon
+        class="ml-auto"
         variant="text"
         @click="clear()"
       >

@@ -54,8 +54,20 @@
         width="600"
       >
         <v-card>
-          <v-card-title>
-            {{ $t('actions.edit') }} {{ (participant || {}).first_name || '...' }}
+          <v-card-title class="d-flex align-center">
+            <div>
+              {{ $t('actions.edit') }} {{ (participant || {}).first_name || '...' }}
+            </div>
+            <v-spacer />
+            <v-btn
+              icon
+              variant="text"
+              @click="editModal = false"
+            >
+              <v-icon>
+                {{ mdiClose }}
+              </v-icon>
+            </v-btn>
           </v-card-title>
           <div class="px-4 pb-4">
             <p
@@ -84,8 +96,20 @@
         width="600"
       >
         <v-card>
-          <v-card-title>
-            Ajouter un participant
+          <v-card-title class="d-flex align-center">
+            <div>
+              Ajouter un participant
+            </div>
+            <v-spacer />
+            <v-btn
+              icon
+              variant="text"
+              @click="addModal = false"
+            >
+              <v-icon>
+                {{ mdiClose }}
+              </v-icon>
+            </v-btn>
           </v-card-title>
           <div class="px-4 pb-4">
             <contest-participant-form
@@ -108,11 +132,23 @@
         <v-card>
           <v-card-title
             v-if="selectedParticipantQrCode"
-            class="pb-0"
+            class="d-flex align-center"
           >
-            {{ selectedParticipantQrCode.first_name }} {{ selectedParticipantQrCode.last_name }}
+            <div>
+              {{ selectedParticipantQrCode.first_name }} {{ selectedParticipantQrCode.last_name }}
+            </div>
+            <v-spacer />
+            <v-btn
+              icon
+              variant="text"
+              @click="qrCodeModal = false"
+            >
+              <v-icon>
+                {{ mdiClose }}
+              </v-icon>
+            </v-btn>
           </v-card-title>
-          <v-card-subtitle class="mt-0">
+          <v-card-subtitle class="mb-2 mt-n3">
             <v-icon
               size="small"
               start
@@ -365,7 +401,8 @@ import {
   mdiExport,
   mdiImport,
   mdiQrcode,
-  mdiAutoFix
+  mdiAutoFix,
+  mdiClose
 } from '@mdi/js'
 import ContestParticipantForm from '~/components/contests/forms/ContestParticipantForm.vue'
 import ContestParticipantCard from '~/components/contests/ContestParticipantCard.vue'
@@ -394,7 +431,8 @@ export default {
       mdiExport,
       mdiImport,
       mdiQrcode,
-      mdiAutoFix
+      mdiAutoFix,
+      mdiClose
     }
   },
 

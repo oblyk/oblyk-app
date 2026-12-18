@@ -15,7 +15,7 @@
             <div>
               <v-row>
                 <v-col cols="6">
-                  <div class="border pa-2 px-3 mb-3 rounded">
+                  <div class="border pa-2 px-3 mb-3 rounded full-height">
                     <h3>Compétiteurs, Compétitrices</h3>
                     <p class="text-headline-large text-lg-display-medium my-4 font-weight-bold">
                       {{ contest.contest_participants_count || 0 }} <small class="font-weight-regular"> / {{ contest.total_capacity || '∞' }}</small>
@@ -23,51 +23,42 @@
                   </div>
                 </v-col>
                 <v-col cols="6">
-                  <description-line
-                    class="mb-4"
-                    :item-title="$t('models.contest.start_date')"
-                  >
-                    <template #content>
+                  <dl>
+                    <dt>{{ $t('models.contest.start_date') }}</dt>
+                    <dd class="mb-4">
                       <v-chip
                         size="small"
                         @click="openEditModal()"
                       >
                         {{ humanizeDate(contest.start_date) }}
                       </v-chip>
-                    </template>
-                  </description-line>
-                  <description-line
-                    v-if="contest.start_date !== contest.end_date"
-                    class="mb-4"
-                    :item-title="$t('models.contest.end_date')"
-                  >
-                    <template #content>
-                      <v-chip
-                        size="small"
-                        @click="openEditModal()"
-                      >
-                        {{ humanizeDate(contest.end_date) }}
-                      </v-chip>
-                    </template>
-                  </description-line>
-                  <description-line
-                    item-title="Période d'inscription"
-                  >
-                    <template #content>
+                    </dd>
+                    <div
+                      v-if="contest.start_date !== contest.end_date"
+                      class="mb-4"
+                    >
+                      <dt>{{ $t('models.contest.end_date') }}</dt>
+                      <dd>
+                        <v-chip
+                          size="small"
+                          @click="openEditModal()"
+                        >
+                          {{ humanizeDate(contest.end_date) }}
+                        </v-chip>
+                      </dd>
+                    </div>
+                    <dt>Période d'inscription</dt>
+                    <dd>
                       <v-chip
                         size="small"
                         @click="openEditModal()"
                       >
                         {{ humanizeDate(contest.subscription_start_date, 'DATE_SHORT') }} au {{ humanizeDate(contest.subscription_end_date, 'DATE_SHORT') }}
                       </v-chip>
-                    </template>
-                  </description-line>
+                    </dd>
+                  </dl>
                 </v-col>
               </v-row>
-              <description-line
-                :item-title="$t('models.contest.categorization_type')"
-                :item-value="$t(`models.contestCategoryType.${contest.categorization_type}`)"
-              />
               <p class="text-decoration-underline mb-1 mt-4">
                 Présentation du contest :
               </p>
@@ -354,8 +345,20 @@
                 width="700"
               >
                 <v-card>
-                  <v-card-title>
-                    Modifier {{ contest.name }}
+                  <v-card-title class="d-flex align-center">
+                    <div>
+                      Modifier {{ contest.name }}
+                    </div>
+                    <v-spacer />
+                    <v-btn
+                      icon
+                      variant="text"
+                      @click="editModal = false"
+                    >
+                      <v-icon>
+                        {{ mdiClose }}
+                      </v-icon>
+                    </v-btn>
                   </v-card-title>
                   <div class="px-4 pb-4">
                     <contest-form
@@ -374,8 +377,20 @@
                 width="700"
               >
                 <v-card>
-                  <v-card-title>
-                    Supprimer - {{ contest.name }}
+                  <v-card-title class="d-flex align-center">
+                    <div>
+                      Supprimer - {{ contest.name }}
+                    </div>
+                    <v-spacer />
+                    <v-btn
+                      icon
+                      variant="text"
+                      @click="deleteModal = false"
+                    >
+                      <v-icon>
+                        {{ mdiClose }}
+                      </v-icon>
+                    </v-btn>
                   </v-card-title>
                   <div class="px-4 pb-4">
                     <div
@@ -465,8 +480,20 @@
                 width="500"
               >
                 <v-card>
-                  <v-card-title>
-                    {{ $t('actions.uploadIllustration') }}
+                  <v-card-title class="d-flex align-center">
+                    <div>
+                      {{ $t('actions.uploadIllustration') }}
+                    </div>
+                    <v-spacer />
+                    <v-btn
+                      icon
+                      variant="text"
+                      @click="coverModal = false"
+                    >
+                      <v-icon>
+                        {{ mdiClose }}
+                      </v-icon>
+                    </v-btn>
                   </v-card-title>
                   <div class="px-4 pb-4">
                     <contest-banner-form
@@ -484,7 +511,9 @@
       <!-- Tabs -->
       <v-tabs
         id="contest-tabs"
-        class="mt-2"
+        inset
+        grow
+        class="mt-4"
       >
         <v-tab
           exact
@@ -580,14 +609,14 @@ import {
   mdiAccountGroup,
   mdiChartLine,
   mdiGavel,
-  mdiFileDocumentOutline
+  mdiFileDocumentOutline,
+  mdiClose
 } from '@mdi/js'
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
 import { ContestConcern, useContestConcern } from '~/concerns/ContestConcern'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import Spinner from '~/components/layouts/Spiner'
-import DescriptionLine from '~/components/ui/DescriptionLine'
 import MarkdownText from '~/components/ui/MarkdownText'
 import ContestForm from '~/components/contests/forms/ContestForm'
 import ContestBannerForm from '~/components/contests/forms/ContestBannerForm'
@@ -605,7 +634,6 @@ export default {
     ContestBannerForm,
     ContestForm,
     MarkdownText,
-    DescriptionLine,
     Spinner
   },
   mixins: [ContestConcern, DateHelpers, ImageVariantHelpers],
@@ -632,7 +660,8 @@ export default {
       mdiGavel,
       mdiFileDocumentOutline,
       mdiTrophyAward,
-      oblykFfmeVerticalSeries
+      oblykFfmeVerticalSeries,
+      mdiClose
     }
   },
 

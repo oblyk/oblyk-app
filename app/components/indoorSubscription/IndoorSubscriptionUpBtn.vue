@@ -38,7 +38,7 @@
       </v-card-text>
       <v-card-actions>
         <v-btn
-          variant="text"
+          variant="tonal"
           class="ml-auto"
           color="indoor"
           :to="`${gym.app_paths.admin}/indoor-subscriptions`"

@@ -10,7 +10,7 @@
     >
       <div
         v-if="gymRoute.gym_route_cover.attachments.picture.attached"
-        id="panzoom"
+        ref="panzoomTarget"
       >
         <v-img
           ref="gymRoutePicture"
@@ -163,7 +163,9 @@ export default {
   },
 
   mounted () {
-    const image = document.querySelector('#panzoom')
+    const image = this.$refs.panzoomTarget
+    if (!image) { return }
+
     this.panzoom = panzoom(image, {
       minZoom: 1,
       onTouch: (e) => {
@@ -185,6 +187,16 @@ export default {
     } else {
       this.height = image.offsetWidth * (this.gymRoute.cover_metadata.height / this.gymRoute.cover_metadata.width)
     }
+  },
+
+  beforeUnmount () {
+    const image = this.$refs.panzoomTarget
+    if (image) {
+      image.removeEventListener('touchend', this.resteZoom)
+      image.removeEventListener('pointerleave', this.resteZoom)
+    }
+    this.panzoom?.dispose()
+    this.panzoom = null
   },
 
   methods: {
@@ -209,7 +221,7 @@ export default {
     },
 
     switchCrop () {
-      if (this.orientation === 'landscape') {
+      if (this.orientation === 'landscape' || !this.panzoom) {
         return false
       }
 

@@ -1,13 +1,13 @@
 <template>
   <v-card class="full-height">
-    <v-card-title class="d-flex">
+    <v-card-title class="d-flex align-center">
       {{ contestWave.name }}
       <v-spacer />
       <v-menu>
         <template #activator="{ props }">
           <v-btn
             :loading="loadingAction"
-            icon
+            min-width="30"
             variant="text"
             v-bind="props"
           >

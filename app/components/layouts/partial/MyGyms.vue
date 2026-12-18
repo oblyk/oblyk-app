@@ -16,6 +16,7 @@
       >
         <template #prepend>
           <v-avatar
+            color="transparent"
             rounded="sm"
             size="28"
           >

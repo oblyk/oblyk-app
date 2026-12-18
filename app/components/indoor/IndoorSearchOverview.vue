@@ -46,6 +46,7 @@
             v-show="query"
             icon
             variant="text"
+            class="ml-auto"
             @click="query = null"
           >
             <v-icon color="#d53a9d">

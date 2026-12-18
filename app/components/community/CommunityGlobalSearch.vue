@@ -146,7 +146,7 @@ export default {
       } else {
         this.dialog = true
         setTimeout(() => {
-          this.$refs.communitySearchOverview.giveFocus()
+          this.$refs.communitySearchOverview?.giveFocus()
         }, 500)
       }
     }

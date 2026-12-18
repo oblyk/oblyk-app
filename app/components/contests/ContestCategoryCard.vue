@@ -1,13 +1,13 @@
 <template>
   <v-card class="full-height">
-    <v-card-title class="d-flex">
+    <v-card-title class="d-flex align-center">
       {{ contestCategory.name }}
       <v-spacer />
       <v-menu>
         <template #activator="{ props }">
           <v-btn
             :loading="loadingAction"
-            icon
+            min-width="30"
             variant="text"
             v-bind="props"
           >
@@ -82,8 +82,20 @@
       width="600"
     >
       <v-card>
-        <v-card-title>
-          {{ $t('actions.edit') }} {{ contestCategory.name }}
+        <v-card-title class="d-flex align-center">
+          <div>
+            {{ $t('actions.edit') }} {{ contestCategory.name }}
+          </div>
+          <v-spacer />
+          <v-btn
+            variant="text"
+            icon
+            @click="editModal = false"
+          >
+            <v-icon>
+              {{ mdiClose }}
+            </v-icon>
+          </v-btn>
         </v-card-title>
         <div class="pa-4">
           <contest-category-form
@@ -100,7 +112,7 @@
 </template>
 
 <script>
-import { mdiDotsVertical, mdiPencil, mdiTrashCan } from '@mdi/js'
+import { mdiDotsVertical, mdiPencil, mdiTrashCan, mdiClose } from '@mdi/js'
 import ContestCategoryForm from '~/components/contests/forms/ContestCategoryForm.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -130,7 +142,8 @@ export default {
     return {
       mdiDotsVertical,
       mdiPencil,
-      mdiTrashCan
+      mdiTrashCan,
+      mdiClose
     }
   },
 

@@ -27,14 +27,12 @@
       <v-card-actions>
         <v-btn
           variant="outlined"
-          elevation="0"
           :to="`${gym.app_path}/spaces/new`"
         >
           {{ $t('actions.okIChose') }}
         </v-btn>
         <v-btn
-          elevation="0"
-          color="primary"
+          variant="outlined"
           class="ml-auto"
           :to="`${gym.app_paths.admin}/levels`"
         >

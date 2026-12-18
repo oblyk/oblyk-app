@@ -79,11 +79,23 @@
       max-width="800"
     >
       <v-card>
-        <v-card-title>
+        <v-card-title class="d-flex align-center">
           <v-icon start size="large">
             {{ oblykFfmeVerticalSeries }}
           </v-icon>
-          FFME Vertical Series
+          <div>
+            FFME Vertical Series
+          </div>
+          <v-spacer />
+          <v-btn
+            icon
+            variant="text"
+            @click="ffmeContestModal = false"
+          >
+            <v-icon>
+              {{ mdiClose }}
+            </v-icon>
+          </v-btn>
         </v-card-title>
         <div class="px-4 pb-4">
           <p class="mb-4">Lier votre contest au Vertical Series de la FFME</p>
@@ -180,7 +192,7 @@
 </template>
 
 <script>
-import { mdiPencil, mdiSend, mdiChevronUp, mdiChevronDown, mdiOpenInNew } from '@mdi/js'
+import { mdiPencil, mdiSend, mdiChevronUp, mdiChevronDown, mdiOpenInNew, mdiClose } from '@mdi/js'
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -204,7 +216,8 @@ export default {
       mdiSend,
       mdiChevronUp,
       mdiChevronDown,
-      mdiOpenInNew
+      mdiOpenInNew,
+      mdiClose
     }
   },
 

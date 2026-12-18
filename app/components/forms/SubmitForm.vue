@@ -1,5 +1,5 @@
 <template>
-  <div class="submit-form-area">
+  <div class="submit-form-area d-flex align-center">
     <overlay-form
       :rounded="roundedOverlay"
       :overlay="overlay"
@@ -15,17 +15,17 @@
     >
       <v-icon>{{ mdiArrowLeft }}</v-icon>
     </v-btn>
+    <v-spacer />
+    <slot />
     <v-btn
       elevation="0"
       :color="submitBtnColor"
       :tabindex="tabindex"
       :theme="submitBtnDark ? 'dark' : undefined"
-      class="float-right"
       type="submit"
     >
       {{ $t(submitLocalKey) }}
     </v-btn>
-    <slot />
   </div>
 </template>
 

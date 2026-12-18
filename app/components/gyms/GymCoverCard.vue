@@ -13,7 +13,7 @@
     >
       <v-theme-provider theme="dark">
         <div class="d-flex px-1 pb-1 align-center">
-          <v-avatar>
+          <v-avatar color="transparent">
             <v-img :src="imageVariant(gym.attachments.logo, { fit: 'scale-down', width: 100, height: 100 })" cover />
           </v-avatar>
           <div class="flex-grow-1 pl-2">

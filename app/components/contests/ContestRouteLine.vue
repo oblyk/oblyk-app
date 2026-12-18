@@ -1,5 +1,5 @@
 <template>
-  <div class="border-top pa-1 pb-0 pl-2 d-flex">
+  <div class="border-top pa-1 pb-0 pl-2 d-flex align-center">
     <v-checkbox
       v-if="multipleSelection"
       v-model="selected"
@@ -12,7 +12,7 @@
       </v-chip>
     </div>
     <div class="flex-grow-1">
-      <div class="d-flex">
+      <div class="d-flex  align-center">
         <v-avatar
           v-if="route.attachments.picture.attached"
           size="32"
@@ -249,8 +249,20 @@
       width="600"
     >
       <v-card>
-        <v-card-title>
-          Ajouter une photo sur {{ route.number }}
+        <v-card-title class="d-flex align-center">
+          <div>
+            Ajouter une photo sur {{ route.number }}
+          </div>
+          <v-spacer />
+          <v-btn
+            icon
+            variant="text"
+            @click="addPictureModal = false"
+          >
+            <v-icon>
+              {{ mdiClose }}
+            </v-icon>
+          </v-btn>
         </v-card-title>
         <div class="pa-4">
           <contest-route-picture-form
@@ -289,7 +301,8 @@ import {
   mdiCameraFlip,
   mdiCameraOff,
   mdiAlphaZBoxOutline,
-  mdiGavel
+  mdiGavel,
+  mdiClose
 } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ContestRouteForm from '~/components/contests/forms/ContestRouteForm'
@@ -351,7 +364,8 @@ export default {
       mdiCameraFlip,
       mdiCameraOff,
       mdiAlphaZBoxOutline,
-      mdiGavel
+      mdiGavel,
+      mdiClose
     }
   },
 

@@ -204,7 +204,7 @@
           <p class="text-disabled mb-4">
             * Oblyk SAS n'est pas assujettie à la TVA, les prix sont indiqué en HT.
           </p>
-          <div class="d-flex">
+          <div class="d-flex align-center">
             <v-btn
               icon
               variant="text"
@@ -214,6 +214,7 @@
                 {{ mdiArrowLeft }}
               </v-icon>
             </v-btn>
+            <v-spacer />
             <v-btn
               elevation="0"
               :disabled="data.indoor_subscription_product_id === null"
@@ -248,7 +249,7 @@
               color="indoor"
               label="Email de facturation"
             />
-            <div class="d-flex">
+            <div class="d-flex align-center">
               <v-btn
                 icon
                 variant="text"
@@ -258,6 +259,7 @@
                   {{ mdiArrowLeft }}
                 </v-icon>
               </v-btn>
+              <v-spacer />
               <v-btn
                 elevation="0"
                 :loading="loadingCreateIndoorSubscription"

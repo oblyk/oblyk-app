@@ -19,6 +19,8 @@
     </p>
     <v-expansion-panels
       v-model="importTypeIndex"
+      flat
+      gap="4"
       class="mb-6"
     >
       <v-expansion-panel>
@@ -113,7 +115,6 @@
       </div>
     </div>
 
-    <close-form />
     <submit-form
       :overlay="submitOverlay"
       :progressable="true"
@@ -123,6 +124,7 @@
       <v-btn
         v-if="gymThreeDAsset !== null"
         variant="outlined"
+        class="mr-1"
         :loading="loadingDelete"
         color="red"
         @click="deleteAsset()"
@@ -140,12 +142,11 @@
 import { mdiMenuRight, mdiMenuDown, mdiTrashCan } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymThreeDAssetForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     gym: {

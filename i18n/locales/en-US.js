@@ -1446,6 +1446,7 @@ export default {
       contests: 'Contests',
       championships: 'Championships',
       sprayWalls: 'Spray Walls',
+      noSprayWall: 'You do not have any Spray Wall yet',
       subscriptions: 'Subscriptions',
       home: 'Dashboard',
       parameters: 'Parameters',
