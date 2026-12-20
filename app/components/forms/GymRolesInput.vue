@@ -16,6 +16,8 @@
             v-for="(role, roleIndex) in rolesList"
             :key="`role-index-${roleIndex}`"
             v-model="roles"
+            color="indoor"
+            hide-details
             :label="$t(`models.roles.${role}`)"
             :description="$t(`models.rolesExplain.${role}`)"
             :value="role"

@@ -23,19 +23,19 @@
       required
     />
 
-    <div class="border rounded pt-3 px-3 mb-4">
+    <div class="border rounded pa-3 mb-4">
       <div class="mb-1 d-flex">
         <div>
           Sélectionnez les secteurs pour votre fiche :
         </div>
         <div class="ml-auto">
-          <v-btn-toggle v-model="sectorSort">
-            <v-btn size="small" value="name">
+          <v-btn-toggle v-model="sectorSort" size="small">
+            <v-btn value="name">
               <v-icon>
                 {{ mdiSortAlphabeticalAscending }}
               </v-icon>
             </v-btn>
-            <v-btn size="small" value="date">
+            <v-btn value="date">
               <v-icon>
                 {{ mdiSortCalendarAscending }}
               </v-icon>
@@ -46,7 +46,10 @@
       <v-treeview
         v-model="data.gym_sector_ids"
         :items="sortTreeRoutes"
+        item-title="name"
         selectable
+        color="indoor"
+        select-strategy="classic"
         open-on-click
         rounded
       >
@@ -62,9 +65,9 @@
       </v-treeview>
     </div>
 
-    <close-form />
     <submit-form
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :submit-local-key="submitText()"
     />
   </v-form>
@@ -75,13 +78,11 @@ import { mdiSortCalendarAscending, mdiSortAlphabeticalAscending } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import { DateHelpers } from '~/mixins/DateHelpers'
 
 export default {
   name: 'GymOpeningSheetForm',
   components: {
-    CloseForm,
     SubmitForm
   },
   mixins: [FormHelpers, DateHelpers],
@@ -144,12 +145,16 @@ export default {
   methods: {
     submit () {
       this.submitOverlay = true
+      const gymOpeningSheet = {
+        ...this.data,
+        gym_sector_ids: this.data.gym_sector_ids.filter(id => Number.isInteger(id))
+      }
       const promise = (this.isEditingForm())
         ? new OblykApi(this.$axios, this.$auth).put(`/gyms/${this.data.gym_id}/gym_opening_sheets/${this.data.id}`, {
-          gym_opening_sheet: this.data
+          gym_opening_sheet: gymOpeningSheet
         })
         : new OblykApi(this.$axios, this.$auth).post(`/gyms/${this.data.gym_id}/gym_opening_sheets`, {
-          gym_opening_sheet: this.data
+          gym_opening_sheet: gymOpeningSheet
         })
 
       promise

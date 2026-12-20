@@ -51,14 +51,15 @@
               v-model="filters.exclude_without_ascents"
               label="Exclure les participants sans ascensions"
               class="mt-1"
+              color="indoor"
               hide-details
             />
           </v-col>
           <v-col cols="12" md="6" class="text-right">
             <v-btn
-              elevation="0"
+              variant="tonal"
               size="large"
-              color="primary"
+              color="indoor"
               :loading="loadingStatistique"
               @click="getStatistics()"
             >

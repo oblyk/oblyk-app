@@ -8,6 +8,7 @@
       <v-timeline-item
         v-for="(time, timeIndex) in timeLine"
         :key="`time-index-${timeIndex}`"
+        dot-color="indoor"
         size="small"
       >
         <v-row>

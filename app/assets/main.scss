@@ -84,6 +84,29 @@ body {
   }
 }
 
+/* Skeletons. In the vuetify-overrides layer: utility classes and component styles win over these rules. */
+@layer vuetify-overrides {
+  /* Simple shapes (text, avatar, heading, image, chip…) show what is behind them.
+     Lists, cards, tables, articles and actions keep the surface background of the block they stand for. */
+  .v-skeleton-loader:not(:has(> :is(
+    .v-skeleton-loader__actions,
+    .v-skeleton-loader__article,
+    [class*="v-skeleton-loader__card"],
+    [class*="v-skeleton-loader__date-picker"],
+    [class*="v-skeleton-loader__list-item"],
+    [class*="v-skeleton-loader__table"]
+  ))) {
+    background: transparent;
+  }
+
+  /* An image fills the height or aspect ratio set on the skeleton, instead of its fixed 150 px.
+     Without a size on the skeleton it keeps the 150 px: height: auto would collapse it. */
+  .v-skeleton-loader:is([style*="height"], [style*="aspect-ratio"]) > .v-skeleton-loader__image:only-child {
+    align-self: stretch;
+    height: auto;
+  }
+}
+
 small {
   font-size: 80%;
 }
@@ -361,7 +384,6 @@ strong {
   content: " *";
   color: #f44336;
   font-size: 1.4em;
-  vertical-align: text-top;
 }
 
 .v-theme--dark {
@@ -425,7 +447,8 @@ strong {
 .page-header-sheet {
   position: sticky;
   top: 64px;
-  z-index: 1;
+  /* Above content positioned with z-index 1 (e.g. v-stepper-header) that comes later in the page */
+  z-index: 2;
   .page-header-container {
     display: flex;
     margin: 0 auto;

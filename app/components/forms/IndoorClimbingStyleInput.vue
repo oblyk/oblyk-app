@@ -20,12 +20,14 @@
     >
       <template #chip="{ item, props }">
         <v-chip v-bind="props">
-          <v-icon
-            start
-            :color="item.color"
-          >
-            {{ item.icon }}
-          </v-icon>
+          <template #prepend>
+            <v-icon
+              start
+              :color="item.color"
+            >
+              {{ item.icon }}
+            </v-icon>
+          </template>
           {{ item.text }}
         </v-chip>
       </template>

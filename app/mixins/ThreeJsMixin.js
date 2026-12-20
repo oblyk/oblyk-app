@@ -234,6 +234,10 @@ export const ThreeJsMixin = {
     },
 
     fitCameraToObjects (objects, offset = 1.2) {
+      // The 3D area is hidden while loading (0 x 0, so a NaN aspect) and the ResizeObserver may not have fired yet:
+      // a NaN aspect would make the camera position NaN for good, leaving the scene empty.
+      this.resizeThreeJsContainer()
+
       const size = new THREE.Vector3()
       const center = new THREE.Vector3()
       const box = new THREE.Box3()

@@ -1,7 +1,7 @@
 <template>
   <div class="full-height overflow-hidden">
     <div
-      id="panzoom"
+      ref="panzoomTarget"
       :style="photo.description ? 'height: calc(100% - 35px)' : 'height: 100%'"
     >
       <v-img
@@ -47,13 +47,6 @@ export default {
     }
   },
 
-  data () {
-    return {
-      panzoom: null,
-      initialTransform: null
-    }
-  },
-
   watch: {
     photo () {
       if (this.panzoom && this.photo) {
@@ -63,17 +56,29 @@ export default {
     }
   },
 
+  created () {
+    // Kept out of data(): the panzoom instance must stay non-reactive
+    this.panzoom = null
+  },
+
   mounted () {
-    const image = document.querySelector('#panzoom')
-    this.panzoom = panzoom(image, {
+    this.panzoom = panzoom(this.$refs.panzoomTarget, {
       minZoom: 1
     })
     this.panzoom.on('transform', this.recenterImage)
-    this.initialTransform = { ...this.panzoom.getTransform() }
+  },
+
+  beforeUnmount () {
+    // dispose() does not stop running zoom animations, which can still emit 'transform' afterwards
+    this.panzoom?.off('transform', this.recenterImage)
+    this.panzoom?.dispose()
+    this.panzoom = null
   },
 
   methods: {
     recenterImage () {
+      if (!this.panzoom) { return }
+
       const transform = { ...this.panzoom.getTransform() }
       if (transform.scale === 1) {
         this.panzoom.moveTo(0, 0)

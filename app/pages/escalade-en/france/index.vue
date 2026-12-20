@@ -97,7 +97,7 @@ import { LocalizationHelpers } from '~/mixins/LocalizationHelpers'
 import { TextHelpers } from '~/mixins/TextHelpers'
 import AppFooter from '~/components/layouts/AppFooter'
 import TownSearchForm from '~/components/towns/forms/TownSearchForm'
-import FraneSvg from '~/components/Countries/FranceSvg'
+import FraneSvg from '~/components/countries/FranceSvg'
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
 

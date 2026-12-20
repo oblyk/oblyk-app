@@ -117,11 +117,11 @@
         <div class="text-center">
           <v-btn
             size="x-large"
-            elevation="0"
+            variant="tonal"
             :disabled="tombolaAction"
             :loading="tombolaLaunchLoading"
             class="mt-4"
-            color="primary"
+            color="indoor"
             @click="tombola('launch')"
           >
             <v-icon

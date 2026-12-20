@@ -62,12 +62,13 @@
 
     <v-checkbox
       v-model="data.email_report"
+      color="indoor"
       :label="$t('models.gymAdministrator.email_report', { name: gym.name })"
     />
 
-    <close-form />
     <submit-form
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :submit-local-key="submitText()"
     />
   </v-form>
@@ -78,14 +79,13 @@ import { mdiClose } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 import GymRolesInput from '~/components/forms/GymRolesInput'
 import UserSearchForm from '~/components/users/forms/UserSearchForm'
 import UserSmallCard from '~/components/users/UserSmallCard'
 
 export default {
   name: 'GymAdministratorForm',
-  components: { UserSmallCard, UserSearchForm, GymRolesInput, CloseForm, SubmitForm },
+  components: { UserSmallCard, UserSearchForm, GymRolesInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     gym: {

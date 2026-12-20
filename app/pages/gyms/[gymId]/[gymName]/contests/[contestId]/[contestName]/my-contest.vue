@@ -4,8 +4,8 @@
       v-if="loadingParticipant"
       type="text"
     />
-    <div v-else>
-      <v-sheet class="pa-4 rounded mt-4">
+    <div v-else-if="participant">
+      <v-sheet class="pa-4 rounded mt-2">
         <h3>{{ participant.first_name }} {{ participant.last_name }}</h3>
         <p class="text-title-small mb-4">
           {{ participant.wave ? `${participant.wave} |` : '' }}
@@ -16,7 +16,7 @@
       <v-sheet
         v-for="(step, stepIndex) in participant.steps"
         :key="`step-index-${stepIndex}`"
-        class="pa-4 rounded mt-4"
+        class="pa-4 rounded mt-2"
       >
         <contest-my-step
           :participant-token="token"
@@ -55,24 +55,52 @@ export default {
 
   data () {
     return {
-      token: null,
       participant: null,
       loadingParticipant: true
     }
   },
 
   computed: {
-    ...mapStores(useContestTokenStore)
+    ...mapStores(useContestTokenStore),
+
+    /* The store is restored from localStorage after hydration, and the URL token is saved by the parent page
+       in its mounted hook: both arrive after this page is created, so the token must stay reactive. */
+    token () {
+      return this.contestTokenStore.getContestToken(this.contest.id)
+    }
+  },
+
+  watch: {
+    token (token) {
+      if (token) {
+        this.getParticipant()
+      }
+    }
   },
 
   mounted () {
-    this.token = this.contestTokenStore.getContestToken(this.$route.params.contestId)
     if (this.token) {
       this.getParticipant()
+      return
+    }
+    /* During hydration the store is not yet restored from localStorage: wait for it (the persisted-state
+       plugin restores it on this same hook, registered earlier, so it runs first). */
+    const nuxtApp = useNuxtApp()
+    if (nuxtApp.isHydrating) {
+      nuxtApp.hooks.hookOnce('app:suspense:resolve', () => this.leaveIfNoToken())
+    } else {
+      this.leaveIfNoToken()
     }
   },
 
   methods: {
+    leaveIfNoToken () {
+      /* A URL token is saved in the store by the parent page, possibly after this check */
+      if (!this.token && !this.$route.query.token) {
+        this.$router.replace(this.contest.app_path)
+      }
+    },
+
     getParticipant () {
       this.loadingParticipant = true
       new OblykApi(this.$axios, this.$auth)

@@ -66,8 +66,8 @@
             <v-menu>
               <template #activator="{ props }">
                 <v-btn
-                  icon
                   variant="outlined"
+                  min-width="30"
                   v-bind="props"
                 >
                   <v-icon>
@@ -121,8 +121,9 @@
               v-for="(color, colorIndex) in colors"
               :key="`color-index-${colorIndex}`"
               icon
+              density="comfortable"
               :title="color.text"
-              :variant="color.simple ? 'outlined' : undefined"
+              :variant="color.simple ? 'outlined' : 'text'"
               @click="colourCell(color.value)"
             >
               <v-icon
@@ -140,6 +141,7 @@
               :key="`style-index-${styleIndex}`"
               :title="$t(`models.climbingStyle.${style.value}`)"
               icon
+              density="comfortable"
               variant="text"
               @click="stylingCell(style.value)"
             >
@@ -151,7 +153,10 @@
         </div>
 
         <!-- Routes table -->
-        <v-table class="mb-10">
+        <v-table
+          density="comfortable"
+          class="mb-10"
+        >
           <template #default>
             <thead>
               <tr>
@@ -208,6 +213,8 @@
                       :data-row-index="rowIndex"
                       :data-cell-index="cellIndex"
                       hide-details
+                      variant="underlined"
+                      density="compact"
                       :theme="darkFieldColor(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null) ? 'dark' : undefined"
                       class="opening-sheet-edit-grade py-0 px-1 ma-0"
                       @keydown="changeFocus"
@@ -232,8 +239,8 @@
         </v-table>
         <div style="position: fixed; bottom: 5px; right: 5px">
           <v-btn
-            color="primary"
-            elevation="0"
+            color="indoor"
+            variant="flat"
             :loading="updatingRoutesInfo"
             :disabled="cellsToUpdate === null"
             @click="updateCells()"

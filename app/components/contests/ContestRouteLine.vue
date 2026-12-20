@@ -4,6 +4,7 @@
       v-if="multipleSelection"
       v-model="selected"
       hide-details
+      color="indoor"
       class="mt-0"
     />
     <div>

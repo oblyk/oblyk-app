@@ -63,12 +63,14 @@
     <v-checkbox
       v-if="contestRoute.ranking_type === 'division_and_zone'"
       v-model="data.additional_zone"
+      color="indoor"
       :label="$t('models.contestRoute.additional_zone')"
     />
 
     <submit-form
       class="mt-4"
       :go-back-btn="false"
+      submit-btn-color="indoor"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />

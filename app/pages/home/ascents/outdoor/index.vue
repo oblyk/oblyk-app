@@ -65,7 +65,6 @@ import ClimbingTypeLegend from '~/components/ui/ClimbingTypeLegend.vue'
 
 
 export default {
-  name: 'CurrentUserSendListView',
   components: {
     AscentFiltersForm,
     ClimbingTypeLegend,

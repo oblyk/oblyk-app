@@ -30,6 +30,8 @@ export default {
 
   head () {
     return {
+      // This page replaces app.vue, which sets the lang attribute everywhere else
+      htmlAttrs: { lang: this.$i18n.locale },
       title: this.$t('meta.error.title'),
       meta: [
         { name: 'description', content: this.$t('meta.error.description') },

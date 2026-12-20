@@ -79,7 +79,7 @@
         :key="`sector-${sectorIndex}`"
         class="rounded font-weight-bold sector-label-in-space text-truncate"
         :class="labelDisableEvent ? 'pointer-event-insensitive' : null"
-        :style="highlightSectorId === sector.id ? `background-color: ${gymSpace.sectors_color || 'rgb(0,0,0)'}; color: ${gymSpace.text_contrast_color}` : 'color: black'"
+        :style="[highlightSectorId, queryGymSectorId].includes(sector.id) ? `background-color: ${gymSpace.sectors_color || 'rgb(0,0,0)'}; color: ${gymSpace.text_contrast_color}` : 'color: black'"
         @mousemove="highlightSector(sector)"
         @click="filterBySector(sector.id)"
       >
@@ -136,15 +136,15 @@ export default {
 
   computed: {
     queryGymSectorId () {
-      return this.$route.query.sector
+      // Query params are always strings, sector ids are numbers
+      return Number(this.$route.query.sector) || null
     }
   },
 
   watch: {
     queryGymSectorId () {
       if (this.queryGymSectorId) {
-        this.highlightSectorId = this.queryGymSectorId
-        this.highlightSector({ id: this.highlightSectorId }, { render: true })
+        this.highlightSectorById(this.queryGymSectorId)
       } else {
         this.unHighlightSector({ render: true })
       }
@@ -284,6 +284,9 @@ export default {
               this.sectorBuilder(sector)
             }
           }
+          if (this.queryGymSectorId) {
+            this.highlightSectorById(this.queryGymSectorId)
+          }
         })
     },
 
@@ -378,7 +381,7 @@ export default {
     },
 
     unHighlightSector (options = { render: true }) {
-      this.highlightSectorId = null
+      this.highlightSectorId = this.queryGymSectorId
       this.sectorBoundingBoxes.forEach((boxSector) => { boxSector.visible = this.queryGymSectorId === boxSector.userData.sector.id })
       this.sectorLineSegments.forEach((boxSector) => { boxSector.visible = this.queryGymSectorId === boxSector.userData.sector.id })
       if (options.render) { this.renderScene() }

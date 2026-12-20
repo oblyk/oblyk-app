@@ -1,14 +1,14 @@
 <template>
   <div>
     <user-head :user="user" />
-    <v-row class="mt-0">
+    <v-row>
       <v-col
         cols="12"
         class="d-flex flex-column"
         :md="user.partner_search ? 6 : undefined"
       >
         <!-- User bio -->
-        <user-bio :user="user" />
+        <user-bio class="mt-3" :user="user" />
 
         <!-- User contribution -->
         <div class="mt-4">
@@ -45,7 +45,6 @@ import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'UserProfileView',
   components: {
     UserHead,
     ClimberLocalities,

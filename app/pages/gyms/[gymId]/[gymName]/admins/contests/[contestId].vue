@@ -517,6 +517,7 @@
       >
         <v-tab
           exact
+          color="indoor"
           :to="contest.app_admin_path"
         >
           <v-icon start>
@@ -526,6 +527,7 @@
         </v-tab>
         <v-tab
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/time-line`"
         >
           <v-icon start>
@@ -535,6 +537,7 @@
         </v-tab>
         <v-tab
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/participants`"
         >
           <v-icon start>
@@ -545,6 +548,7 @@
         <v-tab
           v-if="contest.team_contest"
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/teams`"
         >
           <v-icon start>
@@ -554,6 +558,7 @@
         </v-tab>
         <v-tab
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/judges`"
         >
           <v-icon start>
@@ -563,6 +568,7 @@
         </v-tab>
         <v-tab
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/results`"
         >
           <v-icon start>
@@ -572,6 +578,7 @@
         </v-tab>
         <v-tab
           exact
+          color="indoor"
           :to="`${contest.app_admin_path}/statistics`"
         >
           <v-icon start>

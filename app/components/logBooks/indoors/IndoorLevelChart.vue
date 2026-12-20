@@ -52,9 +52,10 @@ export default {
 
   computed: {
     chartData () {
+      // The API may send level orders instead of hex colors: a null label would hide its bar in Chart.js
       const labels = []
       for (const label of this.data.labels) {
-        labels.push(this.hexColorToName(label))
+        labels.push(this.hexColorToName(label) || label)
       }
       return {
         datasets: [{

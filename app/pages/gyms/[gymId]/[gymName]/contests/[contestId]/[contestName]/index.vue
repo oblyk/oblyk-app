@@ -1,7 +1,7 @@
 <template>
   <v-sheet
     rounded
-    class="pa-4 mt-4"
+    class="pa-4 mt-2"
   >
     <v-alert
       v-if="contest.draft"
@@ -91,8 +91,7 @@
           >
             <div v-if="contest.authorise_public_subscription && contest.subscription_opened && (!contest.total_capacity || contest.remaining_places > 0)">
               <v-btn
-                class="rounded-sm"
-                color="primary"
+                color="indoor"
                 elevation="0"
                 size="large"
                 @click="subscribeDialog = true"
@@ -145,8 +144,20 @@
               width="500"
             >
               <v-card>
-                <v-card-title>
-                  {{ $t('components.contest.iAmRegistered') }}
+                <v-card-title class="d-flex align-center">
+                  <div>
+                    {{ $t('components.contest.iAmRegistered') }}
+                  </div>
+                  <v-spacer />
+                  <v-btn
+                    icon
+                    flat
+                    @click="haveCodeDialog = false"
+                  >
+                    <v-icon>
+                      {{ mdiClose }}
+                    </v-icon>
+                  </v-btn>
                 </v-card-title>
                 <div class="px-5 pb-4">
                   <p class="mb-4" v-html="$t('components.contest.registeredPart1')" />
@@ -164,8 +175,8 @@
                     />
                     <div class="text-right mt-2">
                       <v-btn
-                        elevation="0"
-                        color="primary"
+                        flat
+                        color="indoor"
                         :loading="loadingAuthenticate"
                         @click.prevent="authenticate"
                       >
@@ -197,9 +208,8 @@
                 {{ $t('components.contest.useTheCode') }}
               </p>
               <div
-                class="border rounded pa-4 text-center d-flex mb-3"
-                :class="$vuetify.theme.current.dark ? 'bg-green-darken-5' : 'bg-green-lighten-5'"
-                style="font-size: 1.5em"
+                class="border rounded pa-4 text-center d-flex align-center mb-3"
+                style="font-size: 1.5em; background-color: rgba(98, 0, 234, 0.1)"
               >
                 <div class="font-weight-bold">
                   {{ token }}
@@ -234,7 +244,8 @@
             <div class="text-right mt-3">
               <v-btn
                 v-if="token"
-                variant="outlined"
+                elevation="0"
+                color="indoor"
                 block
                 @click="goToMyContest()"
               >
@@ -253,7 +264,8 @@ import {
   mdiMapMarker,
   mdiCheckboxMarkedOutline,
   mdiInformationOutline,
-  mdiCheckBold
+  mdiCheckBold,
+  mdiClose
 } from '@mdi/js'
 import { oblykFfmeVerticalSeries } from '~/assets/oblyk-icons'
 import { DateHelpers } from '~/mixins/DateHelpers'
@@ -289,7 +301,8 @@ export default {
       mdiCheckboxMarkedOutline,
       mdiInformationOutline,
       oblykFfmeVerticalSeries,
-      mdiCheckBold
+      mdiCheckBold,
+      mdiClose
     }
   },
 
@@ -297,7 +310,6 @@ export default {
     return {
       subscribeDialog: false,
       haveCodeDialog: false,
-      token: this.contestTokenStore.getContestToken(this.contest.id),
       authentificationToken: null,
       loadingAuthenticate: false,
       authenticateFailed: false,
@@ -307,7 +319,23 @@ export default {
   },
 
   computed: {
-    ...mapStores(useContestTokenStore)
+    ...mapStores(useContestTokenStore),
+
+    /* The store is restored from localStorage after hydration, and the URL token is saved by the parent page
+       in its mounted hook: both arrive after this page is created, so the token must stay reactive. */
+    token () {
+      return this.contestTokenStore.getContestToken(this.contest.id)
+    }
+  },
+
+  watch: {
+    token (token) {
+      if (token) {
+        this.getMyParticipant()
+      } else {
+        this.contestParticipant = null
+      }
+    }
   },
 
   mounted () {
@@ -318,11 +346,9 @@ export default {
 
   methods: {
     successCallback (token, goToExplain = true) {
-      this.token = token
       this.updateToken(token)
       this.subscribeDialog = false
       this.contestTokenStore.setContestToken({ contestId: this.contest.id, token })
-      this.getMyParticipant()
       if (goToExplain) {
         setTimeout(() => {
           const explainToken = document.querySelector('#token-explain')
@@ -332,8 +358,6 @@ export default {
     },
 
     resetToken () {
-      this.token = null
-      this.contestParticipant = null
       this.contestTokenStore.resetToken(this.contest.id)
     },
 

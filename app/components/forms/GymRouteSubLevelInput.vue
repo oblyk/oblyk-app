@@ -2,17 +2,25 @@
   <v-slider
     v-if="gymLevels && gymLevels[climbingType] && gymLevels[climbingType].sub_level_enabled"
     v-model="subLevel"
-    :label="$t('models.gymRoute.intensity')"
     :ticks="tickLabels()"
+    show-ticks="always"
+    step="1"
+    track-size="2"
+    thumb-size="12"
     track-color="rgba(150,150,150,0.4)"
     :color="color"
     min="0"
-    :prepend-icon="mdiChiliMild"
     class="mb-5"
     :hide-details="hideDetails"
     :max="gymLevels[climbingType].sub_level_max"
     @end="onChange()"
-  />
+  >
+    <!-- The slider renders its label in the prepend area, which hides prepend-icon -->
+    <template #label>
+      <v-icon :icon="mdiChiliMild" class="mr-2" />
+      {{ $t('models.gymRoute.intensity') }}
+    </template>
+  </v-slider>
 </template>
 
 <script>
@@ -74,13 +82,9 @@ export default {
     },
 
     tickLabels () {
-      const labels = []
+      const labels = {}
       for (let i = 0; i <= this.gymLevels[this.climbingType].sub_level_max; i++) {
-        if (i === 0) {
-          labels.push('Ø')
-        } else {
-          labels.push(i)
-        }
+        labels[i] = i === 0 ? 'Ø' : String(i)
       }
       return labels
     }

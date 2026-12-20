@@ -84,7 +84,6 @@ import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
-  name: 'VersionsView',
   components: { CloseForm, Spinner },
   mixins: [DateHelpers, PreviewDialogHelpers],
 

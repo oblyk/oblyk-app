@@ -60,7 +60,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'CragSectorPhotosView',
   components: { VideoCard, PhotoGallery, Spinner },
   props: {
     cragSector: {

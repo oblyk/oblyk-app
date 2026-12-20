@@ -47,7 +47,7 @@
         v-if="!$auth.loggedIn"
         class="text-center border rounded pa-2 missing-background mb-6 community-join-us"
       >
-        <h1 class="text-headline-small mb-1">
+        <h1 class="text-title-large font-weight-medium mb-1">
           <v-icon color="#00c2ff" start>
             {{ mdiCreation }}
           </v-icon>
@@ -107,6 +107,7 @@
                 alt="Carte des grimpeurs et grimpeuses"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">
@@ -124,6 +125,7 @@
                 alt="des grimpeurs qui font une parade"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">
@@ -225,7 +227,6 @@ export default {
     background: linear-gradient(to right, #23e6ff, rgb(var(--v-theme-community)));
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    font-size: 32px;
   }
   strong {
     color: rgb(var(--v-theme-community));

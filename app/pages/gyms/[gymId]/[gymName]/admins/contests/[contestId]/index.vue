@@ -1,7 +1,7 @@
 <template>
   <div class="mt-2">
     <!-- Categories -->
-    <div class="d-flex align-center mt-6 mb-4 border-bottom">
+    <div class="d-flex align-center mt-6 mb-4 py-1 border-bottom">
       <h2>
         Les catégories
       </h2>
@@ -56,7 +56,7 @@
 
     <!-- Waves -->
     <div v-if="showWaves">
-      <div class="d-flex align-center mt-6 mb-4 border-bottom">
+      <div class="d-flex align-center mt-6 mb-4 py-1 border-bottom">
         <h2>
           Les vagues
         </h2>
@@ -195,6 +195,7 @@
           <v-tab
             v-for="(contestStage, stageIndex) in stages"
             :key="`stage-index-${stageIndex}`"
+            color="indoor"
             @click="getStage(contestStage.id)"
           >
             {{ contestStage.name ? contestStage.name : $t(`models.climbs.${contestStage.climbing_type}`) }}

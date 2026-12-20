@@ -23,6 +23,7 @@
     <submit-form
       :go-back-btn="false"
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :submit-local-key="submitText()"
     />
   </v-form>

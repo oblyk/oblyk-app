@@ -34,7 +34,6 @@ import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 export default {
-  name: 'GymMapView',
   components: { PageHeader, LeafletMap },
 
   data () {

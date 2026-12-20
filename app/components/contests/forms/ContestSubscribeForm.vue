@@ -7,6 +7,7 @@
       <v-stepper-item
         :complete="subscribeStep > 1"
         :value="1"
+        color="indoor"
         :editable="subscribeStep > 1"
       >
         <template #title>
@@ -17,6 +18,7 @@
       <v-stepper-item
         :complete="subscribeStep > 2"
         :value="2"
+        color="indoor"
         :editable="subscribeStep > 2"
       >
         <template #title>
@@ -28,6 +30,7 @@
         v-if="contest.team_contest"
         :complete="subscribeStep > 3"
         :value="3"
+        color="indoor"
         :editable="subscribeStep > 3"
       >
         <template #title>
@@ -38,6 +41,7 @@
       <v-stepper-item
         :complete="subscribeStep > 4"
         :value="4"
+        color="indoor"
       >
         <template #title>
           Contact
@@ -86,12 +90,12 @@
         />
         <div class="text-right">
           <v-btn
-            elevation="0"
-            color="primary"
+            flat
+            color="indoor"
             :disabled="!canGoToStep2"
             @click="subscribeStep += 1"
           >
-            Suivant
+            {{ $t('actions.next') }}
             <v-icon end>
               {{ mdiArrowRight }}
             </v-icon>
@@ -113,16 +117,24 @@
           :key="`category-index-${categoryIndex}`"
           class="border mt-2"
           :disabled="!canSubscribe(category)"
-          :color="category.id === data.contest_category_id ? `green ${$vuetify.theme.current.dark ? 'darken' : 'lighten'}-5` : null"
+          :style="category.id === data.contest_category_id ? 'background-color: rgba(98, 0, 234, 0.1)' : '' "
           @click="chooseCategory(category.id, category)"
         >
-          <v-card-title class="px-3 pt-2 pb-0">
+          <v-card-title class="px-3 pt-2 pb-0 text-title-medium d-flex align-center">
             <v-icon
               v-if="!canSubscribe(category)"
               start
               size="small"
             >
               {{ mdiLock }}
+            </v-icon>
+            <v-icon
+              v-if="canSubscribe(category)"
+              start
+              size="small"
+              :color="category.id === data.contest_category_id ? 'indoor' : 'primary'"
+            >
+              {{ category.id === data.contest_category_id ? mdiRadioboxMarked : mdiRadioboxBlank }}
             </v-icon>
             {{ category.name }}
           </v-card-title>
@@ -253,15 +265,15 @@
                   v-for="(team, teamIndex) in filteredTeams"
                   :key="`team-index-${teamIndex}`"
                   :value="team.id"
+                  prepend-gap="15"
+                  color="indoor"
                   :disabled="team.remaining_places === 0"
                   class="pl-2"
                 >
                   <template #prepend>
-                    <div class="mr-4 mb-0 mt-2">
-                      <v-icon :size="32">
-                        {{ data.contest_team_id === team.id ? mdiRadioboxMarked : mdiRadioboxBlank }}
-                      </v-icon>
-                    </div>
+                    <v-icon :size="20">
+                      {{ data.contest_team_id === team.id ? mdiRadioboxMarked : mdiRadioboxBlank }}
+                    </v-icon>
                   </template>
                   <div class="py-0">
                     <v-list-item-title>
@@ -292,12 +304,12 @@
           </div>
           <div class="text-right mt-4">
             <v-btn
-              elevation="0"
-              color="primary"
+              variant="flat"
+              color="indoor"
               :disabled="disabledNextFormTeam"
               @click="subscribeStep += 1"
             >
-              Suivant
+              {{ $t('actions.next') }}
               <v-icon end>
                 {{ mdiArrowRight }}
               </v-icon>
@@ -326,8 +338,8 @@
               </v-icon>
             </v-btn>
             <v-btn
-              elevation="0"
-              color="primary"
+              variant="flat"
+              color="indoor"
               :loading="loadingCreateTeam"
               :disabled="newTeamName === null || newTeamName === ''"
               @click="addTeam()"
@@ -357,6 +369,7 @@
           <v-checkbox
             v-model="data.save_user"
             class="mt-0"
+            color="indoor"
             hide-details
             :label="$auth.loggedIn ? 'Enregistrer mon inscription sur mon compte Oblyk' : 'Me créer un compte sur Oblyk pour renseigner et consulter mes résultats plus facilement'"
           />
@@ -365,15 +378,15 @@
             class="text-center mt-2"
           >
             <v-btn
-              color="primary"
-              elevation="0"
+              variant="tonal"
+              color="indoor"
               @click="signUpModal = true"
             >
               Créer un compte
             </v-btn>
             <v-btn
-              color="primary"
-              elevation="0"
+              variant="tonal"
+              color="indoor"
               @click="signInModal = true"
             >
               Me Connecter
@@ -381,7 +394,7 @@
           </div>
           <div
             v-if="data.save_user && $auth.loggedIn"
-            class="text-green pt-1"
+            class="text-green pl-2"
           >
             <v-icon start color="green" class="vertical-align-text-bottom">
               {{ mdiCheckBold }}
@@ -400,6 +413,7 @@
             :disabled="!$auth.loggedIn || !data.save_user"
             :hide-details="$auth.loggedIn && data.save_user"
             class="mt-0"
+            color="indoor"
             description="Vous devez valider la case précédente pour participer aux Vertical Series"
             @click="getMyCompet"
           >
@@ -454,8 +468,8 @@
         <!-- FINAL SUBSCRIBE BTN -->
         <div class="text-right mt-2">
           <v-btn
-            color="primary"
-            elevation="0"
+            color="indoor"
+            flat
             :disabled="!canFinalize"
             :loading="subscribing"
             @click="submit"
@@ -507,11 +521,11 @@
                 :label="$t('models.user.password')"
                 :type="showPassword ? 'text' : 'password'"
                 required
-                :append-icon="showPassword ? mdiEyeOff : mdiEye"
-                class="required-field"
+                :append-inner-icon="showPassword ? mdiEyeOff : mdiEye"
+                class="required-field mb-5"
                 :hint="$t('models.password.rules')"
                 persistent-hint
-                @click:append="showPassword = !showPassword"
+                @click:append-inner="showPassword = !showPassword"
               />
               <v-text-field
                 v-model="data.password_confirmation"
@@ -519,9 +533,9 @@
                 :label="$t('models.user.confirm_password')"
                 :type="showPasswordConfirmation ? 'text' : 'password'"
                 required
-                :append-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
+                :append-inner-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
                 class="required-field"
-                @click:append="showPasswordConfirmation = !showPasswordConfirmation"
+                @click:append-inner="showPasswordConfirmation = !showPasswordConfirmation"
               />
             </div>
             <v-card-actions>
@@ -532,9 +546,9 @@
                 Annuler
               </v-btn>
               <v-btn
-                color="primary"
+                color="indoor"
                 :loading="loadingCreateAccount"
-                elevation="0"
+                variant="tonal"
                 :disabled="data.password === null || data.password !== data.password_confirmation"
                 class="ml-auto"
                 @click="createAccount"

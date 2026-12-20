@@ -2,8 +2,8 @@
   <div>
     <div class="text-right mt-2">
       <v-btn
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         @click="addJudgeModal = true"
       >
         Ajouter un juge
@@ -58,7 +58,7 @@
     <v-sheet class="mt-2 pa-4 rounded">
       <v-text-field
         v-model="search"
-        :append-icon="mdiMagnify"
+        :append-inner-icon="mdiMagnify"
         :label="$t('actions.search')"
         variant="outlined"
         hide-details

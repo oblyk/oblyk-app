@@ -85,7 +85,6 @@ import LogBookEvolutionChart from '~/components/logBooks/outdoors/LogBookEvoluti
 import AscentFiltersForm from '~/components/logBooks/outdoors/AscentFiltersForm'
 
 export default {
-  name: 'CurrentUserAnalytiksView',
   components: {
     AscentFiltersForm,
     LogBookEvolutionChart,

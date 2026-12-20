@@ -22,7 +22,6 @@ import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'CragGuideBooksView',
   components: { GuideList, AddGuideBookBtn },
   props: {
     crag: {

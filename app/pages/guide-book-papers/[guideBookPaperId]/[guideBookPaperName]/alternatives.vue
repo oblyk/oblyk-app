@@ -8,7 +8,7 @@
     <div v-if="cragsPending">
       <v-skeleton-loader
         class="mx-auto"
-        type="card-heading"
+        type="heading"
       />
       <v-row class="mt-2">
         <v-col cols="12" md="2">

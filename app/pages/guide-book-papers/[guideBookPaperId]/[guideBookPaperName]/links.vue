@@ -13,7 +13,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'GuideBookPaperLinkView',
   components: { LinkList },
   props: {
     guideBookPaper: {

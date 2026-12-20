@@ -10,7 +10,7 @@
         class="rounded px-4 py-1 mb-4"
         :style="printer ? 'page-break-after: always;' : null"
       >
-        <div class="d-flex">
+        <div class="d-flex align-center">
           <p class="font-weight-bold mb-1 pl-1 pt-2">
             {{ category.category_name }}
             <span v-if="!category.unisex && !unisex && !byTeam">

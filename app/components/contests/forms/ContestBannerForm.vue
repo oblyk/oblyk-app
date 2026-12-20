@@ -14,6 +14,7 @@
     <submit-form
       :overlay="overlay"
       :progressable="true"
+      submit-btn-color="indoor"
       :progress-value="uploadPercentage"
       :go-back-btn="false"
     />

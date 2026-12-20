@@ -66,9 +66,9 @@
 
     <v-btn
       :disabled="!changed"
-      color="primary"
-      style="position: sticky; bottom: 5px; margin-left: auto; display: block; margin-right: 5px"
+      style="position: sticky; bottom: 5px; margin-left: auto; display: block; margin-right: 15px"
       elevation="0"
+      color="indoor"
       :loading="saving"
       @click="save"
     >

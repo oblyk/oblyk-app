@@ -51,6 +51,7 @@
           :to="`/notifications?back_to=${$route.fullPath}`"
           class="ml-1"
           icon
+          density="compact"
           variant="text"
         >
           <v-icon color="community">
@@ -61,6 +62,7 @@
           :to="`/home/messenger?back_to=${$route.fullPath}`"
           class="ml-1"
           icon
+          density="compact"
           variant="text"
         >
           <v-icon color="community">
@@ -156,8 +158,6 @@ export default {
 
 <style lang="scss">
 .community-gradient-search-box {
-  //border: solid 2px transparent !important;
-  //border-radius: 30px !important;
   &.--with-short-cuts-btn {
     max-width: calc(100% - 85px);
     min-width: calc(100% - 85px);
@@ -166,12 +166,12 @@ export default {
     max-width: 100%;
     min-width: 100%;
   }
-  .community-search-icons {
-    white-space: nowrap;
-    min-width: 85px;
-  }
   .community-search-placeholder {
     max-width: calc(100% - 50px);
   }
+}
+.community-search-icons {
+  white-space: nowrap;
+  min-width: 85px;
 }
 </style>

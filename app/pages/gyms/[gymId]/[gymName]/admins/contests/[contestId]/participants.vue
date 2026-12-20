@@ -23,8 +23,8 @@
       </v-btn>
       <v-btn
         v-if="contestCategories"
-        elevation="0"
-        color="primary"
+        variant="tonal"
+        color="indoor"
         @click="addModal = true"
       >
         Ajouter un·e participant·e
@@ -305,7 +305,7 @@
     <v-sheet class="mt-2 pa-4 rounded">
       <v-text-field
         v-model="search"
-        :append-icon="mdiMagnify"
+        :append-inner-icon="mdiMagnify"
         :label="$t('actions.search')"
         variant="outlined"
         hide-details

@@ -11,6 +11,7 @@
         <v-stepper-item
           :complete="step > 1"
           :value="1"
+          color="community"
         >
           <template #title>
             {{ $t('components.session.me') }}
@@ -22,6 +23,7 @@
         <v-stepper-item
           :complete="step > 2"
           :value="2"
+          color="community"
         >
           <template #title>
             {{ $t('components.session.privacy') }}
@@ -31,6 +33,7 @@
         <v-divider />
 
         <v-stepper-item
+          color="community"
           :value="3"
         >
           <template #title>
@@ -41,10 +44,7 @@
 
       <v-stepper-window>
         <!-- User information -->
-        <v-stepper-window-item
-          :value="1"
-          class="pa-3 pa-md-5"
-        >
+        <v-stepper-window-item :value="1">
           <v-text-field
             v-model="data.oblyk_full_name"
             variant="outlined"
@@ -85,11 +85,11 @@
             :label="$t('models.user.password')"
             :type="showPassword ? 'text' : 'password'"
             required
-            class="required-field"
+            class="required-field mb-6"
             :hint="$t('models.password.rules')"
             persistent-hint
-            :append-icon="showPassword ? mdiEyeOff : mdiEye"
-            @click:append="showPassword = !showPassword"
+            :append-inner-icon="showPassword ? mdiEyeOff : mdiEye"
+            @click:append-inner="showPassword = !showPassword"
           />
 
           <!-- Password confirmation -->
@@ -100,8 +100,8 @@
             :type="showPasswordConfirmation ? 'text' : 'password'"
             required
             class="required-field"
-            :append-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
-            @click:append="showPasswordConfirmation = !showPasswordConfirmation"
+            :append-inner-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
+            @click:append-inner="showPasswordConfirmation = !showPasswordConfirmation"
           />
 
           <!-- Name & Last name -->
@@ -128,21 +128,29 @@
           <v-checkbox
             v-model="data.newsletter_subscribe"
             class="mt-0"
+            color="community"
             hide-details
             :label="$t('components.session.newsletterSubscribe')"
-          />
+          >
+            <template #description>
+              {{ $t('components.session.newsletterFrequency') }}
+            </template>
+          </v-checkbox>
 
           <!-- Term of use -->
           <v-checkbox
             v-model="termsOfUse"
-            class="mt-3 required-field"
+            color="community"
+            class="required-field"
             hide-details
             :label="$t('components.session.termsOfUse')"
-          />
-
-          <nuxt-link to="/fr/conditions-d-utilisation" target="_blank" class="ml-8">
-            {{ $t('components.session.termsOfUseTitle') }}
-          </nuxt-link>
+          >
+            <template #description>
+              <nuxt-link to="/fr/conditions-d-utilisation" target="_blank">
+                {{ $t('components.session.termsOfUseTitle') }}
+              </nuxt-link>
+            </template>
+          </v-checkbox>
 
           <required-explained class="mt-4" />
 
@@ -157,8 +165,8 @@
               </v-btn>
               <v-spacer />
               <v-btn
-                elevation="0"
-                color="primary"
+                variant="flat"
+                color="community"
                 :disabled="!stepInfoValid"
                 @click="step = 2"
               >
@@ -172,70 +180,68 @@
         </v-stepper-window-item>
 
         <!-- Privacy -->
-        <v-stepper-window-item
-          :value="2"
-          class="pa-3 pa-md-5"
-        >
+        <v-stepper-window-item :value="2">
           <p class="font-weight-bold mb-4">
             {{ $t('components.session.publicOrPrivate') }}
           </p>
           <v-checkbox
             v-model="data.public_profile"
-            hide-details
-            class="mb-2"
+            color="community"
             :label="$t('models.user.public_profile')"
-          />
-          <p v-if="data.public_profile" class="text-disabled mb-4" v-html="$t('components.user.public_explain.profile')" />
-          <p v-if="!data.public_profile" class="text-disabled mb-4" v-html="$t('components.user.private_explain.profile')" />
+          >
+            <template #description>
+              <span v-if="data.public_profile" v-html="$t('components.user.public_explain.profile')" />
+              <span v-if="!data.public_profile" v-html="$t('components.user.private_explain.profile')" />
+            </template>
+          </v-checkbox>
 
           <v-checkbox
             v-model="data.public_outdoor_ascents"
-            class="mt-10 mb-2"
-            hide-details
+            color="community"
             :label="$t('models.user.public_outdoor_ascents')"
-          />
-          <p v-if="data.public_outdoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.public_explain.outdoor_ascents')" />
-          <p v-if="!data.public_outdoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.private_explain.outdoor_ascents')" />
+          >
+            <template #description>
+              <span v-if="data.public_outdoor_ascents" v-html="$t('components.user.public_explain.outdoor_ascents')" />
+              <span v-if="!data.public_outdoor_ascents" v-html="$t('components.user.private_explain.outdoor_ascents')" />
+            </template>
+          </v-checkbox>
 
           <v-checkbox
             v-model="data.public_indoor_ascents"
-            class="mt-10 mb-2"
-            hide-details
+            color="community"
             :label="$t('models.user.public_indoor_ascents')"
-          />
-          <p v-if="data.public_indoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.public_explain.indoor_ascents')" />
-          <p v-if="!data.public_indoor_ascents" class="text-disabled mb-4" v-html="$t('components.user.private_explain.indoor_ascents')" />
-          <v-card>
-            <v-card-actions>
-              <v-btn
-                icon
-                variant="text"
-                @click="step = 1"
-              >
-                <v-icon>
-                  {{ mdiArrowLeft }}
-                </v-icon>
-              </v-btn>
-              <v-spacer />
-              <v-btn
-                elevation="0"
-                color="primary"
-                @click="step = 3"
-              >
-                {{ $t('actions.continue') }}
-                <v-icon end>
-                  {{ mdiArrowRight }}
-                </v-icon>
-              </v-btn>
-            </v-card-actions>
-          </v-card>
+          >
+            <template #description>
+              <span v-if="data.public_indoor_ascents" v-html="$t('components.user.public_explain.indoor_ascents')" />
+              <span v-if="!data.public_indoor_ascents" v-html="$t('components.user.private_explain.indoor_ascents')" />
+            </template>
+          </v-checkbox>
+          <div class="d-flex align-center">
+            <v-btn
+              icon
+              variant="text"
+              @click="step = 1"
+            >
+              <v-icon>
+                {{ mdiArrowLeft }}
+              </v-icon>
+            </v-btn>
+            <v-spacer />
+            <v-btn
+              variant="flat"
+              color="community"
+              @click="step = 3"
+            >
+              {{ $t('actions.continue') }}
+              <v-icon end>
+                {{ mdiArrowRight }}
+              </v-icon>
+            </v-btn>
+          </div>
         </v-stepper-window-item>
 
         <!-- Guide book -->
-        <v-stepper-window-item
-          :value="3"
-          class="pa-3 pa-md-5"
-        >
+        <v-stepper-window-item :value="3">
           <p class="mb-4" v-html="$t('components.session.buyGuide.part1')" />
           <p class="mb-4" v-html="$t('components.session.buyGuide.part2')" />
           <p class="mb-4" v-html="$t('components.session.buyGuide.part3')" />
@@ -246,28 +252,26 @@
           </ol>
           <p class="mb-4" v-html="$t('components.session.buyGuide.part4')" />
           <p class="mb-4" v-html="$t('components.session.buyGuide.part5')" />
-          <v-card>
-            <v-card-actions>
-              <v-btn
-                icon
-                variant="text"
-                @click="step = 2"
-              >
-                <v-icon>
-                  {{ mdiArrowLeft }}
-                </v-icon>
-              </v-btn>
-              <v-spacer />
-              <v-btn
-                elevation="0"
-                color="primary"
-                :loading="loading"
-                @click="signUp()"
-              >
-                {{ $t('actions.createMyAccount') }}
-              </v-btn>
-            </v-card-actions>
-          </v-card>
+          <div class="d-flex align-center">
+            <v-btn
+              icon
+              variant="text"
+              @click="step = 2"
+            >
+              <v-icon>
+                {{ mdiArrowLeft }}
+              </v-icon>
+            </v-btn>
+            <v-spacer />
+            <v-btn
+              variant="flat"
+              color="community"
+              :loading="loading"
+              @click="signUp()"
+            >
+              {{ $t('actions.createMyAccount') }}
+            </v-btn>
+          </div>
         </v-stepper-window-item>
       </v-stepper-window>
     </v-stepper>
@@ -344,7 +348,7 @@ export default {
 
   watch: {
     preFilledEmail () {
-      this.email = this.preFilledEmail
+      this.data.email = this.preFilledEmail
     },
 
     step () {
@@ -402,3 +406,15 @@ export default {
   }
 }
 </script>
+
+<style lang="scss">
+/* Keeps the step header below the sticky app bar and page header when scrolled into view */
+.sign-up-step-header {
+  scroll-margin-top: 140px;
+}
+@media only screen and (max-width: 839px) {
+  .sign-up-step-header {
+    scroll-margin-top: 74px;
+  }
+}
+</style>

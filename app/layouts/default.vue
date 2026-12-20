@@ -318,4 +318,21 @@ export default {
     }
   }
 }
+
+/* The server guesses the screen width from the user-agent (plugins/00.vuetify-display.js). When it wrongly guesses
+   a desktop (iPad reporting itself as a Mac, narrow window), hide the drawer and the app bar and remove the space
+   they reserve until Vuetify measures the real width: it then adds the --mobile class and these rules stop applying.
+   Same threshold as display.mobileBreakpoint in nuxt.config.ts (md, 840 px). */
+@media (max-width: 839.98px) {
+  .oblyk-navigation-drawer:not(.v-navigation-drawer--mobile),
+  .v-layout:has(> .oblyk-navigation-drawer:not(.v-navigation-drawer--mobile)) > .v-app-bar {
+    display: none !important;
+  }
+
+  /* !important: Vuetify sets these variables in the style attribute */
+  .oblyk-navigation-drawer:not(.v-navigation-drawer--mobile) ~ .v-main {
+    --v-layout-left: 0px !important;
+    --v-layout-top: 0px !important;
+  }
+}
 </style>

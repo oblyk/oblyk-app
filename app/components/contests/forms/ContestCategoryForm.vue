@@ -101,6 +101,7 @@
     <v-checkbox
       v-model="data.unisex"
       hide-details
+      color="indoor"
       :label="$t('models.contestCategory.unisex')"
       :description="$t('models.contestCategory.unisex_explain')"
     />
@@ -108,6 +109,7 @@
     <v-checkbox
       v-model="data.parity"
       hide-details
+      color="indoor"
       :label="$t('models.contestCategory.parity')"
       :description="$t('models.contestCategory.parity_explain')"
     />
@@ -115,18 +117,21 @@
     <v-checkbox
       v-model="data.waveable"
       hide-details
+      color="indoor"
       :label="$t('models.contestCategory.waveable')"
     />
 
     <v-checkbox
       v-model="data.auto_distribute"
       :disabled="!data.waveable"
+      color="indoor"
       :label="$t('models.contestCategory.auto_distribute')"
     />
 
     <submit-form
       :go-back-btn="false"
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :submit-local-key="submitText()"
     />
   </v-form>

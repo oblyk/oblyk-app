@@ -125,6 +125,7 @@
                 alt="Carte des salles"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">
@@ -142,6 +143,7 @@
                 alt="Image représentant un contest"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">

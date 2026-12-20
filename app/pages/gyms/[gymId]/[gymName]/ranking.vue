@@ -44,7 +44,7 @@
       style="position: relative"
     >
       <v-row>
-        <v-col>
+        <v-col cols="12" sm="6" lg="3">
           <v-select
             v-model="query.date"
             :items="dates"
@@ -57,7 +57,7 @@
             @update:model-value="getRank()"
           />
         </v-col>
-        <v-col>
+        <v-col cols="12" sm="6" lg="3">
           <v-select
             v-model="query.age"
             :items="ages"
@@ -70,7 +70,7 @@
             @update:model-value="getRank()"
           />
         </v-col>
-        <v-col>
+        <v-col cols="12" sm="6" lg="3">
           <v-select
             v-model="query.gender"
             :items="genders"
@@ -83,7 +83,12 @@
             @update:model-value="getRank()"
           />
         </v-col>
-        <v-col v-if="climbingTypes.length > 2">
+        <v-col
+          v-if="climbingTypes.length > 2"
+          cols="12"
+          sm="6"
+          lg="3"
+        >
           <v-select
             v-model="query.climbingType"
             :items="climbingTypes"
@@ -99,16 +104,10 @@
       </v-row>
     </v-sheet>
 
-    <contest-up-coming
-      v-if="gym.upcoming_contests.length > 0"
-      :gym="gym"
-      class="mt-4"
-    />
-
     <!-- Load ranking -->
     <v-row
       v-if="loadingScore"
-      class="mt-7"
+      class="mt-7 ranking-skeleton"
     >
       <!-- First -->
       <v-col
@@ -156,25 +155,26 @@
         variant="tonal"
         :icon="mdiMedal"
         type="info"
+        class="mb-4"
       >
-        <v-row class="align-center">
-          <v-col class="grow">
-            {{ $t('components.gymRanking.myRank', { count: myScore.rank }, myScore.rank) }}
-          </v-col>
-          <v-col class="shrink">
-            <v-btn
-              variant="text"
-              size="small"
-              color="blue"
-              @click="goToRank(myScore.rank)"
-            >
-              {{ $t('actions.see') }}
-            </v-btn>
-          </v-col>
-        </v-row>
+        <div class="d-flex align-center">
+          {{ $t('components.gymRanking.myRank', { count: myScore.rank }, myScore.rank) }}
+          <v-spacer />
+          <v-btn
+            variant="outlined"
+            size="small"
+            color="blue"
+            @click="goToRank(myScore.rank)"
+          >
+            {{ $t('actions.see') }}
+          </v-btn>
+        </div>
       </v-alert>
 
-      <v-table v-if="!loadingScore && scores.length > 0">
+      <v-table
+        v-if="!loadingScore && scores.length > 0"
+        class="rounded"
+      >
         <template #default>
           <tbody>
             <tr
@@ -198,7 +198,7 @@
                 <v-chip
                   class="pl-1"
                   :color="myScore && myScore.user.slug_name === score.user.slug_name ? 'blue-lighten-2' : null"
-                  variant="flat"
+                  :variant="myScore && myScore.user.slug_name === score.user.slug_name ? 'flat' : 'tonal'"
                   @click="getAscents(score)"
                 >
                   <v-avatar class="mr-2">
@@ -322,12 +322,11 @@ import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 import { PreviewDialogHelpers } from '~/mixins/PreviewDialogHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
-import ContestUpComing from '~/components/gyms/ContestUpComing'
 import Sparkbar from '~/components/ui/Sparkbar'
 import AscentGymRoutePoints from '~/components/ascentGymRoutes/AscentGymRoutePoints'
 
 export default {
-  components: { AscentGymRoutePoints, Sparkbar, ContestUpComing, DownToCloseDialog },
+  components: { AscentGymRoutePoints, Sparkbar, DownToCloseDialog },
   mixins: [DateHelpers, TextHelpers, ImageVariantHelpers, PreviewDialogHelpers],
 
   props: {
@@ -494,3 +493,20 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+/* By default the bones have margins: they would overflow the width set on each skeleton */
+.ranking-skeleton :deep(.v-skeleton-loader) {
+  .v-skeleton-loader__bone {
+    margin: 0;
+  }
+
+  .v-skeleton-loader__image {
+    border-radius: 15px;
+  }
+
+  .v-skeleton-loader__text {
+    margin-bottom: 6px;
+  }
+}
+</style>

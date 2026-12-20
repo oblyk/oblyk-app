@@ -41,10 +41,10 @@
         </v-btn>
         <v-btn
           v-if="!showArchive"
-          elevation="0"
+          variant="flat"
           :to="`${gym.app_paths.admin}/opening-sheets/new`"
           :disabled="gym.plan === 'free'"
-          color="primary"
+          color="indoor"
         >
           <v-icon start>
             {{ mdiFilePlusOutline }}

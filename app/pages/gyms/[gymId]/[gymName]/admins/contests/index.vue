@@ -40,15 +40,15 @@
       </p>
       <div class="text-right">
         <v-btn
-          variant="text"
+          variant="outlined"
           target="_blank"
           href="https://oblyk.github.io/app-user-doc/docs/indoor/contest/"
         >
           {{ $t('common.documentation') }}
         </v-btn>
         <v-btn
-          color="primary"
-          elevation="0"
+          variant="tonal"
+          color="indoor"
           :disabled="gym.plan === 'free'"
           :to="`${gym.app_paths.admin}/contests/new`"
         >

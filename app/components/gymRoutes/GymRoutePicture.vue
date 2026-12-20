@@ -195,12 +195,16 @@ export default {
       image.removeEventListener('touchend', this.resteZoom)
       image.removeEventListener('pointerleave', this.resteZoom)
     }
+    // dispose() does not stop running zoom animations, which can still emit 'transform' afterwards
+    this.panzoom?.off('transform', this.recenterImage)
     this.panzoom?.dispose()
     this.panzoom = null
   },
 
   methods: {
     recenterImage () {
+      if (!this.panzoom) { return }
+
       const transform = { ...this.panzoom.getTransform() }
       if (transform.scale <= 1.1) {
         this.panzoom.moveTo(0, 0)

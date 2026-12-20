@@ -15,6 +15,7 @@
       </p>
       <v-radio-group
         v-model="data.genre_type"
+        color="indoor"
         class="mt-0 mb-n4"
       >
         <v-radio value="unisex">
@@ -49,6 +50,7 @@
           hide-details
           :value="category.id"
           class="mr-2"
+          color="indoor"
           type="time"
           @update:model-value="checkDivisibleByWave"
         >
@@ -73,6 +75,7 @@
       v-model="data.waveable"
       :disabled="!waveDivisionEnabled"
       hide-details
+      color="indoor"
       :label="$t('models.contestRouteGroup.waveable')"
       @update:model-value="buildTimeBlocks"
     />
@@ -185,6 +188,7 @@
 
     <submit-form
       :go-back-btn="false"
+      submit-btn-color="indoor"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />

@@ -32,7 +32,7 @@
       v-model="price"
       variant="outlined"
       type="number"
-      :append-icon="mdiCurrencyEur"
+      :append-inner-icon="mdiCurrencyEur"
       :label="$t('models.guideBookPaper.price_euro')"
     />
 
@@ -46,7 +46,7 @@
       v-model="data.number_of_page"
       variant="outlined"
       type="number"
-      :append-icon="mdiBookOpenPageVariant"
+      :append-inner-icon="mdiBookOpenPageVariant"
       :label="$t('models.guideBookPaper.number_of_page')"
     />
 

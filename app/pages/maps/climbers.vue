@@ -38,7 +38,6 @@ import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 export default {
-  name: 'PartnerMapView',
   components: {
     PageHeader,
     LocalityUserDrawer,

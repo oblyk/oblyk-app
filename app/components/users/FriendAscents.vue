@@ -10,11 +10,21 @@
     </p>
     <div
       v-if="loadingFiendsAscents"
-      class="text-center"
-      style="width: 55px"
+      class="overflow-hidden text-no-wrap"
     >
-      <v-skeleton-loader type="avatar" class="mb-1" />
-      <v-skeleton-loader type="text" />
+      <div
+        v-for="index in 8"
+        :key="`skeleton-index-${index}`"
+        class="text-center d-inline-block mr-1"
+        style="width: 65px"
+      >
+        <v-skeleton-loader type="avatar" class="friend-ascents-skeleton__avatar" />
+        <!-- The non-breaking space gives the line the same height as a first name -->
+        <small class="font-weight-medium d-block position-relative">
+          &nbsp;
+          <v-skeleton-loader type="text" class="friend-ascents-skeleton__name" />
+        </small>
+      </div>
     </div>
     <div
       v-else
@@ -311,3 +321,31 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.friend-ascents-skeleton__avatar {
+  background: transparent;
+  justify-content: center;
+
+  :deep(.v-skeleton-loader__avatar) {
+    margin: 0;
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    height: 60px;
+    min-height: 60px;
+    max-height: 60px;
+  }
+}
+
+.friend-ascents-skeleton__name {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+
+  :deep(.v-skeleton-loader__text) {
+    margin: 0 10px;
+    height: 10px;
+  }
+}
+</style>

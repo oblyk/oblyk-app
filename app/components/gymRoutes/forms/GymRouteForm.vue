@@ -43,23 +43,17 @@
             :prepend-inner-icon="mdiFormatLetterCase"
             :label="$t('models.gymRoute.name')"
           >
-            <template #append-outer>
-              <v-tooltip
-                location="bottom"
-              >
+            <template #append>
+              <v-tooltip location="bottom">
                 <template #activator="{ props }">
                   <v-btn
-                    class="mt-n2"
+                    v-bind="props"
                     tabindex="-1"
-                    icon
                     variant="text"
+                    :icon="mdiShuffleVariant"
                     :loading="findingRandomName"
                     @click="findRandomRoute"
-                  >
-                    <v-icon v-bind="props">
-                      {{ mdiShuffleVariant }}
-                    </v-icon>
-                  </v-btn>
+                  />
                 </template>
                 {{ $t('components.gymRoute.findRandomName') }}
               </v-tooltip>

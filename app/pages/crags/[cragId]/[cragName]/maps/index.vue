@@ -115,7 +115,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'CragMapDetailsView',
   components: { ApproachCard },
   mixins: [ImageVariantHelpers],
   props: {

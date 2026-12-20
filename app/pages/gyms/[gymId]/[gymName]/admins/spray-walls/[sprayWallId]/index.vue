@@ -230,7 +230,7 @@
               :loading="loadingDelete"
               @click="deleteSprayWall"
             >
-              <v-icon left>
+              <v-icon start>
                 {{ mdiTrashCan }}
               </v-icon>
               {{ $t('actions.delete') }}

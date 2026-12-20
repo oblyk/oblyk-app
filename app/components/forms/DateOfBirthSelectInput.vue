@@ -11,21 +11,21 @@
       <strong
         v-if="required"
         class="text-red"
-        style="font-size: 16px"
+        style="font-size: 16px; margin-left: 3px"
       >
         *
       </strong>
     </legend>
-    <div class="d-flex mx-2 mb-2">
+    <div class="d-flex">
       <v-text-field
         v-model="day"
         type="number"
         label="Jour"
         hide-details
-        density="compact"
-        variant="filled"
+        variant="solo-filled"
+        flat
+        rounded="sm"
         :rules="[rules.day]"
-        class="rounded-sm"
         style="min-width: 70px"
         @update:model-value="selectDate"
       />
@@ -36,10 +36,11 @@
         item-value="value"
         item-title="text"
         hide-details
-        density="compact"
-        variant="filled"
-        class="rounded-sm mx-1 mx-lg-2"
-        :append-icon="$vuetify.display.mobile ? false : null"
+        variant="solo-filled"
+        flat
+        rounded="sm"
+        class="mx-1 mx-lg-2"
+        :menu-icon="$vuetify.display.mobile ? false : undefined"
         @update:model-value="selectDate"
       />
       <v-text-field
@@ -47,10 +48,10 @@
         label="Année"
         type="number"
         hide-details
-        density="compact"
-        variant="filled"
+        variant="solo-filled"
+        flat
+        rounded="sm"
         :rules="[rules.year]"
-        class="rounded-sm"
         style="min-width: 80px"
         @update:model-value="selectDate"
       />

@@ -114,7 +114,7 @@
 
       <div
         v-if="gym && gymAuthCan(gym, 'manage_team_member')"
-        class="mt-3"
+        class="mt-3 d-flex align-center"
       >
         <v-btn
           icon
@@ -125,10 +125,10 @@
             {{ mdiArrowLeft }}
           </v-icon>
         </v-btn>
-
+        <v-spacer />
         <v-btn
-          class="float-right"
-          variant="outlined"
+          color="indoor"
+          variant="tonal"
           :to="`${gym.app_paths.admin}/administrators/new`"
         >
           {{ $t('actions.addMember') }}

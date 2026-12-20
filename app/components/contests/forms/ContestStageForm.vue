@@ -26,6 +26,7 @@
 
     <submit-form
       :go-back-btn="false"
+      submit-btn-color="indoor"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />

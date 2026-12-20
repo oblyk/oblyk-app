@@ -45,10 +45,17 @@
       v-for="(category, categoryIndex) in contestCategories"
       :key="`category-index-${categoryIndex}`"
       class="border mt-2 mb-4"
-      :color="category.id === data.contest_category_id ? 'green-lighten-5' : null"
+      :style="category.id === data.contest_category_id ? 'background-color: rgba(98, 0, 234, 0.1)' : '' "
       @click="data.contest_category_id = category.id"
     >
       <v-card-title class="px-3 pt-1 pb-0">
+        <v-icon
+          start
+          size="md"
+          :color="category.id === data.contest_category_id ? 'indoor' : 'primary'"
+        >
+          {{ category.id === data.contest_category_id ? mdiRadioboxMarked : mdiRadioboxBlank }}
+        </v-icon>
         {{ category.name }}
       </v-card-title>
       <v-card-text class="px-3 pb-2">
@@ -172,8 +179,8 @@
           class="flex-grow-1"
         />
         <v-btn
-          color="primary"
-          elevation="0"
+          color="indoor"
+          variant="tonal"
           class="flex-shrink-0 ml-2"
           :loading="loadingCreateNewTeam"
           @click="submitTeam"
@@ -184,6 +191,7 @@
     </div>
     <submit-form
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :go-back-btn="false"
       :submit-local-key="submitText()"
     />
@@ -191,7 +199,7 @@
 </template>
 
 <script>
-import { mdiArrowRight, mdiEyeOff, mdiEye, mdiCheck, mdiPlus, mdiClose } from '@mdi/js'
+import { mdiArrowRight, mdiEyeOff, mdiEye, mdiCheck, mdiPlus, mdiClose, mdiRadioboxMarked, mdiRadioboxBlank } from '@mdi/js'
 import { FormHelpers } from '~/mixins/FormHelpers'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import GenreInput from '~/components/forms/GenreInput'
@@ -234,7 +242,9 @@ export default {
       mdiEye,
       mdiCheck,
       mdiPlus,
-      mdiClose
+      mdiClose,
+      mdiRadioboxMarked,
+      mdiRadioboxBlank
     }
   },
 

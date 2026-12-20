@@ -18,13 +18,17 @@
       >
         <template #chip="{ item, props }">
           <v-chip v-bind="props">
-            <v-icon
+            <template
               v-if="item.value !== '#00000000'"
-              start
-              :style="`color: ${item.value}`"
+              #prepend
             >
-              {{ icon === 'Circle' ? mdiCircle : mdiBookmark }}
-            </v-icon>
+              <v-icon
+                start
+                :style="`color: ${item.value}`"
+              >
+                {{ icon === 'Circle' ? mdiCircle : mdiBookmark }}
+              </v-icon>
+            </template>
             {{ item.text }}
           </v-chip>
         </template>

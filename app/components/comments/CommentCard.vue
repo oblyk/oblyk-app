@@ -107,8 +107,8 @@
               rows="1"
               density="compact"
               variant="outlined"
-              :append-icon="mdiSend"
-              @click:append="sendReply"
+              :append-inner-icon="mdiSend"
+              @click:append-inner="sendReply"
             />
           </div>
         </client-only>

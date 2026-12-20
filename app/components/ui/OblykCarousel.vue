@@ -19,7 +19,7 @@
           class="oblyk-carousel-btn --btn-prev"
           theme="dark"
           icon
-          variant="text"
+          variant="flat"
           @click="prevSlide"
         >
           <v-icon>
@@ -33,7 +33,7 @@
           class="oblyk-carousel-btn --btn-next"
           theme="dark"
           icon
-          variant="text"
+          variant="flat"
           @click="nextSlide"
         >
           <v-icon>

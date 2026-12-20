@@ -2,7 +2,7 @@
   <div>
     <contest-result-table
       v-if="contest.beginning_is_in_past && !contest.hide_results"
-      class="mt-4"
+      class="mt-2"
       :contest="contest"
       :by-team="byTeam"
       :unisex="unisex"

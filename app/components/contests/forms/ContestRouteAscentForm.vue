@@ -6,6 +6,7 @@
         v-model="ascent"
         label="Fait !"
         hide-details
+        color="indoor"
         class="mt-0"
         @update:model-value="submit"
       />
@@ -43,6 +44,7 @@
         v-model="ascent.zone_1_attempt"
         label="Zone faite"
         hide-details
+        color="indoor"
         class="mr-7 mt-0"
         @update:model-value="submit"
       />
@@ -50,6 +52,7 @@
         v-model="ascent.top_attempt"
         label="Top fait"
         hide-details
+        color="indoor"
         class="mt-0"
         @update:model-value="submit"
       />
@@ -65,6 +68,7 @@
         v-model="ascent.zone_1_attempt"
         label="Zone faite"
         hide-details
+        color="indoor"
         class="mr-5 mt-0"
         @update:model-value="submit"
       />
@@ -72,6 +76,7 @@
         v-model="ascent.top_attempt"
         :label="contestRoute.additional_zone ? 'Top fait !' : 'Fait !'"
         hide-details
+        color="indoor"
         class="mt-0"
         @update:model-value="submit"
       />
@@ -86,6 +91,7 @@
         v-model="ascent.realised"
         label="Fait !"
         hide-details
+        color="indoor"
         class="mr-7 mt-0 align-self-center"
         @update:model-value="submit"
       />
@@ -95,6 +101,7 @@
         label="Nombre d'essais fait"
         variant="outlined"
         hide-details
+        color="indoor"
         type="number"
         class="ml-1"
         :rules="[rules.greatThanZero]"
@@ -112,6 +119,7 @@
         label="Nombre d'essais pour la zone"
         variant="outlined"
         hide-details
+        color="indoor"
         type="number"
         class="mr-1"
         @update:model-value="submit"
@@ -121,6 +129,7 @@
         label="Nombre d'essais pour le top"
         variant="outlined"
         hide-details
+        color="indoor"
         type="number"
         class="ml-1"
         @update:model-value="submit"
@@ -137,6 +146,7 @@
         :label="`Prise atteinte / ${contestRoute.number_of_holds} prises`"
         variant="outlined"
         hide-details
+        color="indoor"
         type="number"
         class="mr-4"
         style="max-width: 220px"
@@ -150,6 +160,7 @@
         v-model="ascent.hold_number_plus"
         label="+"
         hide-details
+        color="indoor"
         class="mt-3"
         @update:model-value="submit"
       />
@@ -162,33 +173,36 @@
     >
       <v-text-field
         v-model="ascent.minutes"
-        label="Minute"
+        :label="$t('common.minute')"
         variant="filled"
         hide-details
-        density="compact"
-        class="rounded-te-0 rounded-ts"
+        color="indoor"
+        density="comfortable"
+        rounded="te-0"
         type="number"
         :rules="[rules.minutesOrHours]"
         @update:model-value="submit"
       />
       <v-text-field
         v-model="ascent.secondes"
-        label="Seconde"
+        :label="$t('common.second')"
         variant="filled"
         hide-details
-        density="compact"
-        class="rounded-0"
+        color="indoor"
+        density="comfortable"
+        rounded="0"
         type="number"
         :rules="[rules.minutesOrHours]"
         @update:model-value="submit"
       />
       <v-text-field
         v-model="ascent.milliseconds"
-        label="Millisecond"
+        :label="$t('common.millisecond')"
         variant="filled"
         hide-details
-        density="compact"
-        class="rounded-te rounded-ts-0"
+        color="indoor"
+        density="comfortable"
+        rounded="ts-0"
         type="number"
         :rules="[rules.milliseconds]"
         @update:model-value="submit"

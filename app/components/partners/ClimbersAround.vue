@@ -10,7 +10,10 @@
     </v-card-title>
     <v-card-text>
       <!-- Loading climbers -->
-      <div v-if="loadingClimber">
+      <div
+        v-if="loadingClimber"
+        class="climbers-around-skeleton"
+      >
         <v-skeleton-loader
           class="d-inline-block mr-2"
           type="avatar, text"
@@ -163,3 +166,14 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+/* By default the bones have margins: they would overflow the width set on each skeleton */
+.climbers-around-skeleton :deep(.v-skeleton-loader__bone) {
+  margin: 0;
+}
+
+.climbers-around-skeleton :deep(.v-skeleton-loader__text) {
+  margin-top: 8px;
+}
+</style>

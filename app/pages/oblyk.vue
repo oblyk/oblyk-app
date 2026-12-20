@@ -9,7 +9,6 @@ import Home from '@/components/homes/Home'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  name: 'OblykView',
   components: {
     Home
   },

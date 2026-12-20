@@ -35,6 +35,7 @@
                 alt="Carte des topos"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">
@@ -52,6 +53,7 @@
                 alt="Autour d'une ville"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">
@@ -69,6 +71,7 @@
                 alt="Nouveaux topo"
                 class="align-end text-white"
                 gradient="to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)"
+                aspect-ratio="1"
                 cover
               >
                 <v-theme-provider theme="dark">

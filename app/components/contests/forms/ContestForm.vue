@@ -84,6 +84,8 @@
         :label="$t('models.contest.team_contest')"
         description="Faite des équipes de 2, 3, 4, etc. et ayez un classement par équipe plutôt que par participant !"
         class="mt-n1"
+        color="indoor"
+        hide-details
       />
       <v-text-field
         v-if="data.team_contest"
@@ -102,6 +104,8 @@
         :label="$t('models.contest.authorise_public_subscription')"
         description="Les participants pourrons être inscrit uniquement par vous via l'administration ou l'import d'un fichier de participant."
         class="mt-n1"
+        color="indoor"
+        hide-details
       />
     </div>
 
@@ -111,6 +115,8 @@
         :label="$t('models.contest.private')"
         description="Le contest ne sera pas mis en évidence sur Oblyk. Seul les grimpeurs ayant le lien pourront aller sur la page du contest."
         class="mt-n1"
+        color="indoor"
+        hide-details
       />
     </div>
 
@@ -120,6 +126,8 @@
         :label="$t('models.contest.hide_results')"
         description="La page publique de votre contest ne comportera pas de page Résultat"
         class="mt-n1"
+        color="indoor"
+        hide-details
       />
     </div>
 
@@ -129,11 +137,14 @@
         :label="$t('models.contest.optional_gender')"
         description="Rendre optionnel le genre à l'inscription (contest mixte uniquement)"
         class="mt-n1"
+        color="indoor"
+        hide-details
       />
     </div>
 
     <submit-form
       :overlay="submitOverlay"
+      submit-btn-color="indoor"
       :submit-local-key="submitText()"
       :go-back-btn="!isEditingForm()"
     />

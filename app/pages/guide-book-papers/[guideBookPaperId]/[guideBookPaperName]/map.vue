@@ -23,7 +23,6 @@ const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletM
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'GuideBookPaperMapView',
   components: { LeafletMap },
   props: {
     guideBookPaper: {

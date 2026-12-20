@@ -23,20 +23,28 @@
         </v-btn>
       </v-card-title>
       <div class="pa-2">
-        <p class="mb-4">Grouper les lignes par :</p>
+        <p class="mb-4">{{ $t('components.gymLabelTemplate.groupLinesBy') }}</p>
         <v-radio-group v-model="groupBy">
           <v-radio value="anchor">
             <template #label>
-              Une page par <strong class="ml-1 text-decoration-underline">relais</strong>
+              <i18n-t keypath="components.gymLabelTemplate.onePagePer" tag="span">
+                <template #group>
+                  <strong class="text-decoration-underline">{{ $t('components.gymLabelTemplate.anchor') }}</strong>
+                </template>
+              </i18n-t>
             </template>
           </v-radio>
           <v-radio value="sector">
             <template #label>
-              Une page par <strong class="ml-1 text-decoration-underline">secteur</strong>
+              <i18n-t keypath="components.gymLabelTemplate.onePagePer" tag="span">
+                <template #group>
+                  <strong class="text-decoration-underline">{{ $t('components.gymLabelTemplate.sector') }}</strong>
+                </template>
+              </i18n-t>
             </template>
           </v-radio>
           <v-radio
-            label="Un maximum de ligne par page"
+            :label="$t('components.gymLabelTemplate.maxLinesPerPage')"
             value="ungroup"
           />
         </v-radio-group>
@@ -44,16 +52,16 @@
           <div class="d-flex">
             <v-text-field
               v-model="routesByPage"
-              label="Voies par page"
-              class="rounded-te-0 rounded-be-0"
+              :label="$t('components.gymLabelTemplate.routesByPage')"
+              rounded="te-0 be-0"
               clearable
               variant="outlined"
             />
             <v-select
               v-model="sortBy"
               variant="outlined"
-              label="Ordonner par"
-              class="rounded-ts-0 rounded-bs-0"
+              :label="$t('components.gymLabelTemplate.sortBy')"
+              rounded="ts-0 bs-0"
               :items="sortItems"
               item-title="text"
               item-value="value"
@@ -61,7 +69,7 @@
           </div>
           <v-text-field
             v-model="reference"
-            label="Référence de l'impression"
+            :label="$t('components.gymLabelTemplate.printReference')"
             hide-details
             clearable
             variant="outlined"
@@ -70,7 +78,7 @@
             v-if="referencesSuggestion.length > 1"
             class="mt-2"
           >
-            Suggestion :
+            {{ $t('components.gymLabelTemplate.suggestion') }}
             <v-chip
               v-for="(suggestion, suggestionIndex) in referencesSuggestion"
               :key="`suggestion-index-${suggestionIndex}`"
@@ -83,7 +91,7 @@
           </div>
         </div>
         <p class="text-decoration-underline mt-3">
-          Choisissez votre modèle d'étiquette :
+          {{ $t('components.gymLabelTemplate.chooseTemplate') }}
         </p>
         <v-list>
           <v-list-item
@@ -113,14 +121,20 @@
           v-if="pageSetupLabel"
           class="border rounded pa-2 mb-2"
         >
-          <p class="mb-2">
-            Format de page pour <strong>{{ pageSetupLabel.name }}</strong> :
-          </p>
+          <i18n-t
+            keypath="components.gymLabelTemplate.pageFormatFor"
+            tag="p"
+            class="mb-2"
+          >
+            <template #name>
+              <strong>{{ pageSetupLabel.name }}</strong>
+            </template>
+          </i18n-t>
           <div class="d-flex">
             <v-select
               v-model="pdfPageFormat"
               :items="GLP_PageFormats"
-              label="Format"
+              :label="$t('components.gymLabelTemplate.format')"
               variant="outlined"
               density="compact"
               hide-details
@@ -131,7 +145,7 @@
               :items="pageDirectionItems"
               item-title="text"
               item-value="value"
-              label="Orientation"
+              :label="$t('components.gymLabelTemplate.orientation')"
               variant="outlined"
               density="compact"
               hide-details
@@ -145,7 +159,7 @@
               :loading="loadingPdfId === pageSetupLabel.id"
               @click="print(pageSetupLabel, { page_format: pdfPageFormat, page_direction: pdfPageDirection })"
             >
-              Générer le PDF
+              {{ $t('components.gymLabelTemplate.generatePdf') }}
             </v-btn>
           </div>
         </div>
@@ -154,14 +168,14 @@
           class="text-center"
         >
           <div class="text-disabled mb-1">
-            Créez un modèle d'étiquette pour lancer l'impression
+            {{ $t('components.gymLabelTemplate.createTemplateToPrint') }}
           </div>
           <v-btn
             elevation="0"
             color="primary"
             :to="`${gym.app_paths.admin}/label-templates`"
           >
-            Créer une étiquette
+            {{ $t('components.gymLabelTemplate.createLabel') }}
           </v-btn>
         </div>
       </div>
@@ -170,7 +184,7 @@
           <v-icon color="primary" start>
             {{ mdiDotsCircle }}
           </v-icon>
-          Modèle communautaire
+          {{ $t('components.gymLabelTemplate.communityTemplate') }}
         </div>
         <v-chip
           size="small"
@@ -181,18 +195,18 @@
           <v-icon size="small" start>
             {{ mdiFlask }}
           </v-icon>
-          Beta
+          {{ $t('components.gymLabelTemplate.beta') }}
         </v-chip>
       </v-card-title>
       <v-card-text class="pa-2">
         <v-list-item class="border rounded-sm">
           <template #prepend>
             <v-avatar>
-              <v-img src="/images/disc-chart.png" alt="Impression en disque" />
+              <v-img src="/images/disc-chart.png" :alt="$t('components.gymLabelTemplate.diskPrinting')" />
             </v-avatar>
           </template>
-            <v-list-item-title>Impression en disque</v-list-item-title>
-            <v-list-item-subtitle>Disque de 14cm de diamètre</v-list-item-subtitle>
+            <v-list-item-title>{{ $t('components.gymLabelTemplate.diskPrinting') }}</v-list-item-title>
+            <v-list-item-subtitle>{{ $t('components.gymLabelTemplate.diskDiameter') }}</v-list-item-subtitle>
           <template #append>
             <v-list-item-action>
               <v-btn
@@ -259,16 +273,7 @@ export default {
       pageSetupLabel: null,
       pdfPageFormat: 'A4',
       pdfPageDirection: 'portrait',
-      routesByPage: 7,
-
-      sortItems: [
-        { text: 'Du plus facile au plus dure', value: 'grade.asc' },
-        { text: 'Du plus dure au plus facile', value: 'grade.desc' },
-        { text: 'Par relais', value: 'anchor.asc' },
-        { text: 'Par secteur', value: 'sector.asc' },
-        { text: 'Ouverture les plus récentes', value: 'opened_at.desc' },
-        { text: 'Ouverture les plus vielles', value: 'opened_at.asc' }
-      ]
+      routesByPage: 7
     }
   },
 
@@ -277,6 +282,17 @@ export default {
 
     gymLabelTemplates () {
       return this.gym.gym_label_templates
+    },
+
+    sortItems () {
+      return [
+        { text: this.$t('components.gymLabelTemplate.sorts.gradeAsc'), value: 'grade.asc' },
+        { text: this.$t('components.gymLabelTemplate.sorts.gradeDesc'), value: 'grade.desc' },
+        { text: this.$t('components.gymLabelTemplate.sorts.anchorAsc'), value: 'anchor.asc' },
+        { text: this.$t('components.gymLabelTemplate.sorts.sectorAsc'), value: 'sector.asc' },
+        { text: this.$t('components.gymLabelTemplate.sorts.openedAtDesc'), value: 'opened_at.desc' },
+        { text: this.$t('components.gymLabelTemplate.sorts.openedAtAsc'), value: 'opened_at.asc' }
+      ]
     },
 
     pageDirectionItems () {
@@ -355,7 +371,7 @@ export default {
             this.dialog = true
           } else {
             this.appSnackbarPusherStore.pushAppSnackbar({
-              message: "La génération du PDF n'a pas fonctionné",
+              message: this.$t('components.gymLabelTemplate.pdfError'),
               color: 'error'
             })
           }

@@ -24,7 +24,6 @@ import PageHeader from '~/components/layouts/PageHeader'
 definePageMeta({ middleware: ['auth'] })
 
 export default {
-  name: 'CurrentUserMediaView',
   components: { PageHeader, Spinner },
   mixins: [CurrentUserConcern],
 

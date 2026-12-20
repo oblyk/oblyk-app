@@ -88,7 +88,7 @@
       </v-table>
       <div
         v-if="gym"
-        class="mt-3"
+        class="mt-3 d-flex align-center"
       >
         <v-btn
           icon
@@ -99,11 +99,11 @@
             {{ mdiArrowLeft }}
           </v-icon>
         </v-btn>
-
+        <v-spacer />
         <v-btn
           v-if="gymAuthCan(gym, 'manage_opener')"
-          class="float-right"
-          variant="outlined"
+          variant="tonal"
+          color="indoor"
           :to="`${gym.app_paths.admin}/openers/new`"
         >
           {{ $t('actions.addOpener') }}

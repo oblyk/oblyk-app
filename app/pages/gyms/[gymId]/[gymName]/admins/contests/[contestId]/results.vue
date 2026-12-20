@@ -9,17 +9,12 @@
         <v-btn-toggle
           v-if="contest.team_contest"
           v-model="byTeam"
+          size="small"
         >
-          <v-btn
-            :value="false"
-            size="small"
-          >
+          <v-btn :value="false">
             Individuel
           </v-btn>
-          <v-btn
-            :value="true"
-            size="small"
-          >
+          <v-btn :value="true">
             Par Équipe
           </v-btn>
         </v-btn-toggle>
@@ -28,6 +23,7 @@
           v-model="unisex"
           label="Classement mixte"
           hide-details
+          color="indoor"
           class="d-inline-block mt-0 vertical-align-middle pt-0"
         />
       </div>

@@ -13,11 +13,11 @@
         :label="$t('models.user.password')"
         :type="showPassword ? 'text' : 'password'"
         required
-        :append-icon="showPassword ? mdiEyeOff : mdiEye"
+        :append-inner-icon="showPassword ? mdiEyeOff : mdiEye"
         class="required-field mb-4"
         :hint="$t('models.password.rules')"
         persistent-hint
-        @click:append="showPassword = !showPassword"
+        @click:append-inner="showPassword = !showPassword"
       />
       <v-text-field
         v-model="data.password_confirmation"
@@ -25,9 +25,9 @@
         :label="$t('models.user.confirm_password')"
         :type="showPasswordConfirmation ? 'text' : 'password'"
         required
-        :append-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
+        :append-inner-icon="showPasswordConfirmation ? mdiEyeOff : mdiEye"
         class="required-field"
-        @click:append="showPasswordConfirmation = !showPasswordConfirmation"
+        @click:append-inner="showPasswordConfirmation = !showPasswordConfirmation"
       />
       <submit-form
         :overlay="submitOverlay"

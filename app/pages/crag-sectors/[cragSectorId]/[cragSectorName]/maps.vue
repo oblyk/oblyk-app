@@ -41,7 +41,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'CragSectorMapView',
   mixins: [ImageVariantHelpers],
   props: {
     cragSector: {

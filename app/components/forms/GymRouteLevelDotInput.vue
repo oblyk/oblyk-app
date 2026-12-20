@@ -19,7 +19,7 @@
           @click="selectLevel(levelItem)"
         >
           <v-icon
-            :size="levelIndex === levelItem.value || levelIndex === null ? 'large' : undefined"
+            :size="levelIndex === levelItem.value || levelIndex === null ? 50 : 25"
             :color="levels.levels[levelItem.value].color"
           >
             {{ mdiCircle }}

@@ -3,7 +3,7 @@
     <div
       v-for="(style, styleIndex) in MD_ClimbingStyles"
       :key="`style-bouldering-${styleIndex}`"
-      class="border-bottom py-1"
+      class="border-bottom d-flex align-center"
     >
       <div
         style="width: calc(100% - 50px)"
@@ -12,7 +12,6 @@
         <v-checkbox
           v-model="climbingStyles"
           :disabled="disabled"
-          class="mt-1"
           :value="style.value"
           hide-details
           @update:model-value="change(style.value)"

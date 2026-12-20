@@ -176,7 +176,7 @@
                 @click="dark = !dark"
               >
                 <v-icon>
-                  {{ dark ? mdiWeatherSunny : mdiWeatherSunny }}
+                  {{ dark ? mdiWeatherSunny : mdiWeatherNight }}
                 </v-icon>
               </v-btn>
             </template>
@@ -693,6 +693,8 @@ export default {
     }
   }
   .rankers-tools {
+    /* v-toolbar is full width by default, which defeats the centering */
+    width: auto;
     position: fixed;
     bottom: 10px;
     left: 50%;

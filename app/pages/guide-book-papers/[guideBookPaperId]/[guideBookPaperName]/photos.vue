@@ -16,7 +16,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'GuideBookPaperPhotosView',
   components: { PhotoGallery },
   props: {
     guideBookPaper: {

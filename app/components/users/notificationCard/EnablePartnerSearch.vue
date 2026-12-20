@@ -1,6 +1,6 @@
 <template>
   <v-card v-if="!IHaveAnAnswer">
-    <v-card-title class="d-flex">
+    <v-card-title class="d-flex text-wrap">
       <div class="flex-shrink-0 pr-4">
         <v-img
           width="70px"

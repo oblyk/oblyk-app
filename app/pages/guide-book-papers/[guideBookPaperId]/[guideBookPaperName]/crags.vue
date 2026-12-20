@@ -23,7 +23,6 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ scrollToTop: true })
 
 export default {
-  name: 'GuideBookPaperCragsView',
   components: { GuideBookPaperCrags },
   props: {
     guideBookPaper: {

@@ -71,11 +71,13 @@
     <v-checkbox
       v-model="data.self_reporting"
       :label="$t('models.contestStageStep.self_reporting')"
+      color="indoor"
       class="mt-0"
     />
 
     <submit-form
       :go-back-btn="false"
+      submit-btn-color="indoor"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />

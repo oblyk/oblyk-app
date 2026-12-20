@@ -100,3 +100,6 @@ config/deploy/next.rb
 config/deploy/production.rb
 
 graphify-out
+
+# Local project notes
+.project

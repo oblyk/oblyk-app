@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-1 d-flex">
+    <div class="mb-1 d-flex align-center">
       <div class="font-weight-medium mr-auto">
         <v-icon color="primary" start class="vertical-align-top">
           {{ mdiMapMarkerRadius }}

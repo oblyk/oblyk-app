@@ -53,7 +53,12 @@
               </v-row>
             </v-theme-provider>
           </v-img>
-          <v-tabs class="mt-3">
+          <v-tabs
+            inset
+            color="indoor"
+            grow
+            class="mt-3"
+          >
             <v-tab
               exact
               :to="contest.app_path"
@@ -61,7 +66,12 @@
               <v-icon start>
                 {{ mdiInformation }}
               </v-icon>
-              {{ $t('components.contest.information') }}
+              <span class="d-none d-md-inline">
+                {{ $t('components.contest.information') }}
+              </span>
+              <span class="d-md-none">
+                {{ $t('components.contest.info') }}
+              </span>
             </v-tab>
             <v-tab
               v-if="token"

@@ -276,7 +276,7 @@
                 :key="legendItem.key"
                 class="d-flex align-center mr-4 my-1"
               >
-                <v-icon :color="legendItem.color" left>
+                <v-icon :color="legendItem.color" start>
                   {{ legendItem.icon }}
                 </v-icon>
                 {{ $t(`components.sprayWallRoute.legend.${legendItem.key}`) }}

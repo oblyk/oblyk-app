@@ -15,12 +15,13 @@
     >
       <div
         v-if="!pictureExpanded"
-        class="crag-preview-picture-gradient"
+        class="crag-preview-picture-gradient v-theme--dark"
       />
       <v-btn
         v-if="!pictureExpanded"
         class="crag-preview-open-btn"
         :to="crag.app_path"
+        theme="light"
         color="primary"
         elevation="0"
         @click.stop
@@ -314,6 +315,7 @@ export default {
     position: absolute;
     top: 10px;
     right: 10px;
+    border: 2px solid #fff;
   }
 }
 </style>

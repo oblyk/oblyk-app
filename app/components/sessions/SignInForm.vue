@@ -28,8 +28,8 @@
       required
       class="required-field"
       hide-details
-      :append-icon="showPassword ? mdiEyeOff : mdiEye"
-      @click:append="showPassword = !showPassword"
+      :append-inner-icon="showPassword ? mdiEyeOff : mdiEye"
+      @click:append-inner="showPassword = !showPassword"
     />
 
     <required-explained class="mt-4" />

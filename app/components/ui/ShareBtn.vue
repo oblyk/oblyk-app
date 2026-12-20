@@ -46,8 +46,8 @@
           :hint="copied ? `${$t('actions.textCopied')} !` : null"
           persistent-hint
           class="copy-field"
-          :append-icon="copied ? mdiCheck : mdiContentCopy"
-          @click:append="copy"
+          :append-inner-icon="copied ? mdiCheck : mdiContentCopy"
+          @click:append-inner="copy"
         />
       </v-card-text>
       <v-card-actions class="pt-0">

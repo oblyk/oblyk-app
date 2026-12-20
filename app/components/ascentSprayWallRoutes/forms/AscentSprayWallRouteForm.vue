@@ -36,17 +36,6 @@
     </div>
 
     <!-- Grade for me -->
-    <div v-if="data.min_grade_text">
-      <v-text-field
-        v-model="data.min_grade_text"
-        variant="outlined"
-        class="required-field"
-        required
-        persistent-hint
-        label="Cotation selon moi"
-        :hint="`Proposé ${sprayWallRoute.min_grade_text} par ${sprayWallRoute.user.first_name}`"
-      />
-    </div>
     <v-input v-if="data.gym_grade_level">
       <fieldset class="full-width custom-fieldset border rounded mt-n1 pb-2 px-2">
         <legend class="v-label custom-fieldset-label">
@@ -72,6 +61,17 @@
         </div>
       </fieldset>
     </v-input>
+    <div v-else>
+      <v-text-field
+        v-model="data.min_grade_text"
+        variant="outlined"
+        class="required-field"
+        required
+        persistent-hint
+        label="Cotation selon moi"
+        :hint="`Proposé ${sprayWallRoute.min_grade_text} par ${sprayWallRoute.user.first_name}`"
+      />
+    </div>
 
     <v-textarea
       v-if="data.ascent_comment"

@@ -85,12 +85,15 @@
     <v-checkbox
       v-model="data.authorize_little_foot_holds"
       class="mt-0"
+      color="indoor"
       :label="$t('models.sprayWallRoutes.authorize_little_foot_holds')"
       hide-details
     />
     <v-checkbox
       v-model="data.authorize_volume_foot_holds"
       :label="$t('models.sprayWallRoutes.authorize_volume_foot_holds')"
+      color="indoor"
+      hide-details
       class="mb-4"
     />
     <v-textarea
