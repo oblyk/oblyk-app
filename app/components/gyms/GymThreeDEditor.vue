@@ -84,8 +84,8 @@
 <script>
 import { mdiArrowCollapseDown, mdiArrowCollapseUp } from '@mdi/js'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { DragControls } from 'three/examples/jsm/controls/DragControls.js'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -394,6 +394,8 @@ export default {
       this.dragControls = markRaw(new DragControls([], this.camera, this.renderer.domElement))
       this.dragControls.rotateSpeed = 2
       this.dragControls.transformGroup = true
+      // Every button moves the object: the default right-button free rotation would bypass the rotation fields of the form
+      this.dragControls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN }
 
       // Turns the scene on its head
       this.initTDAResizer()
@@ -502,8 +504,8 @@ export default {
       this.editingSpace = this.spaces.find(gymSpace => gymSpace.userData.space.id === space.id)
       this.originalSpacePosition = { ...this.editingSpace.position }
       this.originalSpaceRotation = { ...this.editingSpace.rotation }
-      this.dragControls.enable = true
-      this.dragControls.setObjects([this.editingSpace])
+      this.dragControls.enabled = true
+      this.dragControls.objects = [this.editingSpace]
       this.dragControls.addEventListener('drag', this.spaceDrag)
       this.dragControls.addEventListener('dragend', this.spaceEndDrag)
       this.renderScene()
@@ -520,7 +522,7 @@ export default {
       const spaceInData = this.threeDs.spaces.find(space => space.id === this.editingSpace.userData.space.id)
       spaceInData.three_d_position = { ...this.editingSpace.position }
       this.editingSpace = null
-      this.dragControls.setObjects([])
+      this.dragControls.objects = []
       this.dragControls.removeEventListener('drag', this.spaceDrag)
       this.dragControls.removeEventListener('dragend', this.spaceEndDrag)
       this.unGlossyInteractiveElements()
@@ -573,8 +575,8 @@ export default {
       this.editingAsset = this.assets.find(el => el.userData.asset.id === asset.id)
       this.originalAssetPosition = { ...this.editingAsset.position }
       this.originalAssetRotation = { ...this.editingAsset.rotation }
-      this.dragControls.enable = true
-      this.dragControls.setObjects([this.editingAsset])
+      this.dragControls.enabled = true
+      this.dragControls.objects = [this.editingAsset]
       this.dragControls.addEventListener('drag', this.assetDrag)
       this.dragControls.addEventListener('dragend', this.assetEndDrag)
       this.renderScene()
@@ -607,7 +609,7 @@ export default {
       const assetInData = this.threeDs.assets.find(asset => asset.id === this.editingAsset.userData.asset.id)
       assetInData.three_d_position = { ...this.editingAsset.position }
       this.editingAsset = null
-      this.dragControls.setObjects([])
+      this.dragControls.objects = []
       this.dragControls.removeEventListener('drag', this.assetDrag)
       this.dragControls.removeEventListener('dragend', this.assetEndDrag)
       this.unGlossyInteractiveElements()

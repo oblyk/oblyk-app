@@ -43,8 +43,8 @@
 <script>
 import { mdiCamera } from '@mdi/js'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo.vue'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -101,7 +101,7 @@ export default {
       // Renderer
       this.renderer = markRaw(new THREE.WebGLRenderer({ antialias: true, alpha: true }))
       this.renderer.shadowMap.enabled = true
-      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      this.renderer.shadowMap.type = THREE.PCFShadowMap
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       this.renderer.setSize(this.TDArea.offsetWidth, this.TDArea.offsetHeight)
 

@@ -124,8 +124,8 @@
 <script>
 import { mdiChevronRight, mdiChevronUp, mdiArrowCollapseDown, mdiArrowCollapseUp } from '@mdi/js'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { ThreeJsMixin } from '~/mixins/ThreeJsMixin'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import AnimateOblykLogo from '~/components/layouts/AnimateOblykLogo'
