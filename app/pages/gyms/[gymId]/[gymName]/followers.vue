@@ -1,0 +1,133 @@
+<template>
+  <v-container class="mt-3">
+    <div
+      v-if="!$auth.loggedIn"
+      class="missing-background border text-center py-5 mt-2"
+    >
+      <p class="mb-4">
+        {{ $t('components.gym.connectForSeeFollowers', { name: gym.name }) }}
+      </p>
+      <v-btn
+        to="/sign-in"
+        color="primary"
+        elevation="0"
+      >
+        {{ $t('actions.signIn') }}
+      </v-btn>
+      <v-btn
+        to="/sign-up"
+        color="primary"
+        elevation="0"
+      >
+        {{ $t('actions.signUp') }}
+      </v-btn>
+    </div>
+    <div v-else>
+      <spinner v-if="loadingFollowers" />
+
+      <div v-if="!loadingFollowers">
+        <v-row :gap="[24, 0]">
+          <v-col
+            v-for="(user, index) in followers"
+            :key="`user-${index}`"
+            cols="12"
+            md="6"
+            lg="4"
+          >
+            <user-small-card
+              small
+              class="mb-2"
+              :user="user"
+            />
+          </v-col>
+        </v-row>
+
+        <loading-more
+          :get-function="getFollowers"
+          :no-more-data="noMoreDataToLoad"
+          :loading-more="loadingMoreData"
+        />
+
+        <p
+          v-if="followers.length === 0 && !loadingFollowers"
+          class="text-center text-disabled mt-5 mb-5"
+        >
+          {{ $t('components.gym.followersEmpty', { name: gym.name }) }}
+        </p>
+      </div>
+    </div>
+  </v-container>
+</template>
+
+<script>
+import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
+import Spinner from '~/components/layouts/Spiner'
+import UserSmallCard from '~/components/users/UserSmallCard'
+import LoadingMore from '~/components/layouts/LoadingMore'
+import OblykApi from '~/services/oblyk-api/OblykApi'
+
+definePageMeta({ scrollToTop: true })
+
+export default {
+  components: {
+    LoadingMore,
+    UserSmallCard,
+    Spinner
+  },
+  mixins: [LoadingMoreHelpers],
+  props: {
+    gym: {
+      type: Object,
+      required: true
+    }
+  },
+
+  data () {
+    return {
+      loadingFollowers: true,
+      followers: []
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('meta.gyms.gym.followers.title', { name: this.gym?.name }),
+      meta: [
+        { name: 'description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) },
+        { property: 'og:title', content: this.$t('meta.gyms.gym.followers.title', { name: this.gym?.name }) },
+        { property: 'og:description', content: this.$t('meta.gyms.gym.followers.description', { name: this.gym?.name }) }
+      ]
+    }
+  },
+
+  mounted () {
+    this.getFollowers()
+  },
+
+  methods: {
+    getFollowers () {
+      if (!this.$auth.loggedIn) {
+        this.loadingFollowers = false
+        return false
+      }
+      this.moreIsBeingLoaded()
+      new OblykApi(this.$axios, this.$auth)
+        .get('/follows/followers', { followable_type: 'Gym', followable_id: this.gym.id, page: this.page })
+        .then((resp) => {
+          for (const follower of resp.data) {
+            this.followers.push(follower)
+          }
+          this.successLoadingMore(resp)
+        })
+        .catch((err) => {
+          this.$bus.emit('alertFromApiError', err, 'gym')
+          this.failureToLoadingMore()
+        })
+        .finally(() => {
+          this.loadingFollowers = false
+          this.finallyMoreIsLoaded()
+        })
+    }
+  }
+}
+</script>

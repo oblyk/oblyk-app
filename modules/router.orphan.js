@@ -1,18 +1,28 @@
-export default function () {
-  this.extendRoutes(routes =>
-    routes.forEach((route) => {
-      if (route.children) {
-        // Add child route in root routes
-        route.children.forEach((childRoute) => {
-          if (childRoute.meta.orphanRoute) {
-            childRoute.path = `${route.path}/${childRoute.path}`
-            routes.push(childRoute)
-          }
-        })
+// Moves pages marked `orphanRoute: true` (e.g. pages/crags/[cragId]/[cragName]/edit.vue) out of their parent route:
+// they become root routes and are not rendered in their parent's <NuxtPage>.
+// The key is declared in definePageMeta({ orphanRoute: true }) and extracted at build time through
+// experimental.extraPageMetaExtractionKeys.
+import { defineNuxtModule } from '@nuxt/kit'
 
-        // Delete orphan route form children
-        route.children = route.children.filter((child) => { return child.meta.orphanRoute !== true })
+export default defineNuxtModule({
+  meta: { name: 'oblyk-router-orphan' },
+
+  setup (_options, nuxt) {
+    const keys = nuxt.options.experimental.extraPageMetaExtractionKeys || []
+    nuxt.options.experimental.extraPageMetaExtractionKeys = [...keys, 'orphanRoute']
+
+    nuxt.hook('pages:resolved', (pages) => {
+      const orphans = []
+      for (const page of pages) {
+        if (!page.children?.length) { continue }
+        for (const child of page.children) {
+          if (child.meta?.orphanRoute) {
+            orphans.push({ ...child, path: `${page.path}/${child.path}` })
+          }
+        }
+        page.children = page.children.filter(child => !child.meta?.orphanRoute)
       }
+      pages.push(...orphans)
     })
-  )
-}
+  }
+})

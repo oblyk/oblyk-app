@@ -1,0 +1,15 @@
+/* Vuetify SASS settings, declared in nuxt.config.ts (vuetify.moduleOptions.styles.configFile):
+   Vuetify component styles are compiled with these values. */
+@use 'vuetify/settings' with (
+  $border-radius-root: 15px,
+  $button-border-radius: 10px,
+  $card-elevation: 0,
+  $sheet-elevation: 0,
+  /* v-container padding, applied to all 4 sides */
+  $container-padding-x: 10px,
+  /* xxl breakpoint: same max width as xl */
+  $container-max-widths: (
+    'xl': 1185px,
+    'xxl': 1185px
+  )
+);

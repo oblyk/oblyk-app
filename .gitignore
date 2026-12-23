@@ -60,6 +60,7 @@ typings/
 # dotenv environment variables file
 .env
 ecosystem.config.js
+ecosystem.config.cjs
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -69,6 +70,9 @@ ecosystem.config.js
 
 # nuxt.js build output
 .nuxt
+# Nuxt build output and Nitro local data
+.output
+.data
 
 # Nuxt generate
 dist
@@ -94,3 +98,8 @@ sw.*
 # Deployment
 config/deploy/next.rb
 config/deploy/production.rb
+
+graphify-out
+
+# Local project notes
+.project

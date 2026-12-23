@@ -1,0 +1,56 @@
+<template>
+  <crag-routes :crag="crag" />
+</template>
+
+<script>
+import CragRoutes from '~/components/cragRoutes/CragRoutes'
+import { AppEnv } from '~/services/app-env/AppEnv'
+
+definePageMeta({ scrollToTop: true })
+
+export default {
+  components: { CragRoutes },
+  props: {
+    crag: {
+      type: Object,
+      required: true
+    }
+  },
+
+  data () {
+    return {
+      cragRoutesTitle: this.$t('meta.crags.crag.routes.title', {
+        name: this.crag?.name,
+        region: this.crag?.regions
+      }),
+      cragRoutesDescription: this.$t('meta.crags.crag.routes.description', {
+        name: this.crag?.name
+      })
+    }
+  },
+
+  head () {
+    return {
+      titleTemplate: this.cragRoutesTitle,
+      meta: [
+        {
+          property: 'og:title',
+          content: this.cragRoutesTitle
+        },
+        {
+          name: 'description',
+          content: this.cragRoutesDescription
+        },
+        {
+          property: 'og:description',
+          content: this.cragRoutesDescription
+        },
+        {
+          property: 'og:url',
+          content: `${AppEnv.appUrl}${this.crag.app_path}/routes`
+        }
+      ]
+    }
+  }
+}
+</script>

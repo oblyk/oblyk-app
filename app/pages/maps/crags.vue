@@ -1,0 +1,112 @@
+<template>
+  <div class="full-height d-flex flex-column">
+    <div class="flex-shrink-0">
+      <page-header
+        :title="crag ? crag.name : $t('components.layout.appDrawer.mapCrags')"
+        :back-to="crag ? crag.app_path : '/outdoor'"
+        fluid-container
+      />
+    </div>
+    <div class="flex-grow-1">
+      <client-only>
+        <leaflet-map
+          v-if="isMounted"
+          map-style="outdoor"
+          :geo-jsons="geoJsons"
+          :latitude-force="latitude"
+          :longitude-force="longitude"
+          :zoom-force="zoom"
+          :magic-card="true"
+          :crag-add-fetching="true"
+          :load-add-features="loadAddFeatures"
+          :crag-map-filter="true"
+          :filter-callback="getGeoJson"
+        />
+      </client-only>
+    </div>
+  </div>
+</template>
+
+<script>
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import PageHeader from '~/components/layouts/PageHeader'
+import { AppEnv } from '~/services/app-env/AppEnv'
+import { mapStores } from 'pinia'
+import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
+
+export default {
+  components: { PageHeader, LeafletMap },
+
+  data () {
+    return {
+      isMounted: false,
+      geoJsons: null,
+      latitude: null,
+      longitude: null,
+      zoom: null,
+      loadAddFeatures: false,
+      cragId: null,
+      crag: null,
+      loadingCrag: false
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('meta.maps.crags.title'),
+      meta: [
+        { name: 'description', content: this.$t('meta.maps.crags.description') },
+        { property: 'og:title', content: this.$t('meta.maps.crags.title') },
+        { property: 'og:description', content: this.$t('meta.maps.crags.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/maps/crags` }
+      ]
+    }
+  },
+
+  computed: {
+    ...mapStores(useOblykEnvironmentStore)
+  },
+
+  mounted () {
+    this.isMounted = true
+    this.oblykEnvironmentStore.clearHubs()
+    this.oblykEnvironmentStore.pushHubs({ hub: this.$route.path, page: this.$route.path })
+    const urlParams = new URLSearchParams(window.location.search)
+    this.latitude = urlParams.get('lat')
+    this.longitude = urlParams.get('lng')
+    this.cragId = urlParams.get('crag_id')
+    if (urlParams.get('lat')) { this.zoom = parseInt(urlParams.get('zoom')) }
+    if (this.cragId) {
+      this.getCrag()
+    }
+  },
+
+  methods: {
+    getGeoJson (params = null) {
+      new OblykApi(this.$axios, this.$auth)
+        .get('/public/crags/geo_json', {
+          minimalistic: true,
+          ...params
+        })
+        .then((resp) => {
+          this.geoJsons = markRaw({ features: resp.data.features })
+          setTimeout(() => { this.loadAddFeatures = true }, 1000)
+        })
+        .finally(() => {})
+    },
+
+    getCrag () {
+      this.loadingCrag = true
+      new OblykApi(this.$axios, this.$auth)
+        .get(`/public/crags/${this.cragId}`)
+        .then((resp) => {
+          this.crag = resp.data
+        })
+        .finally(() => {
+          this.loadingCrag = false
+        })
+    }
+  }
+}
+</script>

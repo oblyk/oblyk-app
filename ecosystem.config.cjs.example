@@ -1,0 +1,15 @@
+// PM2: .cjs file because package.json declares "type": "module".
+// The app runs the Nitro server built by `npm run build`.
+module.exports = {
+  apps: [
+    {
+      name: 'OblykApp',
+      exec_mode: 'cluster',
+      cwd: '/absolut/path/to/project/root',
+      error_file: './log/app.err.log',
+      out_file: './log/app.out.log',
+      instances: 'max', // Or a number of instances
+      script: './.output/server/index.mjs'
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<template>
+  <div>
+    <v-container class="common-page-container">
+      <h1 class="mt-5 mb-10 text-center">
+        {{ $t('common.pages.newsletterUnsubscribe.title') }}
+      </h1>
+      <v-row>
+        <v-col cols="12" md="6" class="order-md-last">
+          <p class="mb-4" v-html="$t('common.pages.newsletterUnsubscribe.paragraphe')" />
+          <newsletter-unsubscribe-form
+            v-if="mounted"
+            :email="email"
+          />
+          <div
+            v-else
+            class="text-center text-disabled"
+          >
+            {{ $t('common.loading') }}
+          </div>
+        </v-col>
+        <v-col cols="12" md="6">
+          <v-img src="/svg/contact.svg" />
+        </v-col>
+      </v-row>
+    </v-container>
+    <app-footer />
+  </div>
+</template>
+
+<script>
+import NewsletterUnsubscribeForm from '@/components/newsletters/forms/NewsletterUnsubscribeForm'
+import AppFooter from '@/components/layouts/AppFooter'
+import { AppEnv } from '~/services/app-env/AppEnv'
+
+export default {
+  components: { AppFooter, NewsletterUnsubscribeForm },
+
+  data () {
+    return {
+      mounted: false,
+      email: null
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('meta.newsletters.unsubscribe.title'),
+      meta: [
+        { name: 'description', content: this.$t('meta.newsletters.unsubscribe.description') },
+        { property: 'og:title', content: this.$t('meta.newsletters.unsubscribe.title') },
+        { property: 'og:description', content: this.$t('meta.newsletters.unsubscribe.description') },
+        { property: 'og:url', content: `${AppEnv.appUrl}/newsletters/unsubscribe` }
+      ]
+    }
+  },
+
+  mounted () {
+    const urlParams = new URLSearchParams(window.location.search)
+    this.email = urlParams.get('email')
+    this.mounted = true
+  }
+}
+</script>

@@ -1,0 +1,111 @@
+<template>
+  <v-img
+    class="rounded"
+    height="100%"
+    width="100%"
+    :src="imageVariant(cragSector.crag.attachments.static_map, { fit: 'scale-down', height: 1920, width: 1920 })"
+    cover
+  >
+    <v-row
+      class="fill-height align-center justify-center"
+    >
+      <v-col class="text-center">
+        <div>
+          <v-btn
+            elevation="0"
+            rounded
+            size="large"
+            color="rgba(0,0,0,0.5)"
+            :to="`/maps/crags?lat=${cragSector.crag.latitude}&lng=${cragSector.crag.longitude}&zoom=16&crag_id=${cragSector.crag.id}&crag_sector_id=${cragSector.id}`"
+          >
+            {{ $t('actions.seeMap') }}
+          </v-btn>
+        </div>
+        <div>
+          <small
+            class="d-inline-block font-weight-bold px-4 px-3 rounded mt-1"
+            style="background-color: rgba(255, 255, 255, 0.4)"
+          >
+            {{ $t('models.park.names') }} · {{ $t('models.rockBar.sunshine') }} · {{ $t('components.approach.names') }}
+          </small>
+        </div>
+      </v-col>
+    </v-row>
+  </v-img>
+</template>
+
+<script>
+import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
+
+definePageMeta({ scrollToTop: true })
+
+export default {
+  mixins: [ImageVariantHelpers],
+  props: {
+    cragSector: {
+      type: Object,
+      required: true
+    }
+  },
+
+  head () {
+    return {
+      title: this.cragSectorMetaTitle,
+      meta: [
+        {
+          name: 'description',
+          content: this.cragSectorMetaDescription
+        },
+        {
+          property: 'og:title',
+          content: this.cragSectorMetaTitle
+        },
+        {
+          property: 'og:description',
+          content: this.cragSectorMetaDescription
+        },
+        {
+          property: 'og:url',
+          content: this.cragSectorMetaUrl
+        }
+      ]
+    }
+  },
+
+  computed: {
+    cragSectorMetaTitle () {
+      if (this.cragSector) {
+        return this.$t('meta.cragSectors.cragSector.maps.title', {
+          name: this.cragSector.name,
+          crag: this.cragSector.crag.name
+        })
+      }
+      return ''
+    },
+    cragSectorMetaDescription () {
+      if (this.cragSector) {
+        return this.$t('meta.cragSectors.cragSector.maps.description', {
+          name: this.cragSector.name,
+          crag: this.cragSector.crag.name,
+          region: this.cragSector.crag.region,
+          city: this.cragSector.crag.city
+        })
+      }
+      return ''
+    },
+    cragSectorMetaUrl () {
+      if (this.cragSector) {
+        return `${AppEnv.appUrl}${this.cragSector.app_path}/maps`
+      }
+      return ''
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.crag-sector-map {
+  height: 600px;
+}
+</style>

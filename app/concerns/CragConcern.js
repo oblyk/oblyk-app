@@ -1,0 +1,53 @@
+import { useApiResource } from '~/composables/useApiResource'
+import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
+
+export function useCragConcern () {
+  const { crag, cragPending, cragError, refreshCrag } = useApiResource('crag', params => `/public/crags/${params.cragId}`, { notFoundError: true })
+  return { crag, cragPending, cragError, refreshCrag }
+}
+
+export const CragConcern = {
+  mixins: [ImageVariantHelpers],
+
+  data () {
+    return {
+      dataCrag: null
+    }
+  },
+
+  computed: {
+    cragMetaTitle () {
+      return this.$t('meta.concerns.crag.title', { name: this.crag?.name, region: this.crag?.region })
+    },
+    cragMetaDescription () {
+      return this.$t('meta.concerns.crag.description', { name: this.crag?.name, region: this.crag?.region, city: this.crag?.city })
+    },
+    cragMetaImage () {
+      if (this.crag && this.crag.attachments.cover.attached) {
+        return this.imageVariant(this.crag.attachments.cover, { fit: 'scale-down', width: 1920, height: 1920 })
+      } else {
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
+      }
+    },
+    cragMetaUrl () {
+      return `${AppEnv.appUrl}${this.crag?.app_path}`
+    }
+  },
+
+  head () {
+    return {
+      title: this.cragMetaTitle,
+      meta: [
+        { name: 'description', content: this.cragMetaDescription },
+        { property: 'og:title', content: this.cragMetaTitle },
+        { property: 'og:description', content: this.cragMetaDescription },
+        { property: 'og:image', content: this.cragMetaImage },
+        { property: 'og:url', content: this.cragMetaUrl }
+      ],
+      link: [
+        { rel: 'preload', href: this.cragMetaImage, as: 'image' }
+      ]
+    }
+  }
+}

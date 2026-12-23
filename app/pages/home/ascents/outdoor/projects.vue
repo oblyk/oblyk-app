@@ -1,0 +1,84 @@
+<template>
+  <v-container>
+    <spinner v-if="loadingProjects" />
+    <crag-route-by-crag-list
+      v-if="!loadingProjects"
+      :crag-routes="projects"
+    />
+    <p
+      v-if="!loadingProjects && projects.length === 0"
+      class="text-center text-disabled mt-4 mb-4"
+    >
+      {{ $t('components.logBook.emptyProject') }}
+    </p>
+  </v-container>
+</template>
+
+<script>
+import OblykApi from '~/services/oblyk-api/OblykApi'
+import Spinner from '~/components/layouts/Spiner.vue'
+import CragRouteByCragList from '~/components/cragRoutes/CragRouteByCragList.vue'
+
+export default {
+  components: {
+    CragRouteByCragList,
+    Spinner
+  },
+  props: {
+    user: {
+      type: Object,
+      required: true
+    }
+  },
+
+  data () {
+    return {
+      loadingProjects: true,
+      projects: []
+    }
+  },
+
+  head () {
+    return {
+      title: this.$t('meta.home.ascents.outdoor.projects.title')
+    }
+  },
+
+  computed: {
+    computedAscentCragRoutes () {
+      return this.$auth.user.ascent_crag_routes
+    }
+  },
+
+  watch: {
+    computedAscentCragRoutes () {
+      this.getProjects()
+    }
+  },
+
+  mounted () {
+    this.getProjects()
+  },
+
+  methods: {
+    getProjects () {
+      this.loadingProjects = true
+      new OblykApi(this.$axios, this.$auth)
+        .get('/current_users/projects')
+        .then((resp) => {
+          const routes = []
+          for (const route of resp.data) {
+            routes.push(route)
+          }
+          this.projects = routes
+        })
+        .catch((err) => {
+          this.$bus.emit('alertFromApiError', err, 'cragRoute')
+        })
+        .finally(() => {
+          this.loadingProjects = false
+        })
+    }
+  }
+}
+</script>

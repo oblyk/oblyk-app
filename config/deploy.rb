@@ -3,8 +3,9 @@ lock "~> 3.14.1"
 
 set :application, "oblyk"
 set :repo_url, "git@github.com:oblyk/oblyk-app.git"
-set :linked_files, fetch(:linked_files, []).push('.env', 'static/.well-known/assetlinks.json')
-set :linked_dirs, fetch(:linked_dirs, []).push('node_modules', 'log')
+set :linked_files, fetch(:linked_files, []).push('.env', 'public/.well-known/assetlinks.json')
+# node_modules is not shared: npm ci empties it, which would break the release still running during the build
+set :linked_dirs, fetch(:linked_dirs, []).push('log')
 set :npm_method, 'ci'
 set :npm_flags, '--silent --no-progress'
 set :keep_releases, 5
@@ -35,7 +36,8 @@ namespace :app do
     on release_roles('app') do
       assets = shared_path.join('_nuxt')
       execute :mkdir, '-p', assets
-      execute :cp, '-R', "#{release_path}/.nuxt/dist/client/.", assets
+      # Client files are built in .output/public/_nuxt
+      execute :cp, '-R', "#{release_path}/.output/public/_nuxt/.", assets
     end
   end
 
@@ -55,7 +57,7 @@ namespace :app do
         info "Restarting #{unit}"
         execute :sudo, :systemctl, 'restart', unit
 
-        # Attend que Nuxt réponde avant de passer à l'instance suivante
+        # Wait for Nuxt to answer before moving on to the next instance
         ready = false
         60.times do
           if test(:curl, '-s', '-o', '/dev/null', "http://127.0.0.1:#{port}/")

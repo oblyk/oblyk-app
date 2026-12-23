@@ -1,0 +1,55 @@
+import { useApiResource } from '~/composables/useApiResource'
+import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { AppEnv } from '~/services/app-env/AppEnv'
+
+export function useContestConcern () {
+  const { contest, contestPending, contestError, refreshContest } = useApiResource('contest', params => `/gyms/${params.gymId}/contests/${params.contestId}`, { notFoundError: true })
+  return { contest, contestPending, contestError, refreshContest }
+}
+
+export const ContestConcern = {
+  mixins: [ImageVariantHelpers],
+
+  computed: {
+    contestMetaTitle () {
+      return this.$t('meta.concerns.contest.title', { name: this.contest?.name, gymName: this.contest?.gym?.name })
+    },
+    contestMetaDescription () {
+      return this.$t(
+        'meta.concerns.contest.description',
+        {
+          name: this.contest?.name,
+          gymName: this.contest?.gym?.name
+        }
+      )
+    },
+    contestMetaImage () {
+      if (this.contest && this.contest.attachments.banner.attached) {
+        return this.imageVariant(this.contest.attachments.banner, { fit: 'scale-down', width: 1920, height: 1920 })
+      } else if (this.contest && this.contest?.gym && this.contest?.gym?.attachments.banner.attached) {
+        return this.imageVariant(this.contest.gym.attachments.banner, { fit: 'scale-down', width: 1920, height: 1920 })
+      } else {
+        return `${AppEnv.appUrl}/images/oblyk-og-image.jpg`
+      }
+    },
+    contestMetaUrl () {
+      return `${AppEnv.appUrl}${this.contest?.app_path}`
+    }
+  },
+
+  head () {
+    return {
+      title: this.contestMetaTitle,
+      meta: [
+        { name: 'description', content: this.contestMetaDescription },
+        { property: 'og:title', content: this.contestMetaTitle },
+        { property: 'og:description', content: this.contestMetaDescription },
+        { property: 'og:image', content: this.contestMetaImage },
+        { property: 'og:url', content: this.contestMetaUrl }
+      ],
+      link: [
+        { rel: 'preload', href: this.contestMetaImage, as: 'image' }
+      ]
+    }
+  }
+}
