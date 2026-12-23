@@ -2,32 +2,33 @@ import { mapStores } from 'pinia'
 import { useThemeStore } from '~/stores/theme'
 
 export const ThemeColorMixin = {
+  // The meta tag must go through head(): unhead rewrites the tags it manages and would overwrite a value
+  // set directly in the DOM
+  head () {
+    return {
+      meta: [
+        { name: 'theme-color', content: this.themeStore.getTheme === 'dark' ? '#121212' : '#ffffff' }
+      ]
+    }
+  },
+
   computed: {
     ...mapStores(useThemeStore)
   },
 
   watch: {
     'themeStore.theme' () {
-      this.setThemeColor()
+      this.setBodyColor()
     }
   },
 
   mounted () {
-    this.setThemeColor()
+    this.setBodyColor()
   },
 
   methods: {
-    setThemeColor () {
-      const theme = this.themeStore.getTheme
-      const metaTheme = document.querySelector('meta[name="theme-color"]')
-      const body = document.querySelector('body')
-      if (theme === 'dark') {
-        metaTheme.setAttribute('content', '#121212')
-        body.style.backgroundColor = '#121212'
-      } else {
-        metaTheme.setAttribute('content', '#ffffff')
-        body.style.backgroundColor = '#ffffff'
-      }
+    setBodyColor () {
+      document.body.style.backgroundColor = this.themeStore.getTheme === 'dark' ? '#121212' : '#ffffff'
     }
   }
 }

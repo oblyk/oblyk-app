@@ -197,6 +197,10 @@ export default {
     span:not(.v-icon) {
       color: white !important;
     }
+    /* No overlay on the active button; it is kept for keyboard focus */
+    &:not(:focus-visible) > .v-btn__overlay {
+      opacity: 0;
+    }
   }
   .oblyk-bottom-navigation-logo {
     margin-top: -3px;
