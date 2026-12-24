@@ -93,7 +93,7 @@
           <li><strong>Your browser:</strong> its name, version, language and time zone.</li>
         </ul>
         <p class="mb-4">
-          We do not attach your name, your email address, your cookies or the text you type, and we ask Sentry not to store your IP address. Your screen is never recorded, and this tracking does not set any cookie.
+          We do not attach your name, your email address, your cookies or the text you type, and we ask Sentry not to store your IP address. These reports are stored in the European Union. Your screen is never recorded, and this tracking does not set any cookie.
         </p>
       </template>
     </v-container>

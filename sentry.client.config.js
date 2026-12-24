@@ -2,8 +2,19 @@
 import * as Sentry from '@sentry/nuxt'
 import { sentryOptions } from '~/services/sentry/sentryOptions'
 
+// The monthly quota is small: an error repeated in a loop must not use it up. Counted until the page is reloaded.
+const MAX_ERRORS = 10
+let sentErrors = 0
+
 Sentry.init({
   ...sentryOptions,
+
+  // Called after the filters below: ignored errors are not counted
+  beforeSend (event) {
+    if (sentErrors >= MAX_ERRORS) { return null }
+    sentErrors++
+    return event
+  },
 
   ignoreErrors: [
     // Connection lost (axios, then fetch in Chrome, Firefox and Safari)

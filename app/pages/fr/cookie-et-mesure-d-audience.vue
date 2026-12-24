@@ -93,7 +93,7 @@
           <li><strong>Votre navigateur :</strong> son nom, sa version, sa langue et son fuseau horaire.</li>
         </ul>
         <p class="mb-4">
-          Nous n'y joignons ni votre nom, ni votre adresse e-mail, ni vos cookies, ni le texte que vous saisissez, et nous demandons à Sentry de ne pas enregistrer votre adresse IP. Votre écran n'est jamais filmé, et ce suivi ne dépose aucun cookie.
+          Nous n'y joignons ni votre nom, ni votre adresse e-mail, ni vos cookies, ni le texte que vous saisissez, et nous demandons à Sentry de ne pas enregistrer votre adresse IP. Ces rapports sont stockés dans l'Union européenne. Votre écran n'est jamais filmé, et ce suivi ne dépose aucun cookie.
         </p>
       </template>
     </v-container>
