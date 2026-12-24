@@ -22,7 +22,7 @@ const appEnvDefine = Object.fromEntries(
 )
 
 // Error tracking (sentry.client.config.js, sentry.server.config.js): without a DSN, nothing is added to the build.
-// Source maps are only generated to be uploaded, then deleted: they are never published.
+// Browser source maps are only generated to be uploaded, then deleted: they are never published.
 const sentryEnabled = Boolean(process.env.VUE_APP_SENTRY_DSN)
 const sentryUpload = sentryEnabled && Boolean(process.env.VUE_APP_SENTRY_AUTH_TOKEN)
 // Deployed commit, written by Capistrano (a release has no .git). Elsewhere, Sentry reads it from git.
@@ -107,7 +107,8 @@ export default defineNuxtConfig({
     bundleSizeOptimizations: { excludeTracing: true }
   },
 
-  ...(sentryUpload && { sourcemap: { client: 'hidden' as const, server: 'hidden' as const } }),
+  // No server source maps: generating them takes the build over 2 GB of memory, the limit of Node on the servers
+  sourcemap: { client: sentryUpload ? 'hidden' : false, server: false },
 
   vuetify: {
     moduleOptions: {
