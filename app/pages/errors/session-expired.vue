@@ -27,7 +27,7 @@
           </v-btn>
           <v-btn
             variant="outlined"
-            to="/sign-in"
+            :to="signInRoute"
           >
             <v-icon start>
               {{ mdiLogin }}
@@ -41,6 +41,7 @@
 </template>
 <script>
 import { mdiTimerSandEmpty, mdiLogin, mdiArrowLeft } from '@mdi/js'
+import { internalPath, sessionPageRoute } from '~/services/session/session'
 
 export default {
   setup () {
@@ -57,6 +58,12 @@ export default {
       meta: [
         { name: 'robots', content: 'noindex' }
       ]
+    }
+  },
+
+  computed: {
+    signInRoute () {
+      return sessionPageRoute('/sign-in', internalPath(this.$route.query.redirect_to))
     }
   }
 }

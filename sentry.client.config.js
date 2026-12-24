@@ -27,6 +27,8 @@ Sentry.init({
     /Request aborted/,
     /AbortError/,
     /CanceledError/,
+    // Session refused by the API: the axios plugin leads to the sign-in page
+    /status code 401/,
     // File of a previous build: Nuxt reloads the page
     /dynamically imported module/,
     /Importing a module script failed/,

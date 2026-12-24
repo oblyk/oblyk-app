@@ -47,7 +47,8 @@ export default {
     }
   },
 
-  mounted () {
+  async mounted () {
+    await this.$auth.restoreSession()
     if (this.$auth.loggedIn) {
       this.$auth.fetchUser().then(() => {
         this.connectChannel()

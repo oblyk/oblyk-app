@@ -158,7 +158,7 @@
             <v-card-actions>
               <v-btn
                 variant="outlined"
-                to="/sign-in"
+                :to="signInRoute"
                 class="float-right mt-1"
               >
                 {{ $t('actions.signIn') }}
@@ -282,6 +282,7 @@
 import { mdiEyeOff, mdiEye, mdiArrowRight, mdiArrowLeft } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { sessionPageRoute } from '~/services/session/session'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 
 export default {
@@ -337,6 +338,10 @@ export default {
   },
 
   computed: {
+    signInRoute () {
+      return sessionPageRoute('/sign-in', this.redirectTo)
+    },
+
     stepInfoValid () {
       return this.termsOfUse === true &&
         this.data.email !== null &&
@@ -384,7 +389,7 @@ export default {
             })
             .then(() => {
               if (this.redirectTo) {
-                this.$router.push(this.redirectTo)
+                this.$router.replace(this.redirectTo)
               } else {
                 this.$router.push('/home')
               }

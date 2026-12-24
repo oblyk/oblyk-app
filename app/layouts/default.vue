@@ -160,10 +160,11 @@ export default {
     }
   },
 
-  mounted () {
+  async mounted () {
     if (this.geolocationStore.status === 'activate') {
       this.activateWatchGeolocation()
     }
+    await this.$auth.restoreSession()
     if (this.$auth.loggedIn) {
       this.$auth.fetchUser().then(() => {
         this.connectChannel()

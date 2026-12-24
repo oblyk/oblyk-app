@@ -26,6 +26,7 @@ Chrome doit être installé. `E2E_BASE_URL` permet de viser une autre adresse ; 
 - Les tests connectés écrivent dans la base : ils refusent une API qui n'est pas locale. Ils suppriment ce qu'ils créent, mais chaque inscription testée laisse un compte anonymisé (« Anonyme »), comme toute suppression de compte, et un e-mail de bienvenue en attente dans Sidekiq.
 - L'API limite à 10 connexions en 3 minutes par compte, et un passage complet en fait 3 : au-delà de 3 passages en 3 minutes, la connexion échoue.
 - Pour un test connecté : `test.use({ storageState: SESSION_FILE })` (`support/account.js`). Ordinateur et mobile tournent en même temps avec le même compte : ne pas modifier les mêmes données.
+- Un test qui provoque une panne de l'API reçoit `pageProblems` et en retire les erreurs attendues avec `forgetProblems()`.
 - Les falaises et salles utilisées sont dans `support/data.js`.
 - `test.fail()` marque un comportement attendu mais pas encore en place. La liste affiche `✘` pour ces tests, sans les compter comme des échecs : c'est le bilan final qui compte.
 - Si le serveur de développement répond « Dev server is unavailable », la page est rechargée une fois et le rapport le mentionne. Toute autre erreur 5xx fait échouer le test.

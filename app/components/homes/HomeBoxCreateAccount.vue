@@ -17,7 +17,7 @@
       <v-btn
         variant="text"
         size="small"
-        to="/sign-in?back_to=/oblyk"
+        :to="signInRouteFrom($route)"
       >
         {{ $t('actions.signIn') }}
       </v-btn>
@@ -27,9 +27,15 @@
 
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { signInRouteFrom } from '~/services/session/session'
 
 export default {
   name: 'HomeBoxCreateAccount',
+
+  setup () {
+    return { signInRouteFrom }
+  },
+
   data () {
     return {
       climbersCount: '...'

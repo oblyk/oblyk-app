@@ -72,7 +72,7 @@
           size="small"
           elevation="0"
           color="primary"
-          to="/sign-in?back_to=/outdoor"
+          :to="signInRouteFrom($route)"
         >
           {{ $t('actions.signIn') }}
         </v-btn>
@@ -245,6 +245,7 @@ import DailyAscents from '~/components/logBooks/outdoors/DailyAscents'
 import NearbyCragsCarousel from '~/components/crags/NearbyCragsCarousel'
 import OutdoorGlobalSearch from '~/components/outdoor/OutdoorGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { signInRouteFrom } from '~/services/session/session'
 import { mapStores } from 'pinia'
 import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
@@ -259,7 +260,8 @@ export default {
       mdiBookshelf,
       mdiTerrain,
       oblykIndoor,
-      oblykPartner
+      oblykPartner,
+      signInRouteFrom
     }
   },
 

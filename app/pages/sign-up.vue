@@ -35,6 +35,7 @@ import SignUpForm from '@/components/sessions/SignUpForm'
 import AppFooter from '@/components/layouts/AppFooter'
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { internalPath } from '~/services/session/session'
 
 export default {
   components: { PageHeader, AppFooter, SignUpForm },
@@ -60,7 +61,7 @@ export default {
 
   mounted () {
     const urlParams = new URLSearchParams(window.location.search)
-    this.redirectTo = urlParams.get('redirect_to')
+    this.redirectTo = internalPath(urlParams.get('redirect_to'))
     this.preFilledEmail = urlParams.get('email')
   }
 }

@@ -9,7 +9,7 @@
     </v-list-subheader>
 
     <v-list-item
-      :to="`/sign-in?back_to=${$route.fullPath}`"
+      :to="signInRouteFrom($route)"
     >
       <template #prepend>
         <v-icon>
@@ -38,6 +38,7 @@
 
 <script>
 import { mdiLogin, mdiAccountPlus } from '@mdi/js'
+import { signInRouteFrom } from '~/services/session/session'
 
 export default {
   name: 'AppDrawerAccount',
@@ -45,7 +46,8 @@ export default {
   setup () {
     return {
       mdiLogin,
-      mdiAccountPlus
+      mdiAccountPlus,
+      signInRouteFrom
     }
   }
 }

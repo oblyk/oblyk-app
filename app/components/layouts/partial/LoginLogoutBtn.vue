@@ -17,7 +17,7 @@
       <v-list-item
         v-if="!$auth.loggedIn"
         link
-        :to="`/sign-in?back_to=${$route.fullPath}`"
+        :to="signInRouteFrom($route)"
       >
         <template #prepend>
           <v-icon>{{ mdiLogin }}</v-icon>
@@ -45,6 +45,7 @@
 
 <script>
 import { mdiAccountPlus, mdiLogin, mdiLogout } from '@mdi/js'
+import { signInRouteFrom } from '~/services/session/session'
 
 export default {
   name: 'LoginLogoutBtn',
@@ -53,7 +54,8 @@ export default {
     return {
       mdiAccountPlus,
       mdiLogin,
-      mdiLogout
+      mdiLogout,
+      signInRouteFrom
     }
   },
 

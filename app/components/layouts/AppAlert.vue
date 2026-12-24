@@ -48,8 +48,8 @@ export default {
     fromApiError (err, object) {
       if (err.data !== undefined && err.data.go_fly_a_kite) { return }
 
-      const data = err.response.data
-      const status = err.response.status
+      // No response when the API cannot be reached
+      const { data, status } = err.response || {}
       this.clear()
 
       if (status === 500 || status === 400 || status === 401) {

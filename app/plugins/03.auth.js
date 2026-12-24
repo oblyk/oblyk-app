@@ -1,14 +1,19 @@
 // $auth: JWT authentication with refresh token, keeping the @nuxtjs/auth-next interface: loggedIn, user,
 // $state, fetchUser, loginWith, refreshTokens, logout, $storage.getUniversal('_token.local').
 //
+// The session is only deleted when the API refuses it. After a temporary failure, the tokens are kept, `loggedIn` is
+// false and restoreSession() tries again: on the next page, when the tab is displayed again or the network is back.
+//
 // Storage compatible with auth-next: same cookies (auth._token.local = "Bearer <jwt>",
 // auth._refresh_token.local, auth._token_expiration.local, auth._refresh_token_expiration.local,
 // auth.strategy) and same copy in localStorage, so existing sessions stay valid.
 import { reactive } from 'vue'
 import axios from 'axios'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { isSessionRefused } from '~/services/session/session'
 
-const TOKEN_MAX_AGE = 24 * 3600 // one day
+const TOKEN_MAX_AGE = 24 * 3600 // one day, as in the API
+const TOKEN_RENEWAL_MARGIN = 60 // seconds before the expiration
 const REFRESH_TOKEN_MAX_AGE = 24 * 3600 * 90 // three months
 const KEYS = {
   token: '_token.local',
@@ -18,16 +23,9 @@ const KEYS = {
   strategy: 'strategy'
 }
 
-// Expiration in ms: the JWT `exp`, capped by the max age
-function expiresAt (jwt, maxAge) {
-  const max = Date.now() + maxAge * 1000
-  try {
-    const payload = JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
-    return payload.exp ? Math.min(payload.exp * 1000, max) : max
-  } catch {
-    return max
-  }
-}
+// Expiration in ms, on the clock of the device: the `exp` of the token follows the clock of the API, and would make
+// every token look expired on a device whose clock is ahead
+const expiresIn = maxAge => Date.now() + maxAge * 1000
 
 export default defineNuxtPlugin(async (nuxtApp) => {
   const apiUrl = `${AppEnv.apiUrl}/api/v1`
@@ -72,21 +70,43 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   function setTokens (token, refreshToken) {
     storage.setUniversal(KEYS.strategy, 'local')
     storage.setUniversal(KEYS.token, `Bearer ${token}`)
-    storage.setUniversal(KEYS.tokenExpiration, expiresAt(token, TOKEN_MAX_AGE))
+    storage.setUniversal(KEYS.tokenExpiration, expiresIn(TOKEN_MAX_AGE))
     if (refreshToken) {
       storage.setUniversal(KEYS.refreshToken, refreshToken)
-      storage.setUniversal(KEYS.refreshTokenExpiration, expiresAt(refreshToken, REFRESH_TOKEN_MAX_AGE))
+      storage.setUniversal(KEYS.refreshTokenExpiration, expiresIn(REFRESH_TOKEN_MAX_AGE))
     }
   }
 
-  const isExpired = key => !storage.getUniversal(key) || Date.now() >= Number(storage.getUniversal(key))
+  const tokenIsExpiring = () => {
+    const expiration = Number(storage.getUniversal(KEYS.tokenExpiration)) || 0
+    return Date.now() >= expiration - TOKEN_RENEWAL_MARGIN * 1000
+  }
+
+  // Without the $axios interceptors, which rely on a loaded session and redirect when it is refused
+  const rawAxios = axios.create()
+
+  const userRequest = () => ({
+    url: `${apiUrl}/current_users`,
+    method: 'get',
+    headers: { ...accessHeader, Authorization: storage.getUniversal(KEYS.token) }
+  })
+
+  async function loadUser () {
+    try {
+      if (tokenIsExpiring()) { await auth.refreshTokens() }
+      const response = await rawAxios.request(userRequest()).catch(async (error) => {
+        if (!isSessionRefused(error)) { throw error }
+        await auth.refreshTokens()
+        return rawAxios.request(userRequest())
+      })
+      userState.value = response.data
+    } catch (error) {
+      if (isSessionRefused(error)) { auth.reset() }
+    }
+  }
 
   let refreshRequest = null
-
-  // During initialization, requests run without the $axios interceptors (they rely on an initialized session)
-  const rawAxios = axios.create()
-  let initializing = true
-  const http = () => (initializing ? rawAxios : nuxtApp.$axios)
+  let restoreRequest = null
 
   const auth = reactive({
     get user () { return userState.value },
@@ -96,7 +116,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     $storage: storage,
 
     async loginWith (_strategy, { data } = {}) {
-      const response = await http().request({
+      const response = await nuxtApp.$axios.request({
         url: `${apiUrl}/sessions/sign_in`, method: 'post', data, headers: accessHeader
       })
       setTokens(response.data.token, response.data.refresh_token)
@@ -105,38 +125,45 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     },
 
     async fetchUser () {
-      const token = storage.getUniversal(KEYS.token)
-      if (!token) { return }
-      const response = await http().request({
-        url: `${apiUrl}/current_users`, method: 'get', headers: { ...accessHeader, Authorization: token }
-      })
+      if (!storage.getUniversal(KEYS.token)) { return }
+      const response = await nuxtApp.$axios.request(userRequest())
       userState.value = response.data
       return response
     },
 
+    // Loads the user of a stored session. Never rejects: check `loggedIn` afterwards.
+    restoreSession () {
+      if (auth.loggedIn || !storage.getUniversal(KEYS.token)) { return Promise.resolve() }
+      restoreRequest = restoreRequest || loadUser().finally(() => { restoreRequest = null })
+      return restoreRequest
+    },
+
+    // Only one refresh request at a time
     refreshTokens () {
       const refreshToken = storage.getUniversal(KEYS.refreshToken)
-      if (!refreshToken || !storage.getUniversal(KEYS.token)) { return Promise.resolve() }
-      if (isExpired(KEYS.refreshTokenExpiration)) {
-        auth.reset()
-        return Promise.reject(new Error('Both token and refresh token have expired. Your request was aborted.'))
-      }
-      // Only one refresh request at a time
-      refreshRequest = refreshRequest || http().request({
-        url: `${apiUrl}/sessions/tokens`, method: 'post', data: { refresh_token: refreshToken }, headers: accessHeader
-      })
-      return refreshRequest
+      if (!refreshToken) { return Promise.resolve() }
+      refreshRequest = refreshRequest || rawAxios
+        .request({
+          url: `${apiUrl}/sessions/tokens`, method: 'post', data: { refresh_token: refreshToken }, headers: accessHeader
+        })
         .then((response) => {
-          setTokens(response.data.token, response.data.refresh_token)
+          // Signed out in the meantime: do not open the session again
+          if (storage.getUniversal(KEYS.refreshToken)) { setTokens(response.data.token, response.data.refresh_token) }
           return response
         })
         .finally(() => { refreshRequest = null })
+      return refreshRequest
+    },
+
+    // Never rejects: with the old token, the request that follows gets a 401 and handles it
+    async renewExpiringToken () {
+      if (tokenIsExpiring()) { await auth.refreshTokens().catch(() => {}) }
     },
 
     async logout () {
       const token = storage.getUniversal(KEYS.token)
       if (token) {
-        await http().request({
+        await rawAxios.request({
           url: `${apiUrl}/sessions/sign_in`, method: 'delete', headers: { ...accessHeader, Authorization: token }
         }).catch(() => {})
       }
@@ -152,26 +179,23 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
   })
 
-  // Initialization (server, then client if the page was not server-rendered):
-  // refreshes the expired token then loads the user
-  if (import.meta.client) {
+  if (import.meta.server) {
+    await auth.restoreSession()
+  } else {
     storage.syncFromLocalStorage()
-  }
-  if (storage.getUniversal(KEYS.token) && !userState.value) {
-    try {
-      if (isExpired(KEYS.refreshTokenExpiration)) {
-        auth.reset()
-      } else {
-        if (isExpired(KEYS.tokenExpiration)) {
-          await auth.refreshTokens()
-        }
-        await auth.fetchUser()
-      }
-    } catch {
-      auth.reset()
+    // Server-rendered page without its user: wait for the end of hydration (page:finish), the HTML is the one of a
+    // signed-out visitor
+    if (!nuxtApp.payload.serverRendered) { await auth.restoreSession() }
+
+    nuxtApp.hook('page:finish', () => { auth.restoreSession() })
+
+    const resumeSession = () => {
+      if (document.visibilityState !== 'visible') { return }
+      if (auth.loggedIn) { auth.renewExpiringToken() } else { auth.restoreSession() }
     }
+    document.addEventListener('visibilitychange', resumeSession)
+    window.addEventListener('online', resumeSession)
   }
-  initializing = false
 
   return { provide: { auth } }
 })

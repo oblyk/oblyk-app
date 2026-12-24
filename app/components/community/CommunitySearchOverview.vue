@@ -139,7 +139,7 @@
               {{ $t('actions.signUp') }}
             </v-btn><br>
             <v-btn
-              to="/sign-in?back_to=/community/search"
+              :to="signInRouteFrom($route)"
               color="primary"
               variant="text"
             >
@@ -159,6 +159,7 @@ import SuggestedFriends from '~/components/users/SuggestedFriends'
 import UserSmallCard from '~/components/users/UserSmallCard'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { signInRouteFrom } from '~/services/session/session'
 
 export default {
   name: 'CommunitySearchOverview',
@@ -173,7 +174,8 @@ export default {
     return {
       oblykPartner,
       mdiClose,
-      mdiMapSearch
+      mdiMapSearch,
+      signInRouteFrom
     }
   },
 

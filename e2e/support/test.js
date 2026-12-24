@@ -56,6 +56,11 @@ export const test = base.extend({
   }, { auto: true }]
 })
 
+// For a test that makes the API fail on purpose: removes the errors it expects, the others still fail the test
+export function forgetProblems (pageProblems, pattern) {
+  pageProblems.splice(0, pageProblems.length, ...pageProblems.filter(problem => !pattern.test(problem)))
+}
+
 // Opens a page and waits until Vue has taken over the server-rendered HTML: before that, buttons do nothing and
 // links reload the whole page.
 async function load (page, name, navigate) {

@@ -41,6 +41,7 @@ import SignInForm from '@/components/sessions/SignInForm'
 import AppFooter from '@/components/layouts/AppFooter'
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
+import { internalPath } from '~/services/session/session'
 
 export default {
   components: { PageHeader, AppFooter, SignInForm },
@@ -64,15 +65,17 @@ export default {
     }
   },
 
-  mounted () {
+  async mounted () {
     const urlParams = new URLSearchParams(window.location.search)
-    this.redirectTo = urlParams.get('redirect_to')
+    this.redirectTo = internalPath(urlParams.get('redirect_to'))
 
     const alertParams = urlParams.get('alert')
     this.alert = !(alertParams === 'false')
 
-    if (this.$auth.loggedIn && this.redirectTo && this.redirectTo !== '') {
-      this.$router.push(this.redirectTo)
+    await this.$auth.restoreSession()
+    if (this.$auth.loggedIn && this.redirectTo) {
+      // Going back must not reopen this page, which would redirect again
+      this.$router.replace(this.redirectTo)
     }
   }
 }

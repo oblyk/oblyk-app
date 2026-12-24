@@ -2,11 +2,16 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 
 export const Cable = {
   watch: {
-    'this.$auth.loggedIn' () {
-      if (this.$auth.loggedIn) {
-        this.connectCable()
-      } else {
-        this.disconnectCable()
+    '$auth.loggedIn': {
+      // Immediately, before any subscription: subscribing first would open a connection without the user's token,
+      // reused afterwards
+      flush: 'sync',
+      handler (loggedIn) {
+        if (loggedIn) {
+          this.connectCable()
+        } else {
+          this.disconnectCable()
+        }
       }
     }
   },

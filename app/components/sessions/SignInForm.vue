@@ -42,7 +42,7 @@
       <v-btn
         variant="text"
         size="small"
-        to="/sign-up"
+        :to="signUpRoute"
         color="primary"
         class="mt-1 float-right"
       >
@@ -62,6 +62,7 @@ import { mdiEyeOff, mdiEye } from '@mdi/js'
 import SubmitForm from '@/components/forms/SubmitForm'
 import RequiredExplained from '~/components/forms/RequiredExplained'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { sessionPageRoute } from '~/services/session/session'
 import { mapStores } from 'pinia'
 import { useLikesStore } from '~/stores/likes'
 import { useNotificationStore } from '~/stores/notification'
@@ -111,6 +112,10 @@ export default {
   },
 
   computed: {
+    signUpRoute () {
+      return sessionPageRoute('/sign-up', this.redirectTo)
+    },
+
     ...mapStores(useLikesStore, useNotificationStore)
   },
 
@@ -147,7 +152,7 @@ export default {
         if (this.callback) {
           this.callback(true)
         } else if (this.redirectTo) {
-          await this.$router.push(this.redirectTo)
+          await this.$router.replace(this.redirectTo)
         } else {
           await this.$router.push('/home')
         }

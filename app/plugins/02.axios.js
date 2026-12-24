@@ -1,5 +1,6 @@
-// $axios: axios instance with token refresh on 401 and redirects on 403.
+// $axios: axios instance with token refresh (before it expires, or on 401) and redirects on 403.
 import axios from 'axios'
+import { isSessionRefused, sessionPageRoute } from '~/services/session/session'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const instance = axios.create()
@@ -13,6 +14,27 @@ export default defineNuxtPlugin((nuxtApp) => {
     return nuxtApp.runWithContext(() => navigateTo(path, { redirectCode: 302 }))
   }
 
+  const currentPath = () => nuxtApp.$router.currentRoute.value.fullPath
+
+  // The API refuses the session: delete it, and offer to sign in again then come back to the page
+  let sessionExpired = false
+  const expireSession = async () => {
+    const path = currentPath()
+    sessionExpired = true
+    nuxtApp.$auth.reset()
+    await hardRedirect(`/errors/session-expired?redirect_to=${encodeURIComponent(path)}`)
+  }
+
+  instance.interceptors.request.use(async (config) => {
+    const $auth = nuxtApp.$auth
+    const token = $auth.$storage.getUniversal('_token.local')
+    if (token && config.headers.Authorization === token) {
+      await $auth.renewExpiringToken()
+      config.headers.Authorization = $auth.$storage.getUniversal('_token.local') || token
+    }
+    return config
+  })
+
   instance.interceptors.response.use(
     response => response,
     async (error) => {
@@ -21,31 +43,36 @@ export default defineNuxtPlugin((nuxtApp) => {
       const originalRequest = error.config
 
       if (code === 401) {
+        if (!$auth.loggedIn) {
+          // Parallel requests of an expired session: expireSession() is already leaving the page
+          if (!sessionExpired && nuxtApp.$router.currentRoute.value.path !== '/sign-in') {
+            await nuxtApp.runWithContext(() => navigateTo(sessionPageRoute('/sign-in', currentPath())))
+          }
+          return Promise.reject(error)
+        }
+
         // If this query has already been run, we stop there
         if (originalRequest._retriedAfterRefresh) {
-          await $auth.logout('local')
-          return hardRedirect('/errors/session-expired')
+          await expireSession()
+          return Promise.reject(error)
         }
+        originalRequest._retriedAfterRefresh = true
 
-        if ($auth.loggedIn) {
-          originalRequest._retriedAfterRefresh = true
-
-          // Get new token and new refresh token
+        // Get new token and new refresh token
+        try {
           await $auth.refreshTokens()
-
-          const newToken = $auth.$storage.getUniversal('_token.local')
-          if (newToken) {
-            originalRequest.headers.Authorization = newToken
-            return instance.request(originalRequest)
-          } else {
-            await $auth.logout('local')
-            return hardRedirect('/errors/session-expired')
-          }
+        } catch (refreshError) {
+          if (isSessionRefused(refreshError)) { await expireSession() }
+          return Promise.reject(refreshError)
         }
-        return nuxtApp.runWithContext(() => navigateTo('/sign-in'))
-      } else if (code === 403 && error.response.data.error === 'broken_refresh_token') {
-        await $auth.logout('local')
-        return hardRedirect('/errors/session-expired')
+
+        const newToken = $auth.$storage.getUniversal('_token.local')
+        if (!newToken) {
+          await expireSession()
+          return Promise.reject(error)
+        }
+        originalRequest.headers.Authorization = newToken
+        return instance.request(originalRequest)
       } else if (code === 403) {
         if (error.response.data.need) {
           const need = error.response.data.need
