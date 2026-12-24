@@ -29,6 +29,7 @@
             <li>4.1 Protection des données personnelles</li>
             <li>4.2 Droit d'accès aux informations</li>
             <li>4.3 Cookies</li>
+            <li v-if="errorTrackingEnabled">4.4 Suivi des erreurs</li>
           </ul>
         </li>
         <li>
@@ -159,11 +160,11 @@
 
       <h4>4.1 Protection des données personnelles</h4>
       <p class="mb-4">
-        Selon la loi n° 78-87 du 6 janvier 1978, la loi n° 2004-80 du 6 août 2004, l’article L. 226-13 du Code pénal et
-        la Directive 95/46/CE du Parlement européen et du Conseil du 24 octobre 1995, les données personnelles des
+        Selon la loi n° 78-17 du 6 janvier 1978, la loi n° 2004-801 du 6 août 2004, l’article L. 226-13 du Code pénal et
+        le Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 (RGPD), les données personnelles des
         utilisateurs recueillies lors de leur inscription sont protégées. Elles font l'objet d'un traitement
         informatique : <strong>Oblyk.org</strong> les utilise uniquement pour que l'utilisateur puisse avoir recours aux
-        différents services et fonctionnalités du site. Ces données peuvent également être utilisée par <strong>Oblyk.org</strong>
+        différents services et fonctionnalités du site. Ces données peuvent également être utilisées par <strong>Oblyk.org</strong>
         à des fins statistiques, pour connaître les données de fréquentation du site, ou pour mieux cibler les nouvelles
         fonctionnalités développées. En aucun cas ces données ne seront transmises à des tiers (particuliers ou
         partenaires commerciaux) : elles restent en la possession d'<strong>Oblyk.org</strong>, qui en garantit la
@@ -172,9 +173,9 @@
 
       <h4>4.2 Droit d'accès aux informations</h4>
       <p class="mb-4">
-        Conformément aux articles 39 et 40 de la Loi n° 78-17 du 6 janvier 1978, l'utilisateur peut choisir à tout
-        moment d'accéder à ses informations personnelles détenues par <strong>Oblyk.org</strong>, mais aussi demander
-        leur modification ou leur suppression.
+        Conformément aux articles 15 à 17 du RGPD et à la loi n° 78-17 du 6 janvier 1978, l'utilisateur peut choisir à
+        tout moment d'accéder à ses informations personnelles détenues par <strong>Oblyk.org</strong>, mais aussi
+        demander leur rectification ou leur effacement.
       </p>
 
       <h4>4.3 Cookies</h4>
@@ -184,9 +185,12 @@
         lors de l'utilisation).
       </p>
       <p class="mb-4">
-        Les cookies sont anonymes, et ne sont pas utilisés à des fins de collecte d'information à caractère personnel.
-        Aucune de ces données anonymes ne pourra être transmise à des partenaires commerciaux, ou organismes tiers :
-        elle resteront en possession d'<strong>Oblyk.org</strong>.
+        Le cookie de session permet de reconnaître le compte de l'utilisateur connecté. Les autres cookies enregistrent
+        des réglages, comme la langue. La mesure d'audience n'utilise pas de cookie.
+      </p>
+      <p class="mb-4">
+        Les cookies ne sont pas utilisés à des fins publicitaires, et leurs données ne sont pas transmises à des
+        partenaires commerciaux.
       </p>
       <p class="mb-4">
         Pour plus de précision, veuillez consulter la page :
@@ -194,6 +198,21 @@
           Cookie & Mesure d'audience
         </nuxt-link>
       </p>
+
+      <template v-if="errorTrackingEnabled">
+        <h4>4.4 Suivi des erreurs</h4>
+        <p class="mb-4">
+          Lorsqu'une erreur technique se produit, <strong>Oblyk.org</strong> transmet un rapport d'erreur à Sentry, un
+          prestataire technique, dans le seul but de corriger les dysfonctionnements du site. Les données recueillies lors
+          de l'inscription (nom, adresse e-mail, etc.) ne sont pas jointes à ces rapports.
+        </p>
+        <p class="mb-4">
+          Le détail des informations transmises est présenté sur la page :
+          <nuxt-link to="/fr/cookie-et-mesure-d-audience">
+            Cookie & Mesure d'audience
+          </nuxt-link>
+        </p>
+      </template>
 
       <h3>Article 5 : Propriété intellectuelle</h3>
 
@@ -352,6 +371,13 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter },
+
+  setup () {
+    return {
+      // Error tracking is only described when it is enabled
+      errorTrackingEnabled: Boolean(AppEnv.sentryDsn)
+    }
+  },
 
   head () {
     return {

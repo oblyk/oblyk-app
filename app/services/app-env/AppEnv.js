@@ -11,5 +11,7 @@ export const AppEnv = Object.freeze({
   mapboxTerrainStyle: process.env.VUE_APP_MAPBOX_TERRAIN_STYLE,
   mapboxSatelliteStyle: process.env.VUE_APP_MAPBOX_SATELLITE_STYLE,
   matomoUrl: process.env.VUE_APP_MATOMO_URL,
-  matomoSiteId: process.env.VUE_APP_MATOMO_SITE_ID
+  matomoSiteId: process.env.VUE_APP_MATOMO_SITE_ID,
+  sentryDsn: process.env.VUE_APP_SENTRY_DSN,
+  sentryEnvironment: process.env.VUE_APP_SENTRY_ENVIRONMENT
 })

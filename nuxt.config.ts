@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import pwaIcons from './pwa-icons.options'
 
 // Environment variables read through AppEnv (services/app-env/AppEnv.js) are inlined at build time:
@@ -12,11 +13,20 @@ const APP_ENV_KEYS = [
   'VUE_APP_MAPBOX_TERRAIN_STYLE',
   'VUE_APP_MAPBOX_SATELLITE_STYLE',
   'VUE_APP_MATOMO_URL',
-  'VUE_APP_MATOMO_SITE_ID'
+  'VUE_APP_MATOMO_SITE_ID',
+  'VUE_APP_SENTRY_DSN',
+  'VUE_APP_SENTRY_ENVIRONMENT'
 ]
 const appEnvDefine = Object.fromEntries(
   APP_ENV_KEYS.map(key => [`process.env.${key}`, process.env[key] === undefined ? 'undefined' : JSON.stringify(process.env[key])])
 )
+
+// Error tracking (sentry.client.config.js, sentry.server.config.js): without a DSN, nothing is added to the build.
+// Source maps are only generated to be uploaded, then deleted: they are never published.
+const sentryEnabled = Boolean(process.env.VUE_APP_SENTRY_DSN)
+const sentryUpload = sentryEnabled && Boolean(process.env.VUE_APP_SENTRY_AUTH_TOKEN)
+// Deployed commit, written by Capistrano (a release has no .git). Elsewhere, Sentry reads it from git.
+const deployedRevision = existsSync('REVISION') ? readFileSync('REVISION', 'utf8').trim() : undefined
 
 // Nuxt 4.7 still passes `css.devSourcemap` to Vite (@nuxt/vite-builder), an option deprecated in Vite 8:
 // a warning on every build. This plugin moves the value to `dev.sourcemap.css` (same effect) before
@@ -78,8 +88,26 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
     '@nuxtjs/i18n',
     '@pinia/nuxt',
-    '@vite-pwa/nuxt'
+    '@vite-pwa/nuxt',
+    '@sentry/nuxt/module'
   ],
+
+  sentry: {
+    enabled: sentryEnabled,
+    org: process.env.VUE_APP_SENTRY_ORG,
+    project: process.env.VUE_APP_SENTRY_PROJECT,
+    authToken: process.env.VUE_APP_SENTRY_AUTH_TOKEN,
+    release: { name: deployedRevision },
+    sourcemaps: sentryUpload ? { delete: true } : { disable: true },
+    // A Sentry outage must not block a deployment
+    errorHandler: (error: Error) => { console.warn(`[Sentry] ${error.message}`) },
+    telemetry: false,
+    // Performance tracing is not used
+    buildTimeInstrumentation: false,
+    bundleSizeOptimizations: { excludeTracing: true }
+  },
+
+  ...(sentryUpload && { sourcemap: { client: 'hidden' as const, server: 'hidden' as const } }),
 
   vuetify: {
     moduleOptions: {
@@ -233,6 +261,9 @@ export default defineNuxtConfig({
     // robots.txt (server/routes/robots.txt.js): disallow everything on staging
     robotsDisallowAll: process.env.VUE_APP_OBLYK_APP_STAGING === 'true'
   },
+
+  // AppEnv is also read by sentry.server.config.js, which Nitro bundles without going through Vite
+  nitro: { replace: appEnvDefine },
 
   vite: {
     define: appEnvDefine,

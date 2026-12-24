@@ -27,6 +27,7 @@
             <li>4.1 Personal data protection</li>
             <li>4.2 Right of access to information</li>
             <li>4.3 Cookies</li>
+            <li v-if="errorTrackingEnabled">4.4 Error tracking</li>
           </ul>
         </li>
         <li>
@@ -155,9 +156,9 @@
 
       <h4>4.1 Personal data protection</h4>
       <p class="mb-4">
-        According to the law n°78-87 of January 6th 1978, the law n°2004-80 of August 6th 2004, the article L. 226-13 of
-        Penal Code, and the European Parliament and October 24th 1995 Council directive, the user's personal data
-        collected during his registration is protected. It is subject to computer processing :
+        According to the law n°78-17 of January 6th 1978, the law n°2004-801 of August 6th 2004, the article L. 226-13 of
+        Penal Code, and Regulation (EU) 2016/679 of the European Parliament and of the Council of April 27th 2016 (GDPR),
+        the user's personal data collected during registration is protected. It is subject to computer processing :
         <strong>Oblyk.org</strong> only uses it so that the user can access the different services and features provided
         by this website. This data may also be used by <strong>Oblyk.org</strong> for statistical purposes, to know the
         traffic on the site, or to have a better targeting of the new features developed. By no means will this data be
@@ -167,8 +168,8 @@
 
       <h4>4.2 Right of access to information</h4>
       <p class="mb-4">
-        As required by articles 39 and 40 of the law n°78-17 of January 6th 1978, the user can choose anytime to access
-        his personal data held by <strong>Oblyk.org</strong>, but also ask for their modification or deletion.
+        As required by articles 15 to 17 of the GDPR and the law n°78-17 of January 6th 1978, the user can choose anytime
+        to access their personal data held by <strong>Oblyk.org</strong>, but also ask for its rectification or erasure.
       </p>
 
       <h4>4.3 Cookies</h4>
@@ -177,8 +178,11 @@
         of some settings in memory on the web browser, to fasten the website's browsing).
       </p>
       <p class="mb-4">
-        Cookies are anonymous and can't be used to collect personal data. None of this anonymous data will be
-        transmitted to business partners, or third parties : their remain in the ownership of <strong>Oblyk.org</strong>.
+        The session cookie is used to recognise the account of the signed-in user. The other cookies store settings, such
+        as the language. Audience measurement does not use cookies.
+      </p>
+      <p class="mb-4">
+        Cookies are not used for advertising purposes, and their data is not transmitted to business partners.
       </p>
       <p class="mb-4">
         For more information, please consult the :
@@ -186,6 +190,21 @@
           Cookie & Audience measurement
         </nuxt-link>
       </p>
+
+      <template v-if="errorTrackingEnabled">
+        <h4>4.4 Error tracking</h4>
+        <p class="mb-4">
+          When a technical error occurs, <strong>Oblyk.org</strong> sends an error report to Sentry, a technical service
+          provider, for the sole purpose of fixing problems on the website. The data collected during registration (name,
+          email address, etc.) is not attached to these reports.
+        </p>
+        <p class="mb-4">
+          The information sent is detailed on the page:
+          <nuxt-link to="/en/cookie-and-audience-measurement">
+            Cookie & Audience measurement
+          </nuxt-link>
+        </p>
+      </template>
 
       <h3>Article 5 : Intellectual property</h3>
 
@@ -337,6 +356,13 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: { AppFooter },
+
+  setup () {
+    return {
+      // Error tracking is only described when it is enabled
+      errorTrackingEnabled: Boolean(AppEnv.sentryDsn)
+    }
+  },
 
   head () {
     return {

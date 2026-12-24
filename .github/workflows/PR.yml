@@ -1,6 +1,9 @@
 name: PR check
-run-name: Running checks on pull requests
-on: [pull_request]
+run-name: Running checks on ${{ github.event_name == 'pull_request' && 'pull request' || github.ref_name }}
+on:
+  pull_request:
+  push:
+    branches: [master]
 jobs:
   dependencies:
     name: 'Install dependencies'

@@ -9,6 +9,7 @@ This repository contains **only the web application**; the Rails API lives in [o
 - **Vuetify 4** via `vuetify-nuxt-module` (variables in `app/assets/variables.scss`, themes and options in `nuxt.config.ts`)
 - Icons: `@mdi/js` (SVG path imports, no webfont)
 - `$auth` and `$axios` are home-made plugins (`app/plugins/02.axios.js`, `03.auth.js`) that keep the `@nuxtjs/auth-next` / `@nuxtjs/axios` interface; `@nuxtjs/i18n` (vue-i18n in composition mode; `$t`, `this.$i18n` stay available in Options API through `globalInjection`), `@vite-pwa/nuxt`, `localforage` (plugin `07.localforage.client.js`), Matomo (plugin `08.matomo.client.js`)
+- Error tracking: `@sentry/nuxt`, only when `VUE_APP_SENTRY_DSN` is set (`sentry.client.config.js`, `sentry.server.config.js`, shared options in `app/services/sentry/sentryOptions.js`). Errors only; never send personal data
 - Maps: Leaflet used directly (+ markercluster, editable); 3D: `three`; charts: `chart.js` 4 / `vue-chartjs` 5
 - Real time: ActionCable (`actioncable-vue`, see `channels/`)
 - Dates: `luxon`; Markdown: `marked`; JSON:API responses deserialized with `jsona`
@@ -33,11 +34,14 @@ npm install
 npm run dev        # dev server (port VUE_APP_OBLYK_APP_PORT, 4500 by default)
 npm run lint       # ESLint on .js and .vue — must pass (checked in CI)
 npm run build      # production build (checked in CI)
+npm run test:e2e   # browser tests, app and API running (see e2e/README.md)
 ```
 
 With Docker: `make install`, `make dev`, `make lint` (see `Makefile`).
 
-There are **no automated tests**. CI (`.github/workflows/PR.yml`) only runs `npm ci`, `npm run lint` and `npm run build`. After a change, run at least `npm run lint` (or `npx eslint <files>`).
+CI (`.github/workflows/PR.yml`, on pull requests and on pushes to `master`) only runs `npm ci`, `npm run lint` and `npm run build`. After a change, run at least `npm run lint` (or `npx eslint <files>`).
+
+There are no unit tests. Browser tests of the main user journeys live in `e2e/` (Playwright) and run locally, not in CI: they need the API and the dev server. Read `e2e/README.md` first. After a change to navigation, sessions, search, maps, crag pages or gym spaces, run the matching file (`npm run test:e2e -- <file>`).
 
 Configuration: copy `.env.example` to `.env`. All variables are prefixed with `VUE_APP_` (API, cable, Matomo, Mapbox, maintenance, staging…). Application code reads them only through `AppEnv` (`import { AppEnv } from '~/services/app-env/AppEnv'`, e.g. `AppEnv.appUrl`); never read `process.env.VUE_APP_*` elsewhere (only `nuxt.config.ts` and `server/` do, as they run in Node). A variable read through `AppEnv` must also be listed in `APP_ENV_KEYS` in `nuxt.config.ts` (values are fixed at build time). A new variable used by the app must be added to `AppEnv` and `.env.example`. Never commit `.env`.
 
