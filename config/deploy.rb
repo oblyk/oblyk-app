@@ -26,7 +26,10 @@ namespace :app do
   task :build do
     on release_roles('app') do
       within release_path do
-        execute :npm, 'run build'
+        # Node's default limit (2 GB on the servers) is barely enough for the build
+        with node_options: '--max-old-space-size=3072' do
+          execute :npm, 'run build'
+        end
       end
     end
   end
