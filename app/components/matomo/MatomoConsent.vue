@@ -4,6 +4,7 @@
       v-model="refused"
       :label="$t('components.matomoConsent.label')"
       :disabled="disabled"
+      hide-details
       @update:model-value="saveRefusal"
     />
   </div>
