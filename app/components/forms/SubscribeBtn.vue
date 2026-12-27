@@ -127,14 +127,19 @@ export default {
   },
 
   mounted () {
-    if (this.$auth.loggedIn) {
-      if (this.subscribed() && this.incrementable) {
-        new OblykApi(this.$axios, this.$auth).put('/follows/increment', { followable_type: this.subscribeType, followable_id: this.subscribeId })
-      }
-    }
+    // Runs now, or as soon as the browser restores the session of a page rendered signed out
+    this.$watch('$auth.loggedIn', (loggedIn) => {
+      if (loggedIn) { this.incrementSubscription() }
+    }, { immediate: true })
   },
 
   methods: {
+    incrementSubscription () {
+      if (this.subscribed() && this.incrementable) {
+        new OblykApi(this.$axios, this.$auth).put('/follows/increment', { followable_type: this.subscribeType, followable_id: this.subscribeId })
+      }
+    },
+
     subscribed () {
       return ['subscribe', 'subscribeRequestMade'].includes(this.subscribedStatus())
     },

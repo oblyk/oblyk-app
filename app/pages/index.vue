@@ -29,10 +29,24 @@ export default {
     ...mapStores(useOblykEnvironmentStore)
   },
 
-  beforeCreate () {
-    if (this.$auth.loggedIn) {
-      // Computed properties (including mapStores) do not exist yet in beforeCreate: store read directly
-      const environment = useOblykEnvironmentStore().getOblykEnvironment
+  watch: {
+    // Session restored after the page is displayed, when the server rendered it signed out
+    '$auth.loggedIn' (loggedIn) {
+      if (loggedIn) { this.redirectToDashboard() }
+    }
+  },
+
+  created () {
+    if (this.$auth.loggedIn) { this.redirectToDashboard() }
+  },
+
+  mounted () {
+    this.oblykEnvironmentStore.clearHubs()
+  },
+
+  methods: {
+    redirectToDashboard () {
+      const environment = this.oblykEnvironmentStore.getOblykEnvironment
       if (environment === 'outdoor') {
         this.$router.replace('/outdoor')
       } else if (environment === 'indoor') {
@@ -43,10 +57,6 @@ export default {
         this.$router.replace('/home')
       }
     }
-  },
-
-  mounted () {
-    this.oblykEnvironmentStore.clearHubs()
-  },
+  }
 }
 </script>

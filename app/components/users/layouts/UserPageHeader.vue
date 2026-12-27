@@ -75,9 +75,10 @@ export default {
   },
 
   mounted () {
-    if (this.$auth.loggedIn) {
-      this.getUnreadPublication()
-    }
+    // Runs now, or as soon as the browser restores the session of a page rendered signed out
+    this.$watch('$auth.loggedIn', (loggedIn) => {
+      if (loggedIn) { this.getUnreadPublication() }
+    }, { immediate: true })
   },
 
   methods: {

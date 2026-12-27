@@ -1,6 +1,6 @@
 import { test, expect, open, expectPath, forgetProblems, reload, waitForHydration } from './support/test'
 import { SESSION_FILE, signIn } from './support/account'
-import { crag, dashboardPath } from './support/data'
+import { crag, dashboardPath, guideBook, gym3d } from './support/data'
 
 const HOUR = 3600 * 1000
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
@@ -168,4 +168,123 @@ test.describe('signed in', () => {
     await expect.poll(loggedIn).toBe(true)
     forgetProblems(pageProblems, /Failed to load resource/)
   })
+
+  test('the presentation page leads to the dashboard once the browser restores the session', async ({ page, context }) => {
+    // Without cookies, the server renders a signed-out page and the browser restores the session from its own copy
+    await context.clearCookies()
+    await open(page, '/')
+    await expectPath(page, dashboardPath)
+  })
+
+  // The main page of a gym has two subscription buttons: only the one of the header counts the visit
+  for (const [type, { path }] of Object.entries({ Crag: crag, Gym: gym3d })) {
+    test(`the header of a page is completed once the browser restores the session (${type})`, async ({ page, context }) => {
+      const id = Number(path.split('/')[2])
+      // Account following the page, without writing it in the database
+      await page.route(CURRENT_USER, async (route) => {
+        const response = await route.fetch()
+        const user = await response.json()
+        user.subscribes = [{ followable_type: type, followable_id: id, accepted: true }]
+        await route.fulfill({ response, json: user })
+      })
+      const requests = { unread: 0, increment: 0 }
+      await page.route('**/api/v1/follows/increment*', (route) => {
+        requests.increment++
+        return route.fulfill({ status: 204, headers: CORS })
+      })
+      page.on('request', (request) => {
+        if (request.method() === 'GET' && request.url().includes('/publication_views/unread_count')) { requests.unread++ }
+      })
+
+      // Without cookies, the server renders a signed-out page and the browser restores the session from its own copy
+      await context.clearCookies()
+      await open(page, path)
+      await expect(page.locator('.subscribe-btn')).toHaveCount(type === 'Gym' ? 2 : 1)
+      await expect.poll(() => requests).toEqual({ unread: 1, increment: 1 })
+      // Long enough for a second count to be sent
+      await page.waitForTimeout(1000)
+      expect(requests).toEqual({ unread: 1, increment: 1 })
+      // The layout may still be loading the user
+      await page.unrouteAll({ behavior: 'ignoreErrors' })
+    })
+  }
+
+  // Counts the requests for the unread publications of a type of page
+  const countUnreadRequests = (page, type) => {
+    const requests = { count: 0 }
+    page.on('request', (request) => {
+      const { pathname, searchParams } = new URL(request.url())
+      if (request.method() === 'GET' && pathname.includes('/publication_views/unread_count') && searchParams.get('publishable_type') === type) { requests.count++ }
+    })
+    return requests
+  }
+
+  test('the unread publications of a guide book are counted once the browser restores the session', async ({ page, context }) => {
+    const unread = countUnreadRequests(page, 'GuideBookPaper')
+    // Without cookies, the server renders a signed-out page and the browser restores the session from its own copy
+    await context.clearCookies()
+    await open(page, guideBook.path)
+    await expect.poll(() => unread.count).toBe(1)
+  })
+
+  test('the unread publications of a climber are counted once the browser restores the session', async ({ page, context, pageProblems }) => {
+    const authorization = decodeURIComponent((await sessionCookie(page)).value)
+    const unread = countUnreadRequests(page, 'User')
+    // The profile of the test account is private: its data is read with the token, as if it were public
+    await page.route('**/api/v1/users/**', async route => route.fulfill({
+      response: await route.fetch({ headers: { ...route.request().headers(), authorization } })
+    }))
+    await page.route(CURRENT_USER, route => route.abort())
+    await context.clearCookies()
+    await open(page, '/about')
+    await navigate(page, '/climbers/test-playwright')
+    // The header of the profile, not the one of the previous page
+    await expect(page.locator('.page-header-sheet-tabs a[href="/climbers/test-playwright/publications"]')).toBeVisible()
+    expect(unread.count).toBe(0)
+
+    await page.unroute(CURRENT_USER)
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await expect.poll(() => unread.count).toBe(1)
+    await page.unrouteAll({ behavior: 'ignoreErrors' })
+    forgetProblems(pageProblems, /Failed to load resource/)
+  })
+
+  test('a private profile is displayed once the browser restores the session', async ({ page, context }) => {
+    const profile = '/climbers/test-playwright'
+    // Without cookies, the server renders a signed-out page, to which the API refuses the profile
+    await context.clearCookies()
+    await open(page, `${profile}?a=1&b=2`)
+    await expectPath(page, profile)
+    expect(new URL(page.url()).search).toBe('?a=1&b=2')
+    await expect(page.locator(`.page-header-sheet-tabs a[href="${profile}/publications"]`)).toBeVisible()
+  })
+
+  test('a page refused to a signed-in user stays refused', async ({ page, context, pageProblems }) => {
+    const profile = '/climbers/test-playwright'
+    await page.route('**/api/v1/users/**', route => route.fulfill({ status: 403, headers: CORS, json: {} }))
+    const refusals = []
+    page.on('request', (request) => {
+      const { pathname, search } = new URL(request.url())
+      if (request.isNavigationRequest() && pathname === '/errors/right-required') { refusals.push(search) }
+    })
+    await context.clearCookies()
+    // Refused to the server without a session, then to the browser with it
+    await page.goto(profile)
+    const expected = [`?redirect_to=${encodeURIComponent(profile)}`, '']
+    await expect.poll(() => refusals).toEqual(expected)
+    // Long enough for another redirect to start
+    await page.waitForTimeout(2000)
+    await waitForHydration(page)
+    await expectPath(page, '/errors/right-required')
+    expect(refusals).toEqual(expected)
+    // Any other error fails the test: the profile must not be rendered without its data
+    forgetProblems(pageProblems, /Failed to load resource/)
+  })
+})
+
+test('a private profile stays refused to a signed-out visitor', async ({ page }) => {
+  await open(page, '/climbers/test-playwright')
+  await expectPath(page, '/errors/right-required')
+  await page.waitForTimeout(1000)
+  await expectPath(page, '/errors/right-required')
 })

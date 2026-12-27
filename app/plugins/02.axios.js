@@ -74,19 +74,17 @@ export default defineNuxtPlugin((nuxtApp) => {
         originalRequest.headers.Authorization = newToken
         return instance.request(originalRequest)
       } else if (code === 403) {
-        if (error.response.data.need) {
-          const need = error.response.data.need
-          const params = []
-          if (need.gym_name) {
-            params.push(`gym_name=${need.gym_name}`)
-          }
-          if (need.role) {
-            params.push(`role=${need.role}`)
-          }
-          return hardRedirect(`/errors/right-required?${params.join('&')}`)
-        } else {
-          return hardRedirect('/errors/right-required')
-        }
+        const need = error.response.data.need || {}
+        const params = new URLSearchParams()
+        if (need.gym_name) { params.set('gym_name', need.gym_name) }
+        if (need.role) { params.set('role', need.role) }
+        // Refused without a session: the browser may still restore it, then come back to the page. Never set once
+        // signed in, a real refusal would redirect endlessly.
+        if (!$auth.loggedIn) { params.set('redirect_to', currentPath()) }
+        const query = params.toString()
+        const redirect = hardRedirect(`/errors/right-required${query ? `?${query}` : ''}`)
+        // The browser is leaving the page: the request stays pending, so the page is not rendered without its data
+        return import.meta.client ? new Promise(() => {}) : redirect
       } else {
         return Promise.reject(error)
       }

@@ -41,6 +41,7 @@
 </template>
 <script>
 import { mdiCancel } from '@mdi/js'
+import { internalPath } from '~/services/session/session'
 
 export default {
   setup () {
@@ -69,6 +70,14 @@ export default {
     const urlParams = new URLSearchParams(window.location.search)
     this.role = urlParams.get('role')
     this.gymName = urlParams.get('gym_name')
+
+    // Page refused while the session was not loaded: come back to it once the browser restores the session
+    const redirectTo = internalPath(urlParams.get('redirect_to'))
+    if (redirectTo) {
+      this.$watch('$auth.loggedIn', (loggedIn) => {
+        if (loggedIn) { this.$router.replace(redirectTo) }
+      }, { immediate: true })
+    }
   }
 }
 </script>
