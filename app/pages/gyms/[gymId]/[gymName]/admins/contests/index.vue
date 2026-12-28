@@ -1,79 +1,82 @@
 <template>
-  <v-container>
-    <spinner v-if="loadingContests && !gym" />
-    <div v-if="!loadingContests && gym">
-      <v-breadcrumbs :items="breadcrumbs" />
-      <indoor-subscription-lock-alert
-        feature="contest"
-        :gym="gym"
-      />
-      <v-list
-        v-if="contests.length > 0"
-        class="mb-4"
-        lines="two"
-      >
-        <div
-          v-for="(contest, contestIndex) in contests"
-          :key="`contest-index-${contestIndex}`"
+  <div>
+    <page-header :title="$t('components.gymAdmin.contests')" />
+    <v-container>
+      <spinner v-if="loadingContests && !gym" />
+      <div v-if="!loadingContests && gym">
+        <indoor-subscription-lock-alert
+          feature="contest"
+          :gym="gym"
+        />
+        <v-list
+          v-if="contests.length > 0"
+          class="mb-4"
+          lines="two"
         >
-          <p
-            v-if="archiveSeparator(contest, contestIndex)"
-            class="mt-4 pb-2 border-bottom pl-3 font-weight-bold mb-4"
+          <div
+            v-for="(contest, contestIndex) in contests"
+            :key="`contest-index-${contestIndex}`"
           >
-            <v-icon start>
-              {{ mdiBookshelf }}
+            <p
+              v-if="archiveSeparator(contest, contestIndex)"
+              class="mt-4 pb-2 border-bottom pl-3 font-weight-bold mb-4"
+            >
+              <v-icon start>
+                {{ mdiBookshelf }}
+              </v-icon>
+              Contests archivés
+            </p>
+            <contest-item-list
+              :contest="contest"
+              :public-path="false"
+              :archived="contest.archived_at !== null"
+            />
+          </div>
+        </v-list>
+        <p
+          v-else
+          class="text-center text-disabled py-5 mb-4"
+        >
+          Aucun contest trouvé
+        </p>
+        <div class="text-right">
+          <v-btn
+            variant="outlined"
+            target="_blank"
+            href="https://oblyk.github.io/app-user-doc/docs/indoor/contest/"
+          >
+            {{ $t('common.documentation') }}
+          </v-btn>
+          <v-btn
+            variant="tonal"
+            color="indoor"
+            :disabled="gym.plan === 'free'"
+            :to="`${gym.app_paths.admin}/contests/new`"
+          >
+            <v-icon
+              v-if="gym.plan === 'free'"
+              start
+            >
+              {{ mdiLock }}
             </v-icon>
-            Contests archivés
-          </p>
-          <contest-item-list
-            :contest="contest"
-            :public-path="false"
-            :archived="contest.archived_at !== null"
-          />
+            Nouveau contest
+            <v-icon
+              v-if="gym.plan === 'free_trial'"
+              end
+            >
+              {{ mdiArrowUpBoldHexagonOutline }}
+            </v-icon>
+          </v-btn>
         </div>
-      </v-list>
-      <p
-        v-else
-        class="text-center text-disabled py-5 mb-4"
-      >
-        Aucun contest trouvé
-      </p>
-      <div class="text-right">
-        <v-btn
-          variant="outlined"
-          target="_blank"
-          href="https://oblyk.github.io/app-user-doc/docs/indoor/contest/"
-        >
-          {{ $t('common.documentation') }}
-        </v-btn>
-        <v-btn
-          variant="tonal"
-          color="indoor"
-          :disabled="gym.plan === 'free'"
-          :to="`${gym.app_paths.admin}/contests/new`"
-        >
-          <v-icon
-            v-if="gym.plan === 'free'"
-            start
-          >
-            {{ mdiLock }}
-          </v-icon>
-          Nouveau contest
-          <v-icon
-            v-if="gym.plan === 'free_trial'"
-            end
-          >
-            {{ mdiArrowUpBoldHexagonOutline }}
-          </v-icon>
-        </v-btn>
       </div>
-    </div>
-  </v-container>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { mdiBookshelf, mdiLock, mdiArrowUpBoldHexagonOutline } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -83,7 +86,7 @@ import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorS
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { IndoorSubscriptionLockAlert, ContestItemList, Spinner },
+  components: { PageHeader, IndoorSubscriptionLockAlert, ContestItemList, Spinner },
   mixins: [GymFetchConcern, GymRolesHelpers],
 
   setup () {
@@ -105,27 +108,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.contests.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.contests'),
-          to: `${this.gym?.app_paths?.admin}/contests`,
-          exact: true
-        }
-      ]
     }
   },
 

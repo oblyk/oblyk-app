@@ -231,7 +231,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.sprayWallRoute.app_path)
+            this.$backStack.leaveForm(this.sprayWallRoute.app_path)
           }
         })
         .catch((err) => {

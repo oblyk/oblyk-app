@@ -1,15 +1,17 @@
 <template>
   <div>
+    <page-header
+      :title="$t('components.ascentCragRoute.edit', { name: cragRoute?.name || '…' })"
+      :back-to="cragRoute?.app_path"
+    />
     <v-container v-if="cragRoute && ascentCragRoute">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.ascentCragRoute.edit', { name: cragRoute.name }) }}
-          </h2>
           <ascent-crag-route-form
             :ascent-crag-route="ascentCragRoute"
             :crag-route="cragRoute"
             submit-methode="put"
+            :back-btn="false"
           />
         </v-col>
       </v-row>
@@ -19,13 +21,14 @@
 
 <script>
 import { CragRouteConcern, useCragRouteConcern } from '~/concerns/CragRouteConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AscentCragRouteForm from '~/components/ascentCragRoutes/forms/AscentCragRouteForm'
 import { AscentCragRouteConcern, useAscentCragRouteConcern } from '~/concerns/AscentCragRouteConcern'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AscentCragRouteForm },
+  components: { PageHeader, AscentCragRouteForm },
   mixins: [CragRouteConcern, AscentCragRouteConcern],
 
   setup () {

@@ -1,5 +1,9 @@
 <template>
   <div>
+    <page-header
+      :title="$t('components.word.title')"
+      back-to="/oblyk"
+    />
     <v-container
       v-if="loadingGlossary"
       style="max-width: 700px;"
@@ -16,9 +20,6 @@
     >
       <v-row>
         <v-col>
-          <h1>
-            {{ $t('components.word.title') }}
-          </h1>
 
           <!-- Search -->
           <word-search-form />
@@ -77,6 +78,7 @@
 
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
+import PageHeader from '~/components/layouts/PageHeader'
 import WordCard from '@/components/words/WordCard'
 import LoadingMore from '@/components/layouts/LoadingMore'
 import AppFooter from '@/components/layouts/AppFooter'
@@ -85,7 +87,7 @@ import WordSearchForm from '~/components/words/forms/WordSearchForm.vue'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { WordSearchForm, AppFooter, LoadingMore, WordCard },
+  components: { PageHeader, WordSearchForm, AppFooter, LoadingMore, WordCard },
   mixins: [LoadingMoreHelpers],
 
   data () {

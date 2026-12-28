@@ -1,8 +1,8 @@
 <template>
   <div>
+    <page-header :title="$t('components.gymAdmin.subscriptions')" />
     <spinner v-if="!gym" />
     <v-container v-else>
-      <v-breadcrumbs :items="breadcrumbs" />
       <v-card v-if="gym.subscription_possibility === 'start_a_free_trial'">
         <v-card-title>
           Accéder au plein potentiel d'Oblyk pour les salles !
@@ -96,6 +96,7 @@ import {
   mdiRefresh
 } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import Spinner from '~/components/layouts/Spiner'
 import IndoorSubscriptionCard from '~/components/indoorSubscription/IndoorSubscriptionCard.vue'
@@ -105,7 +106,7 @@ import IndoorSubscriptionBenefits from '~/components/indoorSubscription/IndoorSu
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { IndoorSubscriptionBenefits, GetIndoorSubscriptionCard, IndoorSubscriptionCard, Spinner },
+  components: { PageHeader, IndoorSubscriptionBenefits, GetIndoorSubscriptionCard, IndoorSubscriptionCard, Spinner },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -139,27 +140,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.indoorSubscriptions.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: this.gym?.app_paths?.admin,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.subscriptions'),
-          to: `${this.gym?.app_paths?.admin}/indoor-subscriptions`,
-          exact: true
-        }
-      ]
     }
   },
 

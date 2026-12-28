@@ -17,12 +17,6 @@ import { mdiClose } from '@mdi/js'
 
 export default {
   name: 'CloseForm',
-  props: {
-    backToUrl: {
-      type: String,
-      default: null
-    }
-  },
 
   setup () {
     return {
@@ -42,11 +36,7 @@ export default {
 
   methods: {
     backTo () {
-      if (this.backToUrl) {
-        this.$router.push(this.backToUrl)
-      } else {
-        this.$router.go(-1)
-      }
+      this.$backStack.goBack()
     },
 
     onResize () {

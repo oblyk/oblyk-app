@@ -1,5 +1,9 @@
 <template>
   <div>
+    <page-header
+      :title="$t('meta.articles.title')"
+      back-to="/oblyk"
+    />
     <v-container style="max-width: 900px; min-height: calc(100vh - 420px);">
       <client-only>
         <div
@@ -37,12 +41,13 @@
 <script>
 import { useApiResource } from '~/composables/useApiResource'
 import { mdiFountainPenTip } from '@mdi/js'
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '@/components/layouts/AppFooter'
 import ArticleCard from '~/components/articles/ArticleCard'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { ArticleCard, AppFooter },
+  components: { PageHeader, ArticleCard, AppFooter },
 
   setup () {
     const { articles, articlesPending, articlesError, refreshArticles } = useApiResource('articles', () => '/articles', { initial: () => [] })

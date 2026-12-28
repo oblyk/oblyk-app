@@ -107,7 +107,7 @@
           link
           pill
           class="font-weight-bold"
-          :to="`${gymChain.app_path}?back_to=${gym.app_path}`"
+          :to="gymChain.app_path"
         >
           <v-avatar
             v-if="gymChain.attachments.logo.attached"

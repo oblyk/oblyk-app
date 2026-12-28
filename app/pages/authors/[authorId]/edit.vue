@@ -1,12 +1,10 @@
 <template>
   <div>
+    <page-header :title="$t('actions.editName', { name: author?.name || '…' })" />
     <spinner v-if="!author" />
     <v-container v-if="author">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }} {{ author.name }}
-          </h2>
           <author-form
             :author="author"
             submit-methode="put"
@@ -19,13 +17,14 @@
 
 <script>
 import { AuthorConcern } from '~/concerns/AuthorConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import AuthorForm from '~/components/authors/forms/AuthorForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AuthorForm, Spinner },
+  components: { PageHeader, AuthorForm, Spinner },
   mixins: [AuthorConcern],
 
   head () {

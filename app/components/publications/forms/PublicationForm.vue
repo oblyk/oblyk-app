@@ -109,9 +109,8 @@
       <v-btn
         icon
         variant="text"
-        exact
         class="mr-auto"
-        :to="backLink"
+        @click="$backStack.goBack(backLink)"
       >
         <v-icon>
           {{ mdiArrowLeft }}
@@ -291,7 +290,8 @@ export default {
               } else {
                 url = `${publication.publishable.app_path}/publications/${publication.id}/edit`
               }
-              window.history.replaceState({}, '', url.toString())
+              // vue-router keeps the rank and the neighbors of the page in the state
+              window.history.replaceState({ ...window.history.state, current: url }, '', url)
             }
             this.data.id = publication.id
             this.lastSaveAt = publication.last_updated_at
@@ -315,7 +315,7 @@ export default {
           new OblykApi(this.$axios, this.$auth)
             .put(`/publications/${this.editingPublication.id}/publish`)
             .then(() => {
-              this.$router.push(this.backLink)
+              this.$backStack.leaveForm(this.backLink)
             })
             .catch((err) => {
               this.$bus.emit('alertFromApiError', err, 'publication')

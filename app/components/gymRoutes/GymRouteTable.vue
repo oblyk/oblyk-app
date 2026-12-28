@@ -5,11 +5,6 @@
       <v-col>
         <client-only>
           <div class="d-flex align-center mb-2">
-            <v-btn variant="text" :to="gym.app_paths.admin" icon>
-              <v-icon>
-                {{ mdiArrowLeft }}
-              </v-icon>
-            </v-btn>
             <v-tabs
               v-if="gym.gym_spaces.length > 1"
               v-model="spaceTab"
@@ -446,7 +441,6 @@ import {
   mdiEyeOutline,
   mdiFileRefreshOutline,
   mdiArrowUpBoldHexagonOutline,
-  mdiArrowLeft
 } from '@mdi/js'
 import { oblykArdoise } from '~/assets/oblyk-icons'
 import { DateHelpers } from '@/mixins/DateHelpers'
@@ -506,7 +500,6 @@ export default {
       mdiFileRefreshOutline,
       mdiArrowUpBoldHexagonOutline,
       oblykArdoise,
-      mdiArrowLeft
     }
   },
 

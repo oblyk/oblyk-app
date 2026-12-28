@@ -66,7 +66,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push('/home/settings/applications')
+            this.$backStack.leaveForm('/home/settings/applications')
           }
         })
         .catch((err) => {

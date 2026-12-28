@@ -1,25 +1,26 @@
 <template>
-  <v-container>
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addComment') }}
-        </h2>
-        <comment-form
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addComment')" />
+    <v-container>
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <comment-form
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import CommentForm from '~/components/comments/forms/CommentForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { CommentForm },
+  components: { PageHeader, CommentForm },
 
   head () {
     return {

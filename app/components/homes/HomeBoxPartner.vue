@@ -9,7 +9,7 @@
         <v-btn
           elevation="0"
           color="primary"
-          to="/about/partner-search?back_to=/oblyk"
+          to="/about/partner-search"
         >
           {{ $t('home.partner.action') }}
         </v-btn>

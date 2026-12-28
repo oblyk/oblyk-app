@@ -72,8 +72,6 @@ import { GymChainsHelpers } from '~/mixins/GymChainsHelpers'
 import GymChainMap from '~/components/gymChains/GymChainMap'
 import GymChainHead from '~/components/gymChains/layouts/GymChainHead'
 import AppFooter from '~/components/layouts/AppFooter'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const MarkdownText = defineAsyncComponent(() => import('~/components/ui/MarkdownText'))
 
 export default {
@@ -93,14 +91,6 @@ export default {
       mdiAlphaLCircle,
       mdiPanorama
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.gymChain.app_path, page: this.$route.path })
   }
 }
 </script>

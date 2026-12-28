@@ -38,7 +38,7 @@ import EmailNotificationForm from '~/components/users/forms/EmailNotificationFor
 import GymEmailingReportForm from '~/components/users/forms/GymEmailingReportForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
-definePageMeta({ middleware: ['auth'] })
+definePageMeta({ inBackStack: false, middleware: ['auth'] })
 
 export default {
   components: { PageHeader, GymEmailingReportForm, EmailNotificationForm, NewsletterSubscribeSwitchForm },

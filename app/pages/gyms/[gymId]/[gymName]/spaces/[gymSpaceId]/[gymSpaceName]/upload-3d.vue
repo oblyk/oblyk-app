@@ -1,57 +1,38 @@
 <template>
-  <v-container v-if="gymSpace">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('components.gymSpace.uploadThreeDFor', { name: gymSpace.name }) }}
-        </h2>
-        <client-only>
-          <gym-space-three-d-plan-form
-            :gym-space="gymSpace"
-          />
-          <v-btn
-            class="mt-4"
-            variant="text"
-            @click="goBackClick"
-          >
-            <v-icon start>
-              {{ mdiArrowLeft }}
-            </v-icon>
-            {{ $t('actions.back') }}
-          </v-btn>
-        </client-only>
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('components.gymSpace.uploadThreeDFor', { name: gymSpace?.name || '…' })" />
+    <v-container v-if="gymSpace">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <client-only>
+            <gym-space-three-d-plan-form
+              :gym-space="gymSpace"
+            />
+          </client-only>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
-import { mdiArrowLeft } from '@mdi/js'
 import { GymSpaceConcern, useGymSpaceConcern } from '@/concerns/GymSpaceConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymSpaceThreeDPlanForm from '~/components/gymSpaces/forms/GymSpaceThreeDPlanForm'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
-  components: { GymSpaceThreeDPlanForm },
+  components: { PageHeader, GymSpaceThreeDPlanForm },
   mixins: [GymSpaceConcern],
 
   setup () {
-    return {
-      ...useGymSpaceConcern(),
-      mdiArrowLeft
-    }
+    return useGymSpaceConcern()
   },
 
   head () {
     return {
       title: this.$t('meta.gyms.gym.spaces.gymSpace.upload3d.title')
-    }
-  },
-
-  methods: {
-    goBackClick () {
-      this.$router.go(-1)
     }
   }
 }

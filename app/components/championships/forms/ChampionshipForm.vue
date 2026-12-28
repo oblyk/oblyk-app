@@ -17,11 +17,11 @@
       v-model="data.combined_ranking_type"
     />
 
-    <close-form />
+    <close-form v-if="isEditingForm()" />
     <submit-form
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
-      :go-back-btn="!isEditingForm()"
+      :go-back-btn="false"
     />
   </v-form>
 </template>
@@ -86,7 +86,7 @@ export default {
           if (this.callback) {
             this.callback(championship)
           } else {
-            this.$router.push(championship.app_admin_path)
+            this.$backStack.leaveForm(championship.app_admin_path)
           }
         })
         .catch((err) => {

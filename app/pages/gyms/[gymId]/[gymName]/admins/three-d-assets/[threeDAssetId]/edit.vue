@@ -1,38 +1,44 @@
 <template>
-  <v-container v-if="gym">
-    <v-breadcrumbs :items="breadcrumbs" />
-    <v-row>
-      <v-col cols="12" md="4">
-        <v-alert v-if="threeDAsset && !threeDAsset.attachments.picture.attached">
-          Pour prendre une capture de votre décoration, placer la au mieux dans le cadre si contre
-          et cliquez sur le bouton d'appareille photo en bas à droite
-        </v-alert>
-        <gym-three-d-asset-form
-          v-if="threeDAsset"
-          :gym="gym"
-          :gym-three-d-asset="threeDAsset"
-          submit-methode="put"
-        />
-      </v-col>
-      <v-col>
-        <client-only>
-          <div
-            class="border rounded sheet-background-color"
-            style="height: 500px; width: 500px"
-          >
-            <gym-asset-three-d
-              v-if="threeDAsset"
-              :gym-three-d-asset="threeDAsset"
-            />
-          </div>
-        </client-only>
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('meta.gyms.gym.admins.threeDAssets.threeDAsset.edit.title')"
+      :back-to="gym ? `${gym.app_paths.admin}/spaces/edit-three-d` : null"
+    />
+    <v-container v-if="gym">
+      <v-row>
+        <v-col cols="12" md="4">
+          <v-alert v-if="threeDAsset && !threeDAsset.attachments.picture.attached">
+            Pour prendre une capture de votre décoration, placer la au mieux dans le cadre si contre
+            et cliquez sur le bouton d'appareille photo en bas à droite
+          </v-alert>
+          <gym-three-d-asset-form
+            v-if="threeDAsset"
+            :gym="gym"
+            :gym-three-d-asset="threeDAsset"
+            submit-methode="put"
+          />
+        </v-col>
+        <v-col>
+          <client-only>
+            <div
+              class="border rounded sheet-background-color"
+              style="width: 100%; max-width: 500px; aspect-ratio: 1"
+            >
+              <gym-asset-three-d
+                v-if="threeDAsset"
+                :gym-three-d-asset="threeDAsset"
+              />
+            </div>
+          </client-only>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymThreeDAssetForm from '~/components/gymThreeDAssets/forms/GymThreeDAssetForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 const GymAssetThreeD = defineAsyncComponent(() => import('~/components/gymThreeDAssets/GymAssetThreeD'))
@@ -40,7 +46,7 @@ const GymAssetThreeD = defineAsyncComponent(() => import('~/components/gymThreeD
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymAssetThreeD, GymThreeDAssetForm },
+  components: { PageHeader, GymAssetThreeD, GymThreeDAssetForm },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -57,30 +63,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.threeDAssets.threeDAsset.edit.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.assets'),
-          exact: true
-        },
-        {
-          title: this.$t('actions.edit'),
-          exact: true
-        }
-      ]
     }
   },
 

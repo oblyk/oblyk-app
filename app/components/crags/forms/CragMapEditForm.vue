@@ -8,10 +8,9 @@
         <template #prepend>
           <div class="mr-3">
             <v-btn
-              :to="crag.app_path"
-              exact
               icon
               variant="text"
+              @click="$backStack.goBack(crag.app_path)"
             >
               <v-icon>
                 {{ mdiArrowLeft }}

@@ -29,7 +29,7 @@
         </p>
         <v-row density="compact" class="mb-4">
           <v-col cols="6" md="4">
-            <v-card to="/maps/guide-book-papers?back_to=/outdoor/search/guide-books">
+            <v-card to="/maps/guide-book-papers">
               <v-img
                 src="/images/guide-book-map.jpg"
                 alt="Carte des topos"
@@ -47,7 +47,7 @@
             </v-card>
           </v-col>
           <v-col cols="6" md="4">
-            <v-card to="/guide-book-papers/find?back_to=/outdoor/search/guide-books">
+            <v-card to="/guide-book-papers/find">
               <v-img
                 src="/images/around-city.jpg"
                 alt="Autour d'une ville"
@@ -65,7 +65,7 @@
             </v-card>
           </v-col>
           <v-col cols="6" md="4">
-            <v-card to="/library?back_to=/outdoor/search/guide-books">
+            <v-card to="/library">
               <v-img
                 src="/images/new-guide-book.jpg"
                 alt="Nouveaux topo"

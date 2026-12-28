@@ -21,12 +21,12 @@ const PRESENTATION_PAGES = ['/', '/oblyk']
 const SESSION_PAGES = /^\/(sign-in|sign-up|reset-password|new-password|errors)(\/|$)/
 
 // Sign-in page opened by a button of the page `route`: comes back to this page afterwards, or goes to the dashboard
-// from a page without interest once signed in. `back_to` is the target of the arrow of the sign-in page.
+// from a page without interest once signed in.
 export function signInRouteFrom (route) {
   if (SESSION_PAGES.test(route.path)) {
     return sessionPageRoute('/sign-in', internalPath(route.query.redirect_to))
   }
   const { path, query } = sessionPageRoute('/sign-in', PRESENTATION_PAGES.includes(route.path) ? null : route.fullPath)
   // `alert`: no "you must be signed in" message, the button was clicked on purpose
-  return { path, query: { ...query, alert: 'false', back_to: route.fullPath } }
+  return { path, query: { ...query, alert: 'false' } }
 }

@@ -7,9 +7,6 @@
     <v-container>
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.gym.addNew') }}
-          </h2>
           <gym-form submit-methode="post" />
         </v-col>
       </v-row>

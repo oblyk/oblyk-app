@@ -22,8 +22,6 @@ import AreaDescription from '@/components/areas/AreaDescription'
 import LinkList from '@/components/links/LinkList'
 import AreaMap from '~/components/areas/AreaMap'
 import AreaHead from '~/components/areas/layouts/AreaHead'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -39,14 +37,6 @@ export default {
       type: Object,
       required: true
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.area.app_path, page: this.$route.path })
   }
 }
 </script>

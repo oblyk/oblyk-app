@@ -509,20 +509,17 @@ export default {
       if (this.closeCallback) {
         this.closeCallback()
       } else {
-        this.$router.push(
-          {
-            path: this.$route.path
-          }
-        )
+        this.$backStack.closeQuery('route')
       }
     },
 
     showSector () {
-      this.closeGymRouteCard()
-      this.$bus.emit('setMapViewOnSector', this.route.gym_sector_id)
-      const query = { ...this.$route.query }
+      const { route, ...query } = this.$route.query
       query.sector = this.route.gym_sector_id
-      this.$router.push({ path: this.$route.path, query })
+      // Route opened by the URL: a single navigation closes it and selects the sector
+      if (!route) { this.closeGymRouteCard() }
+      this.$bus.emit('setMapViewOnSector', this.route.gym_sector_id)
+      this.$router.push({ path: this.$route.path, query, replace: !!route })
       this.activeSector(this.route.gym_sector_id)
     },
 

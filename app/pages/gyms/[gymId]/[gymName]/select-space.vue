@@ -42,7 +42,7 @@ import { mdiMap } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
   mixins: [GymFetchConcern, ImageVariantHelpers],

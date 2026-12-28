@@ -1,30 +1,33 @@
 <template>
-  <v-container v-if="cragRoute && crag">
-    <v-row class="justify-center">
-      <v-col class="crag-route-form">
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }}
-          {{ cragRoute.name }}
-        </h2>
-        <crag-route-form
-          :crag-route="cragRoute"
-          :crag="crag"
-          submit-methode="put"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: cragRoute?.name || '…' })"
+      :back-to="cragRoute?.app_path"
+    />
+    <v-container v-if="cragRoute && crag">
+      <v-row class="justify-center">
+        <v-col class="crag-route-form">
+          <crag-route-form
+            :crag-route="cragRoute"
+            :crag="crag"
+            submit-methode="put"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { useCragRouteConcern } from '~/concerns/CragRouteConcern'
 import { useCragConcern } from '~/concerns/CragConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { CragRouteForm },
+  components: { PageHeader, CragRouteForm },
 
   setup () {
     return {

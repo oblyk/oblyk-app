@@ -1,30 +1,32 @@
 <template>
-  <v-container v-if="approach">
-    <v-row class="justify-center">
-      <v-col class="approach-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }}
-        </h2>
-        <client-only>
-          <approach-from
-            :crag="approach.crag"
-            :approach="approach"
-            submit-methode="put"
-          />
-        </client-only>
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('meta.crags.crag.approaches.approach.edit.title')" />
+    <v-container v-if="approach">
+      <v-row class="justify-center">
+        <v-col class="approach-form-width">
+          <client-only>
+            <approach-from
+              :crag="approach.crag"
+              :approach="approach"
+              submit-methode="put"
+              :back-btn="false"
+            />
+          </client-only>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { ApproachConcern, useApproachConcern } from '~/concerns/ApproachConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 const ApproachFrom = defineAsyncComponent(() => import('~/components/approaches/forms/ApproachForm'))
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { ApproachFrom },
+  components: { PageHeader, ApproachFrom },
   mixins: [ApproachConcern],
 
   setup () {

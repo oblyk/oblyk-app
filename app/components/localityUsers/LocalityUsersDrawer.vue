@@ -90,7 +90,7 @@
         <v-btn
           elevation="0"
           color="primary"
-          :to="`/sign-up?back_to=${$route.fullPath}`"
+          to="/sign-up"
         >
           {{ $t('actions.createFreeAccount') }}
         </v-btn>

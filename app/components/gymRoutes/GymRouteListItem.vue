@@ -287,7 +287,9 @@ export default {
         const query = { ...this.$route.query }
         if (!this.activeRoute) { query.route = this.gymRoute.id }
         const path = this.relativePath ? this.$route.path : this.gymRoute.gym_space_app_path
-        this.$router.push({ path, query })
+        // From one route to another: the first one is not a step to go back through
+        const replace = !!this.$route.query.route && path === this.$route.path
+        this.$router.push({ path, query, replace })
       }
     },
 

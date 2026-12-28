@@ -14,8 +14,8 @@
       variant="outlined"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -25,13 +25,12 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AlertForm',
-  components: { MarkdownInput, CloseForm, SubmitForm },
+  components: { MarkdownInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     alert: {
@@ -74,7 +73,7 @@ export default {
 
       promise
         .then(() => {
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'alert')

@@ -100,6 +100,7 @@
     />
 
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -258,9 +259,9 @@ export default {
         .then((resp) => {
           const gym = resp.data
           if (this.redirectTo) {
-            this.$router.push(`${this.redirectTo}?gym_id=${gym.id}`)
+            this.$backStack.leaveForm(`${this.redirectTo}?gym_id=${gym.id}`)
           } else {
-            this.$router.push(gym.app_path)
+            this.$backStack.leaveForm(gym.app_path)
           }
         })
         .catch((err) => {

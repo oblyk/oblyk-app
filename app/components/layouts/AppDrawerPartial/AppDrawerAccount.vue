@@ -22,7 +22,7 @@
     </v-list-item>
 
     <v-list-item
-      :to="`/sign-up?back_to=${$route.fullPath}`"
+      to="/sign-up"
     >
       <template #prepend>
         <v-icon>

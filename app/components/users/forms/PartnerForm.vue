@@ -241,7 +241,7 @@ export default {
         })
         .then(() => {
           this.$auth.fetchUser().then(() => {
-            this.$router.push(this.data.partner_search ? '/maps/climbers' : '/home')
+            this.$backStack.leaveForm(this.data.partner_search ? '/maps/climbers' : '/home')
           })
         })
         .catch((err) => {

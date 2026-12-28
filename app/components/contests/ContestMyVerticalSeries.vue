@@ -47,7 +47,7 @@
             <v-btn
               elevation="0"
               color="primary"
-              :to="`/sign-up?redirect_to=${$route.fullPath}&back_to=${$route.fullPath}`"
+              :to="`/sign-up?redirect_to=${$route.fullPath}`"
             >
               Créer un compte
             </v-btn>

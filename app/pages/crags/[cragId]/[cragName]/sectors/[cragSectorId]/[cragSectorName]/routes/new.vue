@@ -1,21 +1,25 @@
 <template>
-  <v-container v-if="crag">
-    <v-row class="justify-center">
-      <v-col class="crag-route-form">
-        <h2 class="mb-4">
-          {{ $t('components.cragRoute.new') }}
-        </h2>
-        <crag-route-form
-          :crag="crag"
-          :crag-sector="cragSector"
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('components.cragRoute.new')"
+      :back-to="cragSector?.app_path"
+    />
+    <v-container v-if="crag">
+      <v-row class="justify-center">
+        <v-col class="crag-route-form">
+          <crag-route-form
+            :crag="crag"
+            :crag-sector="cragSector"
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import CragRouteForm from '~/components/cragRoutes/forms/CragRouteForm'
 import { CragSectorConcern, useCragSectorConcern } from '~/concerns/CragSectorConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -23,7 +27,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { CragRouteForm },
+  components: { PageHeader, CragRouteForm },
   mixins: [CragSectorConcern],
 
   setup () {

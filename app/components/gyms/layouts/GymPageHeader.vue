@@ -1,7 +1,6 @@
 <template>
   <page-header
     :title="gym.name"
-    :back-to="backTo || '/indoor'"
     :links="headerLinks"
     :fluid-container="fluid"
     :refresh-key="unreadPublicationCount"
@@ -30,8 +29,6 @@ import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import PageHeader from '~/components/layouts/PageHeader'
 import SubscribeBtn from '~/components/forms/SubscribeBtn'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'GymPageHeader',
@@ -46,14 +43,11 @@ export default {
 
   data () {
     return {
-      URLBackTo: null,
       unreadPublicationCount: 0
     }
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     headerLinks () {
       const links = [
         {
@@ -103,22 +97,10 @@ export default {
 
     fluid () {
       return this.$route.path.search(`${this.gym.app_path}/spaces`) === 0 || this.$route.path.search(`${this.gym.app_path}/admins`) === 0 || this.$route.path.search(`${this.gym.app_path}/spray-walls`) === 0
-    },
-
-    backTo () {
-      const likeHubPath = this.$route.path.search(`${this.gym.app_path}/spaces`) === 0 || this.$route.path.search(`${this.gym.app_path}/admins`) === 0
-      return this.URLBackTo || this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.gym.app_path, likeHubPath)
     }
   },
 
   mounted () {
-    const urlParams = new URLSearchParams(window.location.search)
-    this.URLBackTo = urlParams.get('back_to')
-    if (this.URLBackTo) {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('back_to')
-      window.history.replaceState({}, '', url.toString())
-    }
     // Runs now, or as soon as the browser restores the session of a page rendered signed out
     this.$watch('$auth.loggedIn', (loggedIn) => {
       if (loggedIn) { this.getUnreadPublication() }

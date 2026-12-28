@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('components.guideBookPaper.addGuideBookInMyLibrary')" />
     <v-container>
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.guideBookPaper.addGuideBookInMyLibrary') }}
-          </h2>
           <p class="mb-4">
             {{ $t('components.guideBookPaper.addInLibraryPart1') }}
             <v-icon>{{ mdiBookshelf }}</v-icon>
@@ -20,12 +18,13 @@
 
 <script>
 import { mdiBookshelf } from '@mdi/js'
+import PageHeader from '~/components/layouts/PageHeader'
 import AddGuideBookOnLibraryForm from '~/components/guideBookPaperCrags/forms/AddGuideBookOnLibraryForm.vue'
 
-definePageMeta({ middleware: ['auth'] })
+definePageMeta({ inBackStack: false, middleware: ['auth'] })
 
 export default {
-  components: { AddGuideBookOnLibraryForm },
+  components: { PageHeader, AddGuideBookOnLibraryForm },
 
   setup () {
     return {

@@ -4,13 +4,13 @@
     height="30"
   >
     <!-- Photos -->
-    <v-tab :to="`${user.app_path}/media/photos`">
+    <v-tab :to="`${user.app_path}/media/photos`" replace>
       {{ user.photos_count }}
       {{ $t('components.user.tabs.photos') }}
     </v-tab>
 
     <!-- Videos -->
-    <v-tab :to="`${user.app_path}/media/videos`">
+    <v-tab :to="`${user.app_path}/media/videos`" replace>
       {{ user.videos_count }}
       {{ $t('components.user.tabs.videos') }}
     </v-tab>

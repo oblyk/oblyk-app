@@ -10,7 +10,7 @@
       aria-label="go to my notifications"
       icon
       variant="text"
-      :to="`/notifications?back_to=${backTo}`"
+      to="/notifications"
     >
       <v-icon>{{ mdiBellOutline }}</v-icon>
     </v-btn>
@@ -31,33 +31,11 @@ export default {
     }
   },
 
-  data () {
-    return {
-      backTo: '/home'
-    }
-  },
-
   computed: {
     ...mapStores(useNotificationStore),
 
     haveNewNotification () {
       return this.notificationStore.newNotification
-    }
-  },
-
-  watch: {
-    '$route' () {
-      this.setBackTo()
-    }
-  },
-
-  mounted () {
-    this.setBackTo()
-  },
-
-  methods: {
-    setBackTo () {
-      this.backTo = this.$route.path
     }
   }
 }

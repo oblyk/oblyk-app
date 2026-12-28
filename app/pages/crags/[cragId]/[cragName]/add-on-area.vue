@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('components.crag.addThisCragInArea')" />
     <v-container v-if="crag">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.crag.addThisCragInArea') }}
-          </h2>
           <add-area-on-crag-form :crag="crag" />
         </v-col>
       </v-row>
@@ -15,12 +13,13 @@
 
 <script>
 import { CragConcern, useCragConcern } from '~/concerns/CragConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AddAreaOnCragForm from '~/components/areas/forms/AddAreaOnCragForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AddAreaOnCragForm },
+  components: { PageHeader, AddAreaOnCragForm },
   mixins: [CragConcern],
 
   setup () {

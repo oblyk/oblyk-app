@@ -99,8 +99,6 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymRouteInfo from '~/components/gymRoutes/GymRouteInfo'
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import GymSpaceSelector from '~/components/gymSpaces/GymSpaceSelector'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const GymSpacesActionMenu = defineAsyncComponent(() => import('~/components/gymSpaces/GymSpacesActionMenu'))
 const ContestUpComing = defineAsyncComponent(() => import('~/components/gyms/ContestUpComing'))
 const GymSpaceList = defineAsyncComponent(() => import('~/components/gymSpaces/GymSpaceList'))
@@ -136,8 +134,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     activeGymRouteId () {
       return this.$route.query.route
     },
@@ -164,10 +160,6 @@ export default {
         this.gymRoute = null
       }
     }
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.gym.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -204,7 +196,7 @@ export default {
     closeGymRouteModal () {
       this.gymRoute = null
       this.gymRouteDialog = false
-      this.$router.push({ path: this.$route.path })
+      this.$backStack.closeQuery('route')
     }
   }
 }

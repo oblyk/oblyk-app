@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('actions.addVideo')" />
     <v-container>
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.addVideo') }}
-          </h2>
           <video-form
             submit-methode="post"
           />
@@ -16,12 +14,13 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import VideoForm from '~/components/videos/forms/VideoForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { VideoForm },
+  components: { PageHeader, VideoForm },
 
   head () {
     return {

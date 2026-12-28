@@ -66,6 +66,7 @@
     </div>
 
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       submit-btn-color="indoor"
       :submit-local-key="submitText()"
@@ -162,7 +163,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.gym.app_path}/admins/opening-sheets/${resp.data.id}`)
+            this.$backStack.leaveForm(`${this.gym.app_path}/admins/opening-sheets/${resp.data.id}`)
           }
         })
         .catch((err) => {

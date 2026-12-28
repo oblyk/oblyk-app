@@ -1,14 +1,13 @@
 <template>
   <div>
+    <page-header :title="$t('actions.addPicture')" />
     <spinner v-if="loadingGymRoute" />
 
     <v-container v-if="!loadingGymRoute">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            Ajouter une photo
-          </h2>
           <gym-route-picture-form
+            :go-back-btn="false"
             :gym-route="gymRoute"
           />
         </v-col>
@@ -19,13 +18,14 @@
 
 <script>
 import { GymRouteConcern } from '@/concerns/GymRouteConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '@/components/layouts/Spiner'
 import GymRoutePictureForm from '@/components/gymRoutes/forms/GymRoutePictureForm'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
-  components: { GymRoutePictureForm, Spinner },
+  components: { PageHeader, GymRoutePictureForm, Spinner },
   mixins: [GymRouteConcern],
 
   head () {

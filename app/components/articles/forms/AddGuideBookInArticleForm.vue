@@ -6,21 +6,19 @@
         :linkable-result="false"
       />
     </div>
-    <close-form />
     <overlay-form :overlay="submitOverlay" />
   </div>
 </template>
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CloseForm from '@/components/forms/CloseForm'
 import OverlayForm from '@/components/forms/OverlayForm'
 import GuideBookPaperSearchForm from '@/components/guideBookPapers/forms/GuideBookPaperSearchForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AddGuideBookInArticleForm',
-  components: { GuideBookPaperSearchForm, OverlayForm, CloseForm },
+  components: { GuideBookPaperSearchForm, OverlayForm },
   mixins: [FormHelpers],
   props: {
     article: {
@@ -37,7 +35,7 @@ export default {
           { article: { guide_book_paper_id: guideBookPaper.id } }
         )
         .then(() => {
-          this.$router.push(this.article.app_path)
+          this.$backStack.leaveForm(this.article.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'article')

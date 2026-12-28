@@ -1,9 +1,10 @@
 <template>
   <div>
+    <page-header
+      :title="$t('common.pages.apiAndDevelopers.title')"
+      back-to="/oblyk"
+    />
     <v-container class="common-page-container">
-      <h1 class="mt-5 mb-10 text-center">
-        {{ $t('common.pages.apiAndDevelopers.title') }}
-      </h1>
       <v-row>
         <v-col cols="12" md="6" class="order-md-last">
           <p class="mb-4" v-html="$t('common.pages.apiAndDevelopers.paragraphe')" />
@@ -70,11 +71,12 @@
 
 <script>
 import { mdiArrowRight } from '@mdi/js'
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '@/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { AppFooter },
+  components: { PageHeader, AppFooter },
 
   setup () {
     return {

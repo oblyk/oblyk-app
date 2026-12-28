@@ -53,20 +53,21 @@
       :label="$t('models.placeOfSale.url')"
     />
 
-    <close-form />
-    <submit-form :overlay="submitOverlay" />
+    <submit-form
+      :go-back-btn="false"
+      :overlay="submitOverlay"
+    />
   </v-form>
 </template>
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import { FormHelpers } from '@/mixins/FormHelpers'
 const MapInput = defineAsyncComponent(() => import('@/components/forms/MapInput'))
 
 export default {
   name: 'PlaceOfSaleForm',
-  components: { CloseForm, SubmitForm, MapInput },
+  components: { SubmitForm, MapInput },
   mixins: [FormHelpers],
   props: {
     placeOfSale: {
@@ -132,7 +133,7 @@ export default {
 
       promise
         .then(() => {
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'placeOfSale')

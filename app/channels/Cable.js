@@ -24,7 +24,13 @@ export const Cable = {
     },
 
     disconnectCable () {
+      // ActionCable does not close a connection still being opened: it would stay open with the token of the user
+      // who signed out. Read before `disconnect`, which forgets the connection.
+      const socket = this.$cable._cable?.connection.webSocket
       this.$cable.connection.disconnect()
+      if (socket?.readyState === WebSocket.CONNECTING) {
+        socket.addEventListener('open', () => socket.close())
+      }
     }
   }
 }

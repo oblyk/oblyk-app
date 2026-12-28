@@ -1,14 +1,11 @@
 <template>
   <div>
+    <page-header :title="$t('actions.editName', { name: gymSector?.name || '…' })" />
     <spinner v-if="loadingGymSector" />
 
     <v-container v-if="gymSpace && !loadingGymSector">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }}
-            {{ gymSector.name }}
-          </h2>
           <p class="text-title-small mb-4" v-html="$t('components.gymSector.addNewExplain')" />
           <gym-sector-form
             :gym-space="gymSpace"
@@ -23,6 +20,7 @@
 
 <script>
 import { GymSpaceConcern, useGymSpaceConcern } from '@/concerns/GymSpaceConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '@/components/layouts/Spiner'
 import GymSectorForm from '@/components/gymSectors/forms/GymSectorForm'
 import { GymSectorConcern } from '@/concerns/GymSectorConcern'
@@ -30,7 +28,7 @@ import { GymSectorConcern } from '@/concerns/GymSectorConcern'
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { GymSectorForm, Spinner },
+  components: { PageHeader, GymSectorForm, Spinner },
   mixins: [GymSpaceConcern, GymSectorConcern],
 
   setup () {

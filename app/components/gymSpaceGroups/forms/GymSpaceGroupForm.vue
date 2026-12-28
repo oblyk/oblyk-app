@@ -32,8 +32,8 @@
       />
     </div>
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -44,12 +44,10 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'GymSpaceGroupForm',
   components: {
-    CloseForm,
     SubmitForm
   },
   mixins: [FormHelpers],
@@ -96,7 +94,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.gym.app_path}/admins/tree-structures`)
+            this.$backStack.leaveForm(`${this.gym.app_path}/admins/tree-structures`)
           }
         })
         .catch((err) => {

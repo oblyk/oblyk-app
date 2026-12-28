@@ -4,7 +4,6 @@
       :linkable-result="false"
       :callback="addCrag"
     />
-    <close-form />
     <overlay-form :overlay="submitOverlay" />
   </div>
 </template>
@@ -12,13 +11,12 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import CragSearchForm from '@/components/crags/forms/CragSearchForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OverlayForm from '@/components/forms/OverlayForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AddCragInGuideBookForm',
-  components: { OverlayForm, CloseForm, CragSearchForm },
+  components: { OverlayForm, CragSearchForm },
   mixins: [FormHelpers],
 
   props: {
@@ -39,7 +37,7 @@ export default {
           }
         })
         .then(() => {
-          this.$router.push(`${this.guideBookPaper.app_path}/crags`)
+          this.$backStack.leaveForm(`${this.guideBookPaper.app_path}/crags`)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'guideBookPaper')

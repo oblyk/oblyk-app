@@ -1,23 +1,12 @@
 <template>
   <div>
+    <page-header :title="`Ajouter ${gymSector?.name || '…'} à ma publication`" />
     <spinner v-if="loadingGymSector" />
 
     <v-container
       v-if="gymSpace && !loadingGymSector"
       style="max-width: 500px"
     >
-      <h3 class="mb-3">
-        <v-btn
-          icon
-          variant="text"
-          @click="goBackClick"
-        >
-          <v-icon color="primary">
-            {{ mdiArrowLeft }}
-          </v-icon>
-        </v-btn>
-        Ajouter {{ gymSector.name }} à ma publication
-      </h3>
       <p class="text-decoration-underline mb-2">
         Ajoutez à l'un de vos brouillons :
       </p>
@@ -91,27 +80,27 @@
 </template>
 
 <script>
-import { mdiPlus, mdiArrowLeft } from '@mdi/js'
+import { mdiPlus } from '@mdi/js'
 import { oblykArdoise, oblykArdoisePlus } from '~/assets/oblyk-icons'
 import { GymSpaceConcern, useGymSpaceConcern } from '@/concerns/GymSpaceConcern'
 import { GymSectorConcern } from '@/concerns/GymSectorConcern'
 import { DateHelpers } from '~/mixins/DateHelpers'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { mapStores } from 'pinia'
 import { useAppSnackbarPusherStore } from '~/stores/appSnackbarPusher'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
-  components: { Spinner },
+  components: { PageHeader, Spinner },
   mixins: [GymSpaceConcern, GymSectorConcern, DateHelpers],
 
   setup () {
     return {
       ...useGymSpaceConcern(),
       mdiPlus,
-      mdiArrowLeft,
       oblykArdoise,
       oblykArdoisePlus
     }
@@ -157,7 +146,7 @@ export default {
         .then(() => {
           const publicationPath = `${this.gymSpace.gym.app_path}/publications/${publicationId}/edit`
           const snackbarMessage = this.$t('components.gymSector.addToPublication', { name: this.gymSector.name })
-          this.$router.push(publicationPath)
+          this.$backStack.leaveForm(publicationPath)
           this.appSnackbarPusherStore.pushAppSnackbar({
             message: snackbarMessage,
             color: 'success'
@@ -203,10 +192,6 @@ export default {
         .finally(() => {
           this.loadingDrafts = false
         })
-    },
-
-    goBackClick () {
-      this.$router.go(-1)
     }
   }
 }

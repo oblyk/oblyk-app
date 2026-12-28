@@ -62,7 +62,7 @@
           <v-btn
             elevation="0"
             color="primary"
-            :to="`/sign-up?back_to=${$route.fullPath}`"
+            to="/sign-up"
           >
             {{ $t('actions.createMyAccount') }}
           </v-btn>
@@ -246,8 +246,6 @@ import NearbyCragsCarousel from '~/components/crags/NearbyCragsCarousel'
 import OutdoorGlobalSearch from '~/components/outdoor/OutdoorGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
 import { signInRouteFrom } from '~/services/session/session'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: { OutdoorGlobalSearch, NearbyCragsCarousel, DailyAscents, MyFavoriteCragsCarousel },
@@ -282,14 +280,6 @@ export default {
         { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  mounted () {
-    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>

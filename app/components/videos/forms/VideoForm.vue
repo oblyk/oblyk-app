@@ -66,7 +66,6 @@
       :label="$t('models.video.description')"
     />
 
-    <close-form />
     <submit-form
       :overlay="submitOverlay"
       :submit-local-key="isEditingForm() ? 'actions.edit' : 'actions.add'"
@@ -82,11 +81,10 @@ import { mdiWeb, mdiUpload } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'VideoForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     video: {
@@ -143,7 +141,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/videos/${this.data.id}`, { video: this.data })
           .then(() => {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'video')
@@ -177,7 +175,7 @@ export default {
             if (this.callback) {
               this.callback()
             } else {
-              this.$router.push(this.redirectTo)
+              this.$backStack.leaveForm(this.redirectTo)
             }
           })
           .catch((err) => {

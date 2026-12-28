@@ -2,6 +2,7 @@
   <v-overlay
     contained
     persistent
+    :close-on-back="false"
     class="align-center justify-center"
     :class="rounded ? 'rounded' : ''"
     :model-value="overlay"

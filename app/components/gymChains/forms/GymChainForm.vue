@@ -5,8 +5,8 @@
       :label="$t('models.gymChain.description')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -17,7 +17,6 @@
 import { mdiAlert } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
@@ -25,7 +24,6 @@ export default {
   name: 'GymChainForm',
   components: {
     MarkdownInput,
-    CloseForm,
     SubmitForm
   },
   mixins: [FormHelpers],
@@ -63,7 +61,7 @@ export default {
       promise
         .then((resp) => {
           const gymChain = resp.data
-          this.$router.push(gymChain.app_path)
+          this.$backStack.leaveForm(gymChain.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'gym')

@@ -44,7 +44,7 @@
             </p>
             <div class="mb-0">
               <v-chip
-                to="/home/climbing-sessions?only-indoor=true&back_to=/indoor"
+                to="/home/climbing-sessions?only-indoor=true"
                 size="small"
               >
                 {{ $t('components.climbingSession.count', { count: figures.last_28_days.sessions }, figures.last_28_days.sessions) }}

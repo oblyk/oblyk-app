@@ -242,15 +242,6 @@ strong {
   }
 }
 
-.v-breadcrumbs {
-  overflow-x: auto;
-  white-space: nowrap;
-  flex-wrap: nowrap !important;
-  padding-left: 5px !important;
-  padding-top: 18px;
-  padding-bottom: 18px;
-}
-
 /* <img> placed directly in a v-avatar takes the avatar size (otherwise it keeps its natural size and logos are cropped) */
 .v-avatar > img {
   display: inline-flex;
@@ -370,6 +361,12 @@ strong {
   &.fun_climbing:before { background-color: #ff80b2; }
 }
 
+/* The z-index of the layers, controls and cards of a map only apply inside it: it stays below the sticky page header */
+.leaflet-container,
+.leaflet-map,
+.crag-edit-map-area {
+  isolation: isolate;
+}
 .leaflet-pane {
   z-index: 5 !important;
 }

@@ -1215,6 +1215,7 @@ export default {
       youHaveAddedXAscents: 'Tu as ajouté {count} croix à ton carnet !'
     },
     ascentSprayWallRoute: {
+      edit: 'Modifier ma croix',
       ascentMadeOn: 'Croix faite le {date}'
     },
     ascentGymBulk: {
@@ -1243,7 +1244,7 @@ export default {
       addCragInArea: 'Ajouter un site',
       removeFromArea: 'Retirer le site',
       searchArea: 'Chercher un groupe de site',
-      explainNewTopo: "Si vous n'avez pas trouvé en cherchant, ou dans les groupes à proximité, vous pouvez ajouter un nouveau groupe&nbsp;:",
+      explainNewTopo: "Si vous n'avez pas trouvé en cherchant, ou dans les groupes à proximité, vous pouvez ajouter un nouveau groupe :",
       noAreaAround: 'Pas de groupe de sites trouvé à 50km aux alentours',
       cragsMap: 'Carte des sites',
       tabs: {
@@ -1399,9 +1400,6 @@ export default {
       firstSpaceTitle: 'Avant de créer votre premier espace…',
       firstSpaceExplain1: 'Avant de créer votre premier espace et vos premières voies et blocs, <strong>il est important que vous choisissiez</strong> comment fonctionne <strong>la difficulté de votre salle</strong> <cite>(ordre des couleurs, type des cotations, etc.)</cite>',
       firstSpaceExplain2: 'Choisissez votre système de difficulté, puis passez cette étape quand vous revenez.',
-      firstDifficultySystemExplain: 'Les systèmes de difficulté vous permettent de définir comment fonctionnent vos cotations dans votre salle.',
-      firstDifficultySystemExplainTow: "Ils vous permettent aussi d'aller plus vite dans le renseignement de vos lignes.",
-      createDifficultySystemSpace: 'Créer mon premier système de difficulté',
       difficultySystem: 'Système de difficulté',
       administratorRequired: 'Vous devez être administrateur de la salle pour avoir accès à cette page.',
       IAmManager: 'Je suis le·a gérant·e',
@@ -1443,7 +1441,6 @@ export default {
       searchInXRoutes: 'Chercher parmi les {count} lignes',
       selectedCount: 'Une sélection | {count} sélectionnés',
       statistic: 'Stats',
-      structure: 'Structure',
       various: 'Divers',
       team: "L'équipe",
       openers: 'Les ouvreurs et ouvreuses',
@@ -1452,7 +1449,6 @@ export default {
       sprayWalls: 'Spray Walls',
       noSprayWall: "Vous n'avez pas encore de Spray Wall",
       subscriptions: 'Abonnements',
-      home: 'Tableau de bord',
       parameters: 'Paramètres',
       rakingSystem: 'Les classements',
       rakingExplain: "Paramètre du classement mensuel par style d'escalade",

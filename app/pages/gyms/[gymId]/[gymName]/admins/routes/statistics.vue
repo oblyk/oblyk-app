@@ -1,98 +1,98 @@
 <template>
-  <v-container fluid>
-    <div v-if="gym">
-      <v-breadcrumbs :items="breadcrumbs" />
-      <div class="d-flex align-center">
-        <v-btn variant="text" :to="gym.app_paths.admin" icon>
-          <v-icon>
-            {{ mdiArrowLeft }}
-          </v-icon>
-        </v-btn>
-        <v-spacer />
-        <gym-admin-routes-tabs :gym="gym" />
-      </div>
-      <indoor-subscription-lock-alert
-        feature="statistics"
-        :gym="gym"
-        class="my-4"
-      />
-      <div v-if="gym.plan !== 'free'">
-        <!-- Filters -->
-        <gym-statistic-filters
-          :emit-filters="emitFilters"
+  <div>
+    <page-header
+      :title="$t('components.gym.tabs.statistics')"
+      fluid-container
+    />
+    <v-container fluid>
+      <div v-if="gym">
+        <div class="d-flex align-center">
+          <v-spacer />
+          <gym-admin-routes-tabs :gym="gym" />
+        </div>
+        <indoor-subscription-lock-alert
+          feature="statistics"
           :gym="gym"
+          class="my-4"
         />
+        <div v-if="gym.plan !== 'free'">
+          <!-- Filters -->
+          <gym-statistic-filters
+            :emit-filters="emitFilters"
+            :gym="gym"
+          />
 
-        <!-- Statistic -->
-        <v-row class="mt-2">
-          <!-- Figures -->
-          <v-col
-            cols="12"
-            md="4"
-            class="align-stretch"
-          >
-            <gym-statistic-figures
-              :filters="filters"
-              :gym="gym"
-            />
-          </v-col>
+          <!-- Statistic -->
+          <v-row class="mt-2">
+            <!-- Figures -->
+            <v-col
+              cols="12"
+              md="4"
+              class="align-stretch"
+            >
+              <gym-statistic-figures
+                :filters="filters"
+                :gym="gym"
+              />
+            </v-col>
 
-          <!-- Route by grades -->
-          <v-col
-            cols="12"
-            md="4"
-            class="align-stretch"
-          >
-            <gym-statistic-grades-chart
-              :filters="filters"
-              :gym="gym"
-            />
-          </v-col>
+            <!-- Route by grades -->
+            <v-col
+              cols="12"
+              md="4"
+              class="align-stretch"
+            >
+              <gym-statistic-grades-chart
+                :filters="filters"
+                :gym="gym"
+              />
+            </v-col>
 
-          <!-- Routes by level -->
-          <v-col
-            cols="12"
-            md="4"
-            class="align-stretch"
-          >
-            <gym-statistic-levels-chart
-              :filters="filters"
-              :gym="gym"
-            />
-          </v-col>
+            <!-- Routes by level -->
+            <v-col
+              cols="12"
+              md="4"
+              class="align-stretch"
+            >
+              <gym-statistic-levels-chart
+                :filters="filters"
+                :gym="gym"
+              />
+            </v-col>
 
-          <!-- Notes -->
-          <v-col
-            cols="12"
-            md="3"
-            class="align-stretch"
-          >
-            <gym-statistic-like-figures
-              :filters="filters"
-              :gym="gym"
-            />
-          </v-col>
+            <!-- Notes -->
+            <v-col
+              cols="12"
+              md="3"
+              class="align-stretch"
+            >
+              <gym-statistic-like-figures
+                :filters="filters"
+                :gym="gym"
+              />
+            </v-col>
 
-          <!-- Opening frequencies -->
-          <v-col
-            cols="12"
-            md="9"
-            class="align-stretch"
-          >
-            <gym-statistic-opening-frequencies-chart
-              :filters="filters"
-              :gym="gym"
-            />
-          </v-col>
-        </v-row>
+            <!-- Opening frequencies -->
+            <v-col
+              cols="12"
+              md="9"
+              class="align-stretch"
+            >
+              <gym-statistic-opening-frequencies-chart
+                :filters="filters"
+                :gym="gym"
+              />
+            </v-col>
+          </v-row>
+        </div>
       </div>
-    </div>
-  </v-container>
+    </v-container>
+  </div>
 </template>
 
 <script>
-import { mdiArrowLeft } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymAdminRoutesTabs from '~/components/gyms/layouts/GymAdminRoutesTabs.vue'
 import GymStatisticFilters from '~/components/gymStatistics/GymStatisticFilters.vue'
 import GymStatisticFigures from '~/components/gymStatistics/GymStatisticFigures.vue'
@@ -107,6 +107,7 @@ definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
   components: {
+    PageHeader,
     IndoorSubscriptionLockAlert,
     GymStatisticLikeFigures,
     GymStatisticOpeningFrequenciesChart,
@@ -121,7 +122,6 @@ export default {
   setup () {
     return {
       ...useGymFetchConcern(),
-      mdiArrowLeft
     }
   },
 
@@ -138,31 +138,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.routes.statistics.title', { name: this.gym?.name })
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: this.gym?.app_paths?.admin,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.routes'),
-          disabled: true
-        },
-        {
-          title: this.$t('components.gym.tabs.statistics'),
-          to: `${this.gym?.app_paths?.admin}/routes/statistics`,
-          exact: true
-        }
-      ]
     }
   },
 

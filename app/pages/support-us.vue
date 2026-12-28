@@ -1,9 +1,10 @@
 <template>
   <div>
+    <page-header
+      :title="$t('common.pages.supportUs.title')"
+      back-to="/oblyk"
+    />
     <v-container class="common-page-container">
-      <h1 class="mt-5 mb-10 text-center">
-        {{ $t('common.pages.supportUs.title') }}
-      </h1>
       <v-row>
         <v-col cols="12" md="6">
           <v-img src="/svg/support-us.svg" />
@@ -25,12 +26,13 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import PayPalForm from '@/components/forms/PayPalForm'
 import AppFooter from '@/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { PayPalForm, AppFooter },
+  components: { PageHeader, PayPalForm, AppFooter },
 
   head () {
     return {

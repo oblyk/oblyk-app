@@ -96,8 +96,6 @@ import CragGuidesCard from '@/components/crags/CragGuidesCard'
 import ClimbersAround from '~/components/partners/ClimbersAround'
 import VersionInformation from '~/components/ui/VersionInformation'
 import CragHead from '~/components/crags/layouts/CragHead.vue'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const CragArticles = defineAsyncComponent(() => import('@/components/crags/CragArticles'))
 const CragUserAscents = defineAsyncComponent(() => import('~/components/crags/CragUserAscents'))
 const CragComment = defineAsyncComponent(() => import('@/components/crags/CragComment'))
@@ -132,14 +130,6 @@ export default {
       cragFigures: false,
       comments: false
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.crag.app_path, page: this.$route.path })
   },
 
   methods: {

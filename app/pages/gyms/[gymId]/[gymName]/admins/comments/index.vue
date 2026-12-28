@@ -1,88 +1,91 @@
 <template>
-  <v-container>
-    <spinner v-if="loadingComments && !gym" />
-    <div v-if="!loadingComments && gym">
-      <v-breadcrumbs :items="breadcrumbs" />
-      <div>
-        <v-switch
-          v-model="iMSubscribe"
-          :loading="loadingUpdateSubscribe"
-          :label="$t('models.gymAdministrator.subscribe_to_comment_feed')"
-          @update:model-value="switchSubscribe"
-        />
+  <div>
+    <page-header :title="$t('components.gymAdmin.comments')" />
+    <v-container>
+      <spinner v-if="loadingComments && !gym" />
+      <div v-if="!loadingComments && gym">
+        <div>
+          <v-switch
+            v-model="iMSubscribe"
+            :loading="loadingUpdateSubscribe"
+            :label="$t('models.gymAdministrator.subscribe_to_comment_feed')"
+            @update:model-value="switchSubscribe"
+          />
+          <v-sheet
+            v-for="(comment, commentIndex) in comments"
+            :key="`comment-index-${commentIndex}`"
+            class="rounded pa-2 mb-4"
+          >
+            <gym-route-list-item
+              v-if="comment.commentable_type === 'GymRoute' || comment.commentable.gym_route"
+              :gym-route="comment.commentable_type === 'GymRoute' ? comment.commentable : comment.commentable.gym_route"
+              :click-callback="getGymRoute"
+              class="mb-1 border pl-1"
+            />
+            <spray-wall-route-item
+              v-if="comment.commentable_type === 'SprayWallRoute' || comment.commentable.spray_wall_route"
+              :spray-wall="comment.commentable_type === 'SprayWallRoute' ? comment.commentable.spray_wall : comment.commentable.spray_wall_route.spray_wall"
+              :spray-wall-route="comment.commentable_type === 'SprayWallRoute' ? comment.commentable : comment.commentable.spray_wall_route"
+              :click-callback="getSprayWallRoute"
+              class="mb-1 border pl-1"
+            />
+            <comment-card
+              :comment="comment"
+              :last-read="lastReadAt()"
+              moderable
+            />
+          </v-sheet>
+          <loading-more
+            :get-function="getComments"
+            :no-more-data="noMoreDataToLoad"
+            :loading-more="loadingMoreData"
+          />
+        </div>
+
         <v-sheet
-          v-for="(comment, commentIndex) in comments"
-          :key="`comment-index-${commentIndex}`"
-          class="rounded pa-2 mb-4"
+          v-if="comments.length === 0"
+          class="pa-5 rounded text-center"
         >
-          <gym-route-list-item
-            v-if="comment.commentable_type === 'GymRoute' || comment.commentable.gym_route"
-            :gym-route="comment.commentable_type === 'GymRoute' ? comment.commentable : comment.commentable.gym_route"
-            :click-callback="getGymRoute"
-            class="mb-1 border pl-1"
-          />
-          <spray-wall-route-item
-            v-if="comment.commentable_type === 'SprayWallRoute' || comment.commentable.spray_wall_route"
-            :spray-wall="comment.commentable_type === 'SprayWallRoute' ? comment.commentable.spray_wall : comment.commentable.spray_wall_route.spray_wall"
-            :spray-wall-route="comment.commentable_type === 'SprayWallRoute' ? comment.commentable : comment.commentable.spray_wall_route"
-            :click-callback="getSprayWallRoute"
-            class="mb-1 border pl-1"
-          />
-          <comment-card
-            :comment="comment"
-            :last-read="lastReadAt()"
-            moderable
-          />
+          <p class="mb-4">
+            {{ $t('components.gymAdmin.noComments') }}
+          </p>
+          <v-icon
+            size="large"
+            color="indoor"
+          >
+            {{ mdiCommentMultipleOutline }}
+          </v-icon>
         </v-sheet>
-        <loading-more
-          :get-function="getComments"
-          :no-more-data="noMoreDataToLoad"
-          :loading-more="loadingMoreData"
-        />
-      </div>
 
-      <v-sheet
-        v-if="comments.length === 0"
-        class="pa-5 rounded text-center"
-      >
-        <p class="mb-4">
-          {{ $t('components.gymAdmin.noComments') }}
-        </p>
-        <v-icon
-          size="large"
-          color="indoor"
-        >
-          {{ mdiCommentMultipleOutline }}
-        </v-icon>
-      </v-sheet>
-
-      <!-- Popup for gym route -->
-      <down-to-close-dialog
-        v-model="routeDialog"
-        padding-x="px-2"
-        :close-callback="closeGymRouteModal"
-        :loading="!gymRoute && !sprayWallRoute"
-        environment="indoor"
-      >
-        <gym-route-info
-          v-if="!loadingGymRoute && gymRoute"
+        <!-- Popup for gym route -->
+        <down-to-close-dialog
+          v-model="routeDialog"
+          padding-x="px-2"
           :close-callback="closeGymRouteModal"
-          :gym-route="gymRoute"
-          :gym="gym"
-        />
-        <spray-wall-route-info
-          v-if="!loadingSprayWallRoute && sprayWallRoute"
-          :spray-wall-route="sprayWallRoute"
-          :gym="gym"
-        />
-      </down-to-close-dialog>
-    </div>
-  </v-container>
+          :loading="!gymRoute && !sprayWallRoute"
+          environment="indoor"
+        >
+          <gym-route-info
+            v-if="!loadingGymRoute && gymRoute"
+            :close-callback="closeGymRouteModal"
+            :gym-route="gymRoute"
+            :gym="gym"
+          />
+          <spray-wall-route-info
+            v-if="!loadingSprayWallRoute && sprayWallRoute"
+            :spray-wall-route="sprayWallRoute"
+            :gym="gym"
+          />
+        </down-to-close-dialog>
+      </div>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { mdiCommentMultipleOutline } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -99,6 +102,7 @@ definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
   components: {
+    PageHeader,
     SprayWallRouteInfo,
     SprayWallRouteItem,
     GymRouteInfo,
@@ -134,27 +138,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.comments.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.comments'),
-          to: `${this.gym?.app_paths?.admin}/comments`,
-          exact: true
-        }
-      ]
     }
   },
 

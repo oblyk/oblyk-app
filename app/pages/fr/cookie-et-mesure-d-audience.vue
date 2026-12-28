@@ -1,9 +1,10 @@
 <template>
   <div>
+    <page-header
+      title="Cookie & Mesure de l'audience"
+      back-to="/oblyk"
+    />
     <v-container class="common-page-container">
-      <h1>
-        Cookie & Mesure de l'audience
-      </h1>
       <p class="mb-4">
         Quels sont les cookies utilisés par Oblyk et comment mesure-t-on l'audience ?
       </p>
@@ -103,12 +104,13 @@
 
 <script>
 import { mdiCookie, mdiChartBar, mdiBugOutline } from '@mdi/js'
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '~/components/layouts/AppFooter'
 import MatomoConsent from '~/components/matomo/MatomoConsent'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { MatomoConsent, AppFooter },
+  components: { PageHeader, MatomoConsent, AppFooter },
 
   setup () {
     return {

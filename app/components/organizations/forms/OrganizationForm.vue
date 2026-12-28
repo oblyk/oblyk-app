@@ -68,8 +68,8 @@
       :label="$t('models.organization.company_registration_number')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -80,12 +80,11 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 import UsageTypeInput from '@/components/forms/UsageTypeInput'
 
 export default {
   name: 'OrganizationForm',
-  components: { UsageTypeInput, CloseForm, SubmitForm },
+  components: { UsageTypeInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     organization: {
@@ -119,7 +118,7 @@ export default {
       promise
         .then((resp) => {
           const organization = resp.data
-          this.$router.push(organization.app_path)
+          this.$backStack.leaveForm(organization.app_path)
           this.$auth.fetchUser()
         })
         .catch((err) => {

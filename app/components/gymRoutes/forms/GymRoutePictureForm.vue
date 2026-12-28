@@ -126,7 +126,7 @@ export default {
           if (this.callback) {
             this.callback(gymRoute)
           } else {
-            this.$router.push(`${gymRoute.route_app_path}/thumbnail`)
+            this.$backStack.leaveForm(`${gymRoute.route_app_path}/thumbnail`)
           }
         })
         .catch((err) => {

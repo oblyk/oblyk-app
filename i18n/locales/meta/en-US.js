@@ -481,20 +481,9 @@ export default {
           },
           contests: {
             title: 'Contests',
-            contest: {
-              banner: {
-                title: 'Contest picture'
-              },
-              edit: {
-                title: 'Create contest'
-              }
-            },
             new: {
               title: 'Create contest'
             }
-          },
-          firstDifficultySystem: {
-            title: 'First difficulty system'
           },
           firstSpace: {
             title: 'Create the first space for {name}',
@@ -913,6 +902,11 @@ export default {
     },
     privacy: {
       title: 'My privacy'
+    },
+    publications: {
+      publication: {
+        title: 'Publication'
+      }
     },
     reportProblem: {
       title: 'Report a problem',

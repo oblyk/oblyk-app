@@ -50,7 +50,7 @@
           <v-btn
             variant="outlined"
             class="mr-2"
-            to="/home/climbing-sessions?only-indoor=true?back_to=/home/ascents/indoor"
+            to="/home/climbing-sessions?only-indoor=true"
           >
             <v-icon
               start

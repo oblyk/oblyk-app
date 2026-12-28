@@ -114,7 +114,7 @@
             <template #default="{ isHovering, props }">
               <v-card
                 class="rounded-lg smooth-elevation h-100"
-                to="/about/indoor?back_to=/find/gyms"
+                to="/about/indoor"
                 v-bind="props"
                 :elevation="isHovering ? 20 : 0"
               >

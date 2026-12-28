@@ -1,29 +1,31 @@
 <template>
-  <v-container v-if="crag">
-    <v-row class="justify-center">
-      <v-col class="approach-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addApproach') }}
-        </h2>
-        <client-only>
-          <approach-from
-            :crag="crag"
-            submit-methode="post"
-          />
-        </client-only>
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addApproach')" />
+    <v-container v-if="crag">
+      <v-row class="justify-center">
+        <v-col class="approach-form-width">
+          <client-only>
+            <approach-from
+              :crag="crag"
+              submit-methode="post"
+              :back-btn="false"
+            />
+          </client-only>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { CragConcern, useCragConcern } from '@/concerns/CragConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 const ApproachFrom = defineAsyncComponent(() => import('@/components/approaches/forms/ApproachForm'))
 
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { ApproachFrom },
+  components: { PageHeader, ApproachFrom },
   mixins: [CragConcern],
 
   setup () {

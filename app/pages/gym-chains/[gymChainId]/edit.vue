@@ -1,24 +1,28 @@
 <template>
-  <v-container v-if="gymChain">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }} {{ gymChain.name }}
-        </h2>
-        <gym-chain-form :gym-chain="gymChain" submit-methode="put" />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: gymChain?.name || '…' })"
+      :back-to="gymChain?.app_path"
+    />
+    <v-container v-if="gymChain">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <gym-chain-form :gym-chain="gymChain" submit-methode="put" />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymChainConcern, useGymChainConcern } from '~/concerns/GymChainConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymChainForm from '~/components/gymChains/forms/GymChainForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { GymChainForm },
+  components: { PageHeader, GymChainForm },
   mixins: [GymChainConcern],
 
   setup () {

@@ -24,6 +24,7 @@
       />
 
       <submit-form
+        :go-back-btn="false"
         :overlay="submitOverlay"
         :progressable="true"
         :progress-value="uploadPercentage"
@@ -77,7 +78,7 @@ export default {
             { spray_wall: this.data }
           )
           .then(() => {
-            this.$router.push(this.sprayWall.admin_app_path)
+            this.$backStack.leaveForm(this.sprayWall.admin_app_path)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'sprayWall')
@@ -97,7 +98,7 @@ export default {
             }
           )
           .then((resp) => {
-            this.$router.push(resp.data.admin_app_path)
+            this.$backStack.leaveForm(resp.data.admin_app_path)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'sprayWall')

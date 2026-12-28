@@ -1,34 +1,35 @@
 <template>
-  <v-container>
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.reportProblem') }}
-        </h2>
-        <p class="mb-4">
-          {{ $t('components.report.aProblem') }}
-        </p>
-        <p class="mb-4">
-          {{ $t('components.report.describeProblem') }}
-        </p>
-        <p class="mb-4">
-          {{ $t('components.report.thanks') }}
-        </p>
-        <report-form
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.reportProblem')" />
+    <v-container>
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <p class="mb-4">
+            {{ $t('components.report.aProblem') }}
+          </p>
+          <p class="mb-4">
+            {{ $t('components.report.describeProblem') }}
+          </p>
+          <p class="mb-4">
+            {{ $t('components.report.thanks') }}
+          </p>
+          <report-form
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import ReportForm from '~/components/reports/forms/ReportForm'
 
 definePageMeta({ middleware: ['auth'] })
 
 export default {
-  components: { ReportForm },
+  components: { PageHeader, ReportForm },
 
   head () {
     return {

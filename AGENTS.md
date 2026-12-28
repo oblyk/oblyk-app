@@ -139,10 +139,23 @@ There are no front-end model classes: API responses are used as plain objects (`
 - Always define `head()` (at least the title) on a new page.
 - No `hid` / `vmid` in `head()` meta tags: unhead deduplicates `<meta>` by `name` / `property` (a page's `description` or `og:*` replaces the layout's); `hid` is a deprecated Nuxt 2 key.
 
+### Going back
+
+`$backStack` (`app/plugins/10.back-stack.js`) keeps the pages visited in the browser tab, in line with the browser history.
+
+- Back or close button: `this.$backStack.goBack(parent)`, never `$router.go(-1)`. `PageHeader` already does it; its `back-to` prop is only the page opened when nothing was visited before (by default, the page of the `redirect_to` parameter, or else the page above in the site tree).
+- After the validation of a form: `this.$backStack.leaveForm(path)` instead of `$router.push(path)`, so that going back does not reopen the form.
+- Panel opened by a URL parameter (`?route=`): open it with a push, close it with `this.$backStack.closeQuery('route')`.
+- The arrow never returns to pages named `new` or `edit` (`modules/router.back-stack.js`). For another form or an intermediate step, add `inBackStack: false` to `definePageMeta`.
+- Tabs with a link (`<v-tab :to>`) take `replace`: the tabs of a page count as a single step.
+- Never call `window.history.replaceState` without keeping `window.history.state`: vue-router stores the rank of the page in it.
+- Vuetify cancels a back navigation while a dialog is open: close the dialog first.
+
 ### Forms
 
 - `FormHelpers` mixin: `submitMethode` prop (`'post'` / `'put'`), `isEditingForm()`, `submitText()`, `submitOverlay` state.
 - `<submit-form :overlay="submitOverlay" :submit-local-key="submitText()">` and `<close-form>` components in `components/forms/`.
+- Form page: title and arrow in `<page-header>`, no title in the body, no `<close-form>`, and `:go-back-btn="false"` on `<submit-form>`.
 - API errors: `this.$bus.emit('alertFromApiError', err, '<object>')`; simple success/error messages: `alertSimpleSuccess` / `alertSimpleError` (handled by `components/layouts/AppAlert.vue`).
 
 ### i18n

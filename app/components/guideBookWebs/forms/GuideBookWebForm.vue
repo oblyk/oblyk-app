@@ -14,8 +14,8 @@
       :label="$t('models.guideBookWeb.url')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -26,11 +26,10 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'GuideBookWebForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     guideBookWeb: {
@@ -67,7 +66,7 @@ export default {
 
       promise
         .then(() => {
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'guideBookWeb')

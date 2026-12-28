@@ -1,9 +1,10 @@
 <template>
   <div>
+    <page-header
+      title="Conditions d'utilisation"
+      back-to="/oblyk"
+    />
     <v-container class="common-page-container">
-      <h1>
-        Conditions d'utilisation
-      </h1>
       <p class="mb-4">
         <nuxt-link to="/en/terms-of-use" rel="nofollow">
           English version
@@ -366,11 +367,12 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '@/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
-  components: { AppFooter },
+  components: { PageHeader, AppFooter },
 
   setup () {
     return {

@@ -1,27 +1,28 @@
 <template>
-  <v-container v-if="crag">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('components.cragSector.newSector') }}
-        </h2>
-        <crag-sector-form
-          :crag="crag"
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('components.cragSector.newSector')" />
+    <v-container v-if="crag">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <crag-sector-form
+            :crag="crag"
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import CragSectorForm from '@/components/cragSectors/forms/CragSectorForm'
 import { CragConcern, useCragConcern } from '@/concerns/CragConcern'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { CragSectorForm },
+  components: { PageHeader, CragSectorForm },
   mixins: [CragConcern],
 
   setup () {

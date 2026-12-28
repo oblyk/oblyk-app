@@ -1215,6 +1215,7 @@ export default {
       youHaveAddedXAscents: 'You have added {count} ascents to your logbook!'
     },
     ascentSprayWallRoute: {
+      edit: 'Edit my ascent',
       ascentMadeOn: 'Climbed on {date}'
     },
     ascentGymBulk: {
@@ -1399,9 +1400,6 @@ export default {
       firstSpaceTitle: 'Before creating your first space…',
       firstSpaceExplain1: 'Before creating your first space and your first routes and boulders, <strong>it is important that you decide how the difficulty</strong> of your gym will work <cite>(order of colours, type of ratings, etc.)</cite>.',
       firstSpaceExplain2: 'Choose your difficulty system, then skip this step when you return.',
-      firstDifficultySystemExplain: 'Difficulty systems allow you to define how grades work in your climbing gym.',
-      firstDifficultySystemExplainTow: 'They also allow you to go grade your routes faster.',
-      createDifficultySystemSpace: 'Creating my first difficulty system',
       difficultySystem: 'Difficulty system',
       administratorRequired: 'You must be a gym administrator to access this page.',
       IAmManager: 'I am the manager',
@@ -1443,7 +1441,6 @@ export default {
       searchInXRoutes: 'Search in {count} routes',
       selectedCount: 'One selected | {count} selected',
       statistic: 'Stats',
-      structure: 'Structure',
       various: 'Various',
       team: 'Team',
       openers: 'Route setters',
@@ -1452,7 +1449,6 @@ export default {
       sprayWalls: 'Spray Walls',
       noSprayWall: 'You do not have any Spray Wall yet',
       subscriptions: 'Subscriptions',
-      home: 'Dashboard',
       parameters: 'Parameters',
       rakingSystem: 'Ranking system',
       rakingExplain: 'Parameter for monthly ranking by climbing style',

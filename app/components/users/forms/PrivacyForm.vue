@@ -78,7 +78,7 @@ export default {
           user: this.data
         })
         .then(() => {
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'user')

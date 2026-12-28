@@ -1,15 +1,12 @@
 <template>
   <div>
     <page-header
-      :title="area?.name || '...'"
-      :back-to="`${area?.app_path}/crags`"
+      :title="$t('components.area.addCragInArea')"
+      :back-to="area ? `${area.app_path}/crags` : null"
     />
     <v-container v-if="area">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h1 class="mb-4">
-            {{ $t('components.area.addCragInArea') }}
-          </h1>
           <add-crag-in-area-form :area="area" />
         </v-col>
       </v-row>
@@ -22,7 +19,7 @@ import { AreaConcern, useAreaConcern } from '~/concerns/AreaConcern'
 import AddCragInAreaForm from '~/components/areas/forms/AddCragInAreaForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
   components: { PageHeader, AddCragInAreaForm },

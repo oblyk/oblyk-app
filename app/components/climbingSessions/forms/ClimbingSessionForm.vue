@@ -55,7 +55,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           }
         })
         .catch((err) => {

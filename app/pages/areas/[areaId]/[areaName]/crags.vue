@@ -17,8 +17,6 @@
 import AreaCrags from '@/components/areas/AreaCrags'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -57,14 +55,6 @@ export default {
         { property: 'og:url', content: `${AppEnv.appUrl}${this.area?.app_path}/crags` }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.area.app_path, page: this.$route.path })
   },
 
   mounted () {

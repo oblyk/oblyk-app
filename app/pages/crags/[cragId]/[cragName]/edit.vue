@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('actions.editName', { name: crag?.name || '…' })" />
     <v-container v-if="crag">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }} {{ crag.name }}
-          </h2>
           <crag-form
             submit-methode="put"
             :crag="crag"
@@ -17,13 +15,14 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import CragForm from '~/components/crags/forms/CragForm'
 import { CragConcern, useCragConcern } from '~/concerns/CragConcern'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { CragForm },
+  components: { PageHeader, CragForm },
   mixins: [CragConcern],
 
   setup () {

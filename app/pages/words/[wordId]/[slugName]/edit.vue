@@ -1,28 +1,31 @@
 <template>
-  <v-container v-if="word">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }}
-          {{ word.name }}
-        </h2>
-        <word-form
-          :word="word"
-          submit-methode="put"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: word?.name || '…' })"
+      :back-to="word?.app_path"
+    />
+    <v-container v-if="word">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <word-form
+            :word="word"
+            submit-methode="put"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { WordConcern, useWordConcern } from '~/concerns/WordConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import WordForm from '~/components/words/forms/WordForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { WordForm },
+  components: { PageHeader, WordForm },
   mixins: [WordConcern],
 
   setup () {

@@ -204,11 +204,7 @@ export default {
     },
 
     closeOpenedRoute () {
-      if (this.$route.query.route) {
-        this.$router.push({
-          path: this.$route.path
-        })
-      }
+      this.$backStack.closeQuery('route')
     },
 
     setMapView () {

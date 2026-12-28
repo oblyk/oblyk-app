@@ -65,7 +65,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.contest.app_admin_path)
+            this.$backStack.leaveForm(this.contest.app_admin_path)
           }
         })
         .catch((err) => {

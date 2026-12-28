@@ -116,6 +116,7 @@
     </div>
 
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :progressable="true"
       :progress-value="uploadPercentage"
@@ -234,9 +235,9 @@ export default {
       request
         .then((resp) => {
           if (this.redirectTo) {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           } else if (this.submitMethode === 'post') {
-            this.$router.push(`${this.gym.app_paths.admin}/three-d-assets/${resp.data.id}/edit`)
+            this.$backStack.leaveForm(`${this.gym.app_paths.admin}/three-d-assets/${resp.data.id}/edit`)
           } else {
             location.reload()
           }
@@ -255,9 +256,9 @@ export default {
           .delete(`/gyms/${this.gym.id}/gym_three_d_assets/${this.gymThreeDAsset.id}`)
           .then(() => {
             if (this.redirectTo) {
-              this.$router.push(this.redirectTo)
+              this.$backStack.leaveForm(this.redirectTo)
             } else {
-              this.$router.push(`${this.gym.app_paths.admin}/spaces/edit-three-d`)
+              this.$backStack.leaveForm(`${this.gym.app_paths.admin}/spaces/edit-three-d`)
             }
           })
           .finally(() => {

@@ -13,8 +13,6 @@
           </v-col>
         </v-row>
 
-        <v-breadcrumbs :items="breadcrumbs" />
-
         <!-- Main function -->
         <h4 class="mt-8 mb-1 pl-2">
           <v-icon class="mb-1" start size="20">
@@ -165,22 +163,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.title', { name: this.gym?.name })
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: this.gym?.app_paths?.admin,
-          exact: true
-        }
-      ]
     }
   }
 }

@@ -91,7 +91,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.gym.app_path}/admins/openers`)
+            this.$backStack.leaveForm(`${this.gym.app_path}/admins/openers`)
           }
         })
         .catch((err) => {

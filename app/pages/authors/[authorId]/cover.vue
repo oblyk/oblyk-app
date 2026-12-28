@@ -1,26 +1,27 @@
 <template>
-  <v-container v-if="author">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.changeCover') }}
-        </h2>
-        <author-cover-form
-          :author="author"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.changeCover')" />
+    <v-container v-if="author">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <author-cover-form
+            :author="author"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { AuthorConcern } from '~/concerns/AuthorConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AuthorCoverForm from '~/components/authors/forms/AuthorCoverForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AuthorCoverForm },
+  components: { PageHeader, AuthorCoverForm },
   mixins: [AuthorConcern],
 
   head () {

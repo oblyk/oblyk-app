@@ -1,37 +1,37 @@
 <template>
-  <v-container v-if="gym">
-    <v-breadcrumbs :items="breadcrumbs" />
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h3 class="mb-3 mt-2">
-          Nouvelle fiche
-        </h3>
-        <p
-          v-if="loadingTreeRoutes"
-          class="text-center py-5 text-disabled mb-4"
-        >
-          {{ $t('common.loading') }}
-        </p>
-        <div v-else>
-          <indoor-subscription-lock-alert
-            v-if="gym.plan === 'free'"
-            feature="openingSheet"
-            :gym="gym"
-          />
-          <gym-opening-sheet-form
-            v-else
-            :gym="gym"
-            :tree-routes="treeRoutes"
-            submit-methode="post"
-          />
-        </div>
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('meta.gyms.gym.admins.openingSheets.new.title')" />
+    <v-container v-if="gym">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <p
+            v-if="loadingTreeRoutes"
+            class="text-center py-5 text-disabled mb-4"
+          >
+            {{ $t('common.loading') }}
+          </p>
+          <div v-else>
+            <indoor-subscription-lock-alert
+              v-if="gym.plan === 'free'"
+              feature="openingSheet"
+              :gym="gym"
+            />
+            <gym-opening-sheet-form
+              v-else
+              :gym="gym"
+              :tree-routes="treeRoutes"
+              submit-methode="post"
+            />
+          </div>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymOpeningSheetForm from '~/components/gymOpeningSheets/forms/GymOpeningSheetForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
@@ -39,7 +39,7 @@ import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorS
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { IndoorSubscriptionLockAlert, GymOpeningSheetForm },
+  components: { PageHeader, IndoorSubscriptionLockAlert, GymOpeningSheetForm },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -56,31 +56,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.openingSheets.new.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.openingSheet'),
-          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
-          exact: true
-        },
-        {
-          title: this.$t('actions.new'),
-          exact: true
-        }
-      ]
     }
   },
 

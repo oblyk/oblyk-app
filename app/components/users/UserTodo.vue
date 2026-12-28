@@ -13,7 +13,7 @@
       v-if="offerToUploadBanner"
       class="pa-1 d-flex mb-1"
     >
-      <v-btn variant="outlined" to="/home/settings/banner?back_to=/home">
+      <v-btn variant="outlined" to="/home/settings/banner">
         <v-icon start>
           {{ mdiPanoramaVariant }}
         </v-icon>
@@ -35,7 +35,7 @@
       v-if="offerToUploadAvatar"
       class="pa-1 d-flex"
     >
-      <v-btn variant="outlined" to="/home/settings/avatar?back_to=/home">
+      <v-btn variant="outlined" to="/home/settings/avatar">
         <v-icon start>
           {{ mdiAccountCircle }}
         </v-icon>

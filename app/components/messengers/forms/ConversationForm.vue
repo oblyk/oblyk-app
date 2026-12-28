@@ -93,7 +93,7 @@ export default {
           conversation: userData
         })
         .then((resp) => {
-          this.$router.push(`/home/messenger/${resp.data.id}`)
+          this.$backStack.leaveForm(`/home/messenger/${resp.data.id}`)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'user')

@@ -26,7 +26,7 @@
           <v-btn
             variant="tonal"
             color="community"
-            :to="`/sign-up?back_to=${$route.fullPath}`"
+            to="/sign-up"
           >
             {{ $t('actions.signUp') }}
           </v-btn>

@@ -125,7 +125,7 @@
           <v-card
             width="100"
             class="d-inline-block light-primary-hoverable pt-2"
-            to="/home/settings/partner?back_to=/community"
+            to="/home/settings/partner"
           >
             <v-btn
               icon

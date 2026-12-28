@@ -11,7 +11,7 @@
       >
         {{ mdiBookCheck }}
       </v-icon>
-      {{ $t('components.myAscent.inMyLogbook') }}
+      {{ $t('components.myAscent.inMyLogBook') }}
     </p>
     <div
       v-for="(ascent, ascentIndex) in ascents"

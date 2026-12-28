@@ -67,6 +67,7 @@
     />
 
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       submit-btn-color="indoor"
       :submit-local-key="submitText()"
@@ -113,13 +114,7 @@ export default {
         gym_id: this.gym.id,
         roles: this.gymAdministrator?.roles ?? [],
         email_report: this.gymAdministrator?.email_report ?? true
-      },
-      roles: [
-        { text: this.$t('models.role.analyste'), value: 'analyste' },
-        { text: this.$t('models.role.opener'), value: 'opener' },
-        { text: this.$t('models.role.chief_opener'), value: 'chief_opener' },
-        { text: this.$t('models.role.administrator'), value: 'administrator' }
-      ]
+      }
     }
   },
 
@@ -147,7 +142,7 @@ export default {
 
       promise
         .then(() => {
-          this.$router.push(`${this.gym.app_paths.admin}/administrators`)
+          this.$backStack.leaveForm(`${this.gym.app_paths.admin}/administrators`)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'gymAdministrator')

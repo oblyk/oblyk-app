@@ -126,7 +126,7 @@ export default {
           if (this.callback) {
             this.callback(resp.data)
           } else {
-            this.$router.push(`${this.crag.app_path}/maps`)
+            this.$backStack.leaveForm(`${this.crag.app_path}/maps`)
           }
         })
         .catch((err) => {

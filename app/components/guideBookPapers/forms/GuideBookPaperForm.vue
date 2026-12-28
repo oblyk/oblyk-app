@@ -57,8 +57,8 @@
       :label="$t('models.guideBookPaper.weight_in_gram')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -70,12 +70,11 @@ import { mdiCurrencyEur, mdiBookOpenPageVariant } from '@mdi/js'
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 import FundingStatusInput from '@/components/forms/FundingStatusInput'
 
 export default {
   name: 'GuideBookPaperForm',
-  components: { FundingStatusInput, CloseForm, SubmitForm },
+  components: { FundingStatusInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     guideBookPaper: {
@@ -137,7 +136,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.$router.push(resp.data.app_path)
+          this.$backStack.leaveForm(resp.data.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'guideBookPaper')

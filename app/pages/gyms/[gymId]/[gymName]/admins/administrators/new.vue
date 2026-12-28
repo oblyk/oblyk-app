@@ -1,29 +1,28 @@
 <template>
-  <v-container v-if="gym">
-    <v-breadcrumbs :items="breadcrumbs" />
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addMember') }}
-        </h2>
-
-        <gym-administrator-form
-          :gym="gym"
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addMember')" />
+    <v-container v-if="gym">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <gym-administrator-form
+            :gym="gym"
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import GymAdministratorForm from '~/components/gymAdministrators/forms/gymAdministratorForm.vue'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymAdministratorForm },
+  components: { PageHeader, GymAdministratorForm },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -33,32 +32,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.administrators.new.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.team'),
-          to: `${this.gym?.app_paths?.admin}/administrators`,
-          exact: true
-        },
-        {
-          title: this.$t('actions.new'),
-          to: `${this.gym?.app_paths?.admin}/administrators/new`,
-          exact: true
-        }
-      ]
     }
   }
 }

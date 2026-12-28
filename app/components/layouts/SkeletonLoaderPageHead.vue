@@ -4,7 +4,6 @@
       <div class="page-header-container">
         <div class="page-header-sheet-back-btn">
           <v-btn
-            exact
             icon
             variant="text"
             size="large"
@@ -41,7 +40,7 @@ export default {
 
   methods: {
     back () {
-      this.$router.go(-1)
+      this.$backStack.goBack()
     }
   }
 }

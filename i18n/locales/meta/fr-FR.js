@@ -481,20 +481,9 @@ export default {
           },
           contests: {
             title: 'Les contests',
-            contest: {
-              banner: {
-                title: 'Illustration du contest'
-              },
-              edit: {
-                title: 'Créer un contest'
-              }
-            },
             new: {
               title: 'Créer un contest'
             }
-          },
-          firstDifficultySystem: {
-            title: 'Premier système de difficulté'
           },
           firstSpace: {
             title: 'Créer le premier espace de {name}',
@@ -553,7 +542,7 @@ export default {
               }
             },
             new: {
-              title: 'Créer un group'
+              title: 'Créer un groupe'
             }
           },
           sprayWalls: {
@@ -914,6 +903,11 @@ export default {
     privacy: {
       title: 'Ma confidentialité'
     },
+    publications: {
+      publication: {
+        title: 'Publication'
+      }
+    },
     reportProblem: {
       title: 'Signaler un problème',
       description: "Vous avez trouvé un problème? dit le nous pour qu'on le corrige"
@@ -951,11 +945,11 @@ export default {
       },
       viewable: {
         new: {
-          title: 'Ajouter une video'
+          title: 'Ajouter une vidéo'
         },
         video: {
           edit: {
-            title: 'Modifier la video'
+            title: 'Modifier la vidéo'
           }
         }
       }

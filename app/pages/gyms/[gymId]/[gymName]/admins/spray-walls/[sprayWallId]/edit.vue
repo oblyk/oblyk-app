@@ -1,30 +1,36 @@
 <template>
-  <v-container>
-    <v-breadcrumbs :items="breadcrumbs" />
-    <div v-if="!gym || !sprayWall">
-      Chargement ...
-    </div>
-    <div v-else>
-      <spray-wall-form
-        :spray-wall="sprayWall"
-        :gym="gym"
-        submit-methode="put"
-        style="max-width: 600px"
-        class="mx-auto"
-      />
-    </div>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: sprayWall?.title || '…' })"
+      :back-to="sprayWall?.admin_app_path"
+    />
+    <v-container>
+      <div v-if="!gym || !sprayWall">
+        Chargement ...
+      </div>
+      <div v-else>
+        <spray-wall-form
+          :spray-wall="sprayWall"
+          :gym="gym"
+          submit-methode="put"
+          style="max-width: 600px"
+          class="mx-auto"
+        />
+      </div>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import PageHeader from '~/components/layouts/PageHeader'
 import SprayWallForm from '~/components/sprayWalls/forms/SprayWallForm.vue'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { SprayWallForm },
+  components: { PageHeader, SprayWallForm },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -40,35 +46,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.sprayWalls.sprayWall.edit.title', { name: this.sprayWall?.title })
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.sprayWalls'),
-          to: `${this.gym?.app_paths?.admin}/spray-walls`,
-          exact: true
-        },
-        {
-          title: this.sprayWall?.title,
-          to: `${this.gym?.app_paths?.admin}/spray-walls/${this.sprayWall?.id}`,
-          exact: true
-        },
-        {
-          title: this.$t('actions.edit')
-        }
-      ]
     }
   },
 

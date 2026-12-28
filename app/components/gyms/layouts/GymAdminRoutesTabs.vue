@@ -1,16 +1,16 @@
 <template>
   <div class="d-flex">
-    <v-btn color="indoor" variant="outlined" to="tables">
+    <v-btn color="indoor" variant="outlined" to="tables" replace>
       <v-icon>
         {{ mdiTable }}
       </v-icon>
     </v-btn>
-    <v-btn color="indoor" variant="outlined" to="statistics" class="mx-1">
+    <v-btn color="indoor" variant="outlined" to="statistics" replace class="mx-1">
       <v-icon>
         {{ mdiChartBar }}
       </v-icon>
     </v-btn>
-    <v-btn color="indoor" variant="outlined" to="cross-statistics">
+    <v-btn color="indoor" variant="outlined" to="cross-statistics" replace>
       <v-icon>
         {{ mdiTablePivot }}
       </v-icon>

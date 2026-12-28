@@ -1,15 +1,14 @@
 <template>
-  <div v-if="gym">
-    <spinner v-if="loadingGymSpaceGroup" />
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: gymSpaceGroup?.name || '…' })"
+      :back-to="gym ? `${gym.app_paths.admin}/tree-structures` : null"
+    />
+    <spinner v-if="!gym || loadingGymSpaceGroup" />
 
-    <v-container v-if="!loadingGymSpaceGroup">
-      <v-breadcrumbs :items="breadcrumbs" />
+    <v-container v-if="gym && !loadingGymSpaceGroup">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }}
-            {{ gymSpaceGroup.name }}
-          </h2>
           <gym-space-group-form
             :gym="gym"
             :gym-space-group="gymSpaceGroup"
@@ -24,13 +23,14 @@
 <script>
 import { GymSpaceGroupConcern } from '~/concerns/GymSpaceGroupConcern'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import GymSpaceGroupForm from '~/components/gymSpaceGroups/forms/GymSpaceGroupForm.vue'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymSpaceGroupForm, Spinner },
+  components: { PageHeader, GymSpaceGroupForm, Spinner },
   mixins: [GymSpaceGroupConcern, GymFetchConcern],
 
   setup () {
@@ -40,30 +40,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.spaceGroups.gymSpaceGroup.edit.title', { name: this.gymSpaceGroup?.name })
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: this.gym?.app_paths?.admin,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.spaceGroups'),
-          exact: true
-        },
-        {
-          title: this.gymSpaceGroup.name,
-          exact: true
-        }
-      ]
     }
   }
 }

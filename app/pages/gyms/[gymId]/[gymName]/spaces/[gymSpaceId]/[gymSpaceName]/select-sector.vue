@@ -48,7 +48,7 @@ import { mdiTextureBox, mdiPlus } from '@mdi/js'
 import { GymSpaceConcern, useGymSpaceConcern } from '@/concerns/GymSpaceConcern'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
   mixins: [GymSpaceConcern, GymRolesHelpers],

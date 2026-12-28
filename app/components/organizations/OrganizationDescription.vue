@@ -1,6 +1,6 @@
 <template>
   <v-card class="full-height">
-    <v-app-bar flat>
+    <v-toolbar flat color="transparent">
       <v-toolbar-title class="text-headline-small pl-0">
         {{ organization.name }}
       </v-toolbar-title>
@@ -63,7 +63,7 @@
           </v-list-item>
         </v-list>
       </v-menu>
-    </v-app-bar>
+    </v-toolbar>
     <v-card-text>
       <!-- Usage, Email and Api Key-->
       <v-row>

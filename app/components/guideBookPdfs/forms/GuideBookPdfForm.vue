@@ -35,8 +35,8 @@
       :placeholder="$t('actions.browse')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :progressable="!isEditingForm()"
       :progress-value="uploadPercentage"
@@ -48,12 +48,11 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GuideBookPdfForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     guideBookPdf: {
@@ -95,7 +94,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/public/guide_book_pdfs/${this.data.id}`, { guide_book_pdf: this.data })
           .then(() => {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'guideBookPdf')
@@ -125,7 +124,7 @@ export default {
             }
           )
           .then(() => {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'guideBookPdf')

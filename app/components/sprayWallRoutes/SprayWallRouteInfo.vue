@@ -554,7 +554,7 @@ export default {
 
     pushStyleFilter (filter) {
       this.pushFilterCallback(filter)
-      this.$router.push({ path: this.$route.path })
+      this.$backStack.closeQuery('spray_wall_route')
     },
 
     pushSprayWallRoutesClimberFilter () {
@@ -566,7 +566,7 @@ export default {
           icon: this.imageVariant(this.sprayWallRoute.user.attachments.avatar, { fit: 'crop', height: 100, width: 100 })
         }
       )
-      this.$router.push({ path: this.$route.path })
+      this.$backStack.closeQuery('spray_wall_route')
     },
 
     deleteSprayWallRoute () {
@@ -575,7 +575,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.gym.id}/spray_walls/${this.sprayWallRoute.spray_wall.id}/spray_wall_routes/${this.sprayWallRoute.id}`)
           .then(() => {
-            this.$router.push({ path: this.$route.path })
+            this.$backStack.closeQuery('spray_wall_route')
             if (this.reloadRoutesCallback) {
               this.reloadRoutesCallback()
             }

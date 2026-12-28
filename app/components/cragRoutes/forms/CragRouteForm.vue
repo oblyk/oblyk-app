@@ -296,8 +296,8 @@
       </v-col>
     </v-row>
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :tabindex="14 + 7 * data.sections.length"
       :overlay="submitOverlay"
       :submit-local-key="submitCragRouteText()"
@@ -334,7 +334,6 @@ import { InputHelpers } from '@/mixins/InputHelpers'
 import { CragRouteHelpers } from '~/mixins/CragRouteHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 import AnchorInput from '@/components/forms/AnchorInput'
 import BoltInput from '@/components/forms/BoltInput'
 import ReceptionInput from '@/components/forms/ReceptionInput'
@@ -353,7 +352,6 @@ export default {
     ReceptionInput,
     BoltInput,
     AnchorInput,
-    CloseForm,
     SubmitForm
   },
   mixins: [
@@ -487,7 +485,7 @@ export default {
         .then((resp) => {
           const route = resp.data
           if (this.isEditingForm() || continueToCreate === false) {
-            this.$router.push(route.app_path)
+            this.$backStack.leaveForm(route.app_path)
           } else {
             this.data.name = null
             if (this.sectionnable()) {
@@ -498,7 +496,7 @@ export default {
               this.data.sections[0].bolt_count = null
             }
             if (this.addedFromAscent) {
-              this.$router.push(`${this.redirectTo}?crag_id=${route.crag.id}&crag_route_id=${route.id}`)
+              this.$backStack.leaveForm(`${this.redirectTo}?crag_id=${route.crag.id}&crag_route_id=${route.id}`)
             } else {
               this.$bus.emit('clearRouteSearchGiveFocus')
               this.$bus.emit('alertSimpleSuccess', this.$t('components.cragRoute.routeAdded', { name: route.name }))

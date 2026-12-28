@@ -875,7 +875,7 @@ export default {
           if (this.callback) {
             this.callback(gymLabelTemplate)
           } else {
-            this.$router.push({
+            this.$backStack.leaveForm({
               path: gymLabelTemplate.app_admin_path,
               query: { start_editing: true }
             })

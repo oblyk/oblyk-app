@@ -25,8 +25,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import PageHeader from '~/components/layouts/PageHeader'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 definePageMeta({ middleware: ['auth'] })
@@ -48,14 +46,8 @@ export default {
     }
   },
 
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
   mounted () {
     this.isMounted = true
-    this.oblykEnvironmentStore.clearHubs()
-    this.oblykEnvironmentStore.pushHubs({ hub: this.$route.path, page: this.$route.path })
     this.getGeoJson()
   },
 

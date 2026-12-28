@@ -1,5 +1,9 @@
 <template>
   <div>
+    <page-header
+      :title="cragRoute?.name || ''"
+      :back-to="cragRoute?.crag?.app_path"
+    />
     <div v-if="cragRoutePending">
       <v-container>
         <v-skeleton-loader
@@ -34,7 +38,7 @@
               <v-icon start>
                 {{ mdiCheckAll }}
               </v-icon>
-              {{ $t('components.myAscent.inMyLogbook') }}
+              {{ $t('components.myAscent.inMyLogBook') }}
             </p>
             <crag-route-ascent :crag-route="cragRoute" />
           </v-container>
@@ -77,6 +81,7 @@
 <script>
 import { mdiCheckAll } from '@mdi/js'
 import { CragRouteConcern, useCragRouteConcern } from '~/concerns/CragRouteConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import CragRouteHead from '~/components/cragRoutes/layout/CragRouteHead'
 import CragRouteDescription from '~/components/cragRoutes/CragRouteDescription'
 import CragRouteComments from '~/components/cragRoutes/CragRouteComments'
@@ -90,6 +95,7 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 
 export default {
   components: {
+    PageHeader,
     CragGradeProtectionActionRequired,
     VersionInformation,
     CragRouteAscent,

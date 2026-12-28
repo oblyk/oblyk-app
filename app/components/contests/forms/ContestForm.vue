@@ -146,7 +146,7 @@
       :overlay="submitOverlay"
       submit-btn-color="indoor"
       :submit-local-key="submitText()"
-      :go-back-btn="!isEditingForm()"
+      :go-back-btn="false"
     />
   </v-form>
 </template>
@@ -237,7 +237,7 @@ export default {
           if (this.callback) {
             this.callback(contest)
           } else {
-            this.$router.push(contest.app_admin_path)
+            this.$backStack.leaveForm(contest.app_admin_path)
           }
         })
         .catch((err) => {

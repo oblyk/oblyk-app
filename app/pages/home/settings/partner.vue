@@ -24,7 +24,7 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import PartnerForm from '~/components/users/forms/PartnerForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
-definePageMeta({ middleware: ['auth'] })
+definePageMeta({ inBackStack: false, middleware: ['auth'] })
 
 export default {
   components: { PageHeader, PartnerForm },

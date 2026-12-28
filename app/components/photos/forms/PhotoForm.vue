@@ -47,8 +47,8 @@
       :label="$t('models.photo.copyright_nd')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :progressable="true"
       :progress-value="uploadPercentage"
@@ -59,13 +59,12 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'PhotoForm',
-  components: { MarkdownInput, CloseForm, SubmitForm },
+  components: { MarkdownInput, SubmitForm },
   mixins: [FormHelpers],
 
   props: {
@@ -104,7 +103,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .put(`/photos/${this.data.id}`, { photo: this.data })
           .then(() => {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'photo')
@@ -135,7 +134,7 @@ export default {
             }
           )
           .then(() => {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'photo')

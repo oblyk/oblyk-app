@@ -1,27 +1,27 @@
 <template>
-  <v-container v-if="guideBookPaper">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h1 class="mb-4">
-          {{ $t('components.guideBookPaper.addCragInGuide') }}
-        </h1>
-
-        <add-crag-in-guide-book-form
-          :guide-book-paper="guideBookPaper"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('components.guideBookPaper.addCragInGuide')" />
+    <v-container v-if="guideBookPaper">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <add-crag-in-guide-book-form
+            :guide-book-paper="guideBookPaper"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GuideBookPaperConcern, useGuideBookPaperConcern } from '~/concerns/GuideBookPaperConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AddCragInGuideBookForm from '~/components/guideBookPaperCrags/forms/AddCragInGuideBookForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AddCragInGuideBookForm },
+  components: { PageHeader, AddCragInGuideBookForm },
   mixins: [GuideBookPaperConcern],
 
   setup () {

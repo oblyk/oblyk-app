@@ -1,10 +1,11 @@
 <template>
   <div>
+    <page-header
+      :title="$t('common.pages.reportProblem.title')"
+      back-to="/oblyk"
+    />
     <v-container class="common-page-container">
-      <h1 class="mt-5">
-        {{ $t('common.pages.reportProblem.title') }}
-      </h1>
-      <p class="mt-10 mb-4">
+      <p class="mt-4 mb-4">
         {{ $t('components.report.aProblem') }}
       </p>
       <p class="mb-4">
@@ -22,12 +23,15 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import ReportForm from '@/components/reports/forms/ReportForm'
 import AppFooter from '@/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+definePageMeta({ inBackStack: false })
+
 export default {
-  components: { ReportForm, AppFooter },
+  components: { PageHeader, ReportForm, AppFooter },
 
   head () {
     return {

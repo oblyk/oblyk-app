@@ -1,12 +1,13 @@
 // Persists Pinia stores in localStorage, under the "vuex" key (one object per store id): the key is kept so
-// that preferences saved by earlier versions of the app (theme, hubs…) are restored.
+// that preferences saved by earlier versions of the app (theme, environment…) are restored.
 //
 // The saved state is only applied after hydration: applying it before would give the client a rendering
 // different from the server one (hydration errors).
 const STORAGE_KEY = 'vuex'
 // Event stores: their state (message, pushKey) triggers a toast on every change. Restoring them on startup
 // would replay the last toast ("… added to your publication"). They are not persisted.
-const NOT_PERSISTED = ['appSnackbarPusher']
+// Navigation store: specific to each browser tab, plugins/10.back-stack.js keeps it in sessionStorage.
+const NOT_PERSISTED = ['appSnackbarPusher', 'navigation']
 
 function readStorage () {
   try {

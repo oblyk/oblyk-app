@@ -1,7 +1,6 @@
 <template>
   <page-header
     :title="crag.name"
-    :back-to="backTo || '/outdoor'"
     :links="headerLinks"
     :refresh-key="unreadPublicationCount"
   >
@@ -29,8 +28,6 @@ import { mdiInformationOutline } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const SubscribeBtn = defineAsyncComponent(() => import('~/components/forms/SubscribeBtn'))
 
 export default {
@@ -50,8 +47,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     headerLinks () {
       const mediaCount = this.crag.all_photos_count + this.crag.all_videos_count
       const guidesCount = this.crag.guide_books.paper_count + this.crag.guide_books.web_count + this.crag.guide_books.pdf_count
@@ -92,10 +87,6 @@ export default {
           title: this.$t('components.crag.tabs.map')
         }
       ]
-    },
-
-    backTo () {
-      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.crag.app_path)
     }
   },
 

@@ -24,6 +24,8 @@ import NewsletterSubscribeForm from '~/components/newsletters/forms/NewsletterSu
 import AppFooter from '~/components/layouts/AppFooter'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
+definePageMeta({ inBackStack: false })
+
 export default {
   components: { AppFooter, NewsletterSubscribeForm },
 

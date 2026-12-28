@@ -39,8 +39,6 @@ import UserContribution from '~/components/users/UserContribution'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import ClimberLocalities from '~/components/users/ClimberLocalities'
 import UserHead from '~/components/users/layouts/UserHead'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -63,14 +61,6 @@ export default {
       loadingContribution: true,
       contribution: null
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.user.app_path, page: this.$route.path })
   },
 
   mounted () {

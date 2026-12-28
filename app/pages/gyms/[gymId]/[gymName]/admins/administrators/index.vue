@@ -1,10 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('components.gymAdmin.team')" />
     <spinner v-if="loadingGymAdministrators && !gym" />
 
     <v-container v-if="!loadingGymAdministrators && gym">
-      <v-breadcrumbs :items="breadcrumbs" />
-
       <v-table>
         <template #default>
           <thead>
@@ -116,15 +115,6 @@
         v-if="gym && gymAuthCan(gym, 'manage_team_member')"
         class="mt-3 d-flex align-center"
       >
-        <v-btn
-          icon
-          variant="text"
-          :to="gym.app_paths.admin"
-        >
-          <v-icon>
-            {{ mdiArrowLeft }}
-          </v-icon>
-        </v-btn>
         <v-spacer />
         <v-btn
           color="indoor"
@@ -141,7 +131,6 @@
 <script>
 import {
   mdiDelete,
-  mdiArrowLeft,
   mdiPencil,
   mdiCheckBold,
   mdiCloseThick,
@@ -149,6 +138,7 @@ import {
 } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GymAdministratorRightsCard from '~/components/gymAdministrators/GymAdministratorRightsCard'
@@ -156,14 +146,13 @@ import GymAdministratorRightsCard from '~/components/gymAdministrators/GymAdmini
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymAdministratorRightsCard, Spinner },
+  components: { PageHeader, GymAdministratorRightsCard, Spinner },
   mixins: [GymFetchConcern, GymRolesHelpers],
 
   setup () {
     return {
       ...useGymFetchConcern(),
       mdiDelete,
-      mdiArrowLeft,
       mdiPencil,
       mdiCheckBold,
       mdiCloseThick,
@@ -189,27 +178,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.administrators.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.team'),
-          to: `${this.gym?.app_paths?.admin}/administrators`,
-          exact: true
-        }
-      ]
     }
   },
 

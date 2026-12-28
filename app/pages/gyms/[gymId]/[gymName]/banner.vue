@@ -1,28 +1,32 @@
 <template>
-  <v-container v-if="gym">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.changeBanner') }}
-        </h2>
-        <gym-image-form
-          :gym="gym"
-          upload-type="banner"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.changeBanner')"
+      :back-to="gym?.app_path"
+    />
+    <v-container v-if="gym">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <gym-image-form
+            :gym="gym"
+            upload-type="banner"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymConcern, useGymConcern } from '~/concerns/GymConcern'
 import { ProtectedGymConcern } from '~/concerns/ProtectedGymConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymImageForm from '~/components/gyms/forms/GymImageForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { GymImageForm },
+  components: { PageHeader, GymImageForm },
   mixins: [GymConcern, ProtectedGymConcern],
 
   setup () {

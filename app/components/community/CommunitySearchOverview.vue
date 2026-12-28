@@ -74,7 +74,7 @@
         </p>
         <v-row density="compact" class="mb-4">
           <v-col cols="6" md="4">
-            <v-card to="/maps/climbers?back_to=/community/search">
+            <v-card to="/maps/climbers">
               <v-img
                 src="/images/climbers-map.jpg"
                 alt="Carte des grimpeurs et grimpeuses"
@@ -132,7 +132,7 @@
           </p>
           <div>
             <v-btn
-              to="/sign-up?back_to=/community/search"
+              to="/sign-up"
               color="primary"
               elevation="0"
             >

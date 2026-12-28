@@ -52,7 +52,6 @@
         </v-btn>
       </div>
     </div>
-    <close-form />
     <overlay-form :overlay="submitOverlay" />
   </div>
 </template>
@@ -63,13 +62,12 @@ import { FormHelpers } from '@/mixins/FormHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import GuideBookPaperSmallCard from '@/components/guideBookPapers/GuideBookPaperSmallCard'
 import Spinner from '@/components/layouts/Spiner'
-import CloseForm from '@/components/forms/CloseForm'
 import OverlayForm from '@/components/forms/OverlayForm'
 import GuideBookPaperSearchForm from '@/components/guideBookPapers/forms/GuideBookPaperSearchForm'
 
 export default {
   name: 'AddGuideBookOnCragForm',
-  components: { GuideBookPaperSearchForm, OverlayForm, CloseForm, Spinner, GuideBookPaperSmallCard },
+  components: { GuideBookPaperSearchForm, OverlayForm, Spinner, GuideBookPaperSmallCard },
   mixins: [FormHelpers],
   props: {
     crag: {
@@ -119,7 +117,7 @@ export default {
           }
         })
         .then(() => {
-          this.$router.push(`${this.crag.app_path}/guide-books`)
+          this.$backStack.leaveForm(`${this.crag.app_path}/guide-books`)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'guideBookPaper')

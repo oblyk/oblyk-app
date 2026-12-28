@@ -1,6 +1,6 @@
 <template>
   <v-form @submit.prevent="submit()">
-    <v-row>
+    <v-row class="mt-2">
       <v-col>
         <v-text-field
           v-model="data.name"
@@ -57,8 +57,8 @@
       </v-row>
     </div>
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -68,12 +68,11 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'ArticleForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     article: {
@@ -107,7 +106,7 @@ export default {
           if (this.isEditingForm()) {
             this.$bus.emit('alertSimpleSuccess', this.$t('components.article.articleUpdate'))
           } else {
-            this.$router.push(resp.data.app_path)
+            this.$backStack.leaveForm(resp.data.app_path)
           }
         })
         .catch((err) => {

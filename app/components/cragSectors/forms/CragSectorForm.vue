@@ -35,8 +35,8 @@
       <sun-input v-model="data.sun" />
       <orientation-input v-model="orientations" />
 
-      <close-form />
       <submit-form
+        :go-back-btn="false"
         :overlay="submitOverlay"
         :submit-local-key="submitText()"
       />
@@ -48,7 +48,6 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 import RainInput from '@/components/forms/RainInput'
 import SunInput from '@/components/forms/SunInput'
 import OrientationInput from '@/components/forms/OrientationInput'
@@ -63,7 +62,6 @@ export default {
     SunInput,
     RainInput,
     MapInput,
-    CloseForm,
     SubmitForm
   },
   mixins: [FormHelpers],
@@ -149,7 +147,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.$router.push(resp.data.app_path)
+          this.$backStack.leaveForm(resp.data.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'cragSector')

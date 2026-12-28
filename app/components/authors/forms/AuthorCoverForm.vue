@@ -9,8 +9,8 @@
       truncate-length="15"
       :placeholder="$t('actions.browse')"
     />
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :progressable="true"
       :progress-value="uploadPercentage"
       :overlay="submitOverlay"
@@ -20,12 +20,11 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'AuthorCoverForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
 
   props: {
@@ -63,7 +62,7 @@ export default {
           }
         )
         .then(() => {
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'author')

@@ -1,12 +1,10 @@
 <template>
   <div>
+    <page-header :title="$t('components.alert.editAlert')" />
     <spinner v-if="!alert" />
     <v-container v-if="alert">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.alert.editAlert') }}
-          </h2>
           <alert-form
             :alert="alert"
             submit-methode="put"
@@ -19,13 +17,14 @@
 
 <script>
 import { AlertConcern } from '~/concerns/AlertConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import AlertForm from '~/components/alerts/forms/AlertForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AlertForm, Spinner },
+  components: { PageHeader, AlertForm, Spinner },
   mixins: [AlertConcern],
 
   head () {

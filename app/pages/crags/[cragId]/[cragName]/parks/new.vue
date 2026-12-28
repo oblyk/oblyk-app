@@ -1,27 +1,29 @@
 <template>
-  <v-container v-if="crag">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addPark') }}
-        </h2>
-        <park-form
-          :crag="crag"
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addPark')" />
+    <v-container v-if="crag">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <park-form
+            :crag="crag"
+            submit-methode="post"
+            :back-btn="false"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { CragConcern, useCragConcern } from '@/concerns/CragConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import ParkForm from '@/components/parks/forms/ParkForm'
 
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { ParkForm },
+  components: { PageHeader, ParkForm },
   mixins: [CragConcern],
 
   setup () {

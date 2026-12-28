@@ -43,8 +43,6 @@ import ClimbersAround from '~/components/partners/ClimbersAround'
 import VersionInformation from '~/components/ui/VersionInformation'
 import GymUserAscents from '~/components/gyms/GymUserAscents'
 import GymHead from '~/components/gyms/layouts/GymHead'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -55,14 +53,6 @@ export default {
       type: Object,
       required: true
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.gym.app_path, page: this.$route.path })
   }
 }
 </script>

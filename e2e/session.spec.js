@@ -95,6 +95,29 @@ test.describe('signed in', () => {
     await expectPath(page, '/home/settings')
   })
 
+  test('the real-time connection is closed even when the session ends while it is being opened', async ({ page }) => {
+    await open(page, '/about')
+    const cableState = () => page.evaluate(() => {
+      const { $cable } = window.useNuxtApp().vueApp.config.globalProperties
+      return $cable._cable?.connection.getState()
+    })
+    await expect.poll(cableState).toBe('open')
+
+    // New connection, then end of the session before the server answers
+    const stateAtSignOut = await page.evaluate(() => {
+      const { $auth, vueApp } = window.useNuxtApp()
+      const { connection } = vueApp.config.globalProperties.$cable._cable
+      connection.webSocket.close()
+      connection.open()
+      window.lastCable = connection.webSocket
+      const state = connection.getState()
+      $auth.reset()
+      return state
+    })
+    expect(stateAtSignOut).toBe('connecting')
+    await expect.poll(() => page.evaluate(() => window.lastCable.readyState)).toBe(3)
+  })
+
   test('an expired token is renewed once, before the next requests', async ({ page }) => {
     await page.clock.install()
     await open(page, dashboardPath)

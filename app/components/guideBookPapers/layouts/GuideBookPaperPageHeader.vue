@@ -1,7 +1,6 @@
 <template>
   <page-header
     :title="guideBookPaper.name"
-    :back-to="backTo || '/outdoor'"
     :links="headerLinks"
     :refresh-key="unreadPublicationCount"
   />
@@ -11,8 +10,6 @@ import { mdiInformation } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'GuideBookPaperPageHeader',
@@ -31,8 +28,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     headerLinks () {
       return [
         {
@@ -70,10 +65,6 @@ export default {
           title: this.$t('components.guideBookPaper.tabs.alternatives')
         }
       ]
-    },
-
-    backTo () {
-      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.guideBookPaper.app_path)
     }
   },
 

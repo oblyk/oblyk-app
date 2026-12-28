@@ -79,8 +79,8 @@
         variant="outlined"
       />
 
-      <close-form />
       <submit-form
+        :go-back-btn="false"
         :overlay="submitOverlay"
         :submit-local-key="submitText()"
       />
@@ -90,14 +90,13 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CloseForm from '@/components/forms/CloseForm'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 
 export default {
   name: 'GymSectorForm',
-  components: { MarkdownInput, SubmitForm, CloseForm },
+  components: { MarkdownInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     gymSpace: {
@@ -156,12 +155,12 @@ export default {
         .then((resp) => {
           if (this.redirectTo) {
             if (this.redirectTo === 'add-route') {
-              this.$router.push(`${this.gymSpace.app_path}/sectors/${resp.data.id}/routes/new`)
+              this.$backStack.leaveForm(`${this.gymSpace.app_path}/sectors/${resp.data.id}/routes/new`)
             } else {
-              this.$router.push(this.redirectTo)
+              this.$backStack.leaveForm(this.redirectTo)
             }
           } else {
-            this.$router.push(this.gymSpace.app_path)
+            this.$backStack.leaveForm(this.gymSpace.app_path)
           }
         })
         .catch((err) => {

@@ -1,41 +1,41 @@
 <template>
-  <v-container>
-    <spinner v-if="!gym" />
-    <div v-else>
-      <v-breadcrumbs :items="breadcrumbs" />
-      <h2 class="mb-0">
-        {{ $t('components.levelAndGrades.title') }}
-      </h2>
-      <p
-        class="text-body-large mb-5"
-        v-html="$t('components.levelAndGrades.explain')"
-      />
-      <div v-if="gymLevels">
-        <levels-form
-          :gym="gym"
-          :gym-levels="gymLevels"
+  <div>
+    <page-header :title="$t('components.levelAndGrades.title')" />
+    <v-container>
+      <spinner v-if="!gym" />
+      <div v-else>
+        <p
+          class="text-body-large mb-5"
+          v-html="$t('components.levelAndGrades.explain')"
         />
-        <div class="border-top d-flex mt-4 pt-4">
-          <v-btn
-            variant="text"
-            class="ml-auto"
-            :to="`${gym.app_paths.admin}/ranking-systems`"
-          >
-            {{ $t('components.gymAdmin.rakingSystem') }}
-            <v-icon end>
-              {{ mdiArrowRight }}
-            </v-icon>
-          </v-btn>
+        <div v-if="gymLevels">
+          <levels-form
+            :gym="gym"
+            :gym-levels="gymLevels"
+          />
+          <div class="border-top d-flex mt-4 pt-4">
+            <v-btn
+              variant="text"
+              class="ml-auto"
+              :to="`${gym.app_paths.admin}/ranking-systems`"
+            >
+              {{ $t('components.gymAdmin.rakingSystem') }}
+              <v-icon end>
+                {{ mdiArrowRight }}
+              </v-icon>
+            </v-btn>
+          </div>
         </div>
+        <spinner v-else />
       </div>
-      <spinner v-else />
-    </div>
-  </v-container>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { mdiArrowRight } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import LevelsForm from '~/components/gyms/forms/LevelsForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -43,7 +43,7 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { LevelsForm, Spinner },
+  components: { PageHeader, LevelsForm, Spinner },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -63,27 +63,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.levels.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.levelsAndGardes'),
-          to: `${this.gym?.app_paths?.admin}/levels`,
-          exact: true
-        }
-      ]
     }
   },
 

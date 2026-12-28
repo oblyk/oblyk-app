@@ -1,27 +1,31 @@
 <template>
-  <v-container v-if="gymChain">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.changeLogo') }}
-        </h2>
-        <gym-chain-image-form
-          :gym-chain="gymChain"
-          upload-type="logo"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.changeLogo')"
+      :back-to="gymChain?.app_path"
+    />
+    <v-container v-if="gymChain">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <gym-chain-image-form
+            :gym-chain="gymChain"
+            upload-type="logo"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymChainConcern, useGymChainConcern } from '~/concerns/GymChainConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymChainImageForm from '~/components/gymChains/forms/GymChainImageForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { GymChainImageForm },
+  components: { PageHeader, GymChainImageForm },
   mixins: [GymChainConcern],
 
   setup () {

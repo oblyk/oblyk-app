@@ -1,7 +1,6 @@
 <template>
   <page-header
     :title="user.full_name"
-    :back-to="backTo || '/community'"
     :links="headerLinks"
     :refresh-key="unreadPublicationCount"
   />
@@ -11,8 +10,6 @@ import { mdiInformation } from '@mdi/js'
 import { oblykOutdoorPanel } from '~/assets/oblyk-icons'
 import PageHeader from '~/components/layouts/PageHeader'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   name: 'UserPageHeader',
@@ -31,8 +28,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     headerLinks () {
       const mediaCount = this.user.photos_count + this.user.videos_count
       return [
@@ -67,10 +62,6 @@ export default {
           badge: this.user.followers_count > 0 ? this.user.followers_count : null
         }
       ]
-    },
-
-    backTo () {
-      return this.oblykEnvironmentStore.getPreviousHubs(this.$route.path, this.user.app_path)
     }
   },
 

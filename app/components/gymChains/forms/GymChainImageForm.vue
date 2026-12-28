@@ -10,8 +10,8 @@
       :placeholder="$t('actions.browse')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="overlay"
       :progressable="true"
       :progress-value="uploadPercentage"
@@ -21,12 +21,11 @@
 
 <script>
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymChainImageForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   props: {
     gymChain: {
       type: Object,
@@ -64,7 +63,7 @@ export default {
         )
         .then((resp) => {
           const gymChain = this.gymChain
-          this.$router.push(gymChain.app_path)
+          this.$backStack.leaveForm(gymChain.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'gym')

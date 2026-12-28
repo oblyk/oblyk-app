@@ -391,7 +391,7 @@
                 variant="outlined"
                 size="large"
                 block
-                :to="newGymRoute.gym_space_app_path"
+                @click="goToGymSpace()"
               >
                 <v-icon
                   start
@@ -636,11 +636,11 @@ export default {
             this.$localforage.gymRoutes.removeItem(this.data.id)
           }
           if (this.redirectTo) {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           } else if (!this.isEditingForm()) {
             this.afterAddDialog = true
           } else {
-            this.$router.push(this.newGymRoute.gym_space_app_path)
+            this.$backStack.leaveForm(this.newGymRoute.gym_space_app_path)
           }
         })
         .catch((err) => {
@@ -648,6 +648,12 @@ export default {
         }).then(() => {
           this.addingRoute = false
         })
+    },
+
+    goToGymSpace () {
+      // Closed first: Vuetify cancels a back navigation while a dialog is open
+      this.afterAddDialog = false
+      this.$backStack.leaveForm(this.newGymRoute.gym_space_app_path)
     },
 
     resetForNewAdd () {

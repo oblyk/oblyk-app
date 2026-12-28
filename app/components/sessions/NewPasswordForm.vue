@@ -115,7 +115,7 @@ export default {
                   this.likesStore.storeLikes(resp.data)
                 })
 
-              this.$router.push('/')
+              this.$backStack.leaveForm('/')
             }).finally(() => {
               this.overlay = false
             })

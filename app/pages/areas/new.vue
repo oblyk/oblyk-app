@@ -1,25 +1,29 @@
 <template>
-  <v-container>
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('components.area.new') }}
-        </h2>
-        <area-form
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('components.area.new')"
+      back-to="/outdoor"
+    />
+    <v-container>
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <area-form
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import AreaForm from '@/components/areas/forms/AreaForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AreaForm },
+  components: { PageHeader, AreaForm },
 
   head () {
     return {

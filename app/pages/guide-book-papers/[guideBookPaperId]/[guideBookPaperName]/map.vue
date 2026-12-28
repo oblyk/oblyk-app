@@ -16,8 +16,6 @@
 <script>
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 definePageMeta({ scrollToTop: true })
@@ -66,14 +64,6 @@ export default {
         }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.guideBookPaper.app_path, page: this.$route.path })
   },
 
   mounted () {

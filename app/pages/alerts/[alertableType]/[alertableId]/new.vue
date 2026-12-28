@@ -1,25 +1,26 @@
 <template>
-  <v-container>
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addAlert') }}
-        </h2>
-        <alert-form
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addAlert')" />
+    <v-container>
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <alert-form
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import AlertForm from '~/components/alerts/forms/AlertForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AlertForm },
+  components: { PageHeader, AlertForm },
 
   head () {
     return {

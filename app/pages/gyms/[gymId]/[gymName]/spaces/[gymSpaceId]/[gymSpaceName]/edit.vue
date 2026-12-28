@@ -1,29 +1,29 @@
 <template>
-  <v-container v-if="gymSpace">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }}
-          "{{ gymSpace.name }}"
-        </h2>
-        <gym-space-form
-          :gym-space="gymSpace"
-          :gym-id="$route.params.gymId"
-          submit-methode="put"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.editName', { name: gymSpace?.name || '…' })" />
+    <v-container v-if="gymSpace">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <gym-space-form
+            :gym-space="gymSpace"
+            :gym-id="$route.params.gymId"
+            submit-methode="put"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import GymSpaceForm from '@/components/gymSpaces/forms/GymSpaceForm'
 import { GymSpaceConcern, useGymSpaceConcern } from '@/concerns/GymSpaceConcern'
 
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { GymSpaceForm },
+  components: { PageHeader, GymSpaceForm },
   mixins: [GymSpaceConcern],
 
   setup () {

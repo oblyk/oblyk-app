@@ -96,8 +96,6 @@ import GymSpaceInfoAndRoutesSkeleton from '~/components/gymSpaces/GymSpaceInfoAn
 import DownToCloseDialog from '~/components/ui/DownToCloseDialog'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const GymSpaceThreeDMissing = defineAsyncComponent(() => import('~/components/gymSpaces/GymSpaceThreeDMissing'))
 const GymSpaceThreeD = defineAsyncComponent(() => import('~/components/gymSpaces/GymSpaceThreeD'))
 const GymRouteInfo = defineAsyncComponent(() => import('~/components/gymRoutes/GymRouteInfo'))
@@ -153,8 +151,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     activeGymRouteId () {
       return this.$route.query.route
     },
@@ -201,10 +197,6 @@ export default {
     '$route.params.gymSpaceId' () {
       this.getGymSpace()
     }
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.gym.app_path, page: this.$route.path })
   },
 
   mounted () {
@@ -267,9 +259,7 @@ export default {
     closeGymRouteModal () {
       this.gymRoute = null
       this.gymRouteDialog = false
-      const query = { ...this.$route.query }
-      delete query.route
-      this.$router.push({ path: this.$route.path, query })
+      this.$backStack.closeQuery('route')
     }
   }
 }

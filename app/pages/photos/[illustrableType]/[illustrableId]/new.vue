@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('actions.addPicture')" />
     <v-container>
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-2">
-            {{ $t('actions.addPicture') }}
-          </h2>
           <v-alert
             color="blue"
             variant="tonal"
@@ -21,12 +19,13 @@
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import PhotoForm from '~/components/photos/forms/PhotoForm'
 
 definePageMeta({ middleware: ['auth'] })
 
 export default {
-  components: { PhotoForm },
+  components: { PageHeader, PhotoForm },
 
   head () {
     return {

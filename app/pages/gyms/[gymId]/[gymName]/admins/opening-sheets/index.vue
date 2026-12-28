@@ -1,134 +1,133 @@
 <template>
-  <v-container>
-    <spinner v-if="!gym" />
-    <div v-else>
-      <v-breadcrumbs :items="breadcrumbs" />
-      <h1 class="mb-0">
-        {{ $t('components.openingSheet.list') }}
-        <indoor-subscription-up-btn
-          v-if="gym.plan !== 'full_package'"
+  <div>
+    <page-header :title="$t('components.openingSheet.list')" />
+    <v-container>
+      <spinner v-if="!gym" />
+      <div v-else>
+        <p class="text-title-small text-disabled mb-4">
+          {{ $t('components.openingSheet.explain') }}
+        </p>
+        <indoor-subscription-lock-alert
+          feature="openingSheet"
           :gym="gym"
-          :small="false"
         />
-      </h1>
-      <p class="text-title-small text-disabled mb-4">
-        {{ $t('components.openingSheet.explain') }}
-      </p>
-      <indoor-subscription-lock-alert
-        feature="openingSheet"
-        :gym="gym"
-      />
-      <div class="text-right mb-3">
-        <v-btn
-          v-if="!showArchive"
-          variant="outlined"
-          @click="getArchives()"
+        <div class="text-right mb-3">
+          <indoor-subscription-up-btn
+            v-if="gym.plan !== 'full_package'"
+            :gym="gym"
+            :small="false"
+          />
+          <v-btn
+            v-if="!showArchive"
+            variant="outlined"
+            @click="getArchives()"
+          >
+            <v-icon start>
+              {{ mdiArchive }}
+            </v-icon>
+            {{ $t('common.archives') }}
+          </v-btn>
+          <v-btn
+            v-if="showArchive"
+            variant="outlined"
+            @click="closeArchives()"
+          >
+            {{ $t('common.archives') }}
+            <v-icon end>
+              {{ mdiClose }}
+            </v-icon>
+          </v-btn>
+          <v-btn
+            v-if="!showArchive"
+            variant="flat"
+            :to="`${gym.app_paths.admin}/opening-sheets/new`"
+            :disabled="gym.plan === 'free'"
+            color="indoor"
+          >
+            <v-icon start>
+              {{ mdiFilePlusOutline }}
+            </v-icon>
+            {{ $t('actions.newSheet') }}
+          </v-btn>
+        </div>
+        <v-skeleton-loader
+          v-if="loadingSheets"
+          type="list-item-two-line"
+        />
+        <v-list
+          v-if="!loadingSheets && sheets.length > 0"
+          rounded
+          lines="two"
         >
-          <v-icon start>
-            {{ mdiArchive }}
-          </v-icon>
-          {{ $t('common.archives') }}
-        </v-btn>
-        <v-btn
-          v-if="showArchive"
-          variant="outlined"
-          @click="closeArchives()"
+          <v-list-item
+            v-for="(sheet, sheetIndex) in sheets"
+            :key="`sheet-index-${sheetIndex}`"
+          >
+              <v-list-item-title>
+                <nuxt-link :to="sheet.app_admin_path">
+                  {{ sheet.title }} | {{ humanizeDate(sheet.history.created_at) }}
+                </nuxt-link>
+              </v-list-item-title>
+              <v-list-item-subtitle>
+                <cite v-if="sheet.archived_at">
+                  {{ $t('common.archivedOn', { date: humanizeDate(sheet.archived_at) }) }}
+                </cite>
+                {{ sheet.description }}
+              </v-list-item-subtitle>
+            <template #append>
+              <v-list-item-action>
+                <v-menu>
+                  <template #activator="{ props }">
+                    <v-btn
+                      icon
+                      variant="text"
+                      v-bind="props"
+                    >
+                      <v-icon>
+                        {{ mdiDotsVertical }}
+                      </v-icon>
+                    </v-btn>
+                  </template>
+                  <v-list>
+                    <v-list-item :to="`${sheet.app_admin_path}/print`">
+                      <template #prepend>
+                        <v-icon>{{ mdiPrinter }}</v-icon>
+                      </template>
+                      <v-list-item-title>
+                        {{ $t('actions.print') }}
+                      </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="deleteSheet(sheet)">
+                      <template #prepend>
+                        <v-icon>{{ mdiTrashCan }}</v-icon>
+                      </template>
+                      <v-list-item-title class="text-red">
+                        {{ $t('actions.delete') }}
+                      </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="archiveSheet(sheet)">
+                      <template #prepend>
+                        <v-icon>{{ mdiArchive }}</v-icon>
+                      </template>
+                      <v-list-item-title class="text-red">
+                        {{ sheet.archived_at ? $t('actions.unArchive') : $t('actions.archive') }}
+                      </v-list-item-title>
+                    </v-list-item>
+                  </v-list>
+                </v-menu>
+              </v-list-item-action>
+            </template>
+          </v-list-item>
+        </v-list>
+        <p
+          v-if="sheets.length === 0 && !loadingSheets"
+          class="my-5 text-center text-disabled"
         >
-          {{ $t('common.archives') }}
-          <v-icon end>
-            {{ mdiClose }}
-          </v-icon>
-        </v-btn>
-        <v-btn
-          v-if="!showArchive"
-          variant="flat"
-          :to="`${gym.app_paths.admin}/opening-sheets/new`"
-          :disabled="gym.plan === 'free'"
-          color="indoor"
-        >
-          <v-icon start>
-            {{ mdiFilePlusOutline }}
-          </v-icon>
-          {{ $t('actions.newSheet') }}
-        </v-btn>
+          {{ $t('components.openingSheet.noSheet') }}
+        </p>
       </div>
-      <v-skeleton-loader
-        v-if="loadingSheets"
-        type="list-item-two-line"
-      />
-      <v-list
-        v-if="!loadingSheets && sheets.length > 0"
-        rounded
-        lines="two"
-      >
-        <v-list-item
-          v-for="(sheet, sheetIndex) in sheets"
-          :key="`sheet-index-${sheetIndex}`"
-        >
-            <v-list-item-title>
-              <nuxt-link :to="sheet.app_admin_path">
-                {{ sheet.title }} | {{ humanizeDate(sheet.history.created_at) }}
-              </nuxt-link>
-            </v-list-item-title>
-            <v-list-item-subtitle>
-              <cite v-if="sheet.archived_at">
-                {{ $t('common.archivedOn', { date: humanizeDate(sheet.archived_at) }) }}
-              </cite>
-              {{ sheet.description }}
-            </v-list-item-subtitle>
-          <template #append>
-            <v-list-item-action>
-              <v-menu>
-                <template #activator="{ props }">
-                  <v-btn
-                    icon
-                    variant="text"
-                    v-bind="props"
-                  >
-                    <v-icon>
-                      {{ mdiDotsVertical }}
-                    </v-icon>
-                  </v-btn>
-                </template>
-                <v-list>
-                  <v-list-item :to="`${sheet.app_admin_path}/print`">
-                    <template #prepend>
-                      <v-icon>{{ mdiPrinter }}</v-icon>
-                    </template>
-                    <v-list-item-title>
-                      {{ $t('actions.print') }}
-                    </v-list-item-title>
-                  </v-list-item>
-                  <v-list-item @click="deleteSheet(sheet)">
-                    <template #prepend>
-                      <v-icon>{{ mdiTrashCan }}</v-icon>
-                    </template>
-                    <v-list-item-title class="text-red">
-                      {{ $t('actions.delete') }}
-                    </v-list-item-title>
-                  </v-list-item>
-                  <v-list-item @click="archiveSheet(sheet)">
-                    <template #prepend>
-                      <v-icon>{{ mdiArchive }}</v-icon>
-                    </template>
-                    <v-list-item-title class="text-red">
-                      {{ sheet.archived_at ? $t('actions.unArchive') : $t('actions.archive') }}
-                    </v-list-item-title>
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </v-list-item-action>
-          </template>
-        </v-list-item>
-      </v-list>
-      <p
-        v-if="sheets.length === 0 && !loadingSheets"
-        class="my-5 text-center text-disabled"
-      >
-        {{ $t('components.openingSheet.noSheet') }}
-      </p>
-    </div>
-  </v-container>
+    </v-container>
+  </div>
 </template>
 
 <script>
@@ -141,6 +140,7 @@ import {
   mdiClose
 } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import { DateHelpers } from '~/mixins/DateHelpers'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -150,7 +150,7 @@ import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorS
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { IndoorSubscriptionLockAlert, IndoorSubscriptionUpBtn, Spinner },
+  components: { PageHeader, IndoorSubscriptionLockAlert, IndoorSubscriptionUpBtn, Spinner },
   mixins: [GymFetchConcern, DateHelpers],
 
   setup () {
@@ -176,27 +176,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.openingSheets.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: "Fiche d'ouvertures",
-          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
-          exact: true
-        }
-      ]
     }
   },
 

@@ -1,30 +1,33 @@
 <template>
-  <v-container v-if="gym">
-    <v-breadcrumbs :items="breadcrumbs" />
-    <p
-      v-if="loadingModel"
-      class="text-center my-4 text-disabled"
-    >
-      {{ $t('common.loading') }}
-    </p>
-    <div v-else>
-      <indoor-subscription-lock-alert
-        v-if="gym.plan === 'free'"
-        feature="labelTemplate"
-        :gym="gym"
-      />
-      <gym-label-template-form
-        v-else
-        :gym="gym"
-        :gym-label-template="gymLabelTemplate"
-        submit-methode="post"
-      />
-    </div>
-  </v-container>
+  <div>
+    <page-header :title="$t('meta.gyms.gym.admins.labelTemplates.new.title')" />
+    <v-container v-if="gym">
+      <p
+        v-if="loadingModel"
+        class="text-center my-4 text-disabled"
+      >
+        {{ $t('common.loading') }}
+      </p>
+      <div v-else>
+        <indoor-subscription-lock-alert
+          v-if="gym.plan === 'free'"
+          feature="labelTemplate"
+          :gym="gym"
+        />
+        <gym-label-template-form
+          v-else
+          :gym="gym"
+          :gym-label-template="gymLabelTemplate"
+          submit-methode="post"
+        />
+      </div>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GymLabelTemplateForm from '~/components/gymLabelTemplates/forms/GymLabelTemplateForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorSubscriptionLockAlert.vue'
@@ -32,7 +35,7 @@ import IndoorSubscriptionLockAlert from '~/components/indoorSubscription/IndoorS
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { IndoorSubscriptionLockAlert, GymLabelTemplateForm },
+  components: { PageHeader, IndoorSubscriptionLockAlert, GymLabelTemplateForm },
   mixins: [GymFetchConcern],
 
   setup () {
@@ -49,32 +52,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.labelTemplates.new.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.labelTemplate'),
-          to: `${this.gym?.app_paths?.admin}/label-templates`,
-          exact: true
-        },
-        {
-          title: this.$t('actions.new'),
-          to: `${this.gym?.app_paths?.admin}/label-templates/new`,
-          exact: true
-        }
-      ]
     }
   },
 

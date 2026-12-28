@@ -60,8 +60,6 @@ import CommentList from '~/components/comments/CommentList'
 import VersionInformation from '~/components/ui/VersionInformation'
 import GuideBookPaperCrags from '~/components/guideBookPapers/GuideBookPaperCrags'
 import GuideBookPaperHead from '~/components/guideBookPapers/layouts/GuideBookPaperHead'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: {
@@ -85,14 +83,6 @@ export default {
       mdiComment,
       mdiTerrain
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.guideBookPaper.app_path, page: this.$route.path })
   }
 }
 </script>

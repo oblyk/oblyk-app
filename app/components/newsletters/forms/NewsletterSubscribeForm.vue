@@ -59,7 +59,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .post('/subscribes', data)
         .then(() => {
-          this.$router.push({
+          this.$backStack.leaveForm({
             path: '/newsletters/successful-subscribe',
             params: { email: this.data.email }
           })

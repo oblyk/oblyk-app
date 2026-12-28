@@ -40,10 +40,6 @@ export default {
     if (this.$auth.loggedIn) { this.redirectToDashboard() }
   },
 
-  mounted () {
-    this.oblykEnvironmentStore.clearHubs()
-  },
-
   methods: {
     redirectToDashboard () {
       const environment = this.oblykEnvironmentStore.getOblykEnvironment

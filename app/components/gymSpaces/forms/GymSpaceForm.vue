@@ -72,8 +72,8 @@
         :description="$t('components.gymSpace.draftExplain')"
       />
 
-      <close-form />
       <submit-form
+        :go-back-btn="false"
         :overlay="submitOverlay"
         :submit-local-key="submitText()"
       />
@@ -83,7 +83,6 @@
 
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
-import CloseForm from '@/components/forms/CloseForm'
 import SubmitForm from '@/components/forms/SubmitForm'
 import Spinner from '@/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -91,7 +90,7 @@ import MarkdownInput from '@/components/forms/MarkdownInput'
 
 export default {
   name: 'GymSpaceForm',
-  components: { MarkdownInput, Spinner, SubmitForm, CloseForm },
+  components: { MarkdownInput, Spinner, SubmitForm },
   mixins: [FormHelpers],
   props: {
     gymId: {
@@ -156,9 +155,9 @@ export default {
         .then((resp) => {
           const gymSpace = resp.data
           if (this.redirectTo) {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           } else {
-            this.$router.push(gymSpace.app_path)
+            this.$backStack.leaveForm(gymSpace.app_path)
           }
         })
         .catch((err) => {

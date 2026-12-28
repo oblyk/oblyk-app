@@ -66,6 +66,7 @@
     <orientation-input v-model="orientations" />
 
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -264,9 +265,9 @@ export default {
       promise
         .then((resp) => {
           if (this.redirectTo) {
-            this.$router.push(`${this.redirectTo}?crag_id=${resp.data.id}`)
+            this.$backStack.leaveForm(`${this.redirectTo}?crag_id=${resp.data.id}`)
           } else {
-            this.$router.push(resp.data.app_path)
+            this.$backStack.leaveForm(resp.data.app_path)
           }
         })
         .catch((err) => {

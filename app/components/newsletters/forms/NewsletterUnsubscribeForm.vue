@@ -65,7 +65,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .delete('/subscribes', data)
         .then(() => {
-          this.$router.push('/newsletters/successful-unsubscribe')
+          this.$backStack.leaveForm('/newsletters/successful-unsubscribe')
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'subscribe')

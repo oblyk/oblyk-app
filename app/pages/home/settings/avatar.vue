@@ -24,7 +24,7 @@ import { CurrentUserConcern } from '~/concerns/CurrentUserConcern'
 import UserImageForm from '~/components/users/forms/UserImageForm'
 import PageHeader from '~/components/layouts/PageHeader'
 
-definePageMeta({ middleware: ['auth'] })
+definePageMeta({ inBackStack: false, middleware: ['auth'] })
 
 export default {
   components: { PageHeader, UserImageForm },

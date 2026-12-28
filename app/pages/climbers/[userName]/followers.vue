@@ -42,8 +42,6 @@ import UserSmallCard from '~/components/users/UserSmallCard'
 import Spinner from '~/components/layouts/Spiner'
 import LoadingMore from '~/components/layouts/LoadingMore'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -77,8 +75,6 @@ export default {
   },
 
   computed: {
-    ...mapStores(useOblykEnvironmentStore),
-
     userMetaTitle () {
       return this.$t('meta.climbers.user.followers.title', { name: this.user?.first_name })
     },
@@ -91,10 +87,6 @@ export default {
       }
       return ''
     }
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.user.app_path, page: this.$route.path })
   },
 
   mounted () {

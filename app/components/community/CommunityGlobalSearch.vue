@@ -48,7 +48,7 @@
         class="community-search-icons"
       >
         <v-btn
-          :to="`/notifications?back_to=${$route.fullPath}`"
+          to="/notifications"
           class="ml-1"
           icon
           density="compact"
@@ -59,7 +59,7 @@
           </v-icon>
         </v-btn>
         <v-btn
-          :to="`/home/messenger?back_to=${$route.fullPath}`"
+          to="/home/messenger"
           class="ml-1"
           icon
           density="compact"

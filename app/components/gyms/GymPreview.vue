@@ -136,7 +136,7 @@
       >
         <v-btn
           variant="outlined"
-          :to="`${gym.app_path}/administration-request?back_to=${gym.app_path}`"
+          :to="`${gym.app_path}/administration-request`"
           color="indoor"
         >
           {{ $t('components.gym.IAmManager') }}

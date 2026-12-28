@@ -89,7 +89,7 @@ export default {
       if (this.goBackCallback) {
         this.goBackCallback()
       } else {
-        this.$router.go(-1)
+        this.$backStack.goBack()
       }
     }
   }

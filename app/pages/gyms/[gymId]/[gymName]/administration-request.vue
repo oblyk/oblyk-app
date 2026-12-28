@@ -74,7 +74,7 @@ import GymAdministratorRequestForm from '~/components/gyms/forms/GymAdministrato
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
-definePageMeta({ orphanRoute: true })
+definePageMeta({ inBackStack: false, orphanRoute: true })
 
 export default {
   components: { PageHeader, GymAdministratorRequestForm },

@@ -254,7 +254,7 @@ export default {
     closeSprayWallRouteModal () {
       this.sprayWallRoute = null
       this.sprayWallRouteDialog = false
-      this.$router.push({ path: this.$route.path })
+      this.$backStack.closeQuery('spray_wall_route')
     },
 
     pushSprayWallRoutesFilter (filter) {

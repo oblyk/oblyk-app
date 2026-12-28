@@ -62,6 +62,7 @@
             <v-tab
               exact
               :to="contest.app_path"
+              replace
             >
               <v-icon start>
                 {{ mdiInformation }}
@@ -77,6 +78,7 @@
               v-if="token"
               exact
               :to="`${contest.app_path}/my-contest`"
+              replace
             >
               <v-icon start>
                 {{ mdiHumanGreeting }}
@@ -87,6 +89,7 @@
               v-if="!contest.hide_results"
               exact
               :to="`${contest.app_path}/results`"
+              replace
             >
               <v-icon start>
                 {{ mdiPodium }}

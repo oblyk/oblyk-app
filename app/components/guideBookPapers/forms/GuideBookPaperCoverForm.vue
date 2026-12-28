@@ -9,8 +9,8 @@
       truncate-length="15"
       :placeholder="$t('actions.browse')"
     />
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :progressable="true"
       :progress-value="uploadPercentage"
@@ -20,12 +20,11 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GuideBookPaperCoverForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
 
   props: {
@@ -57,7 +56,7 @@ export default {
           }
         )
         .then(() => {
-          this.$router.push(this.guideBookPaper.app_path)
+          this.$backStack.leaveForm(this.guideBookPaper.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'guide_book_paper')

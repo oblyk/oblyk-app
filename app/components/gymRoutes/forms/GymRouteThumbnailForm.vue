@@ -95,7 +95,7 @@ export default {
               this.callback(gymRoute)
             } else {
               setTimeout(() => {
-                this.$router.push(
+                this.$backStack.leaveForm(
                   {
                     path: gymRoute.gym_space.app_path,
                     query: {

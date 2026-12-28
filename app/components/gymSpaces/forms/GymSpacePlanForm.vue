@@ -10,8 +10,8 @@
       :placeholder="$t('actions.browse')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :progressable="true"
       :progress-value="uploadPercentage"
@@ -22,12 +22,11 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'GymSpacePlanForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
   props: {
     gymSpace: {
@@ -59,7 +58,7 @@ export default {
         )
         .then((resp) => {
           const gymSpace = resp.data
-          this.$router.push(gymSpace.app_path)
+          this.$backStack.leaveForm(gymSpace.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'gymSpace')

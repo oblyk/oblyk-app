@@ -10,7 +10,7 @@
       <p class="text-center my-4">
         <v-btn
           variant="outlined"
-          :to="gym.app_path"
+          @click="$backStack.leaveForm(gym.app_path)"
         >
           <v-icon start>
             {{ mdiArrowLeft }}

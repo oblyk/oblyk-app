@@ -80,6 +80,7 @@
       />
 
       <submit-form
+        :go-back-btn="backBtn"
         :overlay="submitOverlay"
         :submit-local-key="isEditingForm() ? 'actions.edit' : 'actions.add'"
       />
@@ -134,6 +135,10 @@ export default {
     callback: {
       type: Function,
       default: null
+    },
+    backBtn: {
+      type: Boolean,
+      default: true
     }
   },
 
@@ -175,7 +180,7 @@ export default {
           if (this.callback) {
             this.callback()
           } else {
-            this.$router.push(this.cragRoute.app_path)
+            this.$backStack.leaveForm(this.cragRoute.app_path)
           }
         })
         .catch((err) => {

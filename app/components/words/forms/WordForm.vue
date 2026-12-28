@@ -12,8 +12,8 @@
       :label="$t('models.word.definition')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       :submit-local-key="submitText()"
     />
@@ -22,13 +22,12 @@
 <script>
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
-import CloseForm from '@/components/forms/CloseForm'
 import MarkdownInput from '@/components/forms/MarkdownInput'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 
 export default {
   name: 'WordForm',
-  components: { MarkdownInput, CloseForm, SubmitForm },
+  components: { MarkdownInput, SubmitForm },
   mixins: [FormHelpers],
   props: {
     word: {
@@ -57,7 +56,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.$router.push(resp.data.app_path)
+          this.$backStack.leaveForm(resp.data.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'word')

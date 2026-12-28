@@ -36,7 +36,7 @@ export default {
           { area: { crag_id: crag.id } }
         )
         .then(() => {
-          this.$router.push(`${this.area.app_path}/crags`)
+          this.$backStack.leaveForm(`${this.area.app_path}/crags`)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'area')

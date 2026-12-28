@@ -1,30 +1,31 @@
 <template>
-  <v-container>
-    <spinner v-if="loadingPlaceOfSale" />
+  <div>
+    <page-header :title="$t('actions.editPlaceOfSale')" />
+    <v-container>
+      <spinner v-if="loadingPlaceOfSale" />
 
-    <v-row v-if="!loadingPlaceOfSale" class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.editPlaceOfSale') }}
-        </h2>
-        <place-of-sale-form
-          submit-methode="put"
-          :place-of-sale="placeOfSale"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+      <v-row v-if="!loadingPlaceOfSale" class="justify-center">
+        <v-col class="global-form-width">
+          <place-of-sale-form
+            submit-methode="put"
+            :place-of-sale="placeOfSale"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { PlaceOfSaleConcern } from '~/concerns/PlaceOfSaleConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import PlaceOfSaleForm from '~/components/placeOfSales/forms/PlaceOfSaleForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { PlaceOfSaleForm, Spinner },
+  components: { PageHeader, PlaceOfSaleForm, Spinner },
   mixins: [PlaceOfSaleConcern],
 
   head () {

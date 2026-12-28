@@ -30,7 +30,7 @@
       <v-list-item
         v-if="!$auth.loggedIn"
         link
-        :to="`/sign-up?back_to=${$route.fullPath}`"
+        to="/sign-up"
       >
         <template #prepend>
           <v-icon>{{ mdiAccountPlus }}</v-icon>

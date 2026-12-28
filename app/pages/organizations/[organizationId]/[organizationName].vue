@@ -1,5 +1,6 @@
 <template>
   <div v-if="organization">
+    <page-header :title="organization.name" />
     <nuxt-page :organization="organization" />
     <app-footer />
   </div>
@@ -7,10 +8,11 @@
 
 <script>
 import { OrganizationConcern, useOrganizationConcern } from '@/concerns/OrganizationConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '@/components/layouts/AppFooter'
 
 export default {
-  components: { AppFooter },
+  components: { PageHeader, AppFooter },
   mixins: [OrganizationConcern],
 
   setup () {

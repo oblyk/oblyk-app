@@ -1,25 +1,26 @@
 <template>
-  <v-container>
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.addLink') }}
-        </h2>
-        <link-form
-          submit-methode="post"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.addLink')" />
+    <v-container>
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <link-form
+            submit-methode="post"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
+import PageHeader from '~/components/layouts/PageHeader'
 import LinkForm from '~/components/links/forms/LinkForm'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { LinkForm },
+  components: { PageHeader, LinkForm },
 
   head () {
     return {

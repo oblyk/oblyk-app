@@ -1,11 +1,9 @@
 <template>
   <div>
+    <page-header :title="$t('components.crag.addThisCragInGuideBook')" />
     <v-container v-if="crag">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('components.crag.addThisCragInGuideBook') }}
-          </h2>
           <add-guide-book-on-crag-form :crag="crag" />
         </v-col>
       </v-row>
@@ -15,12 +13,13 @@
 
 <script>
 import { CragConcern, useCragConcern } from '~/concerns/CragConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import AddGuideBookOnCragForm from '~/components/guideBookPaperCrags/forms/AddGuideBookOnCragForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { AddGuideBookOnCragForm },
+  components: { PageHeader, AddGuideBookOnCragForm },
   mixins: [CragConcern],
 
   setup () {

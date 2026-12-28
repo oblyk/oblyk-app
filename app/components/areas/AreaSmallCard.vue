@@ -22,7 +22,7 @@
               {{ area.name }}
             </span>
           </v-list-item-title>
-          <v-list-item-subtitle class="mt-n3 mb-4">
+          <v-list-item-subtitle class="mt-1">
             <v-alert
               density="compact"
               variant="tonal"

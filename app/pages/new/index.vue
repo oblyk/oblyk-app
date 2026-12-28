@@ -1,10 +1,10 @@
 <template>
   <div>
+    <page-header
+      :title="$t('common.pages.enrichOblyk.title')"
+    />
     <v-container>
-      <h1 class="text-center mt-7 mb-1">
-        {{ $t('common.pages.enrichOblyk.title') }}
-      </h1>
-      <p class="mb-12 text-center text-disabled" v-html="$t('common.pages.enrichOblyk.intro')" />
+      <p class="mt-7 mb-12 text-center text-disabled" v-html="$t('common.pages.enrichOblyk.intro')" />
       <v-row>
         <v-col cols="6" md="3" offset-md="3">
           <v-card to="/crags/new">
@@ -66,6 +66,7 @@
 
 <script>
 import { mdiTerrain, mdiOfficeBuildingMarkerOutline } from '@mdi/js'
+import PageHeader from '~/components/layouts/PageHeader'
 import AppFooter from '~/components/layouts/AppFooter'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
@@ -73,7 +74,7 @@ import PublicationCard from '~/components/publications/PublicationCard.vue'
 import LoadingMore from '~/components/layouts/LoadingMore.vue'
 
 export default {
-  components: { LoadingMore, PublicationCard, AppFooter },
+  components: { PageHeader, LoadingMore, PublicationCard, AppFooter },
   mixins: [LoadingMoreHelpers],
 
   setup () {

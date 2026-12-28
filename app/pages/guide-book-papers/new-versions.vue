@@ -1,9 +1,9 @@
 <template>
   <div>
+    <page-header
+      :title="$t('components.guideBookPaper.newVersion.title')"
+    />
     <v-container class="common-page-container">
-      <h1 class="text-center mb-5">
-        {{ $t('components.guideBookPaper.newVersion.title') }}
-      </h1>
       <div v-if="!loadingGuide">
         <div v-if="guides.length > 0">
           <v-row
@@ -44,6 +44,7 @@
 <script>
 import { LoadingMoreHelpers } from '@/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import PageHeader from '~/components/layouts/PageHeader'
 import GuideBookPaperCoverCard from '@/components/guideBookPapers/GuideBookPaperCoverCard'
 import Spinner from '@/components/layouts/Spiner'
 import AppFooter from '@/components/layouts/AppFooter'
@@ -52,7 +53,7 @@ import { AppEnv } from '~/services/app-env/AppEnv'
 definePageMeta({ middleware: ['auth'] })
 
 export default {
-  components: { Spinner, GuideBookPaperCoverCard, AppFooter },
+  components: { PageHeader, Spinner, GuideBookPaperCoverCard, AppFooter },
   mixins: [LoadingMoreHelpers],
 
   data () {

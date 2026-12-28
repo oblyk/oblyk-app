@@ -61,7 +61,7 @@
           <v-btn
             elevation="0"
             color="primary"
-            :to="`/sign-up?redirect_to=${$route.fullPath}&back_to=/community`"
+            :to="`/sign-up?redirect_to=${$route.fullPath}`"
           >
             {{ $t('actions.createMyAccount') }}
           </v-btn>
@@ -71,7 +71,7 @@
           size="small"
           elevation="0"
           color="primary"
-          :to="`/sign-in?redirect_to=${$route.fullPath}&alert=false&back_to=/community`"
+          :to="`/sign-in?redirect_to=${$route.fullPath}&alert=false`"
         >
           {{ $t('actions.signIn') }}
         </v-btn>
@@ -101,7 +101,7 @@
         </p>
         <v-row density="compact">
           <v-col cols="6" md="4" lg="3">
-            <v-card to="/maps/climbers?back_to=/community">
+            <v-card to="/maps/climbers">
               <v-img
                 src="/images/climbers-map.jpg"
                 alt="Carte des grimpeurs et grimpeuses"
@@ -119,7 +119,7 @@
             </v-card>
           </v-col>
           <v-col cols="6" md="4" lg="3">
-            <v-card to="/about/partner-search?back_to=/community">
+            <v-card to="/about/partner-search">
               <v-img
                 src="/images/climbers-how-it-works.jpg"
                 alt="des grimpeurs qui font une parade"
@@ -158,8 +158,6 @@ import MyPartnerFigures from '~/components/users/MyPartnerFigures'
 import SuggestedFriends from '~/components/users/SuggestedFriends'
 import CommunityGlobalSearch from '~/components/community/CommunityGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 export default {
   components: { CommunityGlobalSearch, SuggestedFriends, MyPartnerFigures, EnablePartnerSearch },
@@ -190,14 +188,6 @@ export default {
         { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  mounted () {
-    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>

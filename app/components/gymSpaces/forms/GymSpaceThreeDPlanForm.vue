@@ -170,9 +170,9 @@ export default {
         )
         .then(() => {
           if (this.redirectTo) {
-            this.$router.push(this.redirectTo)
+            this.$backStack.leaveForm(this.redirectTo)
           } else {
-            this.$router.push(`${this.gymSpace.gym.admin_app_path}/spaces/${this.gymSpace.id}/edit-three-d`)
+            this.$backStack.leaveForm(`${this.gymSpace.gym.admin_app_path}/spaces/${this.gymSpace.id}/edit-three-d`)
           }
         })
         .catch((err) => {

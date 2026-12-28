@@ -1,27 +1,31 @@
 <template>
-  <v-container v-if="article">
-    <v-row class="justify-center">
-      <v-col>
-        <h2 class="mb-4">
-          {{ $t('actions.edit') }} {{ article.name }}
-        </h2>
-        <article-form
-          :article="article"
-          submit-methode="put"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header
+      :title="$t('actions.editName', { name: article?.name || '…' })"
+      :back-to="article?.app_path"
+    />
+    <v-container v-if="article">
+      <v-row class="justify-center">
+        <v-col>
+          <article-form
+            :article="article"
+            submit-methode="put"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { ArticleConcern, useArticleConcern } from '@/concerns/ArticleConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import ArticleForm from '@/components/articles/forms/ArticleForm'
 
 definePageMeta({ orphanRoute: true })
 
 export default {
-  components: { ArticleForm },
+  components: { PageHeader, ArticleForm },
   mixins: [ArticleConcern],
 
   setup () {

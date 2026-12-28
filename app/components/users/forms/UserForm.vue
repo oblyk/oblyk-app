@@ -101,7 +101,7 @@ export default {
         })
         .then(() => {
           this.$auth.fetchUser().then(() => {
-            this.$router.push('/')
+            this.$backStack.leaveForm('/')
           })
         })
         .catch((err) => {

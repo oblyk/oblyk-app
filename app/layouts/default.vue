@@ -155,7 +155,6 @@ export default {
     this.drawer = !this.$vuetify.display.mobile
     this.setEnvironnement()
     if (import.meta.client) {
-      this.oblykEnvironmentStore.clearHubs()
       this.connectCable()
     }
   },

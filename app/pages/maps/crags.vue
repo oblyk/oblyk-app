@@ -31,8 +31,6 @@
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import PageHeader from '~/components/layouts/PageHeader'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const LeafletMap = defineAsyncComponent(() => import('@/components/maps/LeafletMap'))
 
 export default {
@@ -64,14 +62,8 @@ export default {
     }
   },
 
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
   mounted () {
     this.isMounted = true
-    this.oblykEnvironmentStore.clearHubs()
-    this.oblykEnvironmentStore.pushHubs({ hub: this.$route.path, page: this.$route.path })
     const urlParams = new URLSearchParams(window.location.search)
     this.latitude = urlParams.get('lat')
     this.longitude = urlParams.get('lng')

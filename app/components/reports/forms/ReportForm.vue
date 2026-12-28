@@ -7,8 +7,8 @@
       :label="$t('models.report.body')"
     />
 
-    <close-form />
     <submit-form
+      :go-back-btn="false"
       :overlay="submitOverlay"
       submit-local-key="actions.send"
     />
@@ -18,11 +18,10 @@
 import { FormHelpers } from '@/mixins/FormHelpers'
 import SubmitForm from '@/components/forms/SubmitForm'
 import OblykApi from '~/services/oblyk-api/OblykApi'
-import CloseForm from '@/components/forms/CloseForm'
 
 export default {
   name: 'ReportForm',
-  components: { CloseForm, SubmitForm },
+  components: { SubmitForm },
   mixins: [FormHelpers],
 
   data () {
@@ -51,7 +50,7 @@ export default {
         .post('/reports', { report: this.data })
         .then(() => {
           this.$bus.emit('alertSimpleSuccess', this.$t('components.report.success'))
-          this.$router.push(this.redirectTo)
+          this.$backStack.leaveForm(this.redirectTo)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'report')

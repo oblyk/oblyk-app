@@ -16,8 +16,6 @@
 import AddGuideBookBtn from '@/components/crags/forms/AddGuideBookBtn'
 import GuideList from '@/components/crags/GuideList'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 
 definePageMeta({ scrollToTop: true })
 
@@ -66,14 +64,6 @@ export default {
         }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  created () {
-    this.oblykEnvironmentStore.pushHubs({ hub: this.crag.app_path, page: this.$route.path })
   }
 }
 </script>

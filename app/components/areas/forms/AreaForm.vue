@@ -48,7 +48,7 @@ export default {
 
       promise
         .then((resp) => {
-          this.$router.push(resp.data.app_path)
+          this.$backStack.leaveForm(resp.data.app_path)
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'area')

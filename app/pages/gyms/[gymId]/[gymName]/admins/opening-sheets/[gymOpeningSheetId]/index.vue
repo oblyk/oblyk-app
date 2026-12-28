@@ -1,256 +1,261 @@
 <template>
-  <v-container
-    class="opening-sheet-container"
-    fluid
-  >
-    <spinner v-if="!gym" />
-    <div v-else>
-      <v-breadcrumbs :items="breadcrumbs" />
-      <div v-if="!loadingSheet">
-        <v-sheet class="rounded pa-4 mb-2">
-          <h1
-            v-if="!editTitle"
-            class="mb-2"
+  <div>
+    <page-header
+      :title="data.title || ''"
+      fluid-container
+    >
+      <template #title>
+        <h1 class="text-headline-small font-weight-black text-no-wrap">
+          <span
+            class="hover-border py-1 rounded-sm"
+            @click="editTitle = !editTitle"
           >
-            <span
-              class="hover-border py-1 rounded-sm"
-              @click="editTitle = !editTitle"
-            >
-              {{ data.title }}
-            </span>
-          </h1>
-          <v-text-field
-            v-else
-            v-model="data.title"
-            variant="outlined"
-            :loading="updatingMainInfo"
-            @blur="updateMain"
-          />
-          <p class="text-decoration-underline mb-1">
-            Note :
-          </p>
-          <div
-            v-if="!editDescription"
-            @click="editDescription = !editDescription"
-          >
-            <span
-              v-if="data.description"
-              class="hover-border py-1 rounded-sm"
-            >
-              {{ data.description }}
-            </span>
-            <cite
-              v-else
-              class="text-disabled hover-border py-1 rounded-sm"
-            >
-              {{ $t('actions.addNote') }}
-            </cite>
-          </div>
-          <v-textarea
-            v-else
-            v-model="data.description"
-            :loading="updatingMainInfo"
-            variant="outlined"
-            @blur="updateMain"
-          />
-          <p class="text-disabled mt-2">
-            {{ $t('common.createdOn', { date: humanizeDate(sheet.history.created_at) }) }}
-          </p>
-          <p
-            v-if="sheet.archived_at"
-            class="text-disabled mt-0"
-          >
-            {{ $t('common.archivedOn', { date: humanizeDate(sheet.archived_at) }) }}
-          </p>
-          <div class="text-right">
-            <v-menu>
-              <template #activator="{ props }">
-                <v-btn
-                  variant="outlined"
-                  min-width="30"
-                  v-bind="props"
-                >
-                  <v-icon>
-                    {{ mdiDotsVertical }}
-                  </v-icon>
-                </v-btn>
-              </template>
-              <v-list>
-                <v-list-item @click="archiveSheet()">
-                  <template #prepend>
-                    <v-icon>{{ mdiArchive }}</v-icon>
-                  </template>
-                  <v-list-item-title class="text-red">
-                    {{ sheet.archived_at ? $t('actions.unArchive') : $t('actions.archive') }}
-                  </v-list-item-title>
-                </v-list-item>
-                <v-list-item @click="deleteSheet()">
-                  <template #prepend>
-                    <v-icon>{{ mdiTrashCan }}</v-icon>
-                  </template>
-                  <v-list-item-title class="text-red">
-                    {{ $t('actions.delete') }}
-                  </v-list-item-title>
-                </v-list-item>
-              </v-list>
-            </v-menu>
-            <v-btn
-              elevation="0"
+            {{ data.title }}
+          </span>
+        </h1>
+      </template>
+    </page-header>
+    <v-container
+      class="opening-sheet-container"
+      fluid
+    >
+      <spinner v-if="!gym" />
+      <div v-else>
+        <div v-if="!loadingSheet">
+          <v-sheet class="rounded pa-4 mb-2">
+            <v-text-field
+              v-if="editTitle"
+              v-model="data.title"
               variant="outlined"
-              :to="`${sheet.app_admin_path}/print`"
-              target="_blank"
+              :loading="updatingMainInfo"
+              @blur="updateMain"
+            />
+            <p class="text-decoration-underline mb-1">
+              Note :
+            </p>
+            <div
+              v-if="!editDescription"
+              @click="editDescription = !editDescription"
             >
-              <v-icon start>
-                {{ mdiPrinter }}
+              <span
+                v-if="data.description"
+                class="hover-border py-1 rounded-sm"
+              >
+                {{ data.description }}
+              </span>
+              <cite
+                v-else
+                class="text-disabled hover-border py-1 rounded-sm"
+              >
+                {{ $t('actions.addNote') }}
+              </cite>
+            </div>
+            <v-textarea
+              v-else
+              v-model="data.description"
+              :loading="updatingMainInfo"
+              variant="outlined"
+              @blur="updateMain"
+            />
+            <p class="text-disabled mt-2">
+              {{ $t('common.createdOn', { date: humanizeDate(sheet.history.created_at) }) }}
+            </p>
+            <p
+              v-if="sheet.archived_at"
+              class="text-disabled mt-0"
+            >
+              {{ $t('common.archivedOn', { date: humanizeDate(sheet.archived_at) }) }}
+            </p>
+            <div class="text-right">
+              <v-menu>
+                <template #activator="{ props }">
+                  <v-btn
+                    variant="outlined"
+                    min-width="30"
+                    v-bind="props"
+                  >
+                    <v-icon>
+                      {{ mdiDotsVertical }}
+                    </v-icon>
+                  </v-btn>
+                </template>
+                <v-list>
+                  <v-list-item @click="archiveSheet()">
+                    <template #prepend>
+                      <v-icon>{{ mdiArchive }}</v-icon>
+                    </template>
+                    <v-list-item-title class="text-red">
+                      {{ sheet.archived_at ? $t('actions.unArchive') : $t('actions.archive') }}
+                    </v-list-item-title>
+                  </v-list-item>
+                  <v-list-item @click="deleteSheet()">
+                    <template #prepend>
+                      <v-icon>{{ mdiTrashCan }}</v-icon>
+                    </template>
+                    <v-list-item-title class="text-red">
+                      {{ $t('actions.delete') }}
+                    </v-list-item-title>
+                  </v-list-item>
+                </v-list>
+              </v-menu>
+              <v-btn
+                elevation="0"
+                variant="outlined"
+                :to="`${sheet.app_admin_path}/print`"
+                target="_blank"
+              >
+                <v-icon start>
+                  {{ mdiPrinter }}
+                </v-icon>
+                {{ $t('actions.print') }}
+              </v-btn>
+            </div>
+          </v-sheet>
+
+          <!-- Color picker -->
+          <div style="position: sticky; top: 60px; z-index: 1">
+            <v-sheet class="rounded mb-2 py-1">
+              <v-icon
+                start
+                class="ml-4 mt-1"
+              >
+                {{ mdiFormatColorFill }}
               </v-icon>
-              {{ $t('actions.print') }}
+              <v-btn
+                v-for="(color, colorIndex) in colors"
+                :key="`color-index-${colorIndex}`"
+                icon
+                density="comfortable"
+                :title="color.text"
+                :variant="color.simple ? 'outlined' : 'text'"
+                @click="colourCell(color.value)"
+              >
+                <v-icon
+                  :color="color.value === '#00000000' ? null : color.value"
+                >
+                  {{ color.value === '#00000000' ? mdiCircleOffOutline : mdiCircle }}
+                </v-icon>
+              </v-btn>
+            </v-sheet>
+
+            <v-sheet class="rounded mb-2 py-1 px-2">
+              {{ $t('components.openingSheet.style') }} :
+              <v-btn
+                v-for="(style, styleIndex) in MD_ClimbingStyles"
+                :key="`style-index-${styleIndex}`"
+                :title="$t(`models.climbingStyle.${style.value}`)"
+                icon
+                density="comfortable"
+                variant="text"
+                @click="stylingCell(style.value)"
+              >
+                <v-icon>
+                  {{ style.icon }}
+                </v-icon>
+              </v-btn>
+            </v-sheet>
+          </div>
+
+          <!-- Routes table -->
+          <v-table
+            density="comfortable"
+            class="mb-10"
+          >
+            <template #default>
+              <thead>
+                <tr>
+                  <th
+                    v-for="(topHeader, topHeaderIndex) of headers.top"
+                    :key="`top-header-index-${topHeaderIndex}`"
+                    :colspan="topHeader.colspan"
+                    class="text-center border-left border-bottom"
+                    :style="topHeader.borderLeft ? 'border-left-width: 3px' : null"
+                  >
+                    {{ topHeader.label }}
+                  </th>
+                </tr>
+                <tr>
+                  <th
+                    v-for="(bottomHeader, bottomHeaderIndex) of headers.bottom"
+                    :key="`bottom-header-index-${bottomHeaderIndex}`"
+                    :colspan="bottomHeader.colspan"
+                    class="text-center border-left pa-1"
+                    :style="bottomHeader.borderLeft ? 'border-left-width: 3px; border-bottom-width: 3px' : 'border-bottom-width: 3px'"
+                  >
+                    <div class="sheet-opening-header">
+                      <span>
+                        {{ bottomHeader.label }}
+                      </span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(row, rowIndex) in rows"
+                  :key="`row-index-${rowIndex}`"
+                >
+                  <td
+                    v-for="(cell, cellIndex) in row"
+                    :key="`cell-index-${cellIndex}`"
+                    class="text-center border-left pa-0 text-no-wrap font-weight-bold"
+                    :style="cellStyle(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null, cell)"
+                  >
+                    <span
+                      v-if="!cell.editable"
+                      :style="cell.style"
+                    >
+                      {{ cell.label }}
+                    </span>
+                    <div
+                      v-if="cell.editable"
+                      class="d-flex"
+                    >
+                      <v-text-field
+                        :id="refBuild(rowIndex, cellIndex)"
+                        v-model="sheet.row_json[rowIndex].routes[cellIndex - 1].grade"
+                        :data-row-index="rowIndex"
+                        :data-cell-index="cellIndex"
+                        hide-details
+                        variant="underlined"
+                        density="compact"
+                        :theme="darkFieldColor(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null) ? 'dark' : undefined"
+                        class="opening-sheet-edit-grade py-0 px-1 ma-0"
+                        @keydown="changeFocus"
+                        @blur="pushCellToUpdate({ rowIndex, cellIndex: cellIndex - 1})"
+                        @click="cellFocus(rowIndex, cellIndex)"
+                      />
+                      <div class="d-flex flex-column justify-center">
+                        <v-icon
+                          v-for="(style, styleIndex) in sheet.row_json[rowIndex].routes[cellIndex - 1].climbing_styles"
+                          :key="`style-index-${styleIndex}`"
+                          :size="sheet.row_json[rowIndex].routes[cellIndex - 1].climbing_styles.length > 1 ? 'small' : undefined"
+                          :theme="darkFieldColor(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null) ? 'dark' : undefined"
+                        >
+                          {{ MC_ClimbingStylesByStyle[style].icon }}
+                        </v-icon>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </template>
+          </v-table>
+          <div style="position: fixed; bottom: 5px; right: 5px">
+            <v-btn
+              color="indoor"
+              variant="flat"
+              :loading="updatingRoutesInfo"
+              :disabled="cellsToUpdate === null"
+              @click="updateCells()"
+            >
+              {{ $t('actions.save') }}
             </v-btn>
           </div>
-        </v-sheet>
-
-        <!-- Color picker -->
-        <div style="position: sticky; top: 60px; z-index: 1">
-          <v-sheet class="rounded mb-2 py-1">
-            <v-icon
-              start
-              class="ml-4 mt-1"
-            >
-              {{ mdiFormatColorFill }}
-            </v-icon>
-            <v-btn
-              v-for="(color, colorIndex) in colors"
-              :key="`color-index-${colorIndex}`"
-              icon
-              density="comfortable"
-              :title="color.text"
-              :variant="color.simple ? 'outlined' : 'text'"
-              @click="colourCell(color.value)"
-            >
-              <v-icon
-                :color="color.value === '#00000000' ? null : color.value"
-              >
-                {{ color.value === '#00000000' ? mdiCircleOffOutline : mdiCircle }}
-              </v-icon>
-            </v-btn>
-          </v-sheet>
-
-          <v-sheet class="rounded mb-2 py-1 px-2">
-            {{ $t('components.openingSheet.style') }} :
-            <v-btn
-              v-for="(style, styleIndex) in MD_ClimbingStyles"
-              :key="`style-index-${styleIndex}`"
-              :title="$t(`models.climbingStyle.${style.value}`)"
-              icon
-              density="comfortable"
-              variant="text"
-              @click="stylingCell(style.value)"
-            >
-              <v-icon>
-                {{ style.icon }}
-              </v-icon>
-            </v-btn>
-          </v-sheet>
-        </div>
-
-        <!-- Routes table -->
-        <v-table
-          density="comfortable"
-          class="mb-10"
-        >
-          <template #default>
-            <thead>
-              <tr>
-                <th
-                  v-for="(topHeader, topHeaderIndex) of headers.top"
-                  :key="`top-header-index-${topHeaderIndex}`"
-                  :colspan="topHeader.colspan"
-                  class="text-center border-left border-bottom"
-                  :style="topHeader.borderLeft ? 'border-left-width: 3px' : null"
-                >
-                  {{ topHeader.label }}
-                </th>
-              </tr>
-              <tr>
-                <th
-                  v-for="(bottomHeader, bottomHeaderIndex) of headers.bottom"
-                  :key="`bottom-header-index-${bottomHeaderIndex}`"
-                  :colspan="bottomHeader.colspan"
-                  class="text-center border-left pa-1"
-                  :style="bottomHeader.borderLeft ? 'border-left-width: 3px; border-bottom-width: 3px' : 'border-bottom-width: 3px'"
-                >
-                  <div class="sheet-opening-header">
-                    <span>
-                      {{ bottomHeader.label }}
-                    </span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(row, rowIndex) in rows"
-                :key="`row-index-${rowIndex}`"
-              >
-                <td
-                  v-for="(cell, cellIndex) in row"
-                  :key="`cell-index-${cellIndex}`"
-                  class="text-center border-left pa-0 text-no-wrap font-weight-bold"
-                  :style="cellStyle(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null, cell)"
-                >
-                  <span
-                    v-if="!cell.editable"
-                    :style="cell.style"
-                  >
-                    {{ cell.label }}
-                  </span>
-                  <div
-                    v-if="cell.editable"
-                    class="d-flex"
-                  >
-                    <v-text-field
-                      :id="refBuild(rowIndex, cellIndex)"
-                      v-model="sheet.row_json[rowIndex].routes[cellIndex - 1].grade"
-                      :data-row-index="rowIndex"
-                      :data-cell-index="cellIndex"
-                      hide-details
-                      variant="underlined"
-                      density="compact"
-                      :theme="darkFieldColor(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null) ? 'dark' : undefined"
-                      class="opening-sheet-edit-grade py-0 px-1 ma-0"
-                      @keydown="changeFocus"
-                      @blur="pushCellToUpdate({ rowIndex, cellIndex: cellIndex - 1})"
-                      @click="cellFocus(rowIndex, cellIndex)"
-                    />
-                    <div class="d-flex flex-column justify-center">
-                      <v-icon
-                        v-for="(style, styleIndex) in sheet.row_json[rowIndex].routes[cellIndex - 1].climbing_styles"
-                        :key="`style-index-${styleIndex}`"
-                        :size="sheet.row_json[rowIndex].routes[cellIndex - 1].climbing_styles.length > 1 ? 'small' : undefined"
-                        :theme="darkFieldColor(sheet.row_json[rowIndex].routes[cellIndex - 1] ? sheet.row_json[rowIndex].routes[cellIndex - 1].hold_color : null) ? 'dark' : undefined"
-                      >
-                        {{ MC_ClimbingStylesByStyle[style].icon }}
-                      </v-icon>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </template>
-        </v-table>
-        <div style="position: fixed; bottom: 5px; right: 5px">
-          <v-btn
-            color="indoor"
-            variant="flat"
-            :loading="updatingRoutesInfo"
-            :disabled="cellsToUpdate === null"
-            @click="updateCells()"
-          >
-            {{ $t('actions.save') }}
-          </v-btn>
         </div>
       </div>
-    </div>
-  </v-container>
+    </v-container>
+  </div>
 </template>
 
 <script>
@@ -264,6 +269,7 @@ import {
   mdiArchive
 } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import { HoldColorsHelpers } from '~/mixins/HoldColorsHelpers'
@@ -273,7 +279,7 @@ import { ClimbingStylesMixin } from '~/mixins/ClimbingStylesMixin'
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { Spinner },
+  components: { PageHeader, Spinner },
   mixins: [GymFetchConcern, HoldColorsHelpers, DateHelpers, ClimbingStylesMixin],
 
   setup () {
@@ -317,29 +323,6 @@ export default {
   },
 
   computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: 'Planification des ouvertures',
-          to: `${this.gym?.app_paths?.admin}/opening-sheets`,
-          exact: true
-        },
-        {
-          title: this.sheet?.title,
-          exact: true
-        }
-      ]
-    },
-
     headers () {
       const headers = {
         top: [{ label: '', colspan: 1 }],

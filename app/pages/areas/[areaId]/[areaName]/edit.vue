@@ -1,16 +1,12 @@
 <template>
   <div>
     <page-header
-      :title="area?.name || '...'"
-      :back-to="area?.app_path || ''"
+      :title="$t('actions.editName', { name: area?.name || '…' })"
+      :back-to="area?.app_path"
     />
     <v-container v-if="area">
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }}
-            {{ area.name }}
-          </h2>
           <area-form
             :area="area"
             submit-methode="put"

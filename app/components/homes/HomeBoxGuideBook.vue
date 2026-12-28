@@ -10,7 +10,7 @@
         <v-btn
           elevation="0"
           color="primary"
-          to="/guide-books/features?back_to=/oblyk"
+          to="/guide-books/features"
         >
           {{ $t('home.oblykAndGuide.action') }}
         </v-btn>

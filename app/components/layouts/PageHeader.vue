@@ -9,11 +9,11 @@
     >
       <div class="page-header-sheet-back-btn">
         <v-btn
-          exact
           icon
           variant="text"
           size="large"
-          :to="URLBackTo ? URLBackTo : backTo"
+          :href="parentPage"
+          @click.exact.prevent="$backStack.goBack(parentPage)"
         >
           <v-icon color="primary">
             {{ mdiArrowLeft }}
@@ -54,6 +54,7 @@
             :class="link.badge ? '--with-badge' : null"
             :base-color="linkIndex === activeLinkIndex ? environmentColor : undefined"
             :to="link.to"
+            replace
             :exact="link.exactPath === null || link.exactPath === undefined ? true : link.exactPath"
           >
             <v-icon
@@ -84,6 +85,7 @@
 import { mdiArrowLeft } from '@mdi/js'
 import { mapStores } from 'pinia'
 import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
+import { internalPath } from '~/services/session/session'
 export default {
   name: 'PageHeader',
   props: {
@@ -91,9 +93,11 @@ export default {
       type: String,
       required: true
     },
+    // Page opened by the arrow when no page was visited before (shared link). By default, the page of the
+    // `redirect_to` parameter (forms), or else the page above in the site tree
     backTo: {
       type: String,
-      required: true
+      default: null
     },
     links: {
       type: Array,
@@ -115,14 +119,12 @@ export default {
     }
   },
 
-  data () {
-    return {
-      URLBackTo: null
-    }
-  },
-
   computed: {
     ...mapStores(useOblykEnvironmentStore),
+
+    parentPage () {
+      return this.backTo || internalPath(this.$route.query.redirect_to) || this.$backStack.parentPath(this.$route.path)
+    },
 
     hasTitleSlot () {
       return !!this.$slots.title
@@ -157,16 +159,6 @@ export default {
     // Theme color named after the environment, `primary` outside any environment
     environmentColor () {
       return ['indoor', 'outdoor', 'community'].includes(this.oblykEnvironment) ? this.oblykEnvironment : 'primary'
-    }
-  },
-
-  mounted () {
-    const urlParams = new URLSearchParams(window.location.search)
-    this.URLBackTo = urlParams.get('back_to')
-    if (this.URLBackTo) {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('back_to')
-      window.history.replaceState({}, '', url.toString())
     }
   },
 

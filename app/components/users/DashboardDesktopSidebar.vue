@@ -16,17 +16,17 @@
       >
         {{ $t('components.layout.appDrawer.helps') }}
       </a> •
-      <nuxt-link to="/contact?back_to=/home" class="discrete-link text-disabled text-no-wrap">
+      <nuxt-link to="/contact" class="discrete-link text-disabled text-no-wrap">
         {{ $t('components.layout.appDrawer.contact') }}
       </nuxt-link> •
-      <nuxt-link to="/home/settings?back_to=/home" class="discrete-link text-disabled text-no-wrap">
+      <nuxt-link to="/home/settings" class="discrete-link text-disabled text-no-wrap">
         {{ $t('actions.mySettings') }}
       </nuxt-link> •
-      <nuxt-link to="/about?back_to=/home" class="discrete-link text-disabled text-no-wrap">
+      <nuxt-link to="/about" class="discrete-link text-disabled text-no-wrap">
         {{ $t('components.layout.appDrawer.about') }}
       </nuxt-link>
       <div class="mt-1">
-        <nuxt-link to="/about/indoor?back_to=/home" class="discrete-link text-disabled text-no-wrap">
+        <nuxt-link to="/about/indoor" class="discrete-link text-disabled text-no-wrap">
           <v-icon class="vertical-align-sub" size="x-small">
             {{ mdiSourceBranch }}
           </v-icon>

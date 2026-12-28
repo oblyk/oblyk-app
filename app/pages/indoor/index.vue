@@ -226,8 +226,6 @@ import NearbyGymsCarousel from '~/components/gyms/NearbyGymsCarousel'
 import LogBookIndoorSmallFigures from '~/components/logBooks/indoors/LogBookIndoorSmallFigures'
 import IndoorGlobalSearch from '~/components/indoor/IndoorGlobalSearch'
 import { AppEnv } from '~/services/app-env/AppEnv'
-import { mapStores } from 'pinia'
-import { useOblykEnvironmentStore } from '~/stores/oblykEnvironment'
 const MyFavoriteGymsCarousel = defineAsyncComponent(() => import('~/components/gyms/MyFavoriteGymsCarousel'))
 const MyUpcomingContests = defineAsyncComponent(() => import('~/components/users/MyUpcomingContests'))
 
@@ -265,14 +263,6 @@ export default {
         { property: 'og:image', content: `${AppEnv.appUrl}/images/oblyk-og-image.jpg` }
       ]
     }
-  },
-
-  computed: {
-    ...mapStores(useOblykEnvironmentStore)
-  },
-
-  mounted () {
-    this.oblykEnvironmentStore.clearHubs()
   }
 }
 </script>

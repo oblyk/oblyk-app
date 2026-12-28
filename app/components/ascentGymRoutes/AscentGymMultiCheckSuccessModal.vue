@@ -19,7 +19,7 @@
       <v-row no-gutters class="mb-4">
         <v-col>
           <v-card
-            :to="`/home/climbing-sessions?only-indoor=true&back_to=${$route.fullPath}`"
+            to="/home/climbing-sessions?only-indoor=true"
             class="back-app-color py-2 mr-2 text-center"
           >
             <v-icon size="large">
@@ -32,7 +32,7 @@
         </v-col>
         <v-col v-if="gym.display_ranking">
           <v-card
-            :to="`${gym.app_path}/ranking?back_to=${$route.fullPath}`"
+            :to="`${gym.app_path}/ranking`"
             class="back-app-color py-2 text-center"
           >
             <v-icon size="large">
@@ -45,7 +45,7 @@
         </v-col>
         <v-col>
           <v-card
-            :to="`/home/ascents/indoor?back_to=${$route.fullPath}`"
+            to="/home/ascents/indoor"
             class="back-app-color py-2 ml-2 text-center"
           >
             <v-icon size="large">

@@ -1,26 +1,27 @@
 <template>
-  <v-container v-if="guideBookPaper">
-    <v-row class="justify-center">
-      <v-col class="global-form-width">
-        <h2 class="mb-4">
-          {{ $t('actions.changeCover') }}
-        </h2>
-        <guide-book-paper-cover-form
-          :guide-book-paper="guideBookPaper"
-        />
-      </v-col>
-    </v-row>
-  </v-container>
+  <div>
+    <page-header :title="$t('actions.changeCover')" />
+    <v-container v-if="guideBookPaper">
+      <v-row class="justify-center">
+        <v-col class="global-form-width">
+          <guide-book-paper-cover-form
+            :guide-book-paper="guideBookPaper"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { GuideBookPaperConcern, useGuideBookPaperConcern } from '~/concerns/GuideBookPaperConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import GuideBookPaperCoverForm from '~/components/guideBookPapers/forms/GuideBookPaperCoverForm'
 
-definePageMeta({ orphanRoute: true, middleware: ['auth'] })
+definePageMeta({ inBackStack: false, orphanRoute: true, middleware: ['auth'] })
 
 export default {
-  components: { GuideBookPaperCoverForm },
+  components: { PageHeader, GuideBookPaperCoverForm },
   mixins: [GuideBookPaperConcern],
 
   setup () {

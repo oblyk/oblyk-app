@@ -29,7 +29,7 @@
         </p>
         <v-row density="compact" class="mb-4">
           <v-col cols="6" md="4">
-            <v-card to="/maps/crags?back_to=/outdoor/search/crags">
+            <v-card to="/maps/crags">
               <v-img
                 src="/images/crags-map.jpg"
                 alt="Carte des falaise"
@@ -47,7 +47,7 @@
             </v-card>
           </v-col>
           <v-col cols="6" md="4">
-            <v-card to="/crags/search?back_to=/outdoor/search/crags">
+            <v-card to="/crags/search">
               <v-img
                 src="/images/advanced-search.jpg"
                 alt="Recherche avancée"

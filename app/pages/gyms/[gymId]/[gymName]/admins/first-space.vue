@@ -1,64 +1,51 @@
 <template>
-  <v-container
-    v-if="gym"
-    class="global-form-width"
-  >
-    <v-card>
-      <v-card-title>
-        <v-btn
-          icon
-          variant="text"
-          exact
-          class="mr-2"
-          :to="gym.app_paths.admin"
-        >
-          <v-icon>
-            {{ mdiArrowLeft }}
-          </v-icon>
-        </v-btn>
-        {{ $t('components.gym.firstSpaceTitle') }}
-      </v-card-title>
-      <v-card-text>
-        <p class="mb-4" v-html="$t('components.gym.firstSpaceExplain1')" />
-        <p>
-          {{ $t('components.gym.firstSpaceExplain2') }}
-        </p>
-      </v-card-text>
-      <v-card-actions>
-        <v-btn
-          variant="outlined"
-          :to="`${gym.app_path}/spaces/new`"
-        >
-          {{ $t('actions.okIChose') }}
-        </v-btn>
-        <v-btn
-          variant="outlined"
-          class="ml-auto"
-          :to="`${gym.app_paths.admin}/levels`"
-        >
-          {{ $t('components.gym.difficultySystem') }}
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-container>
+  <div>
+    <page-header :title="$t('components.gym.firstSpaceTitle')" />
+    <v-container
+      v-if="gym"
+      class="global-form-width"
+    >
+      <v-card>
+        <v-card-text>
+          <p class="mb-4" v-html="$t('components.gym.firstSpaceExplain1')" />
+          <p>
+            {{ $t('components.gym.firstSpaceExplain2') }}
+          </p>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn
+            variant="outlined"
+            :to="`${gym.app_path}/spaces/new`"
+          >
+            {{ $t('actions.okIChose') }}
+          </v-btn>
+          <v-btn
+            variant="outlined"
+            class="ml-auto"
+            :to="`${gym.app_paths.admin}/levels`"
+          >
+            {{ $t('components.gym.difficultySystem') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-container>
+  </div>
 </template>
 
 <script>
-import { mdiArrowLeft } from '@mdi/js'
 import { GymConcern, useGymConcern } from '@/concerns/GymConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { AppEnv } from '~/services/app-env/AppEnv'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
+  components: { PageHeader },
   mixins: [GymConcern, GymRolesHelpers],
 
   setup () {
-    return {
-      ...useGymConcern(),
-      mdiArrowLeft
-    }
+    return useGymConcern()
   },
 
   head () {

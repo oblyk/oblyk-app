@@ -1,15 +1,11 @@
 <template>
   <div>
+    <page-header :title="$t('actions.editName', { name: gymOpener?.name || '…' })" />
     <spinner v-if="loadingGymOpener" />
 
     <v-container v-if="!loadingGymOpener">
-      <v-breadcrumbs :items="breadcrumbs" />
       <v-row class="justify-center">
         <v-col class="global-form-width">
-          <h2 class="mb-4">
-            {{ $t('actions.edit') }}
-            {{ gymOpener.name }}
-          </h2>
           <gym-opener-form
             :gym="gym"
             :gym-opener="gymOpener"
@@ -23,13 +19,14 @@
 
 <script>
 import { GymOpenerConcern } from '~/concerns/GymOpenerConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import Spinner from '~/components/layouts/Spiner'
 import GymOpenerForm from '~/components/gyms/forms/GymOpenerForm.vue'
 
 definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
-  components: { GymOpenerForm, Spinner },
+  components: { PageHeader, GymOpenerForm, Spinner },
   mixins: [GymOpenerConcern],
 
   head () {
@@ -41,30 +38,6 @@ export default {
   computed: {
     gym () {
       return this.gymOpener?.gym
-    },
-
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: this.gym?.app_paths?.admin,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.openers'),
-          to: `${this.gym?.app_paths?.admin}/openers`,
-          exact: true
-        },
-        {
-          title: this.gymOpener.name,
-          to: `${this.gym?.app_paths?.admin}/openers/${this.gymOpener.id}`,
-          exact: true
-        }
-      ]
     }
   }
 }

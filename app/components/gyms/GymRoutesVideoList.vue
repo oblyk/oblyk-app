@@ -43,8 +43,19 @@
             </v-btn>
           </template>
           <v-card>
-            <v-card-title>
+            <v-card-title class="d-flex align-center">
               {{ $t('actions.addVideo') }}
+              <v-spacer />
+              <v-btn
+                icon
+                variant="text"
+                :title="$t('actions.close')"
+                @click="addDialogVideo = false"
+              >
+                <v-icon>
+                  {{ mdiClose }}
+                </v-icon>
+              </v-btn>
             </v-card-title>
             <div class="px-4 pb-4">
               <indoor-subscription-lock-alert
@@ -67,7 +78,7 @@
 </template>
 
 <script>
-import { mdiPlus } from '@mdi/js'
+import { mdiPlus, mdiClose } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
 import VideoCard from '~/components/videos/VideoCard'
@@ -95,7 +106,8 @@ export default {
 
   setup () {
     return {
-      mdiPlus
+      mdiPlus,
+      mdiClose
     }
   },
 

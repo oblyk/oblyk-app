@@ -1,100 +1,103 @@
 <template>
-  <v-container>
-    <spinner v-if="loadingVideos && !gym" />
-    <div v-if="!loadingVideos && gym">
-      <v-breadcrumbs :items="breadcrumbs" />
-      <div
-        style="max-width: 550px"
-        class="mx-auto"
-      >
-        <v-switch
-          v-model="iMSubscribe"
-          :loading="loadingUpdateSubscribe"
-          :label="$t('models.gymAdministrator.subscribe_to_video_feed')"
-          @update:model-value="switchSubscribe"
-        />
-        <v-sheet
-          v-for="(video, videoIndex) in videos"
-          :key="`video-index-${videoIndex}`"
-          class="rounded pa-2 mb-4"
+  <div>
+    <page-header :title="$t('components.gymAdmin.videos')" />
+    <v-container>
+      <spinner v-if="loadingVideos && !gym" />
+      <div v-if="!loadingVideos && gym">
+        <div
+          style="max-width: 550px"
+          class="mx-auto"
         >
-          <gym-route-list-item
-            v-if="video.viewable_type === 'GymRoute'"
-            :gym-route="gymRouteToObject(video.viewable)"
-            :click-callback="getGymRoute"
-            class="mb-1 border pl-1"
+          <v-switch
+            v-model="iMSubscribe"
+            :loading="loadingUpdateSubscribe"
+            :label="$t('models.gymAdministrator.subscribe_to_video_feed')"
+            @update:model-value="switchSubscribe"
           />
-          <spray-wall-route-item
-            v-if="video.viewable_type === 'SprayWallRoute'"
-            :spray-wall="video.viewable.spray_wall"
-            :spray-wall-route="video.viewable"
-            :click-callback="getSprayWallRoute"
-            class="mb-1 border pl-1"
-          />
-          <video-card
-            :video="video"
-            :last-read="lastReadAt()"
-          />
-          <div class="d-flex">
-            <v-btn
-              variant="tonal"
-              size="small"
-              color="red"
-              class="ml-auto"
-              @click="deleteVideo(video)"
-            >
-              {{ $t('actions.delete') }}
-            </v-btn>
-          </div>
-        </v-sheet>
-        <v-sheet
-          v-if="videos.length === 0"
-          class="pa-5 rounded text-center"
-        >
-          <p class="mb-4">
-            {{ $t('components.gymAdmin.noVideos') }}
-          </p>
-          <v-icon
-            size="large"
-            color="indoor"
+          <v-sheet
+            v-for="(video, videoIndex) in videos"
+            :key="`video-index-${videoIndex}`"
+            class="rounded pa-2 mb-4"
           >
-            {{ mdiMovieOpen }}
-          </v-icon>
-        </v-sheet>
-        <loading-more
-          :get-function="getVideos"
-          :no-more-data="noMoreDataToLoad"
-          :loading-more="loadingMoreData"
-        />
-      </div>
+            <gym-route-list-item
+              v-if="video.viewable_type === 'GymRoute'"
+              :gym-route="gymRouteToObject(video.viewable)"
+              :click-callback="getGymRoute"
+              class="mb-1 border pl-1"
+            />
+            <spray-wall-route-item
+              v-if="video.viewable_type === 'SprayWallRoute'"
+              :spray-wall="video.viewable.spray_wall"
+              :spray-wall-route="video.viewable"
+              :click-callback="getSprayWallRoute"
+              class="mb-1 border pl-1"
+            />
+            <video-card
+              :video="video"
+              :last-read="lastReadAt()"
+            />
+            <div class="d-flex">
+              <v-btn
+                variant="tonal"
+                size="small"
+                color="red"
+                class="ml-auto"
+                @click="deleteVideo(video)"
+              >
+                {{ $t('actions.delete') }}
+              </v-btn>
+            </div>
+          </v-sheet>
+          <v-sheet
+            v-if="videos.length === 0"
+            class="pa-5 rounded text-center"
+          >
+            <p class="mb-4">
+              {{ $t('components.gymAdmin.noVideos') }}
+            </p>
+            <v-icon
+              size="large"
+              color="indoor"
+            >
+              {{ mdiMovieOpen }}
+            </v-icon>
+          </v-sheet>
+          <loading-more
+            :get-function="getVideos"
+            :no-more-data="noMoreDataToLoad"
+            :loading-more="loadingMoreData"
+          />
+        </div>
 
-      <!-- Popup for gym route -->
-      <down-to-close-dialog
-        v-model="routeDialog"
-        padding-x="px-2"
-        :close-callback="closeRouteModal"
-        :loading="!gymRoute && !sprayWallRoute"
-        environment="indoor"
-      >
-        <gym-route-info
-          v-if="!loadingGymRoute && gymRoute"
+        <!-- Popup for gym route -->
+        <down-to-close-dialog
+          v-model="routeDialog"
+          padding-x="px-2"
           :close-callback="closeRouteModal"
-          :gym-route="gymRoute"
-          :gym="gym"
-        />
-        <spray-wall-route-info
-          v-if="!loadingSprayWallRoute && sprayWallRoute"
-          :spray-wall-route="sprayWallRoute"
-          :gym="gym"
-        />
-      </down-to-close-dialog>
-    </div>
-  </v-container>
+          :loading="!gymRoute && !sprayWallRoute"
+          environment="indoor"
+        >
+          <gym-route-info
+            v-if="!loadingGymRoute && gymRoute"
+            :close-callback="closeRouteModal"
+            :gym-route="gymRoute"
+            :gym="gym"
+          />
+          <spray-wall-route-info
+            v-if="!loadingSprayWallRoute && sprayWallRoute"
+            :spray-wall-route="sprayWallRoute"
+            :gym="gym"
+          />
+        </down-to-close-dialog>
+      </div>
+    </v-container>
+  </div>
 </template>
 
 <script>
 import { mdiMovieOpen } from '@mdi/js'
 import { GymFetchConcern, useGymFetchConcern } from '~/concerns/GymFetchConcern'
+import PageHeader from '~/components/layouts/PageHeader'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { LoadingMoreHelpers } from '~/mixins/LoadingMoreHelpers'
 import OblykApi from '~/services/oblyk-api/OblykApi'
@@ -111,6 +114,7 @@ definePageMeta({ orphanRoute: true, middleware: ['auth', 'gym-admin'] })
 
 export default {
   components: {
+    PageHeader,
     SprayWallRouteInfo,
     SprayWallRouteItem,
     VideoCard,
@@ -146,27 +150,6 @@ export default {
   head () {
     return {
       title: this.$t('meta.gyms.gym.admins.videos.title')
-    }
-  },
-
-  computed: {
-    breadcrumbs () {
-      return [
-        {
-          title: this.gym?.name,
-          disabled: true
-        },
-        {
-          title: this.$t('components.gymAdmin.home'),
-          to: `${this.gym?.app_paths?.admin}`,
-          exact: true
-        },
-        {
-          title: this.$t('components.gymAdmin.videos'),
-          to: `${this.gym?.app_paths?.admin}/videos`,
-          exact: true
-        }
-      ]
     }
   },
 

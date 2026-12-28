@@ -49,7 +49,7 @@
     >
       <v-btn
         variant="outlined"
-        :to="`${gym.app_path}/administration-request?back_to=${gym.app_path}`"
+        :to="`${gym.app_path}/administration-request`"
         color="indoor"
       >
         {{ $t('components.gym.IAmManager') }}
@@ -58,7 +58,7 @@
         <v-btn
           variant="text"
           color="indoor"
-          :to="`/about/indoor?back_to=${gym.app_path}`"
+          to="/about/indoor"
         >
           {{ $t('components.gym.createYourGuidebook') }}
         </v-btn>
