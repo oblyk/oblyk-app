@@ -25,6 +25,11 @@
 // The key contains the URL: two components loading the same resource share the data and the request
 // (e.g. the crag page and its edit page), and a parameter change runs the request again.
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { RESOURCE_UNAVAILABLE } from '~/services/oblyk-api/resourceUnavailable'
+
+const resourceError = status => createError(status === 404
+  ? { statusCode: 404 }
+  : { statusCode: 503, message: RESOURCE_UNAVAILABLE })
 
 /**
  * @param {string} name name of the exposed property (e.g. 'crag')
@@ -33,8 +38,8 @@ import OblykApi from '~/services/oblyk-api/OblykApi'
  * @param {object} [options]
  * @param {object} [options.query] query parameters (passed to OblykApi.get)
  * @param {() => any} [options.initial] value before loading (null by default, e.g. `() => []`)
- * @param {boolean} [options.notFoundError] when the API answers 404, show the 404 error page (HTTP status 404
- *   on server-side rendering) instead of rendering the page without its resource
+ * @param {boolean} [options.notFoundError] the page cannot be displayed without this resource: when it cannot be
+ *   loaded, show the error page instead (404, or 503 for any other failure; same HTTP status on server-side rendering)
  */
 export function useApiResource (name, path, { query = undefined, initial = () => null, notFoundError = false } = {}) {
   const route = useRoute()
@@ -43,24 +48,28 @@ export function useApiResource (name, path, { query = undefined, initial = () =>
   const url = () => path(route.params)
   const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1)
 
+  const key = () => `${name}:${url() || 'none'}${query ? `?${JSON.stringify(query)}` : ''}`
+
   const { data, pending, error, refresh } = useAsyncData(
-    () => `${name}:${url() || 'none'}${query ? `?${JSON.stringify(query)}` : ''}`,
+    key,
     () => {
       const resourceUrl = url()
       if (!resourceUrl) { return Promise.resolve(null) }
       return new OblykApi($axios, $auth)
         .get(resourceUrl, query)
         .then(resp => resp.data)
-        .catch(async (err) => {
-          if (notFoundError && err?.response?.status === 404) {
+        .catch((err) => {
+          const status = err?.response?.status
+          // Failed refresh: keep what is displayed, useAsyncData would replace it with the initial value
+          if (import.meta.client && status !== 404 && nuxtApp.payload.data[key()]) {
+            nuxtApp.$bus.emit('alertFromApiError', err, name)
+            return data.value
+          }
+          if (import.meta.server && notFoundError && status !== 401) {
+            const pageError = resourceError(status)
             // The Nuxt context is lost after an await: showError needs it to reach the payload
-            nuxtApp.runWithContext(() => showError({ statusCode: 404 }))
-            // Client side, the error page is loaded asynchronously and the current page stays rendered
-            // meanwhile: keep the resource pending until the error is cleared, otherwise the page template
-            // renders with a null resource and crashes
-            if (import.meta.client) {
-              await new Promise(resolve => nuxtApp.hooks.hookOnce('app:error:cleared', resolve))
-            }
+            nuxtApp.runWithContext(() => showError(pageError))
+            throw pageError
           }
           throw err
         })
@@ -68,9 +77,21 @@ export function useApiResource (name, path, { query = undefined, initial = () =>
     { lazy: true, default: initial }
   )
 
+  // Client side, by a watcher and not when the request fails: the page may have been left in the meantime.
+  // 401: the axios plugin leads to the sign-in page.
+  if (import.meta.client && notFoundError) {
+    watch(error, (err) => {
+      if (err && err.statusCode !== 401) { showError(resourceError(err.statusCode)) }
+    })
+  }
+
+  // The error page is loaded asynchronously and the current page stays rendered meanwhile: it must keep its skeleton,
+  // its template crashes without the resource
+  const pagePending = notFoundError ? computed(() => pending.value || !!error.value) : pending
+
   return {
     [name]: data,
-    [`${name}Pending`]: pending,
+    [`${name}Pending`]: pagePending,
     [`${name}Error`]: error,
     [`refresh${capitalizedName}`]: refresh
   }

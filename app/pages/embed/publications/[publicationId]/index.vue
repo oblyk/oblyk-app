@@ -22,7 +22,7 @@ export default {
   components: { PublicationCard },
 
   setup () {
-    const { publication, publicationPending, publicationError, refreshPublication } = useApiResource('publication', params => `/publications/${params.publicationId}`)
+    const { publication, publicationPending, publicationError, refreshPublication } = useApiResource('publication', params => `/publications/${params.publicationId}`, { notFoundError: true })
     return { publication, publicationPending, publicationError, refreshPublication }
   }
 }

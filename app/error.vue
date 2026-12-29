@@ -6,7 +6,18 @@
       <h1 v-if="error.statusCode === 404" class="text-center mt-16 pt-16 mb-16 pb-16">
         {{ $t('components.layout.errors.404.title') }}
       </h1>
-      <h1 v-if="error.statusCode !== 404" class="text-center mt-16 pt-16 mb-16 pb-16">
+      <div v-else-if="error.statusCode === 503" class="text-center mt-16 pt-16 mb-16 pb-16">
+        <h1 class="mb-4">
+          {{ $t('components.layout.errors.503.title') }}
+        </h1>
+        <p class="mb-6">
+          {{ $t('components.layout.errors.503.explain') }}
+        </p>
+        <v-btn color="primary" variant="flat" @click="retry()">
+          {{ $t('components.layout.errors.503.retry') }}
+        </v-btn>
+      </div>
+      <h1 v-else class="text-center mt-16 pt-16 mb-16 pb-16">
         {{ $t('components.layout.errors.500.title') }}
       </h1>
     </v-container>
@@ -38,6 +49,12 @@ export default {
         { property: 'og:title', content: this.$t('meta.error.title') },
         { property: 'og:description', content: this.$t('meta.error.description') }
       ]
+    }
+  },
+
+  methods: {
+    retry () {
+      window.location.reload()
     }
   }
 }

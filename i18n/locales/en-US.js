@@ -2324,6 +2324,11 @@ export default {
         },
         500: {
           title: 'Oops… an error has occurred'
+        },
+        503: {
+          title: 'Oops… loading failed',
+          explain: 'Oblyk could not get this page. Please try again in a moment.',
+          retry: 'Try again'
         }
       }
     }
