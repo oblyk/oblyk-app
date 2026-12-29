@@ -54,7 +54,7 @@ export default {
         { name: 'description', content: this.$t('meta.signUp.description') },
         { property: 'og:title', content: this.$t('meta.signUp.title') },
         { property: 'og:description', content: this.$t('meta.signUp.description') },
-        { property: 'og:url', content: `${AppEnv.appUrl}/sign-in` }
+        { property: 'og:url', content: `${AppEnv.appUrl}/sign-up` }
       ]
     }
   },

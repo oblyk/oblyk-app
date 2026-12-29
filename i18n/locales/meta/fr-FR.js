@@ -675,7 +675,6 @@ export default {
       }
     },
     home: {
-      title: 'Mon profil Oblyk',
       ascents: {
         indoor: {
           title: 'Mes croix indoor'
@@ -785,7 +784,10 @@ export default {
     },
     index: {
       title: 'Oblyk - Escalade, Carnet de croix & Carte des grimpeur·euse·s',
-      description: "Oblyk est un site communautaire d'escalade outdoor et indoor, on peut : voir les informations des falaises, noter ses croix, trouver un partenaire d'escalade, etc."
+      description: "Oblyk est un site communautaire d'escalade outdoor et indoor, on peut : voir les informations des falaises, noter ses croix, trouver un partenaire d'escalade, etc.",
+      dashboard: {
+        title: 'Mon tableau de bord'
+      }
     },
     indoor: {
       title: 'Indoor',

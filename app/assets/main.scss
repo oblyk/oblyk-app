@@ -41,6 +41,13 @@ body {
   font-family: var(--v-font-body, 'Roboto', sans-serif);
 }
 
+/* Installed app: the page does not zoom, as in a native app. Maps, photos and 3D views handle their own zoom. */
+@media (display-mode: standalone) {
+  html {
+    touch-action: pan-x pan-y;
+  }
+}
+
 /* Text block reset: no default margin, spacing is set with utility classes (mb-4, pl-6…).
    In the vuetify-core layer (the lowest one) so that utility classes and components win over it. */
 @layer vuetify-core {
@@ -208,10 +215,6 @@ strong {
 
 .vertical-align-bottom {
   vertical-align: bottom !important;
-}
-
-.full-name-field-form {
-  display: none !important;
 }
 
 .light-primary-hoverable {

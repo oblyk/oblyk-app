@@ -1,7 +1,7 @@
 // Back arrow and browser back button: both lead to the page really visited before.
-import { test, expect, open, expectPath, reload } from './support/test'
+import { test, expect, open, expectDashboard, expectPath, reload, forgetProblems, MISSING_PICTURE } from './support/test'
 import { SESSION_FILE } from './support/account'
-import { crag, cragRoutes, dashboardPath, gym2d, guideBook } from './support/data'
+import { crag, cragRoutes, cragSector, dashboardPath, gym2d, guideBook } from './support/data'
 
 const SEARCH = '/outdoor/search/crags'
 
@@ -13,9 +13,9 @@ const clickArrow = async (page) => {
   await page.locator('.page-header-sheet-back-btn .v-btn').click()
 }
 
-const clickTab = async (page, tab) => {
-  await page.locator(`.page-header-sheet-tabs a[href="${crag.path}/${tab}"]`).click()
-  await expectPath(page, `${crag.path}/${tab}`)
+const clickTab = async (page, tab, parent = crag) => {
+  await page.locator(`.page-header-sheet-tabs a[href="${parent.path}/${tab}"]`).click()
+  await expectPath(page, `${parent.path}/${tab}`)
 }
 
 const openGuideBook = async (page) => {
@@ -70,12 +70,42 @@ test('arrow: back to the page really visited before', async ({ page }) => {
 })
 
 test('arrow: the tabs of a page count as a single step', async ({ page }) => {
+  await open(page, SEARCH)
+  await navigate(page, guideBook.path)
+  await clickTab(page, 'photos', guideBook)
+  await clickTab(page, 'links', guideBook)
+
+  await clickArrow(page)
+  await expectPath(page, SEARCH)
+})
+
+test('arrow: each tab of a crag is a step', async ({ page }) => {
   await openCragFromSearch(page)
   await clickTab(page, 'guide-books')
   await clickTab(page, 'routes')
 
   await clickArrow(page)
+  await expectPath(page, `${crag.path}/guide-books`)
+  await clickArrow(page)
+  await expectPath(page, crag.path)
+  await clickArrow(page)
   await expectPath(page, SEARCH)
+})
+
+test('each tab of a crag sector is a step, for the arrow and the browser', async ({ page, pageProblems }) => {
+  await open(page, `${crag.path}/routes`)
+  await navigate(page, cragSector.path)
+  await clickTab(page, 'photos', cragSector)
+  await clickTab(page, 'maps', cragSector)
+
+  await clickArrow(page)
+  await expectPath(page, `${cragSector.path}/photos`)
+  await waitForHeader(page)
+  await page.goBack()
+  await expectPath(page, cragSector.path)
+  await clickArrow(page)
+  await expectPath(page, `${crag.path}/routes`)
+  forgetProblems(pageProblems, MISSING_PICTURE)
 })
 
 test('arrow: a page left by going back is not visited again', async ({ page }) => {
@@ -86,14 +116,28 @@ test('arrow: a page left by going back is not visited again', async ({ page }) =
   await expectPath(page, `${crag.path}/guide-books`)
 
   await clickArrow(page)
-  await expectPath(page, SEARCH)
+  await expectPath(page, crag.path)
 })
 
 test('browser back: the tabs of a page count as a single step', async ({ page }) => {
+  await open(page, SEARCH)
+  await navigate(page, guideBook.path)
+  await clickTab(page, 'photos', guideBook)
+  await clickTab(page, 'links', guideBook)
+
+  await page.goBack()
+  await expectPath(page, SEARCH)
+})
+
+test('browser back: each tab of a crag is a step', async ({ page }) => {
   await openCragFromSearch(page)
   await clickTab(page, 'guide-books')
   await clickTab(page, 'routes')
 
+  await page.goBack()
+  await expectPath(page, `${crag.path}/guide-books`)
+  await page.goBack()
+  await expectPath(page, crag.path)
   await page.goBack()
   await expectPath(page, SEARCH)
 })
@@ -106,7 +150,7 @@ test('browser back: does not return to the page left with the arrow', async ({ p
   await expectPath(page, `${crag.path}/guide-books`)
 
   await page.goBack()
-  await expectPath(page, SEARCH)
+  await expectPath(page, crag.path)
 })
 
 // Page change without reloading the app, as a click on a link does
@@ -131,7 +175,7 @@ test('arrow: still leads to the page visited before after a reload', async ({ pa
   await clickTab(page, 'routes')
   await reload(page)
   await clickArrow(page)
-  await expectPath(page, SEARCH)
+  await expectPath(page, crag.path)
 })
 
 test('arrow: a page visited twice does not create a loop', async ({ page }) => {
@@ -157,6 +201,44 @@ test('arrow: opens the page even when the recorded rank is wrong', async ({ page
     await expectPath(page, '/outdoor')
     await navigate(page, crag.path)
   }
+})
+
+const visitedPaths = page => page.evaluate(
+  () => window.useNuxtApp().$pinia.state.value.navigation.pages.map(({ path }) => path)
+)
+
+// The guide book stands for a deleted resource with several pages: nothing is deleted
+const deleteGuideBook = (page, destination) => backStack(page, 'leaveDeleted', destination, 'guideBookPaperId')
+
+test('deletion: returns to the list the page was opened from', async ({ page }) => {
+  await open(page, '/about')
+  await navigate(page, '/outdoor')
+  await navigate(page, guideBook.path)
+  await navigate(page, `${guideBook.path}/photos`)
+  await deleteGuideBook(page, '/outdoor')
+  await expectPath(page, '/outdoor')
+
+  await page.goBack()
+  await expectPath(page, '/about')
+})
+
+test('deletion: another destination takes the place of all the deleted pages', async ({ page }) => {
+  await open(page, '/about')
+  await navigate(page, guideBook.path)
+  await navigate(page, `${guideBook.path}/photos`)
+  await deleteGuideBook(page, '/outdoor')
+  await expectPath(page, '/outdoor')
+  expect(await visitedPaths(page)).toEqual(['/about', '/outdoor'])
+
+  await page.goBack()
+  await expectPath(page, '/about')
+})
+
+test('deletion: page opened from a direct link', async ({ page }) => {
+  await open(page, guideBook.path)
+  await deleteGuideBook(page, '/outdoor')
+  await expectPath(page, '/outdoor')
+  expect(await visitedPaths(page)).toEqual(['/outdoor'])
 })
 
 test('parent page of a page opened from a direct link', async ({ page }) => {
@@ -236,8 +318,42 @@ test.describe('signed in', () => {
     await expectPath(page, '/home/settings')
 
     await clickArrow(page)
-    await expectPath(page, dashboardPath)
+    await expectDashboard(page)
   })
+
+  test('deletion of a photo: neither the arrow nor the browser return to it', async ({ page, pageProblems }) => {
+    await open(page, `${crag.path}/photos`)
+    const userUuid = await page.evaluate(() => window.useNuxtApp().$auth.user.uuid)
+    const id = 1
+    // Photo of the test account, only in the browser: the API receives no deletion
+    let deleted = false
+    await page.route(new RegExp(`/photos/${id}\\.json`), (route) => {
+      if (route.request().method() === 'DELETE') {
+        deleted = true
+        return route.fulfill({ json: {} })
+      }
+      return route.fulfill({
+        json: {
+          id,
+          description: null,
+          creator: { uuid: userUuid, full_name: 'Test' },
+          illustrable: { type: 'Crag', id: 107, app_path: crag.path, name: crag.name },
+          attachments: { picture: { attached: false } },
+          history: {}
+        }
+      })
+    })
+    page.on('dialog', dialog => dialog.accept())
+    await navigate(page, `/photos/${id}`)
+    await page.locator('.v-main').getByRole('button', { name: 'Supprimer' }).click()
+    await expectDashboard(page)
+    expect(deleted).toBe(true)
+
+    await page.goBack()
+    await expectPath(page, `${crag.path}/photos`)
+    forgetProblems(pageProblems, MISSING_PICTURE)
+  })
+
   test('form: a single way out, the arrow of the header', async ({ page }) => {
     const parents = {
       [`${crag.path}/edit`]: crag.path,
@@ -289,6 +405,6 @@ test.describe('signed in', () => {
     await clickArrow(page)
     await expectPath(page, `${crag.path}/routes`)
     await clickArrow(page)
-    await expectPath(page, dashboardPath)
+    await expectDashboard(page)
   })
 })

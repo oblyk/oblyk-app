@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('components.layout.appDrawer.user.ascents.session')"
-      back-to="/home"
+      back-to="/"
     />
 
     <v-container fluid>

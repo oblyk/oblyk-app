@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('components.user.tabs.community')"
-      back-to="/home"
+      back-to="/"
       :links="headerLinks"
     />
 

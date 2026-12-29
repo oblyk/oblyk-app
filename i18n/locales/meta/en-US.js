@@ -675,7 +675,6 @@ export default {
       }
     },
     home: {
-      title: 'My Oblyk profile',
       ascents: {
         indoor: {
           title: 'My indoor ascents'
@@ -785,7 +784,10 @@ export default {
     },
     index: {
       title: 'Oblyk - Climbing community, Log book & Partner search',
-      description: 'Oblyk is an outdoor and indoor climbing community site, you can: see crag information, keep a logbook, find a climbing partner, etc.'
+      description: 'Oblyk is an outdoor and indoor climbing community site, you can: see crag information, keep a logbook, find a climbing partner, etc.',
+      dashboard: {
+        title: 'My dashboard'
+      }
     },
     indoor: {
       title: 'Indoor',

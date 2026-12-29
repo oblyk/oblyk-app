@@ -45,17 +45,6 @@
       <v-stepper-window>
         <!-- User information -->
         <v-stepper-window-item :value="1">
-          <v-text-field
-            v-model="data.oblyk_full_name"
-            variant="outlined"
-            required
-            hide-details
-            tabindex="-1"
-            autocomplete="off"
-            :label="$t('models.oblyk_full_name')"
-            class="mb-2 full-name-field-form"
-          />
-
           <!-- Language -->
           <v-select
             v-model="data.language"
@@ -323,9 +312,8 @@ export default {
         last_name: null,
         first_name: null,
         remember_me: null,
-        language: this.$vuetify.locale.current,
+        language: this.$i18n.locale,
         newsletter_subscribe: false,
-        oblyk_full_name: null,
         public_profile: true,
         public_outdoor_ascents: true,
         public_indoor_ascents: true
@@ -364,9 +352,9 @@ export default {
 
   methods: {
     changeLanguage () {
-      this.$vuetify.locale.current = this.language
-      this.$i18n.setLocaleCookie(this.language)
-      this.$i18n.setLocale(this.language)
+      this.$vuetify.locale.current = this.data.language
+      this.$i18n.setLocaleCookie(this.data.language)
+      this.$i18n.setLocale(this.data.language)
     },
 
     signUp () {
@@ -391,7 +379,7 @@ export default {
               if (this.redirectTo) {
                 this.$router.replace(this.redirectTo)
               } else {
-                this.$router.push('/home')
+                this.$backStack.leaveForm('/')
               }
 
               // Connect to Notification Channel

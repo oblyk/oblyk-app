@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('components.notification.title')"
-      back-to="/home"
+      back-to="/"
     />
     <v-container>
       <h1 content="mt-5 mb-5">

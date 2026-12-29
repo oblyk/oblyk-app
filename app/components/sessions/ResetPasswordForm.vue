@@ -14,17 +14,6 @@
       </p>
 
       <v-text-field
-        v-model="oblyk_full_name"
-        variant="outlined"
-        required
-        hide-details
-        tabindex="-1"
-        autocomplete="off"
-        :label="$t('models.oblyk_full_name')"
-        class="mb-2 full-name-field-form"
-      />
-
-      <v-text-field
         v-model="email"
         variant="outlined"
         :label="$t('models.user.email')"
@@ -57,7 +46,6 @@ export default {
     return {
       overlay: false,
       mailSent: false,
-      oblyk_full_name: null,
       email: null
     }
   },
@@ -67,8 +55,7 @@ export default {
       this.overlay = true
       new OblykApi(this.$axios, this.$auth)
         .post('/sessions/reset_password', {
-          email: this.email,
-          oblyk_full_name: this.oblyk_full_name
+          email: this.email
         })
         .then(() => {
           this.mailSent = true

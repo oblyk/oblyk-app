@@ -54,7 +54,7 @@
             :class="link.badge ? '--with-badge' : null"
             :base-color="linkIndex === activeLinkIndex ? environmentColor : undefined"
             :to="link.to"
-            replace
+            :replace="!tabsInBackStack"
             :exact="link.exactPath === null || link.exactPath === undefined ? true : link.exactPath"
           >
             <v-icon
@@ -102,6 +102,11 @@ export default {
     links: {
       type: Array,
       default: null
+    },
+    // Each tab counts as a step of the back arrow and of the browser, instead of replacing the previous one
+    tabsInBackStack: {
+      type: Boolean,
+      default: false
     },
     fluidContainer: {
       type: Boolean,

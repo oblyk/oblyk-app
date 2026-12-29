@@ -354,7 +354,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.$route.params.gymId}/spray_walls/${this.$route.params.sprayWallId}`)
           .then(() => {
-            this.$router.push(`${this.gym.app_paths.admin}/spray-walls`)
+            this.$backStack.leaveDeleted(`${this.gym.app_paths.admin}/spray-walls`, 'sprayWallId')
           })
       }
     }

@@ -3,6 +3,7 @@
     :title="crag.name"
     :links="headerLinks"
     :refresh-key="unreadPublicationCount"
+    tabs-in-back-stack
   >
     <template #title>
       <h1 class="text-headline-small font-weight-black text-no-wrap">

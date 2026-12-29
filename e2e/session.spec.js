@@ -1,4 +1,4 @@
-import { test, expect, open, expectPath, forgetProblems, reload, waitForHydration } from './support/test'
+import { test, expect, open, expectDashboard, expectPath, forgetProblems, reload, waitForHydration } from './support/test'
 import { SESSION_FILE, signIn } from './support/account'
 import { crag, dashboardPath, guideBook, gym3d } from './support/data'
 
@@ -192,11 +192,11 @@ test.describe('signed in', () => {
     forgetProblems(pageProblems, /Failed to load resource/)
   })
 
-  test('the presentation page leads to the dashboard once the browser restores the session', async ({ page, context }) => {
+  test('the presentation is replaced by the dashboard once the browser restores the session', async ({ page, context }) => {
     // Without cookies, the server renders a signed-out page and the browser restores the session from its own copy
     await context.clearCookies()
     await open(page, '/')
-    await expectPath(page, dashboardPath)
+    await expectDashboard(page)
   })
 
   // The main page of a gym has two subscription buttons: only the one of the header counts the visit

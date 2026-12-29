@@ -9,7 +9,7 @@
     </v-list-subheader>
 
     <v-list-item
-      to="/home"
+      to="/"
       exact
     >
       <template #prepend>

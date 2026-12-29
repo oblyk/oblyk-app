@@ -115,7 +115,6 @@ export default {
 
   data () {
     return {
-      lang: null,
       languages: [
         {
           value: 'fr',
@@ -132,13 +131,13 @@ export default {
   computed: {
     ...mapStores(useThemeStore),
 
+    lang () {
+      return this.$i18n.locale
+    },
+
     dark () {
       return this.themeStore.getTheme === 'dark'
     }
-  },
-
-  mounted () {
-    this.lang = this.$i18n.locale
   },
 
   methods: {
@@ -147,10 +146,9 @@ export default {
     },
 
     changeLocale (lang) {
-      this.lang = lang
-      this.$vuetify.locale.current = this.lang
-      this.$i18n.setLocaleCookie(this.lang)
-      this.$i18n.setLocale(this.lang)
+      this.$vuetify.locale.current = lang
+      this.$i18n.setLocaleCookie(lang)
+      this.$i18n.setLocale(lang)
     }
   }
 }

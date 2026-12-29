@@ -3,18 +3,6 @@
     @submit.prevent="newPassword()"
   >
     <v-text-field
-      v-model="oblyk_full_name"
-      variant="outlined"
-      required
-      hide-details
-      tabindex="-1"
-      autocomplete="off"
-      model-value=""
-      :label="$t('models.oblyk_full_name')"
-      class="mb-2 full-name-field-form"
-    />
-
-    <v-text-field
       v-model="password"
       variant="outlined"
       :label="$t('models.user.password')"
@@ -71,7 +59,6 @@ export default {
       overlay: false,
       rememberMe: true,
       password: null,
-      oblyk_full_name: null,
       passwordConfirmation: null,
       showPassword: false,
       showPasswordConfirmation: false,
@@ -97,8 +84,7 @@ export default {
           {
             token: this.token,
             password: this.password,
-            password_confirmation: this.passwordConfirmation,
-            oblyk_full_name: this.oblyk_full_name
+            password_confirmation: this.passwordConfirmation
           }
         ).then((resp) => {
           this.$auth

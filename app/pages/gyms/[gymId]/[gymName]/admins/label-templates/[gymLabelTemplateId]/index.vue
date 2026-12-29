@@ -442,7 +442,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.gym.id}/gym_label_templates/${this.gymLabelTemplate.id}`)
           .then(() => {
-            this.$router.push(`${this.gym.app_paths.admin}/label-templates`)
+            this.$backStack.leaveDeleted(`${this.gym.app_paths.admin}/label-templates`, 'gymLabelTemplateId')
           })
           .finally(() => {
             this.loadingAction = false

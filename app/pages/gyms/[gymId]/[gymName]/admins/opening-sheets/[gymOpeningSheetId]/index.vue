@@ -377,8 +377,12 @@ export default {
         this.loadingAction = true
         new OblykApi(this.$axios, this.$auth)
           .delete(`/gyms/${this.$route.params.gymId}/gym_opening_sheets/${this.sheet.id}`)
-          .finally(() => {
-            this.$router.push(`${this.gym.app_paths.admin}/opening-sheets`)
+          .then(() => {
+            this.$backStack.leaveDeleted(`${this.gym.app_paths.admin}/opening-sheets`, 'gymOpeningSheetId')
+          })
+          .catch((err) => {
+            this.$bus.emit('alertFromApiError', err, 'gymOpeningSheet')
+            this.loadingAction = false
           })
       }
     },

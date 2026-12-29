@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('actions.mySettings')"
-      back-to="/home"
+      back-to="/"
     />
 
     <spinner v-if="!currentUser" />

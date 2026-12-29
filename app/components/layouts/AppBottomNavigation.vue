@@ -58,7 +58,7 @@
     </v-btn>
 
     <v-btn
-      :to="$auth.loggedIn ? '/home' : '/'"
+      to="/"
       value="home"
     >
       <svg

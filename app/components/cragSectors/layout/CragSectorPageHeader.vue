@@ -3,6 +3,7 @@
     :title="cragSector.name"
     :back-to="$route.path === cragSector.app_path ? `${cragSector.crag.app_path}/routes` : cragSector.app_path"
     :links="headerLinks"
+    tabs-in-back-stack
   >
     <template #title>
       <h1>

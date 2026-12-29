@@ -751,7 +751,7 @@ export default {
       new OblykApi(this.$axios, this.$auth)
         .delete(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}`)
         .then(() => {
-          this.$router.push(`${this.contest.gym.app_paths.admin}/contests`)
+          this.$backStack.leaveDeleted(`${this.contest.gym.app_paths.admin}/contests`, 'contestId')
         })
         .catch(() => {
           this.loadingAction = false

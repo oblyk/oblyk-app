@@ -5,6 +5,8 @@
 // Nuxt's default scroll behavior would go back to the top on every tab change.
 import { START_LOCATION } from 'vue-router'
 
+const SESSION_PATHS = ['/sign-in', '/sign-up']
+
 function shouldScrollToTop (to, from) {
   if (to.matched.length === 1) {
     return to.matched[0].meta.scrollToTop !== false
@@ -42,6 +44,9 @@ export default {
     if (!savedPosition && !to.hash && !shouldScrollToTop(to, from)) {
       return false
     }
+
+    // Signed in from `/`: the position was the one in the presentation, replaced by the dashboard
+    if (to.path === '/' && SESSION_PATHS.includes(from.path) && useNuxtApp().$auth.loggedIn) { savedPosition = null }
 
     // Wait until the new page has finished loading (as Nuxt's default scroll behavior does)
     const nuxtApp = useNuxtApp()

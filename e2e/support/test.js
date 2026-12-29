@@ -56,6 +56,9 @@ export const test = base.extend({
   }, { auto: true }]
 })
 
+// Pictures missing from the local storage
+export const MISSING_PICTURE = /cdn-cgi\/image/
+
 // For a test that makes the API fail on purpose: removes the errors it expects, the others still fail the test
 export function forgetProblems (pageProblems, pattern) {
   pageProblems.splice(0, pageProblems.length, ...pageProblems.filter(problem => !pattern.test(problem)))
@@ -91,6 +94,19 @@ export function currentPath (page) {
 
 export async function expectPath (page, path) {
   await expect.poll(() => currentPath(page), { message: `current page should be ${path}`, timeout: 5 * 1000 }).toBe(path)
+}
+
+// `/` has two contents: its address does not tell which one is displayed
+export async function expectDashboard (page) {
+  await expectPath(page, '/')
+  await expect(page.locator('.v-main .user-header-title')).toBeVisible()
+  await expect(page.locator('.home-header-container')).toHaveCount(0)
+}
+
+export async function expectPresentation (page) {
+  await expectPath(page, '/')
+  await expect(page.locator('.home-header-container')).toBeVisible()
+  await expect(page.locator('.v-main .user-header-title')).toHaveCount(0)
 }
 
 export { expect }

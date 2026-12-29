@@ -1,4 +1,4 @@
-// $backStack: back arrow, end of a form and closing of a panel opened by the URL, consistent with the browser's own
+// $backStack: back arrow, end of a form, deletion and closing of a panel opened by the URL, consistent with the browser's own
 // back button. The visited pages are kept per browser tab (sessionStorage); pages with
 // definePageMeta({ inBackStack: false }) are left out, see also modules/router.back-stack.js.
 import { useNavigationStore } from '~/stores/navigation'
@@ -56,6 +56,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     router.go(delta)
   }
 
+  // Moves back to the rank `position` of the history and opens `target` there, without displaying the page it held
+  function replaceAt (position, target) {
+    const location = { path: target.path, query: target.query, hash: target.hash, replace: true }
+    const removeGuard = router.beforeEach(() => {
+      clearTimeout(timer)
+      removeGuard()
+      return location
+    })
+    const timer = setTimeout(() => {
+      removeGuard()
+      router.replace(location)
+    }, GO_TIMEOUT)
+    router.go(position - historyPosition())
+  }
+
   const currentRoute = () => router.currentRoute.value
 
   const backStack = {
@@ -92,6 +107,27 @@ export default defineNuxtPlugin((nuxtApp) => {
       const samePage = page && (page.fullPath === target.fullPath || (target.fullPath === target.path && page.path === target.path))
       if (samePage) {
         returnTo(page)
+      } else {
+        router.replace(target.fullPath)
+      }
+    },
+
+    // After the deletion of what the page displays: opens `destination` in place of the page. `param` is the route
+    // parameter that identifies the deleted resource, when it has several pages (tabs, public page…): none is kept
+    leaveDeleted (destination, param = null) {
+      const { path, params } = currentRoute()
+      const isDeleted = page => page.path === path ||
+        (param !== null && router.resolve(page.path).params[param] === params[param])
+      const lastKept = store.pages.findLastIndex(page => !isDeleted(page))
+      const previous = store.pages[lastKept]
+      const firstDeleted = store.pages[lastKept + 1]
+      store.forget(store.pages.filter(isDeleted))
+
+      const target = router.resolve(destination)
+      if (previous?.path === target.path) {
+        returnTo(previous)
+      } else if (firstDeleted && firstDeleted.position < historyPosition()) {
+        replaceAt(firstDeleted.position, target)
       } else {
         router.replace(target.fullPath)
       }

@@ -1,6 +1,5 @@
-import { test, expect, open, expectPath } from './support/test'
+import { test, expect, open, expectDashboard } from './support/test'
 import { SESSION_FILE, requireLocalApi } from './support/account'
-import { dashboardPath } from './support/data'
 
 test.use({ storageState: SESSION_FILE })
 test.beforeAll(() => requireLocalApi())
@@ -12,7 +11,7 @@ test('edit the profile', async ({ page, isMobile }) => {
   await open(page, '/home/settings/general')
   await page.getByLabel('Nom', { exact: true }).fill(lastName)
   await page.getByRole('button', { name: 'Sauvegarder' }).click()
-  await expectPath(page, dashboardPath)
+  await expectDashboard(page)
 
   await open(page, '/home/settings/general')
   await expect(page.getByLabel('Nom', { exact: true })).toHaveValue(lastName)

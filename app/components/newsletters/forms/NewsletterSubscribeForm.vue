@@ -1,17 +1,6 @@
 <template>
   <v-form @submit.prevent="submit()">
     <v-text-field
-      v-model="oblyk_full_name"
-      variant="outlined"
-      required
-      hide-details
-      tabindex="-1"
-      autocomplete="off"
-      :label="$t('models.oblyk_full_name')"
-      class="mb-2 full-name-field-form"
-    />
-
-    <v-text-field
       v-model="data.email"
       variant="outlined"
       required
@@ -41,7 +30,6 @@ export default {
   data () {
     return {
       redirectTo: null,
-      oblyk_full_name: null,
       data: {
         email: null
       }
@@ -52,7 +40,6 @@ export default {
     submit () {
       this.submitOverlay = true
       const data = {
-        oblyk_full_name: this.oblyk_full_name,
         subscribe: this.data
       }
 

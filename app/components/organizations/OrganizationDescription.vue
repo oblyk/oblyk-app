@@ -251,7 +251,7 @@ export default {
           .delete(`/organizations/${this.organization.id}`)
           .then(() => {
             this.$auth.fetchUser()
-            this.$router.push('/')
+            this.$backStack.leaveDeleted('/', 'organizationId')
           })
       }
     }

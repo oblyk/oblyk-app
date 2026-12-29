@@ -3,26 +3,28 @@
     class="oblyk-app-drawer"
     :class="`oblyk-app-drawer-${oblykEnvironment}`"
   >
-    <v-list-item
-      to="/"
-      class="oblyk-community-drawer-item"
-      @click="startAnimation()"
-    >
-      <div class="oblyk-app-drawer-header">
-        <animate-oblyk-logo
-          :animate="loading"
-          :color="environmentColor"
-        />
-        <div class="d-inline-block oblyk-app-drawer-title">
-          <p class="mb-4">
-            Oblyk
-          </p>
-          <small>
-            Climbing Community
-          </small>
+    <div class="oblyk-community-drawer-item border-bottom">
+      <v-list-item
+        to="/"
+        :active="false"
+        @click="startAnimation()"
+      >
+        <div class="oblyk-app-drawer-header">
+          <animate-oblyk-logo
+            :animate="loading"
+            :color="environmentColor"
+          />
+          <div class="d-inline-block oblyk-app-drawer-title">
+            <p class="mb-4">
+              Oblyk
+            </p>
+            <small>
+              Climbing Community
+            </small>
+          </div>
         </div>
-      </div>
-    </v-list-item>
+      </v-list-item>
+    </div>
 
     <!-- If user is connected -->
     <client-only>
@@ -147,7 +149,14 @@ export default {
 .oblyk-app-drawer {
   padding-bottom: 50px;
   .oblyk-community-drawer-item {
-    background-color: transparent !important;
+    z-index: 1;
+    position: sticky;
+    top: 0;
+    margin-bottom: 2px;
+    .v-list-item {
+      background-color: transparent !important;
+      padding-bottom: 3px;
+    }
   }
   .oblyk-app-drawer-header {
     padding-top: 2px;
@@ -235,6 +244,9 @@ export default {
     color: black !important;
   }
   .oblyk-app-drawer {
+    .oblyk-community-drawer-item {
+      background-color: white;
+    }
     .v-list-item--active {
       &:not(.v-list-group__header) {
         background-color: rgb(240, 240, 245);
@@ -253,6 +265,9 @@ export default {
 }
 .v-theme--dark {
   .oblyk-app-drawer {
+    .oblyk-community-drawer-item {
+      background-color: #121212;
+    }
     .v-list-item--active {
       &:not(.v-list-group__header) {
         background-color: rgb(37, 37, 37);

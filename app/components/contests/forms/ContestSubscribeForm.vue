@@ -885,14 +885,14 @@ export default {
           password: this.data.password,
           password_confirmation: this.data.password_confirmation,
           date_of_birth: this.data.date_of_birth,
-          genre: this.data.genre
+          genre: this.data.genre,
+          language: this.$i18n.locale
         })
         .then(() => {
           this.$auth.loginWith('local', {
             data: {
               email: this.data.email,
-              password: this.data.password,
-              oblyk_full_name: null
+              password: this.data.password
             }
           }).then(() => {
             // Connect to Notification Channel

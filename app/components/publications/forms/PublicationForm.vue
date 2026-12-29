@@ -242,7 +242,7 @@ export default {
 
     backLink () {
       if (this.publishableType === 'User') {
-        return '/home'
+        return '/'
       } else {
         return `${this.publishable.app_path}/publications`
       }

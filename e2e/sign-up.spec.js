@@ -1,6 +1,5 @@
-import { test, expect, open, expectPath } from './support/test'
+import { test, expect, open, expectDashboard, expectPath } from './support/test'
 import { deleteSignedInAccount, requireLocalApi } from './support/account'
-import { dashboardPath } from './support/data'
 
 const PASSWORD = 'Escalade-2027'
 
@@ -24,8 +23,10 @@ test('sign up, then delete the account', async ({ page }, testInfo) => {
   await form.getByRole('checkbox').first().uncheck()
   await form.getByRole('button', { name: 'Continuer' }).last().click()
 
+  const request = page.waitForRequest(/\/sessions\/sign_up/)
   await form.getByRole('button', { name: 'Créer mon compte' }).click()
-  await expectPath(page, dashboardPath)
+  expect((await request).postDataJSON().language).toBe('fr')
+  await expectDashboard(page)
 
   await open(page, '/delete-account')
   await page.getByLabel(/tapez 'supprimer'/).fill('supprimer')
@@ -37,7 +38,6 @@ test('changing the language translates the sign-up form', async ({ page }) => {
   await open(page, '/sign-up')
   await page.locator('.v-main form .v-select').click()
   await page.getByRole('option', { name: 'English' }).click()
-  // Not handled yet, see `test.fail` in back-navigation.spec.js
-  test.fail()
-  await expect(page.locator('.v-main form').getByLabel('First name')).toBeVisible({ timeout: 2000 })
+  await expect(page.locator('.v-main form').getByLabel('First name')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', /^en/)
 })

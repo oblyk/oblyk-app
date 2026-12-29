@@ -24,6 +24,10 @@ export const useNavigationStore = defineStore('navigation', {
         pages.push({ path, fullPath, position })
       }
       this.pages = pages
+    },
+
+    forget (pages) {
+      this.pages = this.pages.filter(page => !pages.includes(page))
     }
   }
 })

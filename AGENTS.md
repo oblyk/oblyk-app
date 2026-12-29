@@ -137,6 +137,7 @@ There are no front-end model classes: API responses are used as plain objects (`
 - Use the `<resource>Pending` value returned by the concern's composable to display a skeleton (`app/components/layouts/SkeletonLoader*`).
 - Pages live in `app/pages/` with `[param]` file names. Page options go through `definePageMeta({ middleware, layout, scrollToTop, orphanRoute: true })` (also valid in a classic `<script>`). Nested pages: `<nuxt-page>`; for a sub-page that must not render inside its parent (e.g. `edit.vue`), add `orphanRoute: true` to `definePageMeta`.
 - Always define `head()` (at least the title) on a new page.
+- `/` displays the presentation of Oblyk to visitors and the dashboard to signed-in users, without redirect (`components/homes/Home.vue`, `Dashboard.vue`). `/home` redirects to it; `/home/…` are the pages of the account. HTML pages must never be cached by a server or a CDN.
 - No `hid` / `vmid` in `head()` meta tags: unhead deduplicates `<meta>` by `name` / `property` (a page's `description` or `og:*` replaces the layout's); `hid` is a deprecated Nuxt 2 key.
 
 ### Going back
@@ -145,9 +146,10 @@ There are no front-end model classes: API responses are used as plain objects (`
 
 - Back or close button: `this.$backStack.goBack(parent)`, never `$router.go(-1)`. `PageHeader` already does it; its `back-to` prop is only the page opened when nothing was visited before (by default, the page of the `redirect_to` parameter, or else the page above in the site tree).
 - After the validation of a form: `this.$backStack.leaveForm(path)` instead of `$router.push(path)`, so that going back does not reopen the form.
+- After a deletion from the page of the deleted resource: `this.$backStack.leaveDeleted(path, 'contestId')`, the second argument being the route parameter of the resource: none of its pages stays reachable by the arrow.
 - Panel opened by a URL parameter (`?route=`): open it with a push, close it with `this.$backStack.closeQuery('route')`.
 - The arrow never returns to pages named `new` or `edit` (`modules/router.back-stack.js`). For another form or an intermediate step, add `inBackStack: false` to `definePageMeta`.
-- Tabs with a link (`<v-tab :to>`) take `replace`: the tabs of a page count as a single step.
+- Tabs with a link (`<v-tab :to>`) take `replace`: the tabs of a page count as a single step. Exception: the tabs of crags and crag sectors, each one is a step (`tabs-in-back-stack` prop of `PageHeader`).
 - Never call `window.history.replaceState` without keeping `window.history.state`: vue-router stores the rank of the page in it.
 - Vuetify cancels a back navigation while a dialog is open: close the dialog first.
 

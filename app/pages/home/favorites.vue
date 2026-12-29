@@ -2,7 +2,7 @@
   <div>
     <page-header
       :title="$t('components.layout.appDrawer.user.favorites')"
-      back-to="/home"
+      back-to="/"
       :links="headerLinks"
     />
 

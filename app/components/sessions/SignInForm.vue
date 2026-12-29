@@ -1,17 +1,6 @@
 <template>
   <v-form @submit.prevent="userLogin">
     <v-text-field
-      v-model="oblyk_full_name"
-      variant="outlined"
-      required
-      hide-details
-      tabindex="-1"
-      autocomplete="off"
-      :label="$t('models.oblyk_full_name')"
-      class="mb-2 full-name-field-form"
-    />
-
-    <v-text-field
       v-model="email"
       variant="outlined"
       :label="$t('models.user.email')"
@@ -103,7 +92,6 @@ export default {
   data () {
     return {
       overlay: false,
-      oblyk_full_name: null,
       email: this.suggestEmail,
       password: this.suggestPassword,
       showPassword: false,
@@ -126,8 +114,7 @@ export default {
         await this.$auth.loginWith('local', {
           data: {
             email: this.email,
-            password: this.password,
-            oblyk_full_name: this.oblyk_full_name
+            password: this.password
           }
         })
 
@@ -154,7 +141,7 @@ export default {
         } else if (this.redirectTo) {
           await this.$router.replace(this.redirectTo)
         } else {
-          await this.$router.push('/home')
+          this.$backStack.leaveForm('/')
         }
       } catch (err) {
         this.$bus.emit('alertFromApiError', err, 'user')

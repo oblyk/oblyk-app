@@ -157,7 +157,7 @@ export default {
         new OblykApi(this.$axios, this.$auth)
           .delete(`/photos/${this.photo.id}`)
           .then(() => {
-            this.$router.push('/')
+            this.$backStack.leaveDeleted('/', 'photoId')
           })
           .catch((err) => {
             this.$bus.emit('alertFromApiError', err, 'photo')

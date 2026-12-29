@@ -11,6 +11,7 @@ import { reactive } from 'vue'
 import axios from 'axios'
 import { AppEnv } from '~/services/app-env/AppEnv'
 import { isSessionRefused } from '~/services/session/session'
+import { clearPagesCache } from '~/services/pwa/pagesCache'
 
 const TOKEN_MAX_AGE = 24 * 3600 // one day, as in the API
 const TOKEN_RENEWAL_MARGIN = 60 // seconds before the expiration
@@ -120,6 +121,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         url: `${apiUrl}/sessions/sign_in`, method: 'post', data, headers: accessHeader
       })
       setTokens(response.data.token, response.data.refresh_token)
+      clearPagesCache()
       await auth.fetchUser()
       return response
     },
@@ -168,6 +170,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }).catch(() => {})
       }
       auth.reset()
+      // Already on `/`, its content changes without a navigation
+      if (nuxtApp.$router.currentRoute.value.path === '/') { window.scrollTo(0, 0) }
       await nuxtApp.runWithContext(() => navigateTo('/'))
     },
 
@@ -176,13 +180,24 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         storage.setUniversal(key, null)
       }
       userState.value = false
+      clearPagesCache()
     }
   })
+
+  // Reads the storage of the browser: the refs of `cookies` are those of the page before it was kept
+  const reloadIfSignedOut = () => {
+    const name = `auth.${KEYS.token}`
+    const hasToken = document.cookie.includes(`${name}=`) || localStorage.getItem(name) !== null
+    if (auth.loggedIn && !hasToken) { window.location.reload() }
+  }
 
   if (import.meta.server) {
     await auth.restoreSession()
   } else {
     storage.syncFromLocalStorage()
+    // After signing out, the browser's back button may display a page kept from before, with its user
+    reloadIfSignedOut()
+    window.addEventListener('pageshow', (event) => { if (event.persisted) { reloadIfSignedOut() } })
     // Server-rendered page without its user: wait for the end of hydration (page:finish), the HTML is the one of a
     // signed-out visitor
     if (!nuxtApp.payload.serverRendered) { await auth.restoreSession() }

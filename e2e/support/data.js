@@ -4,14 +4,19 @@ export const crag = {
   path: '/crags/107/orpierre-chateau-cascade-belleric'
 }
 
+// Sector of the crag above
+export const cragSector = {
+  path: '/crag-sectors/632/anticlinal'
+}
+
 // Routes of the crag above where the test account adds an ascent: one per project, as they run at the same time
 export const cragRoutes = {
   desktop: { id: 9273, path: '/crag-routes/9273/amnesty-international' },
   mobile: { id: 9226, path: '/crag-routes/9226/amelie-melodie' }
 }
 
-// Page displayed after signing in
-export const dashboardPath = '/home'
+// Page displayed after signing in, see expectDashboard in test.js
+export const dashboardPath = '/'
 
 // Guide book listed on the crag above
 export const guideBook = {
