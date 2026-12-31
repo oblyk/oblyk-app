@@ -68,6 +68,10 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
 
+      # The ESLint configuration imports .nuxt/eslint.config.mjs, which is not part of the node_modules cache
+      - name: 'Generate Nuxt files'
+        run: 'npx nuxt prepare'
+
       - name: 'Lint'
         run: 'npm run lint'
 
