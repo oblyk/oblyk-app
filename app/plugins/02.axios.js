@@ -42,6 +42,11 @@ export default defineNuxtPlugin((nuxtApp) => {
       const code = parseInt(error.response && error.response.status)
       const originalRequest = error.config
 
+      // Refused because the user is signing out: logout() is already leaving the page, no redirect nor error
+      if ([401, 403].includes(code) && $auth.isSignedOutToken(originalRequest.headers.Authorization)) {
+        return new Promise(() => {})
+      }
+
       if (code === 401) {
         if (!$auth.loggedIn) {
           // Parallel requests of an expired session: expireSession() is already leaving the page

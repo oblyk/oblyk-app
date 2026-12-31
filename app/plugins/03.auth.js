@@ -55,6 +55,16 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }
       }
     },
+    // The server may have renewed the tokens for another tab. Without the `cookieStore` API, the refs of `cookies` keep
+    // the replaced ones, which the API would take for stolen tokens.
+    syncFromCookies () {
+      if (import.meta.server) { return }
+      for (const cookie of document.cookie.split('; ')) {
+        const separator = cookie.indexOf('=')
+        const key = Object.values(KEYS).find(key => cookie.slice(0, separator) === `auth.${key}`)
+        if (key) { cookies[key].value = decodeURIComponent(cookie.slice(separator + 1)) }
+      }
+    },
     // Cookies may have been set as session cookies: if the browser lost them, restore them from localStorage
     syncFromLocalStorage () {
       for (const key of Object.values(KEYS)) {
@@ -108,6 +118,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   let refreshRequest = null
   let restoreRequest = null
+  let signedOutToken = null
 
   const auth = reactive({
     get user () { return userState.value },
@@ -129,6 +140,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     async fetchUser () {
       if (!storage.getUniversal(KEYS.token)) { return }
       const response = await nuxtApp.$axios.request(userRequest())
+      // Signed out in the meantime: neither open the session again, nor continue what was waiting for the user
+      if (!storage.getUniversal(KEYS.token)) { return new Promise(() => {}) }
       userState.value = response.data
       return response
     },
@@ -142,6 +155,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
     // Only one refresh request at a time
     refreshTokens () {
+      storage.syncFromCookies()
       const refreshToken = storage.getUniversal(KEYS.refreshToken)
       if (!refreshToken) { return Promise.resolve() }
       refreshRequest = refreshRequest || rawAxios
@@ -159,12 +173,17 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
     // Never rejects: with the old token, the request that follows gets a 401 and handles it
     async renewExpiringToken () {
+      if (tokenIsExpiring()) { storage.syncFromCookies() }
       if (tokenIsExpiring()) { await auth.refreshTokens().catch(() => {}) }
     },
+
+    // Token of the session that the user has just closed: its requests still in progress are refused by the API
+    isSignedOutToken: token => !!token && token === signedOutToken,
 
     async logout () {
       const token = storage.getUniversal(KEYS.token)
       if (token) {
+        signedOutToken = token
         await rawAxios.request({
           url: `${apiUrl}/sessions/sign_in`, method: 'delete', headers: { ...accessHeader, Authorization: token }
         }).catch(() => {})

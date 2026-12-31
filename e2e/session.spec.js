@@ -1,4 +1,4 @@
-import { test, expect, open, expectDashboard, expectPath, forgetProblems, reload, waitForHydration } from './support/test'
+import { test, expect, open, expectDashboard, expectPath, expectPresentation, forgetProblems, reload, waitForHydration } from './support/test'
 import { SESSION_FILE, signIn } from './support/account'
 import { crag, dashboardPath, guideBook, gym3d } from './support/data'
 
@@ -20,7 +20,7 @@ const CURRENT_USER = /\/api\/v1\/current_users(\.json)?(\?|$)/
 // Page change without reloading the app, as a click on a link does
 const navigate = (page, path) => page.evaluate(path => window.useNuxtApp().$router.push(path), path)
 
-test('sign in from a reserved page, come back to it, reload, sign out', async ({ page, isMobile }) => {
+test('sign in from a reserved page, come back to it, reload, sign out', async ({ page, isMobile, pageProblems }) => {
   await open(page, '/')
   await open(page, '/home/settings?tab=test')
   await expectPath(page, '/sign-in')
@@ -52,6 +52,7 @@ test('sign in from a reserved page, come back to it, reload, sign out', async ({
 
   await reload(page)
   await expectPath(page, '/home/settings')
+  await expect.poll(() => cables[1]?.subscriptions).toContain('NotificationChannel')
 
   if (isMobile) { await page.getByRole('button', { name: 'Open menu' }).click() }
   await page.getByRole('button', { name: 'open user menu' }).click()
@@ -63,6 +64,8 @@ test('sign in from a reserved page, come back to it, reload, sign out', async ({
   // Pages reserved to signed-in users are closed again
   await open(page, '/home/settings')
   await expectPath(page, '/sign-in')
+  // Requests of the page still waiting for their answer when the session was closed
+  forgetProblems(pageProblems, /Failed to load resource.*status of 401/)
 })
 
 test('the sign-in link of the menu comes back to the current page', async ({ page, isMobile }) => {
@@ -80,6 +83,29 @@ test('the sign-in link of the menu comes back to the current page', async ({ pag
   expect(await openSignIn(`/sign-in?redirect_to=${crag.path}`)).toBe(crag.path)
   // From the presentation of Oblyk, signing in leads to the dashboard
   expect(await openSignIn('/')).toBeNull()
+})
+
+test('an expired token is renewed once, before the next requests', async ({ page }) => {
+  // Its own session: once renewed, the tokens saved in SESSION_FILE would be refused to the other tests
+  await page.clock.install()
+  await open(page, '/sign-in')
+  await signIn(page)
+  await expectDashboard(page)
+  await open(page, dashboardPath)
+  const oldToken = (await sessionCookie(page)).value
+
+  const requests = []
+  page.on('request', (request) => {
+    if (request.url().includes('/api/v1/') && request.method() !== 'OPTIONS') { requests.push(request) }
+  })
+  await page.clock.setSystemTime(Date.now() + 25 * HOUR)
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await navigate(page, '/home/settings')
+  await expectPath(page, '/home/settings')
+  await expect.poll(async () => (await sessionCookie(page)).value).not.toBe(oldToken)
+
+  expect(requests.filter(request => request.url().includes('/sessions/tokens'))).toHaveLength(1)
+  expect(requests[0].url()).toContain('/sessions/tokens')
 })
 
 test.describe('signed in', () => {
@@ -118,23 +144,31 @@ test.describe('signed in', () => {
     await expect.poll(() => page.evaluate(() => window.lastCable.readyState)).toBe(3)
   })
 
-  test('an expired token is renewed once, before the next requests', async ({ page }) => {
-    await page.clock.install()
-    await open(page, dashboardPath)
-    const oldToken = (await sessionCookie(page)).value
-
-    const requests = []
-    page.on('request', (request) => {
-      if (request.url().includes('/api/v1/') && request.method() !== 'OPTIONS') { requests.push(request) }
+  test('a token renewed by the server for another tab is read again before being used', async ({ page, context, pageProblems }) => {
+    // Browsers without this API do not tell the page that a cookie changed
+    await page.addInitScript(() => { Object.defineProperty(window, 'cookieStore', { value: undefined }) })
+    await open(page, '/about')
+    const renewals = []
+    await page.route(TOKENS, (route) => {
+      if (route.request().method() === 'POST') { renewals.push(route.request().postDataJSON().refresh_token) }
+      return route.fulfill({ status: 429, headers: CORS, json: { error: 'Too many requests' } })
     })
-    await page.clock.setSystemTime(Date.now() + 25 * HOUR)
-    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-    await navigate(page, '/home/settings')
-    await expectPath(page, '/home/settings')
-    await expect.poll(async () => (await sessionCookie(page)).value).not.toBe(oldToken)
+    const setCookies = (refreshToken, expiration) => context.addCookies([
+      { name: 'auth._refresh_token.local', value: refreshToken, domain: new URL(page.url()).hostname, path: '/' },
+      { name: 'auth._token_expiration.local', value: String(expiration), domain: new URL(page.url()).hostname, path: '/' }
+    ])
+    const renew = () => page.evaluate(() => window.useNuxtApp().$auth.renewExpiringToken())
+    // The tab believes that its own token is expired
+    await page.evaluate(() => window.useNuxtApp().$auth.$storage.setUniversal('_token_expiration.local', 1))
 
-    expect(requests.filter(request => request.url().includes('/sessions/tokens'))).toHaveLength(1)
-    expect(requests[0].url()).toContain('/sessions/tokens')
+    await setCookies('expired-elsewhere', Date.now() - HOUR)
+    await renew()
+    expect(renewals).toEqual(['expired-elsewhere'])
+
+    await setCookies('renewed-elsewhere', Date.now() + HOUR)
+    await renew()
+    expect(renewals).toHaveLength(1)
+    forgetProblems(pageProblems, FAILED_REQUEST)
   })
 
   for (const status of [429, 'unreachable']) {
@@ -160,6 +194,55 @@ test.describe('signed in', () => {
       forgetProblems(pageProblems, FAILED_REQUEST)
     })
   }
+
+  test('requests refused because of the sign-out do not lead to the sign-in page', async ({ page, pageProblems }) => {
+    const steps = {}
+    const step = name => new Promise((resolve) => { steps[name] = resolve })
+    const refuseAfter = (url, moment) => page.route(url, async (route) => {
+      await moment
+      await route.fulfill({ status: 401, headers: CORS, json: { error: 'Not Authorized' } })
+    })
+    // Sent by the page while it loads, answered during the sign-out for the first one, after it for the second one
+    await refuseAfter(LIKES, step('closing'))
+    await refuseAfter('**/api/v1/notifications/unread_count*', step('signedOut'))
+    await refuse(page, TOKENS, 403, 'broken_refresh_token')
+    // Not sent to the API: the session is shared with the other tests
+    await page.route('**/api/v1/sessions/sign_in*', async (route) => {
+      steps.closing()
+      await page.waitForTimeout(500)
+      await route.fulfill({ status: 204, headers: { ...CORS, 'access-control-allow-methods': '*' } })
+    })
+
+    await open(page, '/about')
+    await page.evaluate(() => window.useNuxtApp().$auth.logout())
+    steps.signedOut()
+    // Long enough for a redirect to start
+    await page.waitForTimeout(1000)
+    await expectPresentation(page)
+    forgetProblems(pageProblems, /Failed to load resource/)
+  })
+
+  test('the account received after the sign-out is ignored', async ({ page }) => {
+    let signedOut
+    const afterSignOut = new Promise((resolve) => { signedOut = resolve })
+    await page.route(CURRENT_USER, async (route) => {
+      const response = await route.fetch()
+      await afterSignOut
+      await route.fulfill({ response })
+    })
+    // Not sent to the API: the session is shared with the other tests
+    await page.route('**/api/v1/sessions/sign_in*', route => route.fulfill({
+      status: 204, headers: { ...CORS, 'access-control-allow-methods': '*' }
+    }))
+
+    await open(page, '/about')
+    await page.evaluate(() => window.useNuxtApp().$auth.logout())
+    signedOut()
+    // Long enough for the page to use the answer
+    await page.waitForTimeout(1000)
+    await expectPresentation(page)
+    expect(await page.evaluate(() => window.useNuxtApp().$auth.loggedIn)).toBe(false)
+  })
 
   test('a session refused by the API leads back to the page after signing in', async ({ page, pageProblems }) => {
     await open(page, '/home/settings')

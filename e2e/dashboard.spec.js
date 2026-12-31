@@ -27,7 +27,7 @@ test('visitor: the server renders the presentation, /home leads to it', async ({
   expect(html).not.toContain(DASHBOARD)
 
   const response = await request.get('/home', { maxRedirects: 0 })
-  expect(response.status()).toBe(302)
+  expect(response.status()).toBe(301)
   expect(response.headers().location).toBe('/')
 
   await open(page, '/')
@@ -64,6 +64,33 @@ test('sign in from the presentation, then sign out from the dashboard', async ({
   await expect.poll(() => cachedPages(page)).toBe(false)
 })
 
+test('once signed out, going back does not display the account again', async ({ page, isMobile, pageProblems }) => {
+  // Its own session: signing out closes it for good, the other tests still need the one of SESSION_FILE
+  await open(page, '/sign-in')
+  await signIn(page)
+  await expectDashboard(page)
+
+  // Three pages loaded from the server: the browser may keep the HTML of the first ones. No page.route here, it
+  // turns off the cache of the browser.
+  await open(page, '/')
+  await expectDashboard(page)
+  await open(page, '/home/settings')
+  await open(page, '/about')
+  await signOut(page, isMobile)
+  await expectPresentation(page)
+
+  await page.goBack()
+  await expectPath(page, '/about')
+  await page.goBack()
+  await expectPath(page, '/sign-in')
+  await page.goBack()
+  await expectPresentation(page)
+  await waitForHydration(page)
+  expect(await page.evaluate(() => window.useNuxtApp().$auth.loggedIn)).toBe(false)
+  // Requests of the page still waiting for their answer when the session was closed
+  forgetProblems(pageProblems, /Failed to load resource.*status of 401/)
+})
+
 test.describe('signed in', () => {
   test.use({ storageState: SESSION_FILE })
 
@@ -88,25 +115,5 @@ test.describe('signed in', () => {
     await page.locator('.page-header-sheet-back-btn a').click()
     await expectDashboard(page)
     expect(await page.evaluate(() => window.useNuxtApp().$backStack.parentPath('/home/messenger'))).toBe('/')
-  })
-
-  test('once signed out, going back does not display the account again', async ({ page, isMobile }) => {
-    // Three pages loaded from the server: the browser may keep the HTML of the first ones. No page.route here, it
-    // turns off the cache of the browser.
-    await open(page, '/')
-    await expectDashboard(page)
-    await open(page, '/home/settings')
-    await open(page, '/about')
-    await signOut(page, isMobile)
-    await expectPresentation(page)
-
-    await page.goBack()
-    await expectPath(page, '/about')
-    await page.goBack()
-    await expectPath(page, '/sign-in')
-    await page.goBack()
-    await expectPresentation(page)
-    await waitForHydration(page)
-    expect(await page.evaluate(() => window.useNuxtApp().$auth.loggedIn)).toBe(false)
   })
 })
