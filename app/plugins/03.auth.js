@@ -184,11 +184,14 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
   })
 
-  // Reads the storage of the browser: the refs of `cookies` are those of the page before it was kept
+  // Reads the storage of the browser: the refs of `cookies` are those of the page before it was kept.
+  // Returns true when the page is being reloaded.
   const reloadIfSignedOut = () => {
     const name = `auth.${KEYS.token}`
     const hasToken = document.cookie.includes(`${name}=`) || localStorage.getItem(name) !== null
-    if (auth.loggedIn && !hasToken) { window.location.reload() }
+    if (!auth.loggedIn || hasToken) { return false }
+    window.location.reload()
+    return true
   }
 
   if (import.meta.server) {
@@ -196,7 +199,11 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   } else {
     storage.syncFromLocalStorage()
     // After signing out, the browser's back button may display a page kept from before, with its user
-    reloadIfSignedOut()
+    if (reloadIfSignedOut()) {
+      // reload() does not stop the scripts: never start the app, its requests without token would be refused and
+      // their redirect to the "session expired" page would replace the reload
+      await new Promise(() => {})
+    }
     window.addEventListener('pageshow', (event) => { if (event.persisted) { reloadIfSignedOut() } })
     // Server-rendered page without its user: wait for the end of hydration (page:finish), the HTML is the one of a
     // signed-out visitor
