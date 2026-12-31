@@ -16,8 +16,8 @@
     <!-- Comment list -->
     <div v-else>
       <div
-        v-for="comment in fullComments()"
-        :key="comment.id"
+        v-for="comment in fullComments"
+        :key="comment.key"
         class="mt-3"
       >
         <comment-card
@@ -52,7 +52,7 @@
 
       <!-- No comment -->
       <p
-        v-if="fullComments().length === 0"
+        v-if="fullComments.length === 0"
         class="text-disabled text-center mt-1 mb-4"
       >
         {{ $t('components.comment.noComment') }}
@@ -114,6 +114,25 @@ export default {
     }
   },
 
+  computed: {
+    // Comments and reviews of the ascents, the latest first. `released_at` has no time: several can have the same date.
+    fullComments () {
+      const comments = this.comments.map(comment => ({
+        key: `comment-${comment.id}`,
+        type: 'Comment',
+        date: this.isoDate(comment.history.created_at),
+        comment
+      }))
+      const ascentComments = this.cragRoute.ascent_comments.map((comment, index) => ({
+        key: `ascent-comment-${index}`,
+        type: 'AscentComment',
+        date: this.isoDate(comment.released_at),
+        comment
+      }))
+      return [...comments, ...ascentComments].sort((a, b) => new Date(b.date) - new Date(a.date))
+    }
+  },
+
   watch: {
     cragRoute () {
       this.getComments()
@@ -137,7 +156,6 @@ export default {
           for (const comment of resp.data) {
             this.comments.push(comment)
           }
-          this.fullComments()
         })
         .catch((err) => {
           this.$bus.emit('alertFromApiError', err, 'comment')
@@ -145,33 +163,6 @@ export default {
         .then(() => {
           this.loadingComments = false
         })
-    },
-
-    fullComments () {
-      const comments = {}
-      const sortComments = []
-      for (const comment of this.comments) {
-        comments[this.isoDate(comment.history.created_at)] = {
-          type: 'Comment',
-          comment
-        }
-      }
-
-      for (const ascentComment of this.cragRoute.ascent_comments) {
-        comments[this.isoDate(ascentComment.released_at)] = {
-          type: 'AscentComment',
-          comment: ascentComment
-        }
-      }
-
-      Object.keys(comments).sort().forEach((key) => {
-        sortComments.push({
-          type: comments[key].type,
-          comment: comments[key].comment
-        })
-      })
-
-      return sortComments.reverse()
     }
   }
 }
