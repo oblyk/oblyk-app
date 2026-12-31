@@ -369,10 +369,10 @@
               />
             </p>
             <p
-              v-if="ascent.comment"
+              v-if="ascent.ascent_comment"
               class="mt-1 font-italic"
             >
-              {{ ascent.comment }}
+              {{ ascent.ascent_comment.body }}
             </p>
           </div>
         </div>
