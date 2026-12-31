@@ -15,7 +15,7 @@
           routes: area.routes_figures.routes_count,
           min: area.routes_figures.grade.min_text,
           max: area.routes_figures.grade.max_text
-        })"
+        }, { escapeParameter: true })"
       />
     </v-card-text>
   </v-card>

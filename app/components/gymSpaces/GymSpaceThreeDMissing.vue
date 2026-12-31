@@ -9,7 +9,7 @@
       <div v-if="currentUserIsGymAdmin()">
         <p
           class="text-center mb-4"
-          v-html="$t('components.gymSpace.explainMissingThreeD', { name: gymSpace.name })"
+          v-html="$t('components.gymSpace.explainMissingThreeD', { name: gymSpace.name }, { escapeParameter: true })"
         />
         <p class="text-center mb-4">
           <v-btn

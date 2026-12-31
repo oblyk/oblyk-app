@@ -21,6 +21,25 @@
 <script>
 import { marked } from 'marked'
 
+// The texts are written by the users: HTML is displayed as text, and links only lead to web pages, e-mails or phones.
+// A character reference (`&#58;`) before the first slash could hide another protocol: such a link is refused.
+const SAFE_URL = /^(https?:|mailto:|tel:|[^:&]*([/?#]|$))/i
+const escapeHtml = html => html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+class SafeRenderer extends marked.Renderer {
+  html (html) {
+    return escapeHtml(html)
+  }
+
+  link (href, title, text) {
+    return SAFE_URL.test(href || '') ? super.link(href, title, text) : text
+  }
+
+  image (href, title, text) {
+    return SAFE_URL.test(href || '') ? super.image(href, title, text) : escapeHtml(text)
+  }
+}
+
 export default {
   name: 'MarkdownText',
   props: {
@@ -53,7 +72,7 @@ export default {
         text = text.join(' ')
         text = `${text}...`
       }
-      return marked.parse(text, { breaks: true })
+      return marked.parse(text, { breaks: true, renderer: new SafeRenderer() })
     }
   }
 }

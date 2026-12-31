@@ -85,7 +85,7 @@
       v-if="!loadingLocality && !$auth.loggedIn"
       class="pa-4 border rounded mt-5 mx-4 text-center"
     >
-      <p class="mb-4" v-html="$t('common.pages.partner.connectForMatch', { name: locality.name })" />
+      <p class="mb-4" v-html="$t('common.pages.partner.connectForMatch', { name: locality.name }, { escapeParameter: true })" />
       <div>
         <v-btn
           elevation="0"

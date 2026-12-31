@@ -72,7 +72,7 @@
               <v-list-item-subtitle
                 class="text-wrap"
               >
-                <span v-html="$t('components.navigation.goToWithTrainAndBike', { name: crag.name })" />
+                <span v-html="$t('components.navigation.goToWithTrainAndBike', { name: crag.name }, { escapeParameter: true })" />
               </v-list-item-subtitle>
             <template #append>
               <v-list-item-action>

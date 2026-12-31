@@ -14,7 +14,7 @@
             <v-col
               cols="12"
             >
-              <div v-html="$t('components.guideBookPaper.newVersion.new_version_explain', { old_name: version.old_version.name, year: version.new_version.publication_year })" />
+              <div v-html="$t('components.guideBookPaper.newVersion.new_version_explain', { old_name: version.old_version.name, year: version.new_version.publication_year }, { escapeParameter: true })" />
             </v-col>
             <v-col cols="6" md="4" lg="3">
               <guide-book-paper-cover-card

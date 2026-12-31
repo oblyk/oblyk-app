@@ -47,7 +47,7 @@
     >
       <v-checkbox v-model="honourCheckbox" hide-details class="mt-0">
         <template #label>
-          <span v-html="$t('components.protectionGrade.level_2.label', { name: currentCrag.name })" />
+          <span v-html="$t('components.protectionGrade.level_2.label', { name: currentCrag.name }, { escapeParameter: true })" />
         </template>
       </v-checkbox>
       <div class="text-right">

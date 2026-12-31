@@ -263,7 +263,9 @@ export default {
     linkToAuthUser () {
       this.loadingLinkToAuthUser = true
       new OblykApi(this.$axios, this.$auth)
-        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipant.id}/link_to_current_user`)
+        .put(`/gyms/${this.contest.gym_id}/contests/${this.contest.id}/contest_participants/${this.contestParticipant.id}/link_to_current_user`, {
+          token: this.contestParticipant.token
+        })
         .then(() => {
           this.getMyParticipant()
         })
