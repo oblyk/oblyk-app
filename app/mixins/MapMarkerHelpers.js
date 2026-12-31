@@ -1,4 +1,5 @@
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { escapeHtml } from '~/services/html/safeHtml'
 
 export const MapMarkerHelpers = {
   mixins: [ImageVariantHelpers],
@@ -128,7 +129,7 @@ export const MapMarkerHelpers = {
 
   methods: {
     localityMarker (properties) {
-      const name = properties.name.length > 8 ? `${properties.name.substr(0, 6)}..` : properties.name
+      const name = escapeHtml(properties.name.length > 8 ? `${properties.name.substr(0, 6)}..` : properties.name)
       const number = properties.partner_search_users_count
       const fontSize = number >= 100 ? '1.6px' : '2.3px'
       return {

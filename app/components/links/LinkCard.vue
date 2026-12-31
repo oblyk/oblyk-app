@@ -9,7 +9,7 @@
         <v-icon size="small" start>
           {{ mdiLink }}
         </v-icon>
-        <a :href="link.url">{{ link.url }}</a>
+        <a :href="safeUrl(link.url)">{{ link.url }}</a>
       </p>
       <p v-if="link.description" class="mb-4">
         <v-icon size="small" start>
@@ -32,6 +32,7 @@
 import { mdiLink, mdiFormatAlignJustify } from '@mdi/js'
 import OwnerLabel from '@/components/users/OwnerLabel'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { safeUrl } from '~/services/html/safeHtml'
 
 export default {
   name: 'LinkCard',
@@ -49,6 +50,7 @@ export default {
 
   setup () {
     return {
+      safeUrl,
       mdiLink,
       mdiFormatAlignJustify
     }

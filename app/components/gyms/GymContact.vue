@@ -12,7 +12,7 @@
         <div class="text-truncate d-flex align-center">
           <v-icon>{{ mdiWeb }}</v-icon>
           <div class="ml-3">
-            <a v-if="gym.web_site" :href="gym.web_site">
+            <a v-if="gym.web_site" :href="safeUrl(gym.web_site)">
               {{ gym.web_site }}
             </a>
             <small v-else class="text-disabled">
@@ -182,6 +182,7 @@ import {
 } from '@mdi/js'
 import { GymRolesHelpers } from '~/mixins/GymRolesHelpers'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { safeUrl } from '~/services/html/safeHtml'
 
 export default {
   name: 'GymContact',
@@ -195,6 +196,7 @@ export default {
 
   setup () {
     return {
+      safeUrl,
       mdiMap,
       mdiWeb,
       mdiPhone,

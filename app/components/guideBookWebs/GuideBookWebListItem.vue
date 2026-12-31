@@ -1,7 +1,7 @@
 <template>
   <v-list-item
     :class="bordered ? 'border rounded' : null"
-    :href="guideBookWeb.url"
+    :href="safeUrl(guideBookWeb.url)"
     target="_blank"
   >
     <template #prepend>
@@ -23,6 +23,8 @@
 </template>
 
 <script>
+import { safeUrl } from '~/services/html/safeHtml'
+
 export default {
   name: 'GuideBookWebListItem',
   props: {
@@ -34,6 +36,10 @@ export default {
       type: Boolean,
       default: false
     }
+  },
+
+  setup () {
+    return { safeUrl }
   }
 }
 </script>

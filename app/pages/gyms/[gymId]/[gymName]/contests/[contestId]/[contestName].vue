@@ -169,25 +169,35 @@ export default {
   },
 
   mounted () {
-    const urlParams = new URLSearchParams(window.location.search)
-    const urlToken = urlParams.get('token')
-    if (urlToken) {
-      this.contestTokenStore.setContestToken({ contestId: this.$route.params.contestId, token: urlToken })
-      this.token = urlToken
+    // The store is restored from localStorage after hydration: a token set before would be replaced by the saved one,
+    // and would not be saved. Pinia does not notify the changes made in the same tick as the restoration: wait for the next.
+    const nuxtApp = useNuxtApp()
+    if (nuxtApp.isHydrating) {
+      nuxtApp.hooks.hookOnce('app:suspense:resolve', () => { nextTick(() => this.initToken()) })
     } else {
-      this.token = this.contestTokenStore.getContestToken(this.$route.params.contestId)
+      this.initToken()
     }
-    this.getParticipant()
   },
 
   methods: {
+    initToken () {
+      const urlToken = new URLSearchParams(window.location.search).get('token')
+      if (urlToken) {
+        this.contestTokenStore.setContestToken({ contestId: this.$route.params.contestId, token: urlToken })
+      }
+      this.token = urlToken || this.contestTokenStore.getContestToken(this.$route.params.contestId)
+      this.getParticipant()
+    },
+
     getParticipant () {
       if (!this.token) {
         return false
       }
       new OblykApi(this.$axios, this.$auth)
         .get(`/gyms/${this.$route.params.gymId}/contests/${this.$route.params.contestId}/contest_participants/${this.token.replace('.', '-')}/participant`)
-        .catch(() => {
+        .catch((err) => {
+          // Any other failure (network, too many requests) says nothing about the token
+          if (err.response?.status !== 404) { return }
           this.contestTokenStore.resetToken(this.$route.params.contestId)
         })
     },

@@ -114,7 +114,7 @@
           <div class="pl-7">
             <a
               v-if="organization.website"
-              :href="organization.website"
+              :href="safeUrl(organization.website)"
               target="_blank"
             >
               {{ organization.website }}
@@ -189,6 +189,7 @@ import {
   mdiMapMarker
 } from '@mdi/js'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { safeUrl } from '~/services/html/safeHtml'
 
 export default {
   name: 'OrganizationDescription',
@@ -201,6 +202,7 @@ export default {
 
   setup () {
     return {
+      safeUrl,
       mdiDotsVertical,
       mdiCodeBraces,
       mdiPencil,

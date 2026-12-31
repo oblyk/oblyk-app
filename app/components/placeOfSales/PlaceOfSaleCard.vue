@@ -7,7 +7,7 @@
       <v-icon start size="small">
         {{ mdiLink }}
       </v-icon>
-      <a :href="placeOfSale.url">{{ placeOfSale.url }}</a>
+      <a :href="safeUrl(placeOfSale.url)">{{ placeOfSale.url }}</a>
     </p>
     <p v-if="placeOfSale.description">
       <v-icon start size="small">
@@ -35,6 +35,7 @@
 import { mdiLink, mdiFormatAlignJustify, mdiMapMarker } from '@mdi/js'
 import OwnerLabel from '@/components/users/OwnerLabel'
 import OblykApi from '~/services/oblyk-api/OblykApi'
+import { safeUrl } from '~/services/html/safeHtml'
 
 export default {
   name: 'PlaceOfSaleCard',
@@ -52,6 +53,7 @@ export default {
 
   setup () {
     return {
+      safeUrl,
       mdiLink,
       mdiFormatAlignJustify,
       mdiMapMarker

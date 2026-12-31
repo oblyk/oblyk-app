@@ -1,11 +1,14 @@
 import { DateHelpers } from '@/mixins/DateHelpers'
 import { GradeMixin } from '@/mixins/GradeMixin'
 import { ImageVariantHelpers } from '~/mixins/ImageVariantHelpers'
+import { escapeHtmlValues, isSafeUrl } from '~/services/html/safeHtml'
 
 export const MapPopupHelpers = {
   mixins: [DateHelpers, GradeMixin, ImageVariantHelpers],
   methods: {
-    getHtmlPopup (type, data) {
+    getHtmlPopup (type, resource) {
+      // The popups are HTML strings
+      const data = escapeHtmlValues(resource)
       if (type === 'Crag') {
         return this.cragPopup(data)
       } else if (type === 'RockBar') {
@@ -259,7 +262,7 @@ export const MapPopupHelpers = {
       const placeOfSale = data
 
       let urlPart = ''
-      if (placeOfSale.url) {
+      if (placeOfSale.url && isSafeUrl(placeOfSale.url)) {
         urlPart = `
           <tr>
             <th>Url</th>

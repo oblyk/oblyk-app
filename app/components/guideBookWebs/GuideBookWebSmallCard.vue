@@ -29,7 +29,7 @@
             </span>
           </v-list-item-title>
           <v-list-item-subtitle class="mb-1 mt-n6 text-truncate">
-            <a :href="guideBookWeb.url" class="vertical-align-middle">
+            <a :href="safeUrl(guideBookWeb.url)" class="vertical-align-middle">
               {{ guideBookWeb.url }}
             </a>
           </v-list-item-subtitle>
@@ -40,6 +40,7 @@
 
 <script>
 import { mdiPencil } from '@mdi/js'
+import { safeUrl } from '~/services/html/safeHtml'
 
 export default {
   name: 'GuideBookWebSmallCard',
@@ -52,6 +53,7 @@ export default {
 
   setup () {
     return {
+      safeUrl,
       mdiPencil
     }
   }

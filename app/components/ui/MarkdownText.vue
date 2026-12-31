@@ -20,23 +20,20 @@
 
 <script>
 import { marked } from 'marked'
+import { escapeHtml, isSafeUrl } from '~/services/html/safeHtml'
 
-// The texts are written by the users: HTML is displayed as text, and links only lead to web pages, e-mails or phones.
-// A character reference (`&#58;`) before the first slash could hide another protocol: such a link is refused.
-const SAFE_URL = /^(https?:|mailto:|tel:|[^:&]*([/?#]|$))/i
-const escapeHtml = html => html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
+// The texts are written by the users: HTML is displayed as text, and links only lead to web pages, e-mails or phones
 class SafeRenderer extends marked.Renderer {
   html (html) {
     return escapeHtml(html)
   }
 
   link (href, title, text) {
-    return SAFE_URL.test(href || '') ? super.link(href, title, text) : text
+    return isSafeUrl(href) ? super.link(href, title, text) : text
   }
 
   image (href, title, text) {
-    return SAFE_URL.test(href || '') ? super.image(href, title, text) : escapeHtml(text)
+    return isSafeUrl(href) ? super.image(href, title, text) : escapeHtml(text)
   }
 }
 

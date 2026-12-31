@@ -34,3 +34,7 @@ export const gym2d = {
   path: '/gyms/604/moov',
   spacePath: '/gyms/604/moov/spaces/518/tokyowall'
 }
+
+export const contest = {
+  path: '/gyms/3/climb-up-lyon-gerland/contests/301/team-contest-test'
+}
