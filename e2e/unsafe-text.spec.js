@@ -74,7 +74,9 @@ test('a map popup cannot add HTML', async ({ page }) => {
   }))
   await page.route(/\/public\/crags\/107\.json/, async (route) => {
     const response = await route.fetch()
-    await route.fulfill({ response, json: { ...await response.json(), name: `Piège ${unsafe}`, city: unsafe } })
+    const json = await response.json()
+    Object.assign(json.data.attributes, { name: `Piège ${unsafe}`, city: unsafe })
+    await route.fulfill({ response, json })
   })
   await open(page, '/embed/crags/map?lat=46.6&lng=2.4')
   await page.locator('.leaflet-marker-icon').first().click()
