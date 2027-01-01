@@ -63,7 +63,7 @@
     <!-- No crag around -->
     <p v-if="town.crags.crag_count_around === 0" class="mb-4">
       Le site d’escalade le plus proche de {{ town.name }} est
-      <nuxt-link :to="town.crags.nearest.app_path">
+      <nuxt-link :to="`/crags/${town.crags.nearest.id}/${town.crags.nearest.slug_name}`">
         {{ town.crags.nearest.name }}
       </nuxt-link>
       situé à {{ town.crags.nearest.city }}, à {{ town.crags.nearest_dist }}km de distance.
