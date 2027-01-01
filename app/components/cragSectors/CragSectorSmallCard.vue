@@ -29,7 +29,7 @@
             >
               Secteur
             </v-alert>
-            {{ cragSector.grag.name }}, {{ cragSector.crag.city }}
+            {{ cragSector.crag.name }}, {{ cragSector.crag.city }}
           </v-list-item-subtitle>
       </v-list-item>
     </v-card>
