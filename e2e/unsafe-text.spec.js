@@ -50,7 +50,7 @@ const GUIDE_BOOK_ID = guideBook.path.split('/')[2]
 const PLACES_REQUEST = new RegExp(`/public/guide_book_papers/${GUIDE_BOOK_ID}/place_of_sales\\.json`)
 
 test('the address of a web site cannot run a script', async ({ page }) => {
-  const place = { description: null, address: null, city: null, creator: { app_path: '/', full_name: 'Test' }, history: {}, guide_book_paper_id: GUIDE_BOOK_ID }
+  const place = { description: null, address: null, city: null, user: { app_path: '/', full_name: 'Test' }, history: {}, guide_book_paper_id: GUIDE_BOOK_ID }
   await page.route(PLACES_REQUEST, route => route.fulfill({
     headers: { 'access-control-allow-origin': '*' },
     json: [

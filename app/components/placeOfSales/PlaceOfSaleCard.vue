@@ -22,7 +22,7 @@
       {{ placeOfSale.address }}, {{ placeOfSale.postal_code }} {{ placeOfSale.city }}, {{ placeOfSale.country }}
     </p>
     <owner-label
-      :owner="placeOfSale.creator"
+      :owner="placeOfSale.user"
       :history="placeOfSale.history"
       :edit-path="`/guide-book-papers/${placeOfSale.guide_book_paper_id}/guide/place-of-sales/${placeOfSale.id}/edit?redirect_to=${$route.fullPath}`"
       :delete-function="deletePlaceOfSale"

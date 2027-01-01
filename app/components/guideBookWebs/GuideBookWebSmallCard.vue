@@ -18,7 +18,7 @@
               {{ guideBookWeb.name }}
               <client-only>
                 <v-btn
-                  v-if="$auth.loggedIn && $auth.user.uuid === guideBookWeb.user.uuid"
+                  v-if="$auth.loggedIn && $auth.user.uuid === guideBookWeb.user?.uuid"
                   icon
                   variant="text"
                   :to="`/guide-book-webs/${guideBookWeb.id}/edit?redirect_to=${$route.fullPath}`"

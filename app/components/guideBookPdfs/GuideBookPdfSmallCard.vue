@@ -16,7 +16,7 @@
               {{ guideBookPdf.name }}
               <client-only>
                 <div
-                  v-if="$auth.loggedIn && ($auth.user.uuid === guideBookPdf.creator.uuid || $auth.user.super_admin)"
+                  v-if="$auth.loggedIn && ($auth.user.uuid === guideBookPdf.user?.uuid || $auth.user.super_admin)"
                   class="d-inline-block"
                 >
                   <v-btn
@@ -42,7 +42,7 @@
             <a
               class="text-decoration-none"
               style="color: #e53935"
-              :href="guideBookPdf.pdf_file"
+              :href="guideBookPdf.pdf_url"
             >
               <v-icon start size="small" class="mb-1" color="red-darken-1">
                 {{ mdiFilePdfBox }}
