@@ -46,7 +46,7 @@
         >
           <v-checkbox
             v-model="data.selected_sections"
-            :label="`L.${index + 1} - ${section.grade}`"
+            :label="section.grade ? `L.${index + 1} - ${section.grade}` : `L.${index + 1}`"
             :value="index"
             hide-details
           />

@@ -51,18 +51,18 @@
 
     <!-- Model and exif -->
     <v-card-title
-      v-if="photo.creator.uuid"
+      v-if="photo.user"
       class="text-body-small pb-0 pt-2"
     >
       <v-icon start size="small">
         {{ mdiAccount }}
       </v-icon>
       <nuxt-link
-        :to="photo.creator.app_path"
+        :to="photo.user.app_path"
         aria-haspopup="dialog"
-        @click.capture="previewLinkClick($event, 'user', photo.creator.uuid)"
+        @click.capture="previewLinkClick($event, 'user', photo.user.uuid)"
       >
-        {{ photo.creator.full_name }}
+        {{ photo.user.full_name }}
       </nuxt-link>
     </v-card-title>
   </div>

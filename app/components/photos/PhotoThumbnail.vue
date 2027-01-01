@@ -64,7 +64,7 @@
 
             <!-- Destroy -->
             <v-list-item
-              v-if="photo.creator.uuid === $auth.user.uuid"
+              v-if="photo.user?.uuid === $auth.user.uuid"
               @click.stop="deletePhoto()"
             >
               <template #prepend>
@@ -77,7 +77,7 @@
 
             <!-- Edit -->
             <v-list-item
-              v-if="photo.creator.uuid === $auth.user.uuid"
+              v-if="photo.user?.uuid === $auth.user.uuid"
               :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
               @click.stop=""
             >

@@ -38,11 +38,11 @@
             <note v-if="comment.comment.note !== null" :note="comment.comment.note" />
             <small>
               <nuxt-link
-                :to="comment.comment.creator.app_path"
+                :to="comment.comment.user.app_path"
                 aria-haspopup="dialog"
-                @click.capture="previewLinkClick($event, 'user', comment.comment.creator.uuid)"
+                @click.capture="previewLinkClick($event, 'user', comment.comment.user.uuid)"
               >
-                {{ comment.comment.creator.full_name }}
+                {{ comment.comment.user.full_name }}
               </nuxt-link>
               {{ $t('common.at') }} {{ humanizeDate(comment.comment.released_at) }}
             </small>

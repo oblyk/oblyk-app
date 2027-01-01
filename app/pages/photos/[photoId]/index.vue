@@ -66,11 +66,12 @@
               >
                 <template #content>
                   <nuxt-link
-                    :to="photo.creator.app_path"
+                    v-if="photo.user"
+                    :to="photo.user.app_path"
                     aria-haspopup="dialog"
-                    @click.capture="previewLinkClick($event, 'user', photo.creator.uuid)"
+                    @click.capture="previewLinkClick($event, 'user', photo.user.uuid)"
                   >
-                    {{ photo.creator.first_name }}
+                    {{ photo.user.first_name }}
                   </nuxt-link>
                 </template>
               </description-line>
@@ -91,14 +92,14 @@
                 </v-icon>
               </v-btn>
               <v-btn
-                v-if="photo.creator.uuid === $auth.user.uuid"
+                v-if="photo.user?.uuid === $auth.user.uuid"
                 variant="outlined"
                 :to="`/photos/${photo.illustrable.type}/${photo.illustrable.id}/${photo.id}/edit?redirect_to=${$route.fullPath}`"
               >
                 {{ $t('actions.edit') }}
               </v-btn>
               <v-btn
-                v-if="photo.creator.uuid === $auth.user.uuid"
+                v-if="photo.user?.uuid === $auth.user.uuid"
                 variant="outlined"
                 :loading="deletingPhoto"
                 @click.stop="deletePhoto()"

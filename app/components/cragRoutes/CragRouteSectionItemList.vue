@@ -8,9 +8,12 @@
       </v-list-item-title>
     </div>
       <v-list-item-title>
-        <strong>
-          {{ section.grade }}
-        </strong> |
+        <!-- No grade when they are protected -->
+        <template v-if="section.grade">
+          <strong>
+            {{ section.grade }}
+          </strong> |
+        </template>
         <span class="span-comma">
           <span v-if="section.height">
             {{ section.height }} {{ $t('common.meters') }}

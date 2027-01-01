@@ -336,7 +336,7 @@ test.describe('signed in', () => {
         json: {
           id,
           description: null,
-          creator: { uuid: userUuid, full_name: 'Test' },
+          user: { uuid: userUuid, full_name: 'Test' },
           illustrable: { type: 'Crag', id: 107, app_path: crag.path, name: crag.name },
           attachments: { picture: { attached: false } },
           history: {}

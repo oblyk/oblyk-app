@@ -23,12 +23,14 @@ test('crag page, then one of its guide books', async ({ page }) => {
 
 test('all the reviews of a route are displayed, the latest first', async ({ page }) => {
   const route = cragRoutes.desktop
-  const creator = { uuid: 'test', app_path: '/climbers/test', full_name: 'Test' }
-  const review = (comment, date) => ({ comment, note: null, released_at: date, creator })
+  const user = { uuid: 'test', app_path: '/climbers/test', full_name: 'Test' }
+  const review = (comment, date) => ({ comment, note: null, released_at: date, user })
   await page.route(new RegExp(`/crag_routes/${route.id}\\.json`), async (request) => {
     const response = await request.fetch()
     const reviews = [review('Avis ancien', '2024-05-01'), review('Avis A', '2024-06-01'), review('Avis B', '2024-06-01')]
-    await request.fulfill({ response, json: { ...await response.json(), ascent_comments: reviews } })
+    const json = await response.json()
+    json.data.attributes.ascent_comments = reviews
+    await request.fulfill({ response, json })
   })
   await page.route(/\/comments\.json/, async (request) => {
     const response = await request.fetch()
