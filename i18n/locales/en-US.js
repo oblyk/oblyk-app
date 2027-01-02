@@ -2458,7 +2458,8 @@ export default {
       bad_answer: 'Incorrect answer',
       must_be_between_3_and_100_points: 'must have between 3 and 100 points',
       must_be_larger: 'is too small',
-      must_not_have_self_intersecting_contour: 'must not cross itself'
+      must_not_have_self_intersecting_contour: 'must not cross itself',
+      too_many_organizations: 'You have reached the maximum number of organizations per account'
     }
   },
   models: {
